@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple conflicting Connector configurations for port 8080",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "high",
+      "issue_description": "The configuration defines multiple Connector elements for the same port (8080) with conflicting settings, which can lead to unpredictable behavior or service misconfiguration.",
+      "potential_risk_or_impact": "This inconsistency may result in improper handling of HTTP requests, potential denial-of-service conditions, and unexpected service behavior due to overlapping or contradictory configurations.",
+      "solution_suggestion": "Remove duplicate Connector definitions for port 8080 and consolidate all settings into a single, properly configured Connector element.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "X-Powered-By header is exposed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "Enabling the X-Powered-By header exposes information about the underlying technology stack, potentially aiding attackers in identifying vulnerabilities specific to that framework.",
+      "potential_risk_or_impact": "An attacker can use this exposed information to tailor attacks based on known weaknesses in the used technologies such as Apache Tomcat version-specific exploits.",
+      "solution_suggestion": "Disable the X-Powered-By header by setting xpoweredBy=\"false\" across all relevant Connectors to avoid exposing internal implementation details.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow TRACE method is enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "Enabling the TRACE HTTP method can make the application vulnerable to Cross-Site Tracing (XST) attacks, allowing an attacker to capture sensitive cookies or headers.",
+      "potential_risk_or_impact": "An attacker could exploit this vulnerability to steal session tokens or other sensitive data transmitted in HTTP headers through cross-site scripting techniques.",
+      "solution_suggestion": "Disable the TRACE method by setting allowTrace=\"false\" to mitigate potential XST attack vectors.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited POST size allows potential DoS",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "Setting maxPostSize to -1 removes any limit on POST request size, which can be exploited to cause a denial-of-service condition by consuming excessive memory or resources.",
+      "potential_risk_or_impact": "An attacker could send large POST requests to exhaust server memory or disk space, leading to service disruption or unresponsiveness.",
+      "solution_suggestion": "Set a reasonable limit on maxPostSize to prevent resource exhaustion. For example, set it to 10MB (10485760 bytes) or higher depending on application needs.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged Context path is defined without restrictions",
+      "issue_line_content": "  <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "The context is configured with privileged=\"true\", which grants full access to the container's internal APIs. If not properly secured, this could allow privilege escalation or unauthorized administrative actions.",
+      "potential_risk_or_impact": "An attacker who gains control over a deployed web application within this context may be able to execute administrative functions, access sensitive data, or compromise the entire server.",
+      "solution_suggestion": "Review and restrict use of privileged contexts. Only enable privileged mode when absolutely necessary and ensure strict access controls are in place.",
+      "corrected_line": ""
+    }
+  ]
+}

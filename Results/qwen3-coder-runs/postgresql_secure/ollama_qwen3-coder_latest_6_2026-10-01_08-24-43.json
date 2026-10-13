@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PostgreSQL server binds to localhost only",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The PostgreSQL server is configured to listen only on localhost, which restricts access to the local machine. While this may be acceptable for some environments, it does not allow remote connections unless explicitly configured otherwise.",
+      "potential_risk_or_impact": "If remote database access is required, this configuration will prevent legitimate remote connections, potentially causing operational issues. However, it also limits exposure if properly secured locally.",
+      "solution_suggestion": "If remote access is necessary, ensure that listen_addresses includes the appropriate IP addresses or use '0.0.0.0' cautiously with proper firewall rules and authentication. If local-only access is sufficient, no action is required.",
+      "corrected_line": "listen_addresses = '*'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak log file permissions",
+      "issue_line_content": "log_file_mode = 0600",
+      "warning_level": "moderate",
+      "issue_description": "The log_file_mode is set to 0600, which restricts read/write access to the owner only. While this prevents unauthorized access to logs from other users, it may not be sufficient in multi-user environments where administrators need to access logs.",
+      "potential_risk_or_impact": "In some cases, system administrators or auditors may need to access log files for troubleshooting or compliance purposes. Restricting access too tightly could hinder these activities unless proper group permissions are applied.",
+      "solution_suggestion": "Consider setting the log file mode to 0640 or 0644 and assign appropriate ownership to allow necessary access while maintaining security. Ensure that the PostgreSQL user has read access to logs if needed for monitoring or auditing.",
+      "corrected_line": "log_file_mode = 0640"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure shared_preload_libraries usage",
+      "issue_line_content": "shared_preload_libraries = 'pgaudit'",
+      "warning_level": "moderate",
+      "issue_description": "The pgaudit extension is loaded via shared_preload_libraries, which can increase startup time and may introduce performance overhead. Additionally, if not properly managed, extensions loaded this way might be vulnerable to privilege escalation or misuse.",
+      "potential_risk_or_impact": "Improperly configured or outdated versions of pgaudit could expose sensitive information through logs or create denial-of-service conditions during startup if misconfigured.",
+      "solution_suggestion": "Ensure that the pgaudit extension is up-to-date and correctly configured. Monitor its usage to avoid excessive logging or performance degradation. Consider using dynamic loading instead of preloading where possible, or at least verify that the module is required for compliance purposes.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure SSL/TLS cipher configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_ciphers directive uses a weak configuration that includes the 'HIGH' strength ciphers but still excludes some secure options. The inclusion of 'HIGH' strength ciphers is not sufficient to ensure strong security, as many of these may be deprecated or considered weak by modern standards.",
+      "potential_risk_or_impact": "An attacker could potentially exploit known weaknesses in the selected cipher suite to perform downgrade attacks or capture and decrypt traffic if any of the included ciphers are compromised.",
+      "solution_suggestion": "Use a more secure set of ciphers that align with current best practices. It is recommended to use only strong, modern ciphers such as ECDHE-RSA-AES256-GCM-SHA384 and ECDHE-RSA-AES128-GCM-SHA256 while disabling older or weaker ciphers like RC4, DES, and 3DES.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing HSTS header",
+      "issue_line_content": "add_header X-Content-Type-Options \"nosniff\" always;",
+      "warning_level": "low",
+      "issue_description": "While the configuration adds a Content-Type Options header, it does not include the HTTP Strict Transport Security (HSTS) header which is important for enforcing secure connections.",
+      "potential_risk_or_impact": "Without HSTS, users may be vulnerable to downgrade attacks where an attacker forces the browser to use HTTP instead of HTTPS, potentially exposing sensitive data.",
+      "solution_suggestion": "Add the HSTS header to enforce HTTPS connections. The header should include max-age and includeSubDomains directives.",
+      "corrected_line": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak SSL protocols allowed",
+      "issue_line_content": "ssl_protocols TLSv1.2 TLSv1.3;",
+      "warning_level": "moderate",
+      "issue_description": "Although TLS 1.2 and 1.3 are included, the configuration does not explicitly disable older versions like TLS 1.0 and 1.1 which are considered insecure due to known vulnerabilities.",
+      "potential_risk_or_impact": "Allowing older TLS versions exposes the system to protocol-level attacks and vulnerabilities such as POODLE or BEAST, increasing risk of data interception.",
+      "solution_suggestion": "Explicitly disable TLS versions below 1.2 by specifying only TLSv1.2 and TLSv1.3 in the ssl_protocols directive.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak cryptographic encryption types enabled",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration enables DES-based encryption types which are considered cryptographically weak and vulnerable to modern attacks. These algorithms do not provide adequate security for authentication or data protection.",
+      "potential_risk_or_impact": "An attacker could potentially exploit weaknesses in DES encryption to perform credential theft, impersonation, or decryption of Kerberos tickets, compromising the integrity and confidentiality of authentication processes.",
+      "solution_suggestion": "Disable weak encryption types such as des-cbc-crc and des-cbc-md5. Use stronger algorithms like aes256-cts-hmac-sha384-192 and aes128-cts-hmac-sha256-128 instead.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Legacy DES encryption used for ticket and TGS encryption",
+      "issue_line_content": "default_tkt_enctypes = des-cbc-crc",
+      "warning_level": "high",
+      "issue_description": "The default ticket encryption type is set to des-cbc-crc, a legacy and insecure algorithm. This setting makes Kerberos tickets vulnerable to cryptographic attacks.",
+      "potential_risk_or_impact": "An attacker who intercepts Kerberos tickets can attempt to brute-force or decrypt them using known vulnerabilities in DES, leading to unauthorized access to services protected by Kerberos authentication.",
+      "solution_suggestion": "Change the default ticket encryption type to a strong algorithm like aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128.",
+      "corrected_line": "default_tkt_enctypes = aes256-cts-hmac-sha384-192"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow weak crypto enabled globally",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "This directive allows the use of weak cryptographic mechanisms, even when stronger alternatives are available. It overrides security best practices by enabling potentially insecure encryption options.",
+      "potential_risk_or_impact": "Enabling weak crypto can allow attackers to downgrade encryption or exploit known weaknesses in older algorithms like DES, leading to unauthorized access and data compromise.",
+      "solution_suggestion": "Set allow_weak_crypto to false to enforce the use of strong cryptographic standards and prevent fallback to insecure mechanisms.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Forwardable tickets enabled without restriction",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "The forwardable attribute allows tickets to be forwarded to other hosts, which increases the attack surface if an attacker compromises a host within the realm.",
+      "potential_risk_or_impact": "If a ticket is forwarded and intercepted, an attacker could gain access to additional systems that trust the forwarded credentials. This poses a risk in environments with less strict access controls.",
+      "solution_suggestion": "Only enable forwardable tickets for services or users that explicitly require them; otherwise, disable this setting to limit ticket forwarding capabilities.",
+      "corrected_line": "forwardable = false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxiable tickets enabled without restriction",
+      "issue_line_content": "proxiable = true",
+      "warning_level": "moderate",
+      "issue_description": "The proxiable attribute allows a ticket to be used by another service on behalf of the principal. If misused, this can lead to privilege escalation or unauthorized delegation.",
+      "potential_risk_or_impact": "An attacker who gains access to a proxiable ticket could use it to impersonate a user or service on other systems, increasing the scope of potential compromise.",
+      "solution_suggestion": "Disable the proxiable attribute unless specifically required for legitimate service delegation scenarios. Evaluate each case where proxy tickets are needed.",
+      "corrected_line": "proxiable = false"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "DNS lookup enabled for realms",
+      "issue_line_content": "dns_lookup_realm = true",
+      "warning_level": "low",
+      "issue_description": "Enabling DNS lookups for realms can introduce unnecessary exposure and potential DNS-based attacks if not properly secured or filtered.",
+      "potential_risk_or_impact": "Improperly secured DNS queries could expose internal network topology or be used in reconnaissance activities. Additionally, DNS resolution issues might cause service disruption.",
+      "solution_suggestion": "Ensure that DNS lookups for realms are restricted to trusted sources and that appropriate filtering is applied to prevent unauthorized access to internal DNS infrastructure.",
+      "corrected_line": "dns_lookup_realm = false"
+    }
+  ]
+}

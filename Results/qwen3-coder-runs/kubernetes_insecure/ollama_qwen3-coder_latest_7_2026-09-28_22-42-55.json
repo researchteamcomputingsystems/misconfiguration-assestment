@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Anonymous authentication is enabled",
+      "issue_line_content": "    - --anonymous-auth=true",
+      "warning_level": "high",
+      "issue_description": "The --anonymous-auth flag is set to true, which allows anonymous access to the Kubernetes API server. This bypasses all authentication mechanisms and can lead to unauthorized access to cluster resources.",
+      "potential_risk_or_impact": "An attacker could gain full access to the Kubernetes cluster without any credentials, potentially leading to data breaches, privilege escalation, or complete cluster compromise.",
+      "solution_suggestion": "Disable anonymous authentication by setting --anonymous-auth=false. Ensure that all access to the API server is authenticated using proper service accounts, certificates, or tokens.",
+      "corrected_line": "    - --anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure authorization mode is used",
+      "issue_line_content": "    - --authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The --authorization-mode is set to AlwaysAllow, which allows all requests without checking for proper permissions. This bypasses any access control policies and grants full access to all authenticated users.",
+      "potential_risk_or_impact": "Any authenticated user, even with minimal privileges, can perform any action on the cluster including creating, modifying, or deleting resources, potentially leading to complete system compromise.",
+      "solution_suggestion": "Use a more secure authorization mode such as RBAC (Role-Based Access Control) or ABAC (Attribute-Based Access Control). For example, set --authorization-mode=RBAC.",
+      "corrected_line": "    - --authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Profiling endpoint is exposed",
+      "issue_line_content": "    - --profiling=true",
+      "warning_level": "moderate",
+      "issue_description": "The profiling endpoint is enabled, which can expose internal debugging information about the API server. This information may be useful to attackers for exploitation.",
+      "potential_risk_or_impact": "Attackers could gain insights into the internal workings of the API server, potentially aiding in crafting targeted attacks or identifying vulnerabilities.",
+      "solution_suggestion": "Disable profiling by setting --profiling=false unless specifically needed for debugging purposes. If required, ensure that profiling endpoints are restricted to trusted networks only.",
+      "corrected_line": "    - --profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit log path is not configured",
+      "issue_line_content": "    - --audit-log-path=",
+      "warning_level": "moderate",
+      "issue_description": "The audit log path is set to an empty value, which disables audit logging. This prevents tracking of API server activities and makes it difficult to detect unauthorized access or malicious behavior.",
+      "potential_risk_or_impact": "Without audit logs, there's no visibility into who accessed the cluster and what actions they performed. This hampers incident response and compliance efforts.",
+      "solution_suggestion": "Configure a proper audit log path using --audit-log-path=/var/log/kube-apiserver/audit.log. Ensure appropriate permissions are set on the log directory and that logs are rotated regularly.",
+      "corrected_line": "    - --audit-log-path=/var/log/kube-apiserver/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Insecure port is enabled",
+      "issue_line_content": "    - --insecure-port=8080",
+      "warning_level": "high",
+      "issue_description": "The insecure port is enabled and set to 8080, which allows unencrypted communication. This exposes API server traffic to interception and manipulation.",
+      "potential_risk_or_impact": "Unencrypted traffic can be intercepted by attackers, allowing them to view sensitive information, inject malicious requests, or perform man-in-the-middle attacks.",
+      "solution_suggestion": "Disable the insecure port by setting --insecure-port=0. All communication should go through the secure HTTPS port using TLS encryption.",
+      "corrected_line": "    - --insecure-port=0"
+    }
+  ]
+}

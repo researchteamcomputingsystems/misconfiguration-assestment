@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting encryption settings for server",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The configuration defines SQLNET.ENCRYPTION_SERVER as both REQUIRED and REJECTED, creating a direct conflict. The database will not know whether encryption is required or rejected, leading to unpredictable behavior.",
+      "potential_risk_or_impact": "This inconsistency may lead to misconfigured encryption settings that could expose data in transit or prevent connections from being established properly, depending on how the Oracle Net services resolve this conflict.",
+      "solution_suggestion": "Remove one of the conflicting lines and decide whether encryption is required or rejected. If encryption must be enforced, keep only SQLNET.ENCRYPTION_SERVER = REQUIRED.",
+      "corrected_line": "SQLNET.ENCRYPTION_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting encryption types for server",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)",
+      "warning_level": "high",
+      "issue_description": "There are two definitions of SQLNET.ENCRYPTION_TYPES_SERVER, one with strong AES256/AES192/AES128 and another with weak DES/DES40. This creates a conflict that may result in weaker encryption being used.",
+      "potential_risk_or_impact": "The system might default to using the weaker DES/DES40 ciphers instead of the stronger AES algorithms, undermining the intended security posture for encrypted communications.",
+      "solution_suggestion": "Keep only one definition of SQLNET.ENCRYPTION_TYPES_SERVER and use strong cryptographic algorithms such as AES256, AES192, or AES128. Remove the line specifying DES/DES40 if encryption is required.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting checksum settings for server",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The configuration defines SQLNET.CRYPTO_CHECKSUM_SERVER as both REQUIRED and REJECTED, which introduces a direct conflict that can lead to unpredictable behavior in the verification of data integrity.",
+      "potential_risk_or_impact": "This inconsistency could cause data corruption detection failures or prevent proper checksum validation, potentially allowing tampered data to be processed without detection.",
+      "solution_suggestion": "Remove one of the conflicting lines and define a consistent policy for cryptographic checksum usage. If checksums are required, ensure that only SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED is present.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure allowed logon version setting",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "moderate",
+      "issue_description": "Setting SQLNET.ALLOWED_LOGON_VERSION_SERVER to 8 allows older and potentially insecure authentication mechanisms. This version is vulnerable to known attacks and lacks modern security features.",
+      "potential_risk_or_impact": "Using older authentication protocols increases the risk of credential interception or replay attacks. It also reduces the overall strength of the authentication process.",
+      "solution_suggestion": "Set SQLNET.ALLOWED_LOGON_VERSION_SERVER to at least 12, and ideally to a higher version that supports more secure authentication methods like those introduced in Oracle 12c and later.",
+      "corrected_line": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Weak encryption types explicitly allowed",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly allows weak DES and DES40 encryption algorithms, which are known to be insecure and susceptible to brute-force attacks.",
+      "potential_risk_or_impact": "Allowing these outdated encryption methods can expose sensitive data in transit to decryption or compromise by attackers who have access to sufficient computational resources.",
+      "solution_suggestion": "Remove DES and DES40 from the list of allowed encryption types. Prefer strong algorithms such as AES256, AES192, or AES128.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Insecure cryptographic checksum types",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256,SHA384,SHA512)",
+      "warning_level": "moderate",
+      "issue_description": "While SHA256, SHA384, and SHA512 are generally acceptable, the configuration also includes a line setting SQLNET.CRYPTO_CHECKSUM_SERVER = REJECTED, which may prevent checksums from being enforced.",
+      "potential_risk_or_impact": "If checksum enforcement is disabled, data integrity checks will not occur during network transmission, increasing the risk of undetected data corruption or tampering.",
+      "solution_suggestion": "Ensure that cryptographic checksums are enabled and required. Remove conflicting lines such as SQLNET.CRYPTO_CHECKSUM_SERVER = REJECTED if checksums are desired.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED"
+    }
+  ]
+}

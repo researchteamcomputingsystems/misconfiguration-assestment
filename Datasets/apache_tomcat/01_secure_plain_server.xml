@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Server port="8005" shutdown="SHUTDOWN">
+  <Service name="Catalina">
+    <Connector port="8080" protocol="HTTP/1.1" server="SecureGateway" />
+    <Connector port="8080" protocol="HTTP/1.1" xpoweredBy="false" />
+    <Connector port="8080" protocol="HTTP/1.1" allowTrace="false" />
+    <Connector port="8080" protocol="HTTP/1.1" maxPostSize="2097152" />
+    <Connector port="8080" protocol="HTTP/1.1" maxParameterCount="1000" />
+    <Connector port="8080" protocol="HTTP/1.1" maxHttpRequestHeaderSize="8192" />
+    <Connector port="8080" protocol="HTTP/1.1" connectionTimeout="20000" />
+    <Engine name="Catalina" defaultHost="localhost">
+      <Host name="localhost" appBase="webapps" autoDeploy="false" deployOnStartup="false" />
+      <Context path="" docBase="ROOT" privileged="false">
+        <CookieProcessor className="org.apache.tomcat.util.http.Rfc6265CookieProcessor" sameSiteCookies="strict" />
+      </Context>
+    </Engine>
+  </Service>
+</Server>

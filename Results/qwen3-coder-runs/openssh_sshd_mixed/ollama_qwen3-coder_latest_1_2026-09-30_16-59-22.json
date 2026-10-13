@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent PermitRootLogin setting",
+      "issue_line_content": "PermitRootLogin no",
+      "warning_level": "high",
+      "issue_description": "The PermitRootLogin directive is set to 'no' in one instance and 'yes' in another, creating a configuration conflict. The last value in the file takes effect, so root login would be permitted, which violates security best practices.",
+      "potential_risk_or_impact": "An attacker who gains access to the SSH service could potentially log in directly as root, bypassing any user-based privilege escalation controls and increasing attack surface.",
+      "solution_suggestion": "Ensure that PermitRootLogin is set consistently to 'no' to prevent direct root login over SSH. Remove or correct conflicting lines.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PermitEmptyPasswords enabled",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The PermitEmptyPasswords directive is set to 'yes', which allows authentication using empty passwords. This is a severe security flaw as it permits unauthorized access without any credential validation.",
+      "potential_risk_or_impact": "An attacker could gain access to the system by simply authenticating with an empty password, bypassing all authentication mechanisms.",
+      "solution_suggestion": "Set PermitEmptyPasswords to 'no' to prevent login attempts using empty credentials. This should be enforced in conjunction with other SSH hardening practices.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "X11Forwarding enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "The X11Forwarding directive is enabled, allowing graphical applications to be forwarded over SSH. While useful in some environments, it introduces potential exposure if not properly restricted.",
+      "potential_risk_or_impact": "If misconfigured or exploited, X11 forwarding can expose the local X server to remote connections, potentially leading to credential theft or unauthorized access to graphical sessions.",
+      "solution_suggestion": "Disable X11Forwarding unless explicitly required for administrative tasks. If needed, ensure strict controls are in place on which users can use it and under what conditions.",
+      "corrected_line": "X11Forwarding no"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "High MaxAuthTries value",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The MaxAuthTries directive is set to 10, which allows up to 10 authentication attempts before the connection is dropped. This may increase vulnerability to brute-force attacks.",
+      "potential_risk_or_impact": "An attacker with access to the SSH service could attempt multiple password guesses or key combinations without being quickly disconnected, increasing the likelihood of successful credential guessing.",
+      "solution_suggestion": "Reduce MaxAuthTries to a lower number such as 3 or 4 to limit brute-force attempts while still allowing legitimate users to retry authentication if needed.",
+      "corrected_line": "MaxAuthTries 4"
+    }
+  ]
+}

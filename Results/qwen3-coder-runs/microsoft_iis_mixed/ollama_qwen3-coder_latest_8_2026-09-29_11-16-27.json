@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Directory browsing enabled in web server configuration",
+      "issue_line_content": "<directoryBrowse enabled=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The directory browsing feature is enabled, which allows users to list the contents of directories if no index file is present. This can expose sensitive files and folder structures to unauthorized users.",
+      "potential_risk_or_impact": "An attacker may gain access to sensitive files or internal directory structures that were not intended for public viewing, potentially leading to information disclosure or further exploitation through exposure of configuration files, source code, or other assets.",
+      "solution_suggestion": "Disable directory browsing by setting the enabled attribute to false. Ensure all directories have proper index files to prevent unintended file listings.",
+      "corrected_line": "<directoryBrowse enabled=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Detailed error messages exposed in production environment",
+      "issue_line_content": "<httpErrors errorMode=\"Detailed\" />",
+      "warning_level": "high",
+      "issue_description": "The HTTP errors are configured to show detailed information in production, which can expose internal server details such as paths, framework names, and potentially sensitive data about the application stack. This is a known security risk.",
+      "potential_risk_or_impact": "Attackers can gather valuable reconnaissance information from detailed error messages, including application version, underlying technologies, file paths, and even potential vulnerabilities. This may aid in crafting targeted attacks against the system.",
+      "solution_suggestion": "Change the errorMode to 'Custom' or 'DetailedLocalOnly' to prevent exposing sensitive details to external users while still allowing developers to see full errors locally.",
+      "corrected_line": "<httpErrors errorMode=\"DetailedLocalOnly\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Unrestricted TRACE verb allowed in request filtering",
+      "issue_line_content": "<add verb=\"TRACE\" allowed=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The TRACE HTTP method is enabled, which can be exploited for Cross-Site Tracing (XST) attacks. These attacks can allow an attacker to capture cookies and session tokens via the response headers.",
+      "potential_risk_or_impact": "An attacker could use the TRACE verb to perform cross-site tracing, potentially stealing session tokens or other sensitive information passed in HTTP headers. This is particularly dangerous when combined with certain browser behaviors or proxy configurations.",
+      "solution_suggestion": "Remove or disable the TRACE verb unless it's explicitly required for functionality. Consider using a more restrictive configuration that blocks known malicious verbs while allowing necessary ones like GET, POST, and HEAD.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Conflicting request limits defined in security settings",
+      "issue_line_content": "<requestLimits maxAllowedContentLength=\"4294967295\" maxUrl=\"65535\" maxQueryString=\"65535\" />",
+      "warning_level": "low",
+      "issue_description": "There are two conflicting request limit configurations defined in the same section. The second set overrides the first one, but the values may be excessive or inconsistent with security best practices.",
+      "potential_risk_or_impact": "While not directly exploitable, these high limits may increase susceptibility to resource exhaustion attacks such as denial-of-service via large payloads or excessively long URLs. They also indicate inconsistent configuration management.",
+      "solution_suggestion": "Review and standardize request limits based on actual application needs. Reduce the maximum content length, URL size, and query string size to reasonable values that fit typical usage patterns without compromising functionality.",
+      "corrected_line": ""
+    }
+  ]
+}

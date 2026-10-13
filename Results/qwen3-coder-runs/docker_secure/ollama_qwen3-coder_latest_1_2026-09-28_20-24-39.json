@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Authorization plugin is enabled without sufficient audit controls",
+      "issue_line_content": "authorization-plugins: [\"authz-broker\"]",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon is configured to use an authorization plugin named 'authz-broker'. While this can provide additional access control, the configuration does not specify any audit logging or monitoring for the plugin's behavior. This creates a potential blind spot in security monitoring.",
+      "potential_risk_or_impact": "If the authorization plugin is compromised or misconfigured, there may be no visibility into unauthorized actions taken by the plugin, potentially allowing malicious activity to go undetected.",
+      "solution_suggestion": "Ensure that audit logs are enabled for Docker operations and that the authorization plugin's behavior is monitored. Consider using a more secure and auditable plugin if available, or implement additional logging and alerting around Docker API access.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "User namespace remapping is set to default",
+      "issue_line_content": "userns-remap: \"default\"",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon's user namespace remapping is set to 'default', which typically maps container UIDs/GIDs directly to host UIDs/GIDs. This reduces isolation and increases the risk of privilege escalation if a container is compromised.",
+      "potential_risk_or_impact": "If an attacker gains access to a running container, they may be able to escalate privileges on the host system due to the lack of proper UID/GID mapping, leading to potential compromise of the entire host.",
+      "solution_suggestion": "Configure user namespace remapping with a dedicated range of UIDs/GIDs for containers. This provides better isolation between container processes and the host system. Set 'userns-remap' to a custom value like 'dockremap' in /etc/subuid and /etc/subgid.",
+      "corrected_line": "userns-remap: \"dockremap\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure registries list is empty but not explicitly secured",
+      "issue_line_content": "insecure-registries: []",
+      "warning_level": "low",
+      "issue_description": "The Docker daemon's insecure-registries list is empty, which is good for security. However, it does not enforce explicit secure registry configuration, potentially allowing unintended access to insecure registries if additional settings are added later.",
+      "potential_risk_or_impact": "While the current setting is safe, future additions to the insecure-registries list could introduce security risks without proper validation or monitoring.",
+      "solution_suggestion": "Explicitly define a secure registry configuration policy and audit any new registries before adding them to the list. Ensure that only trusted and secure registries are used in production environments.",
+      "corrected_line": ""
+    }
+  ]
+}

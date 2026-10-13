@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting encryption server settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.ENCRYPTION_SERVER parameter is set to REQUIRED in the first line and then overridden to REJECTED on the second occurrence. This creates a conflicting configuration that could result in inconsistent encryption enforcement.",
+      "potential_risk_or_impact": "An attacker may exploit the inconsistent encryption settings to bypass required encryption, potentially leading to data interception or unauthorized access to sensitive database communications.",
+      "solution_suggestion": "Remove the conflicting lines and ensure consistent use of either REQUIRED or REJECTED for SQLNET.ENCRYPTION_SERVER. If encryption is required, keep only the REQUIRED setting with appropriate cipher suites.",
+      "corrected_line": "SQLNET.ENCRYPTION_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting cryptographic checksum server settings",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.CRYPTO_CHECKSUM_SERVER parameter is set to REQUIRED and then overridden to REJECTED, creating a configuration conflict that could cause inconsistent application of cryptographic checksums.",
+      "potential_risk_or_impact": "Inconsistent checksum enforcement may allow attackers to manipulate data during transmission without detection, compromising data integrity.",
+      "solution_suggestion": "Remove the conflicting lines and define only one value for SQLNET.CRYPTO_CHECKSUM_SERVER. If checksums are required, retain only the REQUIRED setting.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure allowed logon version",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12",
+      "warning_level": "moderate",
+      "issue_description": "The SQLNET.ALLOWED_LOGON_VERSION_SERVER is set to 12, which allows older authentication protocols that may be vulnerable to known exploits or lack modern security features.",
+      "potential_risk_or_impact": "Using an older logon version can expose the system to legacy vulnerabilities and reduce overall security posture by enabling less secure authentication mechanisms.",
+      "solution_suggestion": "Set SQLNET.ALLOWED_LOGON_VERSION_SERVER to a higher, more secure value such as 18 or 19, depending on Oracle Database version compatibility. Ensure all clients support this newer version.",
+      "corrected_line": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 18"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Weak encryption types allowed for server",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)",
+      "warning_level": "low",
+      "issue_description": "While AES encryption is generally strong, the configuration includes multiple levels including AES128, which may be considered weak by current security standards. Additionally, there's a conflict in the definition of SQLNET.ENCRYPTION_TYPES_SERVER due to duplicate declarations.",
+      "potential_risk_or_impact": "Using weaker encryption types such as AES128 may not meet compliance requirements or best practices for high-security environments and could leave data exposed to more advanced attacks.",
+      "solution_suggestion": "Use only the strongest available encryption types like AES256, and remove any conflicting declarations. Ensure that all components of the system support the selected cipher suite.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256)"
+    }
+  ]
+}

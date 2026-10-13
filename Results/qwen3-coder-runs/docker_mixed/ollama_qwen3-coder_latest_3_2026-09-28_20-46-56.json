@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure Seccomp Profile Configuration",
+      "issue_line_content": "seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The seccomp profile is set to 'unconfined', which disables the security restrictions that would normally limit system calls available to containers. This can allow malicious processes within a container to perform privileged operations or bypass security controls.",
+      "potential_risk_or_impact": "An attacker who gains access to a container could leverage unrestricted system calls to escalate privileges, access host resources, or execute unauthorized operations that are typically restricted in secure environments.",
+      "solution_suggestion": "Set the seccomp profile to a more restrictive policy such as 'default' or a custom profile tailored for your use case. Avoid using 'unconfined' unless absolutely necessary and only after careful review of its implications.",
+      "corrected_line": "seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Unsecured Insecure Registry Access",
+      "issue_line_content": "\"insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly allows access to an insecure registry without TLS encryption. This exposes images and credentials during transit, making them vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker on the network can intercept or manipulate container image pulls, potentially injecting malicious code into running containers or compromising sensitive data in transit.",
+      "solution_suggestion": "Remove the insecure registry entry if possible and ensure all registries are accessed over HTTPS with valid certificates. If internal registries must be used insecurely, isolate them within a secure network segment and consider using a proxy with TLS termination.",
+      "corrected_line": "\"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "User Namespace Remap Not Configured",
+      "issue_line_content": "\"userns-remap\": \"\"",
+      "warning_level": "moderate",
+      "issue_description": "The userns-remap option is not configured, meaning containers may run with full privileges in the host's user namespace. This can lead to privilege escalation if a container is compromised.",
+      "potential_risk_or_impact": "If an attacker gains control of a container, they might be able to escalate privileges on the host system due to lack of proper user namespace isolation.",
+      "solution_suggestion": "Configure userns-remap to map container UIDs/GIDs to unprivileged users on the host. This improves sandboxing and limits potential damage from compromised containers.",
+      "corrected_line": "\"userns-remap\": \"dockremap\""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "No New Privileges Disabled",
+      "issue_line_content": "\"no-new-privileges\": false",
+      "warning_level": "moderate",
+      "issue_description": "The no-new-privileges flag is disabled, which allows processes in containers to gain new privileges even after dropping capabilities. This reduces the effectiveness of privilege separation.",
+      "potential_risk_or_impact": "A process inside a container could potentially acquire additional privileges beyond what was intended, leading to increased attack surface and potential privilege escalation.",
+      "solution_suggestion": "Enable no-new-privileges by setting it to true. This prevents processes from gaining new privileges after dropping capabilities, improving overall security posture.",
+      "corrected_line": "\"no-new-privileges\": true"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP error mode set to DetailedLocalOnly",
+      "issue_line_content": "    <httpErrors errorMode=\"DetailedLocalOnly\" existingResponse=\"Auto\" />",
+      "warning_level": "moderate",
+      "issue_description": "The httpErrors errorMode is set to DetailedLocalOnly, which can expose detailed internal server information to local users but not remote clients. However, in some cases, this may still leak sensitive information if local access is compromised.",
+      "potential_risk_or_impact": "If an attacker gains local access to the system, they might be able to view detailed error messages that could reveal internal implementation details, paths, or other sensitive data about the application infrastructure.",
+      "solution_suggestion": "Consider using a more restrictive error mode such as 'Custom' or 'Detailed' only in development environments, and ensure custom error pages are used in production to prevent exposure of system-level information.",
+      "corrected_line": "    <httpErrors errorMode=\"Custom\" existingResponse=\"Auto\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Request filtering does not restrict all HTTP verbs explicitly",
+      "issue_line_content": "        <verbs allowUnlisted=\"false\"><add verb=\"GET\" allowed=\"true\" /><add verb=\"HEAD\" allowed=\"true\" /><add verb=\"POST\" allowed=\"true\" /></verbs>",
+      "warning_level": "low",
+      "issue_description": "Although the configuration explicitly allows only GET, HEAD, and POST verbs, it's not enforcing that other verbs are denied. While allowUnlisted is set to false, the explicit allowance of these three verbs could be seen as potentially less secure if more verbs are introduced without review.",
+      "potential_risk_or_impact": "If new HTTP verbs are added to the system or configuration without proper validation, unintended access patterns might occur. This also reduces operational clarity in terms of allowed methods.",
+      "solution_suggestion": "Explicitly deny any unlisted verbs and ensure that only necessary HTTP methods are allowed. Review all supported verbs regularly and maintain a strict policy on verb usage.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Hidden segments do not cover all sensitive directories",
+      "issue_line_content": "        <hiddenSegments><add segment=\"bin\" /><add segment=\"App_Data\" /></hiddenSegments>",
+      "warning_level": "moderate",
+      "issue_description": "The hiddenSegments section only includes 'bin' and 'App_Data'. Other potentially sensitive directories like 'config', 'web.config', or application-specific data folders may still be accessible, leading to possible information disclosure.",
+      "potential_risk_or_impact": "An attacker could gain access to additional system files or configuration details by guessing directory names. This increases the risk of exposure of sensitive internal structures or configuration settings.",
+      "solution_suggestion": "Review and expand the hiddenSegments list to include all known sensitive directories such as 'app_data', 'logs', 'temp', 'web.config', etc., based on the application's structure.",
+      "corrected_line": ""
+    }
+  ]
+}

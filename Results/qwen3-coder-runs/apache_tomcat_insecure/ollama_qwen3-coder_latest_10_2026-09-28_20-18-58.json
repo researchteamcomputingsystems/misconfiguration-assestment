@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "X-Powered-By header exposes backend technology",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The X-Powered-By header is enabled, which reveals that the server is using Apache-Coyote/1.1. This information can be used by attackers to identify the specific web server software and potentially exploit known vulnerabilities associated with that version.",
+      "potential_risk_or_impact": "Attackers may use this information to tailor attacks specifically against Apache Tomcat or its underlying components, increasing the chance of successful exploitation.",
+      "solution_suggestion": "Disable the X-Powered-By header to prevent exposure of backend technology. Set xpoweredBy to false in the connector configuration.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Allow TRACE method enabled on HTTP connector",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "high",
+      "issue_description": "The allowTrace attribute is set to true, enabling the TRACE HTTP method. This can lead to cross-site tracing (XST) attacks and may expose internal server information when combined with certain client-side scripting techniques.",
+      "potential_risk_or_impact": "An attacker could exploit this vulnerability to perform cross-site tracing attacks, potentially accessing sensitive cookies or session data in a victim's browser.",
+      "solution_suggestion": "Disable the TRACE method by setting allowTrace to false. This prevents potential XST attacks and reduces information disclosure risk.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "No maximum post size limit configured",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "The maxPostSize is set to -1, which means no limit on POST request size. This can lead to denial-of-service (DoS) conditions if large requests are sent to the server.",
+      "potential_risk_or_impact": "An attacker could send extremely large POST requests, exhausting memory or disk space and causing service disruption for legitimate users.",
+      "solution_suggestion": "Set a reasonable limit on maxPostSize. For example, set it to 10485760 (10 MB) to prevent excessive resource consumption while still allowing normal usage.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited maximum parameter count allowed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "The maxParameterCount is set to -1, allowing unlimited parameters in HTTP requests. This can contribute to denial-of-service conditions by exhausting system resources during parameter parsing.",
+      "potential_risk_or_impact": "A malicious actor could craft a request with an excessive number of parameters to cause the server to consume excessive memory or CPU cycles, leading to a DoS condition.",
+      "solution_suggestion": "Limit maxParameterCount to a reasonable value such as 1000 to prevent resource exhaustion while still supporting typical application needs.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"1000\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Infinite connection timeout configured",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" connectionTimeout=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "The connectionTimeout is set to -1, meaning connections will not timeout automatically. This can lead to resource exhaustion and denial-of-service vulnerabilities.",
+      "potential_risk_or_impact": "Idle or malicious connections can remain open indefinitely, consuming server resources such as memory and file descriptors, potentially leading to a denial-of-service scenario.",
+      "solution_suggestion": "Set a reasonable connection timeout value (e.g., 20000 ms) to ensure that idle connections are closed after a specified period of inactivity.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" connectionTimeout=\"20000\" />"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Privileged context enabled for ROOT application",
+      "issue_line_content": "  <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "The Context element has privileged=true, which grants the web application access to Tomcat’s internal APIs. This is a significant security risk and should be avoided unless absolutely necessary.",
+      "potential_risk_or_impact": "An attacker who compromises this application could gain elevated privileges within the Tomcat server and potentially execute arbitrary code with higher privileges than normal user accounts.",
+      "solution_suggestion": "Remove privileged=true from the context configuration unless there is a strict requirement for internal Tomcat APIs. If required, ensure that only trusted applications are deployed in such contexts.",
+      "corrected_line": "  <Context path=\"\" docBase=\"ROOT\">"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "SameSite cookies not set for session management",
+      "issue_line_content": "    <CookieProcessor className=\"org.apache.tomcat.util.http.Rfc6265CookieProcessor\" sameSiteCookies=\"unset\" />",
+      "warning_level": "moderate",
+      "issue_description": "The sameSiteCookies attribute is set to 'unset', meaning no SameSite cookie policy is enforced. This can expose the application to cross-site request forgery (CSRF) attacks.",
+      "potential_risk_or_impact": "Without proper SameSite settings, session cookies are vulnerable to CSRF attacks where an attacker could trick users into performing unintended actions on a web application.",
+      "solution_suggestion": "Set sameSiteCookies to 'strict' or 'lax' depending on the application's needs. Strict enforcement is recommended for maximum security unless lax behavior is specifically required.",
+      "corrected_line": "    <CookieProcessor className=\"org.apache.tomcat.util.http.Rfc6265CookieProcessor\" sameSiteCookies=\"strict\" />"
+    }
+  ]
+}

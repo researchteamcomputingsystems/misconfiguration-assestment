@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Docker daemon insecure registries configuration allows untrusted registry access",
+      "issue_line_content": "\"insecure-registries\": [\n    \"registry.example.com:5000\"\n  ]",
+      "warning_level": "high",
+      "issue_description": "The Docker daemon is configured to allow connections to an insecure registry without TLS verification. This setting can expose the system to man-in-the-middle attacks, where an attacker could intercept or modify container images during pull operations.",
+      "potential_risk_or_impact": "An attacker who controls the network or the registry endpoint could inject malicious code into container images, potentially compromising all containers built from those images. It also enables unauthorized image access if the registry is compromised.",
+      "solution_suggestion": "Remove insecure registries from this list unless absolutely necessary and ensure that all registries are secured with valid TLS certificates. If a private registry must be used, configure it securely using HTTPS with proper certificate validation.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Docker daemon seccomp profile is set to unconfined",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The Docker daemon's seccomp (secure computing mode) profile is set to 'unconfined', which disables syscall filtering. This allows containers to perform any system call, potentially bypassing security restrictions.",
+      "potential_risk_or_impact": "A compromised container could execute arbitrary syscalls that may allow privilege escalation or access to restricted system resources, undermining container isolation and the overall security posture of the host system.",
+      "solution_suggestion": "Use a hardened seccomp profile such as the default Docker profile or a custom profile tailored for your application needs. Ensure the profile restricts unnecessary syscalls while allowing required ones for legitimate operations.",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Docker daemon has live-restore enabled",
+      "issue_line_content": "\"live-restore\": true",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon is configured with live-restore enabled, which keeps containers running during daemon restarts. While useful for availability, it can complicate security updates and may lead to inconsistent container states.",
+      "potential_risk_or_impact": "If the Docker daemon needs to be restarted for critical security patches or updates, containers might continue running without proper cleanup or resource reinitialization, possibly leading to unexpected behavior or vulnerabilities in containerized applications.",
+      "solution_suggestion": "Evaluate whether live-restore is necessary for your environment. If not required, disable it to ensure consistent and secure container lifecycle management during daemon restarts. Consider using orchestration tools with rolling updates if high availability is needed.",
+      "corrected_line": "\"live-restore\": false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Docker daemon userland proxy is disabled",
+      "issue_line_content": "\"userland-proxy\": false",
+      "warning_level": "low",
+      "issue_description": "The Docker daemon has userland proxy disabled. This means that container port mappings are handled directly by the kernel instead of through a userspace proxy. While this reduces overhead, it can affect certain advanced networking features.",
+      "potential_risk_or_impact": "Disabling userland proxy may prevent some advanced network capabilities or cause compatibility issues with specific environments that rely on this feature for handling port mapping correctly.",
+      "solution_suggestion": "Unless there is a known reason to disable userland proxy, consider enabling it if the environment supports or requires it. Verify that required networking functionality remains intact after enabling it.",
+      "corrected_line": "\"userland-proxy\": true"
+    }
+  ]
+}

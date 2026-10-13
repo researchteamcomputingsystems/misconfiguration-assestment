@@ -1,0 +1,33 @@
+# Dataset: 10 intentionally insecure/misconfigured OpenSSH server settings.
+# Reference basis: CIS-style SSH hardening recommendations; validate against the CIS benchmark for your exact OS/version.
+# WARNING: This file is intentionally unsafe and is for controlled LLM-evaluation/lab use only.
+
+# INSECURE 1: Allows direct root SSH login, exposing the highest-privilege account to remote authentication attempts.
+PermitRootLogin yes
+
+# INSECURE 2: Allows accounts with empty passwords to authenticate when password authentication is enabled.
+PermitEmptyPasswords yes
+
+# INSECURE 3: Allows too many authentication attempts per connection relative to the commonly recommended CIS maximum of 4.
+MaxAuthTries 10
+
+# INSECURE 4: Enables legacy rhosts/shosts trust behavior instead of ignoring it.
+IgnoreRhosts no
+
+# INSECURE 5: Enables host-based authentication, creating additional trust relationships that hardened configurations generally disable.
+HostbasedAuthentication yes
+
+# INSECURE 6: Enables X11 forwarding and therefore unnecessary graphical-forwarding attack surface on a hardened server.
+X11Forwarding yes
+
+# INSECURE 7: Allows user environment processing, which can permit unsafe manipulation of the login environment.
+PermitUserEnvironment yes
+
+# INSECURE 8: Enables SSH agent forwarding, potentially exposing forwarded authentication-agent access on the remote host.
+AllowAgentForwarding yes
+
+# INSECURE 9: Enables unrestricted TCP forwarding, allowing SSH sessions to act as network tunnels when this capability is not required.
+AllowTcpForwarding yes
+
+# INSECURE 10: Enables tunnel-device forwarding, permitting layer-2/layer-3 tunneling through SSH.
+PermitTunnel yes

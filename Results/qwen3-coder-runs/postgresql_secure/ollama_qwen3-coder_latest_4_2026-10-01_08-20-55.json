@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PostgreSQL server binds to localhost only",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The PostgreSQL server is configured to listen only on localhost, which restricts access to the local machine. While this may be acceptable for a single-machine deployment, it could be problematic if remote access is required and not properly secured.",
+      "potential_risk_or_impact": "If remote access is needed but not explicitly enabled through other means (e.g., pg_hba.conf), administrators might inadvertently expose the service to unauthorized access or misconfigure network policies.",
+      "solution_suggestion": "Ensure that listen_addresses is correctly configured to allow access from trusted networks if required. For environments requiring external connections, configure appropriate firewall rules and access controls.",
+      "corrected_line": "listen_addresses = '*'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure log file permissions",
+      "issue_line_content": "log_file_mode = 0600",
+      "warning_level": "moderate",
+      "issue_description": "The log_file_mode setting restricts access to the log files, but does not prevent potential unauthorized access if the PostgreSQL user or group has weak permissions.",
+      "potential_risk_or_impact": "If the PostgreSQL service runs with elevated privileges or logs are accessible by non-privileged users, sensitive data may be exposed through log file access.",
+      "solution_suggestion": "Ensure that the PostgreSQL log directory and files are owned by the postgres user and group with restrictive permissions. Consider using a dedicated log directory with proper ownership and access control.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "pgaudit module is loaded without explicit audit logging configuration",
+      "issue_line_content": "shared_preload_libraries = 'pgaudit'",
+      "warning_level": "low",
+      "issue_description": "The pgaudit extension is preloaded, but there are no explicit audit settings defined in the configuration. This can lead to unexpected behavior or limited auditing coverage.",
+      "potential_risk_or_impact": "Without proper audit configuration, the system may not capture all required activities, leading to incomplete compliance or forensic data gaps.",
+      "solution_suggestion": "Configure pgaudit parameters such as log_connections, log_disconnections, and log_statement in conjunction with shared_preload_libraries. Set appropriate levels for logging actions based on security requirements.",
+      "corrected_line": ""
+    }
+  ]
+}

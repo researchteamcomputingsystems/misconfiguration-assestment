@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB TLS is disabled",
+      "issue_line_content": "tls:\n    mode: disabled",
+      "warning_level": "high",
+      "issue_description": "The MongoDB configuration disables TLS encryption for incoming connections. This exposes data in transit to interception and man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker on the network can eavesdrop on database communications, potentially capturing sensitive information such as user credentials, personal data, or business-critical records transmitted between clients and the MongoDB instance.",
+      "solution_suggestion": "Enable TLS encryption by setting 'tls.mode' to 'requireTLS' or 'allowTLS'. Configure proper certificates and ensure that client applications are updated to use secure connections. Ensure that TLS 1.2 or higher is enforced.",
+      "corrected_line": "tls:\n    mode: requireTLS"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MongoDB authorization is disabled",
+      "issue_line_content": "security:\n  authorization: disabled",
+      "warning_level": "high",
+      "issue_description": "Authorization is disabled in MongoDB, allowing any user to access all databases and perform administrative actions without authentication. This effectively removes all access controls.",
+      "potential_risk_or_impact": "Any individual with network access can connect to the database and gain full read/write access to all data, including potential privilege escalation if the service runs with elevated permissions.",
+      "solution_suggestion": "Enable authorization by setting 'security.authorization' to 'enabled'. Ensure that a robust user management system is implemented with least-privilege roles and strong authentication mechanisms.",
+      "corrected_line": "security:\n  authorization: enabled"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "MongoDB JavaScript execution is enabled",
+      "issue_line_content": "security:\n  javascriptEnabled: true",
+      "warning_level": "moderate",
+      "issue_description": "JavaScript execution within MongoDB is enabled. While useful for some operations, it increases the attack surface and can be exploited to run malicious code or cause performance degradation.",
+      "potential_risk_or_impact": "If an attacker gains access to a database with JavaScript execution enabled, they may exploit this capability to inject and execute arbitrary scripts that could compromise data integrity or system availability.",
+      "solution_suggestion": "Disable JavaScript execution unless explicitly required by the application. Set 'security.javascriptEnabled' to false to reduce exposure to code injection attacks.",
+      "corrected_line": "security:\n  javascriptEnabled: false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "MongoDB allows localhost auth bypass",
+      "issue_line_content": "setParameter:\n  enableLocalhostAuthBypass: true",
+      "warning_level": "high",
+      "issue_description": "The 'enableLocalhostAuthBypass' parameter is enabled, which permits authentication bypass for connections originating from localhost. This can be exploited if an attacker gains local shell access.",
+      "potential_risk_or_impact": "An attacker with local shell access to the machine could connect directly to MongoDB without providing credentials, potentially gaining access to sensitive data or performing unauthorized administrative tasks.",
+      "solution_suggestion": "Disable the localhost authentication bypass by setting 'setParameter.enableLocalhostAuthBypass' to false. This enforces that all connections must authenticate properly even when originating from localhost.",
+      "corrected_line": "setParameter:\n  enableLocalhostAuthBypass: false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "MongoDB log append is disabled",
+      "issue_line_content": "systemLog:\n  logAppend: false",
+      "warning_level": "low",
+      "issue_description": "The MongoDB system log is configured not to append to existing log files, which may lead to logs being overwritten during restarts and hinder forensic analysis.",
+      "potential_risk_or_impact": "In case of an incident or audit requirement, critical log entries might be lost due to log file truncation, reducing visibility into database activity or potential security issues.",
+      "solution_suggestion": "Enable log appending by setting 'systemLog.logAppend' to true. This ensures that logs are preserved across restarts and allows for better monitoring and auditing practices.",
+      "corrected_line": "systemLog:\n  logAppend: true"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "MongoDB operation profiling is set to all",
+      "issue_line_content": "operationProfiling:\n  mode: all",
+      "warning_level": "moderate",
+      "issue_description": "The MongoDB operation profiler is configured to record all operations, which can significantly impact performance and generate large volumes of data.",
+      "potential_risk_or_impact": "Excessive logging can result in high disk usage, slow query performance, and increased resource consumption. If logs are not managed properly, they may also expose sensitive information.",
+      "solution_suggestion": "Set 'operationProfiling.mode' to 'slowOp' or 'off' depending on monitoring needs. Use slow operation logging only when necessary for performance tuning or debugging purposes.",
+      "corrected_line": "operationProfiling:\n  mode: slowOp"
+    }
+  ]
+}

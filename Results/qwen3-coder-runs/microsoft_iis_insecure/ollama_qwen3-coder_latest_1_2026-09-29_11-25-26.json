@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Custom errors disabled in ASP.NET",
+      "issue_line_content": "  <customErrors mode=\"Off\" />",
+      "warning_level": "high",
+      "issue_description": "The customErrors mode is set to Off, which exposes detailed error information to end users. This can reveal sensitive system details such as file paths, stack traces, and internal application structure that could aid attackers in exploiting vulnerabilities.",
+      "potential_risk_or_impact": "An attacker may gain insight into the internal workings of the application or server environment, potentially leading to more targeted attacks or exploitation of specific weaknesses.",
+      "solution_suggestion": "Set customErrors mode to 'On' or 'RemoteOnly' to prevent detailed error messages from being displayed to users. Only show detailed errors in development environments with restricted access.",
+      "corrected_line": "  <customErrors mode=\"On\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Directory browsing enabled",
+      "issue_line_content": "    <directoryBrowse enabled=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "Enabling directory browsing allows users to list files and folders within the web root. This can expose sensitive data, configuration files, or source code that should not be publicly accessible.",
+      "potential_risk_or_impact": "Attackers may discover hidden files, backup copies of scripts, or internal documentation that could aid in further exploitation or information gathering.",
+      "solution_suggestion": "Disable directory browsing by setting enabled=\"false\" to prevent users from viewing directory listings.",
+      "corrected_line": "    <directoryBrowse enabled=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Detailed HTTP errors enabled",
+      "issue_line_content": "    <httpErrors errorMode=\"Detailed\" />",
+      "warning_level": "high",
+      "issue_description": "Setting httpErrors to Detailed exposes full stack traces and technical details about server errors. These details may include paths, database information, or other internal system elements that could help attackers understand the application architecture.",
+      "potential_risk_or_impact": "Attackers can use detailed error messages to identify vulnerabilities in the application or underlying systems, facilitating more precise attacks.",
+      "solution_suggestion": "Change the errorMode to 'Custom' or 'DetailedLocalOnly' so that only local users see detailed errors while remote users receive generic responses.",
+      "corrected_line": "    <httpErrors errorMode=\"Custom\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Allow double escaping enabled",
+      "issue_line_content": "      <requestFiltering allowDoubleEscaping=\"true\">",
+      "warning_level": "high",
+      "issue_description": "Enabling allowDoubleEscaping increases the risk of certain types of injection attacks, such as bypassing filters or exploiting encoding-related vulnerabilities in the application logic.",
+      "potential_risk_or_impact": "An attacker might exploit double escaping to circumvent input validation rules and inject malicious content into the system.",
+      "solution_suggestion": "Set allowDoubleEscaping=\"false\" to disable this feature and reduce potential attack vectors related to encoding bypasses.",
+      "corrected_line": "      <requestFiltering allowDoubleEscaping=\"false\">"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "TRACE verb allowed",
+      "issue_line_content": "        <add verb=\"TRACE\" allowed=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "Allowing the TRACE HTTP method can lead to security issues such as Cross-Site Tracing (XST) attacks. The TRACE method can be used to extract headers from requests, which may expose sensitive information.",
+      "potential_risk_or_impact": "An attacker could use the TRACE verb to retrieve cookies or authentication headers sent by clients, possibly leading to session hijacking or credential theft.",
+      "solution_suggestion": "Remove the TRACE verb from allowed verbs or explicitly deny it in the configuration to prevent its usage.",
+      "corrected_line": "        <verbs allowUnlisted=\"true\"><add verb=\"GET\" allowed=\"true\" /><add verb=\"POST\" allowed=\"true\" /></verbs>"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Wildcard access control origin header",
+      "issue_line_content": "        <add name=\"Access-Control-Allow-Origin\" value=\"*\" />",
+      "warning_level": "high",
+      "issue_description": "Setting Access-Control-Allow-Origin to '*' allows any domain to make cross-origin requests. This can lead to insecure sharing of resources and increases the risk of data leakage or unauthorized actions.",
+      "potential_risk_or_impact": "Malicious domains could exploit this configuration to perform unauthorized operations against the application using stolen credentials or session tokens.",
+      "solution_suggestion": "Specify a list of trusted origins instead of using '*' to restrict cross-origin access. For example, use 'https://trusted-domain.com'.",
+      "corrected_line": "        <add name=\"Access-Control-Allow-Origin\" value=\"https://trusted-domain.com\" />"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "X-Powered-By header exposes framework information",
+      "issue_line_content": "        <add name=\"X-Powered-By\" value=\"ASP.NET\" />",
+      "warning_level": "low",
+      "issue_description": "The X-Powered-By header reveals that the site is built using ASP.NET, providing attackers with information about the backend technology stack. This knowledge can be leveraged to target known vulnerabilities in specific versions of the framework.",
+      "potential_risk_or_impact": "Attackers may tailor their attacks based on the discovered web server or application framework version, increasing the chance of successful exploitation.",
+      "solution_suggestion": "Remove the X-Powered-By header entirely or modify it to hide sensitive details about the technology stack.",
+      "corrected_line": "        <!-- <add name=\"X-Powered-By\" value=\"ASP.NET\" /> -->"
+    }
+  ]
+}

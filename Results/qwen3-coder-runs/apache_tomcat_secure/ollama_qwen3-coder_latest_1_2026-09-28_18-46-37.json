@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure Server Header Exposure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the Connector configuration exposes internal server identification information. This can provide attackers with insights into the underlying technology stack and version, aiding targeted attacks.",
+      "potential_risk_or_impact": "An attacker could use this information to tailor exploit attempts against known vulnerabilities specific to the identified server type and version.",
+      "solution_suggestion": "Remove or obscure the 'server' attribute to prevent exposing internal server details. Alternatively, set it to a generic placeholder that does not reveal system specifics.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "X-Powered-By Header Exposed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The 'xpoweredBy' attribute is set to false, but this setting may not effectively suppress the X-Powered-By header in all cases. If enabled, it reveals that the application is built using a particular framework or technology.",
+      "potential_risk_or_impact": "While low severity, exposing framework details helps attackers understand potential attack vectors and vulnerabilities specific to the used technology stack.",
+      "solution_suggestion": "Ensure that the X-Powered-By header is completely suppressed by configuring appropriate filters or middleware in the application layer. Confirm headers are not being injected elsewhere.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow Trace Enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "Although the 'allowTrace' attribute is set to false, which is good, it's important to note that this behavior might not be consistently enforced across all versions or configurations of Tomcat.",
+      "potential_risk_or_impact": "If the feature were enabled (which it isn't), TRACE method could allow cross-site tracing attacks (XST), potentially leading to cookie theft via XSS.",
+      "solution_suggestion": "Ensure that TRACE methods are disabled at both the HTTP connector and application level. Verify no legacy code or modules enable this functionality.",
+      "corrected_line": ""
+    }
+  ]
+}

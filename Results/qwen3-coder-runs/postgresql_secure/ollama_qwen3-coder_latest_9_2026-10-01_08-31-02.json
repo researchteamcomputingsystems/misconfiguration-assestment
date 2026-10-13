@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PostgreSQL server bound to localhost only",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The PostgreSQL server is configured to listen only on localhost, which restricts access to the local machine. While this can be secure in some environments, it may prevent legitimate remote access if required.",
+      "potential_risk_or_impact": "If remote database access is needed but not properly configured, it could lead to service unavailability or misconfiguration issues. However, this setting alone does not introduce a direct security risk as long as no external connections are expected.",
+      "solution_suggestion": "Ensure that listen_addresses is set appropriately for the deployment environment. If remote access is required, configure it securely with proper network restrictions and authentication mechanisms. If only local access is intended, ensure all clients connect through trusted interfaces such as SSH tunnels or VPNs.",
+      "corrected_line": "listen_addresses = '*'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Log statement level set to DDL",
+      "issue_line_content": "log_statement = 'ddl'",
+      "warning_level": "low",
+      "issue_description": "The log_statement parameter is set to 'ddl', which logs only data definition language statements (e.g., CREATE, ALTER, DROP). This may not capture enough information for comprehensive auditing of database activity.",
+      "potential_risk_or_impact": "Inadequate logging might hinder forensic analysis or compliance requirements by missing important data manipulation operations such as INSERT, UPDATE, DELETE that are critical to audit trails.",
+      "solution_suggestion": "Consider increasing the log_statement level to 'all' for more comprehensive logging of all SQL commands, especially in environments where strict compliance and auditing are required. Alternatively, use pgaudit extension with more granular settings if available.",
+      "corrected_line": "log_statement = 'all'"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Shared preload libraries include pgaudit without explicit audit configuration",
+      "issue_line_content": "shared_preload_libraries = 'pgaudit'",
+      "warning_level": "moderate",
+      "issue_description": "The pgaudit extension is loaded via shared_preload_libraries but not explicitly configured, which means default behavior may be used. Default settings might not align with security policies or audit requirements.",
+      "potential_risk_or_impact": "Without explicit configuration of pgaudit, the level and scope of auditing may not meet organizational compliance standards or security requirements, potentially leading to missed audit events or insufficient tracking of sensitive activities.",
+      "solution_suggestion": "Explicitly configure pgaudit settings using parameters like log='all', log_catalog='on', log_relation='on', etc., depending on the required level of audit coverage and compliance needs. Ensure that the configuration is reviewed and tested in a non-production environment before applying it to production systems.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PHP version information is exposed",
+      "issue_line_content": "expose_php = On",
+      "warning_level": "moderate",
+      "issue_description": "The expose_php directive is set to 'On', which allows the PHP version number to be disclosed in HTTP headers and error messages. This exposes potentially useful information to attackers for targeted attacks.",
+      "potential_risk_or_impact": "An attacker can identify the exact PHP version running on the server, enabling them to search for known vulnerabilities specific to that version and exploit them more effectively.",
+      "solution_suggestion": "Set expose_php to 'Off' to prevent disclosure of PHP version information in HTTP headers and error messages.",
+      "corrected_line": "expose_php = Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PHP errors are displayed publicly",
+      "issue_line_content": "display_errors = On",
+      "warning_level": "high",
+      "issue_description": "When display_errors is enabled, PHP error messages may be shown directly to end users. These messages can contain sensitive system details, file paths, database information, or other internal workings of the application that could aid exploitation.",
+      "potential_risk_or_impact": "Attackers might gain insights into the server's configuration and application logic through error output, potentially leading to further exploitation such as SQL injection or path traversal vulnerabilities.",
+      "solution_suggestion": "Set display_errors to 'Off' in production environments. Ensure that all errors are logged securely instead of being displayed to users.",
+      "corrected_line": "display_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Remote file inclusion is enabled",
+      "issue_line_content": "allow_url_include = On",
+      "warning_level": "high",
+      "issue_description": "Enabling allow_url_include allows PHP scripts to include files from remote locations using functions like include() or require(). This creates a significant risk of remote code execution if an attacker can control input used in these functions.",
+      "potential_risk_or_impact": "An attacker may inject malicious URLs into parameters processed by include/require statements, resulting in arbitrary code execution on the server, which could lead to full compromise.",
+      "solution_suggestion": "Disable allow_url_include to prevent remote file inclusion attacks. Ensure that only local files are used for includes and requires.",
+      "corrected_line": "allow_url_include = Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Dynamic extension loading is enabled",
+      "issue_line_content": "enable_dl = On",
+      "warning_level": "high",
+      "issue_description": "The enable_dl directive enables dynamic loading of PHP extensions at runtime. This feature can be exploited to load malicious shared libraries or extensions, especially when combined with other vulnerabilities like remote code execution.",
+      "potential_risk_or_impact": "An attacker who has access to a script that dynamically loads extensions could potentially load malicious modules, leading to privilege escalation or code execution.",
+      "solution_suggestion": "Disable enable_dl in production environments to prevent dynamic loading of PHP extensions. Extensions should be pre-configured and not loaded at runtime unless absolutely necessary.",
+      "corrected_line": "enable_dl = Off"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Session cookies lack HttpOnly flag",
+      "issue_line_content": "session.cookie_httponly = 0",
+      "warning_level": "moderate",
+      "issue_description": "The session.cookie_httponly setting is set to '0', meaning that session cookies are not marked with the HttpOnly flag. This makes them vulnerable to cross-site scripting (XSS) attacks where an attacker can steal session cookies via JavaScript.",
+      "potential_risk_or_impact": "If a user visits a malicious site or interacts with a compromised script, an XSS attack could allow an attacker to read session cookies and hijack user sessions.",
+      "solution_suggestion": "Set session.cookie_httponly to '1' to ensure that session cookies are inaccessible to client-side scripts and reduce the risk of session hijacking via XSS.",
+      "corrected_line": "session.cookie_httponly = 1"
+    }
+  ]
+}

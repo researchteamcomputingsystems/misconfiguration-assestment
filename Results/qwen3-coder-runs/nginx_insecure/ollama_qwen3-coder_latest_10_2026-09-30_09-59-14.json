@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure SSL/TLS protocol versions enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables TLSv1 and TLSv1.1, which are deprecated and vulnerable to known security flaws such as POODLE and BEAST. These versions should not be used in production environments.",
+      "potential_risk_or_impact": "Enabling outdated TLS versions increases the risk of man-in-the-middle attacks and allows exploitation of known vulnerabilities that can lead to credential theft or data compromise.",
+      "solution_suggestion": "Disable older TLS versions and only allow TLSv1.2 and TLSv1.3. Ensure compatibility with clients before making changes.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The use of 'ALL' in ssl_ciphers enables weak and deprecated ciphers that are vulnerable to attacks like BEAST, CRIME, and POODLE. It also allows insecure cipher suites such as RC4 and DES.",
+      "potential_risk_or_impact": "An attacker could exploit weak cipher suites to decrypt communications or perform downgrade attacks, compromising confidentiality of transmitted data.",
+      "solution_suggestion": "Use a strong, modern cipher suite list that avoids known weak algorithms. Consider using Mozilla's recommended intermediate configuration for balancing compatibility and security.",
+      "corrected_line": "ssl_ciphers ECDHE-RSA-AES256-GCM-SHA512:DHE-RSA-AES256-GCM-SHA512:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384;ssl_prefer_server_ciphers off;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Server tokens exposed in HTTP response headers",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "Enabling server tokens reveals detailed version information of the Nginx server, which can be used by attackers to identify potential vulnerabilities specific to that version.",
+      "potential_risk_or_impact": "Attackers may exploit known vulnerabilities in older versions of Nginx if they can determine the exact version being used. Reducing exposure improves security posture.",
+      "solution_suggestion": "Set server_tokens to 'off' or 'minimal' to hide internal version details from HTTP responses.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex enabled for web root",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The autoindex directive is enabled, which allows directory listings of the document root. This can expose sensitive files or directory structures to unauthorized users.",
+      "potential_risk_or_impact": "Directory traversal and enumeration becomes easier for attackers who gain access to the server, potentially leading to exposure of private data, source code, or hidden resources.",
+      "solution_suggestion": "Disable autoindex unless explicitly needed. If required, restrict access via IP-based controls or authentication mechanisms.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy_ssl_verify disables certificate validation when forwarding requests to backend servers, making the system vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and modify traffic between Nginx and upstream services without detection, leading to data breaches or unauthorized access.",
+      "solution_suggestion": "Enable proxy_ssl_verify and specify trusted CA certificates using proxy_ssl_trusted_certificate directive for secure communication with backend servers.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak Authentication Services Configuration",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NONE)",
+      "warning_level": "high",
+      "issue_description": "The configuration disables all authentication services, which means no user authentication will be enforced. This effectively allows any user to connect without providing credentials, leading to a complete lack of access control.",
+      "potential_risk_or_impact": "An attacker can gain unauthorized access to the Oracle database with no authentication required, potentially leading to full data compromise and system control.",
+      "solution_suggestion": "Enable appropriate authentication services such as Kerberos or LDAP. Remove or replace (NONE) with valid authentication mechanisms like (NTS) or (BEQ) depending on environment requirements.",
+      "corrected_line": "SQLNET.AUTHENTICATION_SERVICES = (NTS, BEQ)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Outdated Allowed Logon Version",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12",
+      "warning_level": "moderate",
+      "issue_description": "Setting the allowed logon version to 12 may expose the system to known vulnerabilities associated with older Oracle client-server authentication protocols. While version 12 is acceptable, it's not the latest and greatest supported version.",
+      "potential_risk_or_impact": "Using an older authentication protocol version can make the system vulnerable to attacks exploiting weaknesses in legacy authentication methods, although this may be mitigated by other controls.",
+      "solution_suggestion": "Ensure that the allowed logon version is set to a more recent and secure version, if available, such as 18 or higher. Consult Oracle documentation for current best practices on supported versions.",
+      "corrected_line": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 18"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure SSL Client Authentication Setting",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = TRUE",
+      "warning_level": "moderate",
+      "issue_description": "Enabling client authentication with SSL_CLIENT_AUTHENTICATION = TRUE is generally good, but it must be used in conjunction with proper certificate validation and management. If not properly configured, this can lead to man-in-the-middle attacks if certificates are not validated correctly.",
+      "potential_risk_or_impact": "If client certificates are not properly validated or managed, an attacker could potentially impersonate a valid client and gain unauthorized access to the database.",
+      "solution_suggestion": "Ensure that SSL client authentication is used with proper certificate authorities (CAs), revocation lists, and that all clients present valid certificates. Review certificate lifecycle management processes.",
+      "corrected_line": ""
+    }
+  ]
+}

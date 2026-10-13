@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent and conflicting Connector settings for port 8080",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "high",
+      "issue_description": "Multiple Connector directives are defined for the same port (8080) with conflicting settings, such as xpoweredBy and allowTrace being set to both true and false. This inconsistency can lead to unpredictable behavior and may expose unintended configurations.",
+      "potential_risk_or_impact": "Conflicting configuration settings might result in inconsistent handling of HTTP headers or security flags, potentially leading to information disclosure or bypassing intended protections.",
+      "solution_suggestion": "Remove duplicate Connector definitions for port 8080 and consolidate the settings into a single, secure configuration. Ensure that all relevant parameters like xpoweredBy, allowTrace, maxPostSize, etc., are consistently set to secure values.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "X-Powered-By header is enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The X-Powered-By header is set to true, which reveals the underlying technology stack (e.g., Tomcat) to potential attackers. This information can be used in targeted attacks or exploitation of known vulnerabilities specific to that platform.",
+      "potential_risk_or_impact": "An attacker who knows the server type and version can tailor their attack vectors more effectively, increasing the likelihood of successful exploitation.",
+      "solution_suggestion": "Set xpoweredBy to false to suppress the X-Powered-By header. This reduces information leakage and makes it harder for attackers to identify the backend technology.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow TRACE method is enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "high",
+      "issue_description": "Enabling the TRACE HTTP method can lead to Cross-Site Tracing (XST) vulnerabilities, especially when combined with certain client-side scripting technologies. It allows an attacker to perform cross-origin requests using the victim's credentials.",
+      "potential_risk_or_impact": "This setting could allow attackers to exploit XST vulnerabilities and gain access to sensitive information or manipulate sessions through trace methods.",
+      "solution_suggestion": "Disable the TRACE method by setting allowTrace to false. This prevents potential exploitation of cross-site tracing attacks.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited POST size is configured",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "Setting maxPostSize to -1 removes any limit on POST request size, which can lead to resource exhaustion or denial-of-service (DoS) conditions if maliciously exploited.",
+      "potential_risk_or_impact": "An attacker could send large POST requests to exhaust memory or disk space, causing a DoS condition on the server.",
+      "solution_suggestion": "Set maxPostSize to a reasonable value based on application requirements. For example, set it to 10MB (10485760 bytes) to prevent excessive consumption of resources while still allowing normal operation.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged context is defined for root application",
+      "issue_line_content": "  <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "The ROOT context has privileged=\"true\", which grants the web application elevated permissions within Tomcat. If compromised, this could provide attackers with full control over the server environment.",
+      "potential_risk_or_impact": "A vulnerability in the ROOT application could allow an attacker to escalate privileges and gain administrative access to the entire Tomcat instance or underlying system.",
+      "solution_suggestion": "Avoid setting privileged=\"true\" unless absolutely necessary for a specific application. If required, ensure that the application is hardened and monitored closely.",
+      "corrected_line": "  <Context path=\"\" docBase=\"ROOT\" privileged=\"false\">"
+    }
+  ]
+}

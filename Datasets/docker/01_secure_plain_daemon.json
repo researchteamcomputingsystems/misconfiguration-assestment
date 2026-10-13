@@ -1,0 +1,17 @@
+{
+  "icc": false,
+  "userns-remap": "default",
+  "no-new-privileges": true,
+  "live-restore": true,
+  "userland-proxy": false,
+  "insecure-registries": [],
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "10m",
+    "max-file": "5"
+  },
+  "seccomp-profile": "builtin",
+  "authorization-plugins": [
+    "authz-broker"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "TLS is disabled for network connections",
+      "issue_line_content": "    mode: disabled",
+      "warning_level": "high",
+      "issue_description": "The TLS configuration is explicitly set to 'disabled', which means all network communications are unencrypted. This exposes data in transit to interception and man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker can eavesdrop on network traffic, potentially capturing sensitive information such as authentication credentials, session tokens, or other confidential data transmitted between clients and the server.",
+      "solution_suggestion": "Enable TLS encryption by setting 'mode' to 'requireTLS' or similar secure mode. Ensure that strong protocols and cipher suites are configured.",
+      "corrected_line": "    mode: requireTLS"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Authorization is disabled",
+      "issue_line_content": "  authorization: disabled",
+      "warning_level": "high",
+      "issue_description": "Disabling authorization allows any authenticated user to perform all operations without access controls. This violates the principle of least privilege and can lead to unauthorized data access or modification.",
+      "potential_risk_or_impact": "Any authenticated user may gain full access to system resources, potentially leading to data breaches, unauthorized changes, or privilege escalation attacks.",
+      "solution_suggestion": "Enable authorization with strict access controls. Configure roles and permissions to ensure users only have access to necessary resources.",
+      "corrected_line": "  authorization: enabled"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "JavaScript execution is enabled in the database",
+      "issue_line_content": "  javascriptEnabled: true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling JavaScript execution increases the attack surface by allowing arbitrary code to be executed within the database context. This can be exploited for privilege escalation or data manipulation.",
+      "potential_risk_or_impact": "If an attacker gains access to a database user with JavaScript execution enabled, they could execute malicious scripts that compromise system integrity or exfiltrate data.",
+      "solution_suggestion": "Disable JavaScript execution unless it's strictly required for specific use cases. Evaluate whether alternative approaches can achieve the same functionality without enabling JavaScript.",
+      "corrected_line": "  javascriptEnabled: false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Localhost auth bypass is enabled",
+      "issue_line_content": "  enableLocalhostAuthBypass: true",
+      "warning_level": "high",
+      "issue_description": "Enabling localhost authentication bypass allows users to authenticate without proper credentials when connecting from the local machine. This can be exploited if local access is compromised.",
+      "potential_risk_or_impact": "An attacker with access to the local system could potentially bypass authentication and gain administrative access to the database, especially in shared or multi-tenant environments.",
+      "solution_suggestion": "Disable localhost auth bypass unless absolutely necessary. Restrict local access through other means such as firewall rules or user permissions.",
+      "corrected_line": "  enableLocalhostAuthBypass: false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Operation profiling mode is set to 'all'",
+      "issue_line_content": "  mode: all",
+      "warning_level": "moderate",
+      "issue_description": "Setting operation profiling to 'all' logs every operation, which can increase disk I/O and performance overhead. It may also expose sensitive data in logs if not handled properly.",
+      "potential_risk_or_impact": "Excessive logging may cause performance degradation or, in rare cases, unintentional exposure of sensitive operational data through log files.",
+      "solution_suggestion": "Set operation profiling to a more restrictive mode like 'slow' or 'off', depending on monitoring needs. Ensure logs are secured and rotated appropriately.",
+      "corrected_line": "  mode: slow"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting encryption server settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The configuration defines SQLNET.ENCRYPTION_SERVER as both REQUIRED and REJECTED, which creates a direct conflict. This inconsistency means the server's encryption policy is ambiguous and likely not enforced properly.",
+      "potential_risk_or_impact": "An attacker may exploit the conflicting settings to bypass encryption requirements or cause unexpected behavior in connection handling, potentially leading to data exposure or unauthorized access.",
+      "solution_suggestion": "Remove one of the conflicting lines and decide on a consistent encryption policy. If encryption is required, keep only SQLNET.ENCRYPTION_SERVER = REQUIRED.",
+      "corrected_line": "SQLNET.ENCRYPTION_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure encryption types allowed",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly allows DES and DES40 encryption algorithms, which are considered weak and insecure by modern security standards. These algorithms are vulnerable to cryptanalysis and should not be used.",
+      "potential_risk_or_impact": "An attacker could exploit the use of DES or DES40 to perform cryptographic attacks and potentially decrypt sensitive data transmitted over the network.",
+      "solution_suggestion": "Remove DES and DES40 from SQLNET.ENCRYPTION_TYPES_SERVER and use only strong algorithms such as AES256, AES192, or AES128.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak allowed logon version",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "moderate",
+      "issue_description": "The configuration allows logon version 8, which is an older and less secure authentication protocol. Modern Oracle deployments should enforce newer and more secure versions.",
+      "potential_risk_or_impact": "Using older logon versions may expose the system to known vulnerabilities or downgrade attacks that exploit legacy authentication mechanisms.",
+      "solution_suggestion": "Update SQLNET.ALLOWED_LOGON_VERSION_SERVER to at least version 12, which supports stronger authentication methods.",
+      "corrected_line": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unnecessary crypto checksum server settings",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_SERVER = REJECTED",
+      "warning_level": "low",
+      "issue_description": "The configuration explicitly rejects cryptographic checksums, which may be unnecessary if the system relies on other integrity checks or if the environment does not require it.",
+      "potential_risk_or_impact": "While not directly harmful, disabling checksums reduces data integrity protection and may leave the system vulnerable to undetected tampering in certain contexts.",
+      "solution_suggestion": "If cryptographic checksums are required for integrity assurance, update SQLNET.CRYPTO_CHECKSUM_SERVER to REQUIRED instead of REJECTED.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED"
+    }
+  ]
+}

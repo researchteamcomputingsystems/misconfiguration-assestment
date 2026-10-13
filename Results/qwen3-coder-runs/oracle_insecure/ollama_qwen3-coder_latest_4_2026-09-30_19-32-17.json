@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak encryption algorithms enabled for Oracle Net",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration enables DES and DES40 encryption algorithms which are cryptographically weak and vulnerable to brute-force attacks. These algorithms do not meet modern security standards for protecting data in transit.",
+      "potential_risk_or_impact": "An attacker with sufficient resources could decrypt network traffic between clients and the Oracle database, potentially gaining access to sensitive information such as usernames, passwords, or business data.",
+      "solution_suggestion": "Disable weak encryption algorithms like DES and DES40. Use strong encryption standards such as AES-256 for SQLNET.ENCRYPTION_TYPES_SERVER. Ensure that only secure protocols are allowed.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak cryptographic checksums enabled for Oracle Net",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (MD5)",
+      "warning_level": "high",
+      "issue_description": "The MD5 algorithm used for cryptographic checksums is considered insecure due to its vulnerability to collision attacks. It should not be used in security-sensitive contexts.",
+      "potential_risk_or_impact": "An attacker could manipulate network traffic and forge valid checksums, leading to data integrity breaches or man-in-the-middle attacks against the Oracle database connection.",
+      "solution_suggestion": "Replace MD5 with a stronger hashing algorithm such as SHA-256 or SHA-3 for SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER. This will ensure data integrity and prevent tampering.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256)"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Outdated SSL version configured",
+      "issue_line_content": "SSL_VERSION = 1.0",
+      "warning_level": "high",
+      "issue_description": "The use of SSL version 1.0 is highly insecure and deprecated. This version contains known vulnerabilities including POODLE and lacks support for modern cryptographic security features.",
+      "potential_risk_or_impact": "An attacker can exploit known vulnerabilities in SSL 1.0 to perform downgrade attacks or decrypt communications, resulting in exposure of sensitive data transmitted between client and Oracle database.",
+      "solution_suggestion": "Disable SSL 1.0 and enforce the use of TLS 1.2 or higher versions for secure communication with the Oracle database. Update all clients and servers accordingly.",
+      "corrected_line": "SSL_VERSION = 1.2"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Authentication service using NTS (NTLM) is insecure",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NTS)",
+      "warning_level": "moderate",
+      "issue_description": "Using NTS (NTLM) for authentication in Oracle Net is not recommended in modern environments. NTLM has known weaknesses and lacks support for strong two-factor authentication mechanisms.",
+      "potential_risk_or_impact": "If the environment uses Windows Authentication, NTLM may expose credentials to replay attacks or be susceptible to credential theft if not properly secured with Kerberos or other secure methods.",
+      "solution_suggestion": "Consider using more secure authentication services such as Kerberos (GSSAPI) or external authentication mechanisms like LDAP or Oracle Wallet. Avoid relying on NTS unless legacy compatibility is strictly required.",
+      "corrected_line": "SQLNET.AUTHENTICATION_SERVICES = (NONE)"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Expire time set to zero disables session timeout",
+      "issue_line_content": "SQLNET.EXPIRE_TIME = 0",
+      "warning_level": "moderate",
+      "issue_description": "Setting SQLNET.EXPIRE_TIME to zero disables automatic session expiration, which can lead to long-lived connections that are vulnerable to hijacking or misuse.",
+      "potential_risk_or_impact": "Long-running database sessions increase the risk of unauthorized access if credentials are compromised or if an attacker gains access to a valid session token. It also makes audit trails harder to manage.",
+      "solution_suggestion": "Set SQLNET.EXPIRE_TIME to a reasonable value (e.g., 10 minutes) to enforce automatic disconnection after inactivity, reducing the window of opportunity for session hijacking or unauthorized usage.",
+      "corrected_line": "SQLNET.EXPIRE_TIME = 10"
+    }
+  ]
+}

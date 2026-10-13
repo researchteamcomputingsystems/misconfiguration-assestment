@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Authorization plugin is enabled without sufficient audit controls",
+      "issue_line_content": "\"authorization-plugins\": [\n    \"authz-broker\"\n  ]",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon is configured to use an authorization plugin named 'authz-broker'. While this can enhance security by enforcing access controls, it relies on the plugin's implementation and configuration. Without sufficient logging or audit mechanisms in place, the effectiveness of this plugin may be limited.",
+      "potential_risk_or_impact": "If the authorization plugin is misconfigured or compromised, it could allow unauthorized access to Docker resources without detection. Additionally, insufficient audit logs may prevent tracking of security-relevant events.",
+      "solution_suggestion": "Ensure that the 'authz-broker' plugin is properly configured and monitored with appropriate logging and auditing enabled. Consider implementing additional controls such as centralized logging for container activities and periodic review of authorization policies.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "User namespace remapping is set to default",
+      "issue_line_content": "\"userns-remap\": \"default\"",
+      "warning_level": "low",
+      "issue_description": "The Docker daemon's user namespace remapping is set to 'default'. This setting typically maps the root user of containers to a non-root user on the host system, but using the default configuration may not provide strong isolation depending on the environment.",
+      "potential_risk_or_impact": "Using the default user namespace mapping can reduce the effectiveness of container isolation. An attacker who escapes a container might gain access to the host's root privileges if proper remapping is not enforced.",
+      "solution_suggestion": "Explicitly configure user namespace remapping with dedicated ranges for containers. This ensures better isolation and reduces potential privilege escalation risks from container escapes.",
+      "corrected_line": "\"userns-remap\": \"docker\""
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB server audit plugin loaded without configuration",
+      "issue_line_content": "plugin-load-add = server_audit",
+      "warning_level": "moderate",
+      "issue_description": "The server_audit plugin is loaded but not configured with specific audit options. While loading the plugin can provide some auditing capabilities, it may not be actively logging the events required for compliance or security monitoring without proper configuration.",
+      "potential_risk_or_impact": "Without proper configuration of the server_audit plugin, critical security events such as login attempts or privilege changes might not be logged, potentially leading to undetected malicious activity or non-compliance with audit requirements.",
+      "solution_suggestion": "Configure the server_audit plugin with appropriate settings including which events to log (e.g., connections, queries), and ensure that audit logs are stored securely and monitored regularly. Refer to MariaDB documentation for detailed configuration options.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure TLS version support",
+      "issue_line_content": "tls-version = TLSv1.2,TLSv1.3",
+      "warning_level": "moderate",
+      "issue_description": "Although the configuration enables TLSv1.2 and TLSv1.3, it does not explicitly disable older, insecure versions like TLSv1.0 or TLSv1.1. If other parts of the system or client applications allow these outdated protocols, they could be exploited due to known vulnerabilities.",
+      "potential_risk_or_impact": "Allowing older TLS versions increases exposure to protocol-level attacks such as POODLE, BEAST, and others that exploit weaknesses in legacy encryption standards. An attacker may leverage this to intercept or manipulate data in transit.",
+      "solution_suggestion": "Explicitly specify only secure TLS versions by setting `tls-version = TLSv1.2,TLSv1.3` and ensure that no clients or intermediaries support older insecure versions. Consider using a more restrictive cipher suite as well.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent SSL protocol configuration",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The configuration defines both modern and obsolete TLS protocols, including TLSv1 and TLSv1.1, which are deprecated due to known vulnerabilities like POODLE and BEAST.",
+      "potential_risk_or_impact": "An attacker could exploit weaknesses in older TLS versions to perform downgrade attacks or decrypt communications if the server supports them.",
+      "solution_suggestion": "Remove support for insecure TLS versions (TLSv1, TLSv1.1) and only allow secure protocols such as TLSv1.2 and TLSv1.3.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "Using 'ALL' in ssl_ciphers enables all available ciphers, including weak ones that may be vulnerable to attacks like logjam or poodle.",
+      "potential_risk_or_impact": "An attacker could leverage weak cipher suites to compromise encrypted connections and potentially intercept sensitive data.",
+      "solution_suggestion": "Use a secure list of cipher suites that excludes known weak algorithms. Prefer strong forward secrecy ciphers such as ECDHE with AES-GCM or ChaCha20-Poly1305.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting server_tokens directives",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "The directive 'server_tokens on' contradicts the earlier setting of 'server_tokens off', and may reveal version information about Nginx in HTTP headers, which can aid attackers.",
+      "potential_risk_or_impact": "Exposing Nginx version information allows an attacker to tailor attacks specifically against known vulnerabilities for that version.",
+      "solution_suggestion": "Ensure consistency by setting 'server_tokens off' throughout the configuration to prevent exposure of internal server details.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex enabled on SSL-enabled server block",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling autoindex allows directory listing, which can expose internal file structures and potentially sensitive files.",
+      "potential_risk_or_impact": "Directory traversal through autoindex could lead to unauthorized access to private or confidential content stored in web directories.",
+      "solution_suggestion": "Disable autoindex unless specifically required for a legitimate purpose. If needed, restrict access using location blocks with authentication.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy_ssl_verify removes validation of upstream SSL certificates, making the system vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could impersonate backend services and intercept or manipulate traffic between Nginx and proxied servers.",
+      "solution_suggestion": "Enable proxy_ssl_verify and optionally configure proxy_ssl_trusted_certificate to validate upstream certificates properly.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

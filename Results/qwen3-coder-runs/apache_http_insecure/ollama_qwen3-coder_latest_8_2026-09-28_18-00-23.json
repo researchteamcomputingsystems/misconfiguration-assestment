@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Verbose Server Tokens Exposure",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is set to 'Full', which exposes detailed version information about the Apache server and its modules. This level of detail can aid attackers in identifying known vulnerabilities specific to that version.",
+      "potential_risk_or_impact": "An attacker could use the exposed version information to target known exploits or misconfigurations associated with the exact Apache version being used, increasing the likelihood of successful compromise.",
+      "solution_suggestion": "Change ServerTokens to 'Minimal' or 'Prod' to reduce information disclosure while maintaining basic functionality. This limits exposure without breaking compatibility.",
+      "corrected_line": "ServerTokens Minimal"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Server Signature Enabled",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "low",
+      "issue_description": "The ServerSignature directive is enabled, causing Apache to display detailed server information in error pages. This can expose internal details such as server name and version to clients.",
+      "potential_risk_or_impact": "While not directly exploitable, this provides additional reconnaissance data that could be used by attackers to tailor attacks based on known vulnerabilities for the server type and version.",
+      "solution_suggestion": "Set ServerSignature to 'Off' to suppress server information in error messages. This helps reduce information disclosure without affecting core functionality.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "HTTP TRACE Method Enabled",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "high",
+      "issue_description": "The TraceEnable directive is set to 'On', allowing the HTTP TRACE method. This can enable Cross-Site Tracing (XST) attacks, where an attacker can steal cookies or session tokens via a malicious script.",
+      "potential_risk_or_impact": "An attacker could exploit this vulnerability by injecting JavaScript into a page that performs an HTTP TRACE request, potentially capturing sensitive data like authentication cookies from the victim's browser.",
+      "solution_suggestion": "Disable the TRACE method by setting TraceEnable to 'Off'. This prevents potential exploitation of XST vulnerabilities without affecting normal operation.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Excessive Timeout Value",
+      "issue_line_content": "Timeout 600",
+      "warning_level": "moderate",
+      "issue_description": "The Timeout directive is set to 600 seconds, which is unusually high and may leave connections open longer than necessary. This could increase resource consumption or make DoS attacks more effective.",
+      "potential_risk_or_impact": "Long timeouts can lead to resource exhaustion if many clients keep connections open indefinitely, especially under attack conditions, increasing the risk of denial-of-service.",
+      "solution_suggestion": "Reduce the timeout value to a reasonable limit, such as 300 seconds (5 minutes), balancing usability with security and resource efficiency.",
+      "corrected_line": "Timeout 300"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Directory Indexing Enabled",
+      "issue_line_content": "Options Indexes",
+      "warning_level": "moderate",
+      "issue_description": "The 'Indexes' option allows Apache to generate directory listings when no index file is present. This can expose files and directories on the server, potentially revealing sensitive content.",
+      "potential_risk_or_impact": "Directory listing exposure may disclose internal structure of the web root, including configuration files, backup copies, or other unintended content that could aid in further attacks.",
+      "solution_suggestion": "Remove the 'Indexes' option from the directory block to prevent automatic generation of directory listings. Ensure index files exist instead.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "AllowOverride All Permits Dangerous Configurations",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "high",
+      "issue_description": "Setting AllowOverride to 'All' allows .htaccess files to override server configuration directives, which can introduce security risks if those files are not properly secured or managed.",
+      "potential_risk_or_impact": "Malicious actors with write access to the document root could inject harmful configurations via .htaccess files, bypassing central configuration controls and possibly leading to privilege escalation or data compromise.",
+      "solution_suggestion": "Restrict AllowOverride to only necessary options (e.g., 'AuthConfig', 'FileInfo') instead of 'All'. Ensure that any .htaccess usage is carefully monitored and validated.",
+      "corrected_line": "AllowOverride AuthConfig FileInfo"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "FileETag All Enables Cache Invalidation Issues",
+      "issue_line_content": "FileETag All",
+      "warning_level": "low",
+      "issue_description": "The FileETag directive is set to 'All', which includes file size, modification time, and inode number in the ETag header. While not inherently insecure, it may expose internal filesystem details.",
+      "potential_risk_or_impact": "In some cases, including inode numbers in ETags could allow an attacker to infer information about files on the server, though this is generally considered low-risk.",
+      "solution_suggestion": "Consider changing FileETag to 'MTime' or 'Size' only, reducing potential leakage of internal filesystem metadata while preserving cache invalidation behavior.",
+      "corrected_line": "FileETag MTime"
+    }
+  ]
+}

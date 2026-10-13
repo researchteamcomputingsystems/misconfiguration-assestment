@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Authorization plugin enabled without proper validation",
+      "issue_line_content": "authorization-plugins\": [\"authz-broker\"]",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon is configured to use an authorization plugin named 'authz-broker'. While this can provide additional access control, the configuration does not specify whether the plugin is trusted or properly validated. If the plugin is compromised or misconfigured, it could allow unauthorized access or bypass security controls.",
+      "potential_risk_or_impact": "If the authz-broker plugin is malicious or poorly configured, it may allow unauthorized users to perform privileged actions or bypass Docker's built-in access control mechanisms.",
+      "solution_suggestion": "Ensure that the authorization plugin is from a trusted source and properly audited. Validate the plugin's behavior, ensure it enforces strict access policies, and verify no unintended permissions are granted by the plugin.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "User namespace remapping set to default",
+      "issue_line_content": "\"userns-remap\": \"default\"",
+      "warning_level": "low",
+      "issue_description": "The Docker daemon is configured to use the default user namespace remapping. While this provides some level of isolation, it may not be sufficient for environments requiring strong container isolation or compliance with security standards.",
+      "potential_risk_or_impact": "In less secure environments, default user namespace remapping may leave containers more exposed to privilege escalation or container escape attacks if not properly tuned.",
+      "solution_suggestion": "Consider configuring a custom user namespace remapping range to enhance container isolation. This involves setting up a dedicated UID/GID mapping in /etc/subuid and /etc/subgid files.",
+      "corrected_line": ""
+    }
+  ]
+}

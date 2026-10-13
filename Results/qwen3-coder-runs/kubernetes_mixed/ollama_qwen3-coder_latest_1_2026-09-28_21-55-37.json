@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Anonymous authentication is enabled despite being explicitly disabled",
+      "issue_line_content": "  - --anonymous-auth=true",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver is configured with --anonymous-auth=true, which allows unauthenticated requests to access the API server. This overrides the earlier setting of --anonymous-auth=false and creates a security vulnerability by permitting unauthorized access to cluster resources.",
+      "potential_risk_or_impact": "An attacker can gain access to the Kubernetes API without authentication, potentially leading to privilege escalation, data exposure, or full cluster compromise if other misconfigurations exist.",
+      "solution_suggestion": "Set --anonymous-auth=false to ensure that all requests must be authenticated and authorized before accessing the API server.",
+      "corrected_line": "  - --anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting authorization modes specified",
+      "issue_line_content": "  - --authorization-mode=Node,RBAC",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver is configured with --authorization-mode=Node,RBAC, but later overridden by --authorization-mode=AlwaysAllow. This creates an inconsistent authorization policy that may allow unauthorized access due to the override.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to bypass authorization controls and perform actions they shouldn't be allowed to do within the cluster.",
+      "solution_suggestion": "Ensure only one authorization mode is specified; prefer RBAC or Node,RBAC over AlwaysAllow unless there's a specific reason for using AlwaysAllow in a controlled environment.",
+      "corrected_line": "  - --authorization-mode=Node,RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Profiling is enabled on the API server",
+      "issue_line_content": "  - --profiling=true",
+      "warning_level": "moderate",
+      "issue_description": "The kube-apiserver has profiling enabled (--profiling=true), which exposes internal debugging information and performance metrics that could be exploited by attackers to gain insights into system behavior.",
+      "potential_risk_or_impact": "Exposure of profiling endpoints can lead to information disclosure, aiding attackers in understanding the internals of the API server and potentially identifying vulnerabilities or attack vectors.",
+      "solution_suggestion": "Disable profiling unless specifically required for debugging purposes. Set --profiling=false to reduce the exposure surface.",
+      "corrected_line": "  - --profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit log path is set to stdout",
+      "issue_line_content": "  - --audit-log-path=-",
+      "warning_level": "moderate",
+      "issue_description": "The audit log path is set to stdout (--audit-log-path=-), which may not be suitable for production environments. Logs sent to stdout can be lost or improperly managed, and this configuration doesn't ensure persistent logging.",
+      "potential_risk_or_impact": "Loss of critical audit logs can hinder incident response efforts and prevent detection of unauthorized access attempts or policy violations.",
+      "solution_suggestion": "Configure a dedicated file path for audit logs such as --audit-log-path=/var/log/kubernetes/audit.log to ensure logs are stored persistently and securely.",
+      "corrected_line": "  - --audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service account lookup is disabled",
+      "issue_line_content": "  - --service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "Disabling service account lookup (--service-account-lookup=false) reduces the ability to validate service accounts and their associated tokens, which can impact the security of workloads that rely on Kubernetes service accounts.",
+      "potential_risk_or_impact": "Without proper service account validation, unauthorized or compromised containers might be able to impersonate legitimate service accounts, leading to privilege escalation risks.",
+      "solution_suggestion": "Enable service account lookup by setting --service-account-lookup=true unless there's a strong operational reason not to. This ensures that only valid service accounts can access resources.",
+      "corrected_line": "  - --service-account-lookup=true"
+    }
+  ]
+}

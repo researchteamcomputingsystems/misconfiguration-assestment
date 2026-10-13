@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent SSL protocol configuration",
+      "issue_line_content": "ssl_protocols TLSv1.2 TLSv1.3;",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_protocols directive is defined twice in the configuration, with different values. The first definition sets TLSv1.2 and TLSv1.3, while the second overrides it with older TLS versions including TLSv1 and TLSv1.1 which are deprecated and vulnerable to attacks.",
+      "potential_risk_or_impact": "Using older TLS versions such as TLSv1 and TLSv1.1 exposes the service to known vulnerabilities like POODLE and BEAST, increasing the risk of man-in-the-middle attacks or data interception.",
+      "solution_suggestion": "Remove the redundant ssl_protocols directive that includes deprecated protocols and keep only secure TLS versions (TLSv1.2 and TLSv1.3). Ensure consistent usage throughout the configuration.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "Although the ssl_ciphers directive uses a strong filter, it still allows some weak ciphers such as those using MD5 or 3DES which are considered insecure. The use of 'ALL' in another part of the config may also override this setting.",
+      "potential_risk_or_impact": "Using weak cipher suites like 3DES or MD5-based algorithms increases susceptibility to cryptographic attacks, potentially allowing attackers to decrypt traffic or perform downgrade attacks.",
+      "solution_suggestion": "Explicitly define a secure set of cipher suites that exclude known weak ones. Prefer modern cipher suites such as ECDHE with AES-GCM and avoid legacy or deprecated ciphers.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting server_tokens settings",
+      "issue_line_content": "server_tokens off;",
+      "warning_level": "low",
+      "issue_description": "The server_tokens directive is set to 'off' but later overridden by 'on', making the final behavior inconsistent. This inconsistency can lead to confusion in security hardening practices.",
+      "potential_risk_or_impact": "Inconsistent server tokens settings may expose version information in HTTP headers, which could aid attackers in identifying vulnerable software versions during reconnaissance.",
+      "solution_suggestion": "Set server_tokens once and consistently across the configuration block. If you want to suppress version info, ensure it's explicitly set to 'off'.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unsecured autoindex directive",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "high",
+      "issue_description": "The autoindex directive is enabled, allowing directory listings of the web root. This exposes internal file structure and potentially sensitive files to unauthorized users.",
+      "potential_risk_or_impact": "Directory listing can reveal internal application structures, configuration files, or even source code that may contain sensitive data or lead to further exploitation opportunities.",
+      "solution_suggestion": "Disable autoindex unless specifically required for legitimate purposes. Add a check to ensure it's only enabled in controlled environments and secured appropriately.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The proxy_ssl_verify directive is set to 'off', disabling SSL certificate validation when connecting to upstream services. This makes the system vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "Disabling SSL verification allows attackers to impersonate backend servers, potentially leading to data leakage or injection of malicious content into requests forwarded through the proxy.",
+      "solution_suggestion": "Enable proxy_ssl_verify and specify a trusted CA bundle using proxy_ssl_trusted_certificate to validate upstream server certificates.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

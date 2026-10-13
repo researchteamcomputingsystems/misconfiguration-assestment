@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB Binds to Localhost Only",
+      "issue_line_content": "bindIp: 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The MongoDB instance is configured to bind only to the localhost interface, which restricts access to local processes only. While this enhances security by limiting exposure, it may prevent legitimate remote administrative access or integration with other services.",
+      "potential_risk_or_impact": "If remote administration or integration with external applications is required, binding to localhost alone would block such access unless additional configuration (e.g., SSH tunneling) is used. This could hinder operational flexibility without compromising security in a properly isolated environment.",
+      "solution_suggestion": "Ensure that the MongoDB instance is either bound to localhost only if access control and firewall rules are sufficient, or explicitly bind it to specific trusted interfaces if remote access is needed. Review whether local-only binding aligns with deployment requirements.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS Protocol Versions Disabled",
+      "issue_line_content": "disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "low",
+      "issue_description": "The configuration disables outdated TLS versions (1.0 and 1.1), which is a positive security practice as these versions have known vulnerabilities and are deprecated.",
+      "potential_risk_or_impact": "This change reduces exposure to known vulnerabilities associated with older TLS versions, improving overall security posture. However, it may break compatibility with legacy clients that do not support newer TLS versions.",
+      "solution_suggestion": "Ensure that all client applications support at least TLS 1.2 or higher before disabling older protocols. Monitor for any connectivity issues post-change.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Authorization Enabled",
+      "issue_line_content": "authorization: enabled",
+      "warning_level": "low",
+      "issue_description": "MongoDB authorization is enabled, which enforces access control policies. This is a default security best practice and is required for production environments.",
+      "potential_risk_or_impact": "Enabling authorization prevents unauthorized users from accessing or modifying data in the database. Without it, all connections are granted full access to the system.",
+      "solution_suggestion": "Ensure that user roles and permissions are properly defined and reviewed regularly to maintain least privilege access controls.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "JavaScript Execution Disabled",
+      "issue_line_content": "javascriptEnabled: false",
+      "warning_level": "low",
+      "issue_description": "MongoDB JavaScript execution is disabled, which mitigates risks associated with code injection or execution of malicious scripts in queries.",
+      "potential_risk_or_impact": "Disabling JavaScript execution reduces the attack surface by preventing potential exploitation through unsafe map-reduce functions or eval statements in MongoDB queries.",
+      "solution_suggestion": "Keep this setting enabled unless there's a known requirement for JavaScript in database operations, as it significantly improves security.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Localhost Auth Bypass Disabled",
+      "issue_line_content": "enableLocalhostAuthBypass: false",
+      "warning_level": "low",
+      "issue_description": "The localhost authentication bypass feature is disabled, ensuring that even connections from localhost require proper credentials.",
+      "potential_risk_or_impact": "This prevents accidental privilege escalation via local access if authentication credentials are not properly enforced or managed.",
+      "solution_suggestion": "Keep this setting as-is to ensure all access attempts, including those from localhost, undergo full authentication checks.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Logging to File Destination",
+      "issue_line_content": "destination: file",
+      "warning_level": "low",
+      "issue_description": "MongoDB logs are written to files, which is standard and secure practice for audit trails. However, ensure log files have appropriate permissions and rotation policies.",
+      "potential_risk_or_impact": "If log files are not protected with proper ownership and access controls, sensitive data might be exposed or modified by unauthorized users.",
+      "solution_suggestion": "Ensure that log file permissions are set to restrict access (e.g., 600) and implement log rotation to avoid excessive disk usage and potential information leakage.",
+      "corrected_line": ""
+    }
+  ]
+}

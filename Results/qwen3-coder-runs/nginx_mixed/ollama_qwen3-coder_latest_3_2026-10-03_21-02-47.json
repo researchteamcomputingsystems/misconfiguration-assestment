@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent SSL protocol configuration",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The configuration defines both modern and deprecated TLS versions, including TLSv1 and TLSv1.1, which are known to be vulnerable to attacks such as POODLE and BEAST. This weakens the overall security posture by allowing connections with outdated and insecure protocols.",
+      "potential_risk_or_impact": "An attacker could exploit known vulnerabilities in TLSv1 or TLSv1.1 to perform man-in-the-middle attacks, decrypt communications, or bypass encryption entirely.",
+      "solution_suggestion": "Remove deprecated TLS versions (TLSv1, TLSv1.1) and only allow strong TLS versions such as TLSv1.2 and TLSv1.3. Ensure that all clients support at least one of these secure protocols.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The use of 'ALL' in ssl_ciphers allows the server to negotiate with any available cipher, including weak or deprecated ones. This significantly undermines the security of encrypted connections by enabling insecure cipher suites.",
+      "potential_risk_or_impact": "An attacker may be able to downgrade the connection to a weak cipher suite and intercept or manipulate traffic. It also increases susceptibility to attacks like Logjam and RC4-related vulnerabilities.",
+      "solution_suggestion": "Specify a strong, secure set of ciphers that excludes weak or deprecated algorithms. Use a configuration that prioritizes forward secrecy and avoids known insecure ciphers.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Inconsistent server_tokens setting",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "The server_tokens directive is set to 'on' in one location and 'off' in another. This inconsistency can lead to information disclosure, where version details may be leaked depending on how Nginx handles the directives.",
+      "potential_risk_or_impact": "Information leakage could assist attackers in identifying the exact version of Nginx running, potentially enabling targeted exploitation of known vulnerabilities.",
+      "solution_suggestion": "Ensure server_tokens is consistently set to 'off' throughout the configuration to prevent exposure of internal software versions.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex enabled on SSL endpoint",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "high",
+      "issue_description": "Enabling autoindex on a public-facing SSL endpoint allows directory listing, which exposes the internal file structure of the web server. This can lead to sensitive data exposure and facilitate further reconnaissance.",
+      "potential_risk_or_impact": "An attacker could gain visibility into directories, files, and potentially sensitive resources hosted on the server, leading to unauthorized access or information disclosure.",
+      "solution_suggestion": "Disable autoindex unless specifically required for a particular purpose. If it's needed, restrict access via authentication or IP-based controls.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy_ssl_verify removes the verification of upstream SSL certificates, making the system vulnerable to man-in-the-middle attacks. It allows unauthenticated communication with potentially malicious backends.",
+      "potential_risk_or_impact": "An attacker could intercept or manipulate traffic between Nginx and backend servers without detection, compromising confidentiality and integrity of data in transit.",
+      "solution_suggestion": "Enable proxy_ssl_verify and configure appropriate certificate validation to ensure secure communication with upstream services.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

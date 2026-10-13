@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent allow_weak_crypto setting",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "The allow_weak_crypto setting is configured to true after being set to false, which creates a conflict and allows weak cryptographic algorithms to be used. This undermines the security of Kerberos communications by permitting insecure encryption types.",
+      "potential_risk_or_impact": "An attacker may exploit weak cryptographic algorithms to intercept or manipulate Kerberos tickets, potentially leading to unauthorized access to services protected by Kerberos authentication.",
+      "solution_suggestion": "Ensure that allow_weak_crypto is set to false throughout the configuration and remove any conflicting declarations. Allowing weak crypto introduces significant risks to confidentiality and integrity of authenticated sessions.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Permitted encryption types include deprecated algorithms",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The permitted_enctypes list includes DES-based encryption algorithms (des-cbc-crc, des-cbc-md5), which are considered cryptographically weak and deprecated due to their vulnerability to brute-force attacks and other exploits.",
+      "potential_risk_or_impact": "Use of DES encryption increases the risk of credential compromise and session hijacking. Attackers could potentially decrypt Kerberos tickets or forge authentications using known weaknesses in these algorithms.",
+      "solution_suggestion": "Replace the deprecated DES-based encryption types with stronger alternatives such as aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128. Ensure that all client and server components support the new cipher suites before making changes.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Unnecessary rdns setting enabled",
+      "issue_line_content": "rdns = true",
+      "warning_level": "moderate",
+      "issue_description": "The rdns setting is enabled, which forces reverse DNS lookups during authentication. This can introduce delays and potential denial-of-service conditions if DNS resolution fails or is slow.",
+      "potential_risk_or_impact": "If DNS infrastructure becomes unavailable or unresponsive, Kerberos authentication may fail or take excessive time, affecting availability of services relying on this authentication mechanism.",
+      "solution_suggestion": "Disable rdns unless there's a specific requirement for reverse DNS lookups in your environment. Set rdns = false to avoid unnecessary delays and reduce dependency on external DNS resolution.",
+      "corrected_line": "rdns = false"
+    }
+  ]
+}

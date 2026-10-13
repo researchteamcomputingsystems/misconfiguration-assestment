@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB binds to all network interfaces",
+      "issue_line_content": "bindIp: 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MongoDB configuration binds to all network interfaces (0.0.0.0), exposing the database service to external networks without restriction. This allows any host on the network to connect to the MongoDB instance, increasing the attack surface.",
+      "potential_risk_or_impact": "An attacker can directly connect to the MongoDB instance from any network location if the port is accessible, potentially leading to unauthorized access or data compromise.",
+      "solution_suggestion": "Restrict bindIp to internal IP addresses or localhost only. For example, use 'bindIp: 127.0.0.1' or a specific list of trusted IPs.",
+      "corrected_line": "bindIp: 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS is disabled for MongoDB connections",
+      "issue_line_content": "mode: disabled",
+      "warning_level": "high",
+      "issue_description": "Transport Layer Security (TLS) is disabled in the MongoDB configuration, meaning that all data transmitted between clients and the server is sent in plaintext. This makes it vulnerable to eavesdropping, man-in-the-middle attacks, and credential interception.",
+      "potential_risk_or_impact": "Sensitive information such as authentication credentials and database records can be intercepted or modified during transmission. Attackers could gain unauthorized access to data or escalate privileges through stolen credentials.",
+      "solution_suggestion": "Enable TLS/SSL encryption by setting mode: requireTLS or enableTLS, and configure valid certificates. Ensure that all clients are updated to trust the certificate authority used for MongoDB.",
+      "corrected_line": "mode: requireTLS"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Authorization is disabled in MongoDB",
+      "issue_line_content": "authorization: disabled",
+      "warning_level": "high",
+      "issue_description": "Authorization is turned off in MongoDB, which means any user with network access can perform read/write operations on the database without needing authentication. This effectively disables all access controls.",
+      "potential_risk_or_impact": "Any individual who gains network access to the MongoDB instance can freely manipulate or extract data from the database without restriction, potentially leading to complete system compromise.",
+      "solution_suggestion": "Enable authorization by setting 'authorization: enabled' and configure proper user roles and permissions. Ensure that users are created with least privilege principles.",
+      "corrected_line": "authorization: enabled"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "JavaScript execution is enabled in MongoDB",
+      "issue_line_content": "javascriptEnabled: true",
+      "warning_level": "moderate",
+      "issue_description": "MongoDB's JavaScript engine is enabled, which allows arbitrary code execution within the database context. While not directly exploitable by default, it increases risk and complexity for security monitoring.",
+      "potential_risk_or_impact": "If an attacker gains access to a user with sufficient privileges, they could leverage JavaScript execution to perform malicious actions like injecting code or bypassing certain protections.",
+      "solution_suggestion": "Unless explicitly required, disable JavaScript execution by setting javascriptEnabled: false. Review applications to confirm that no scripts depend on this feature.",
+      "corrected_line": "javascriptEnabled: false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Localhost auth bypass is enabled in MongoDB",
+      "issue_line_content": "enableLocalhostAuthBypass: true",
+      "warning_level": "high",
+      "issue_description": "The enableLocalhostAuthBypass setting allows users connecting from localhost to bypass authentication checks. This creates a security gap if the database is accessible locally or through an exposed service.",
+      "potential_risk_or_impact": "An attacker who gains access to a local account can authenticate without credentials, potentially leading to privilege escalation or unauthorized access when combined with other weaknesses.",
+      "solution_suggestion": "Disable localhost auth bypass by setting enableLocalhostAuthBypass: false. This ensures that all connections require proper authentication even from localhost.",
+      "corrected_line": "enableLocalhostAuthBypass: false"
+    }
+  ]
+}

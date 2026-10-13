@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure seccomp profile configuration",
+      "issue_line_content": "seccomp-profile: \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The seccomp profile is set to 'unconfined', which disables the security restrictions that would normally limit system calls available to containers. This removes an important layer of sandboxing and privilege separation.",
+      "potential_risk_or_impact": "An attacker who compromises a container could potentially escape the container environment and gain access to the host system through unrestricted system calls, leading to privilege escalation or full system compromise.",
+      "solution_suggestion": "Use a restricted seccomp profile such as 'default' or a custom profile that limits system calls to only those necessary for the container's operation. Ensure that the chosen profile aligns with security best practices and application requirements.",
+      "corrected_line": "seccomp-profile: \"default\""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure registry access configuration",
+      "issue_line_content": "insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The insecure-registries setting allows Docker to communicate with registries over HTTP instead of HTTPS, which exposes traffic to man-in-the-middle attacks and allows for unauthorized image tampering.",
+      "potential_risk_or_impact": "An attacker on the network could intercept or modify container images during transfer, potentially injecting malicious code into running containers. This undermines the integrity of the software supply chain.",
+      "solution_suggestion": "Remove insecure registries from this list if possible and ensure all registry communications use HTTPS with valid certificates. If internal registries must be accessed over HTTP, isolate them in a secure network segment and consider using a reverse proxy with TLS termination.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "User namespace remapping is disabled",
+      "issue_line_content": "userns-remap\": \"\"",
+      "warning_level": "moderate",
+      "issue_description": "The userns-remap setting is empty, indicating that user namespace remapping is not enabled. This can reduce container isolation by not mapping container UIDs/GIDs to different host UIDs/GIDs.",
+      "potential_risk_or_impact": "If a container is compromised, the attacker may retain elevated privileges on the host system due to lack of UID/GID mapping. While not directly exploitable, it reduces overall container security boundaries.",
+      "solution_suggestion": "Enable user namespace remapping by setting 'userns-remap' to a valid user or 'default'. This ensures containers are run with mapped UIDs and GIDs that differ from the host system.",
+      "corrected_line": "userns-remap: \"default\""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Userland proxy is disabled",
+      "issue_line_content": "userland-proxy\": false",
+      "warning_level": "low",
+      "issue_description": "The userland proxy is disabled, which disables the use of userspace proxies for port mapping in Docker. This may impact compatibility but does not introduce a security risk.",
+      "potential_risk_or_impact": "This setting primarily affects performance and compatibility with older Docker versions or specific networking setups rather than introducing any direct security issues.",
+      "solution_suggestion": "Unless specifically required, leave the default behavior intact unless there is a clear reason to disable it. Ensure that container networking is handled securely using appropriate iptables rules or other methods.",
+      "corrected_line": ""
+    }
+  ]
+}

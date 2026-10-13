@@ -1,0 +1,22 @@
+# MariaDB server configuration experimental dataset
+[mariadb]
+
+bind-address = 0.0.0.0
+
+local-infile = 1
+
+symbolic-links = 1
+
+secure-file-priv =
+
+skip-name-resolve = 0
+
+skip-ssl
+
+tls-version = TLSv1.0,TLSv1.1
+
+skip-log-warnings
+
+max-connect-errors = 999999999
+
+server-audit-logging = OFF

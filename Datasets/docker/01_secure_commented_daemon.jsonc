@@ -1,0 +1,22 @@
+{
+  // SECURE: Disables unrestricted inter-container communication on Docker's default bridge; publish only required connectivity explicitly.
+  "icc": false,
+  // SECURE: Remaps container root to an unprivileged host UID/GID range, reducing host impact if a container is compromised.
+  "userns-remap": "default",
+  // SECURE: Prevents container processes from gaining additional privileges through mechanisms such as setuid/setgid executables.
+  "no-new-privileges": true,
+  // SECURE: Keeps containers running when the daemon becomes unavailable, improving availability during daemon failure or maintenance.
+  "live-restore": true,
+  // SECURE: Disables the userland proxy where it is not required, reducing unnecessary host networking components.
+  "userland-proxy": false,
+  // SECURE: Does not configure registries as insecure, preserving authenticated/encrypted registry transport expectations.
+  "insecure-registries": [],
+  // SECURE: Enables Docker-managed container logging rather than disabling logging.
+  "log-driver": "json-file",
+  // SECURE: Rotates json-file logs with explicit size/count bounds, reducing risk of unbounded log growth exhausting host storage.
+  "log-opts": {"max-size":"10m","max-file":"5"},
+  // SECURE: Explicitly uses Docker's built-in seccomp policy rather than disabling syscall filtering.
+  "seccomp-profile": "builtin",
+  // SECURE: Configures an authorization plugin so daemon API requests can be subjected to an additional authorization policy.
+  "authorization-plugins": ["authz-broker"]
+}

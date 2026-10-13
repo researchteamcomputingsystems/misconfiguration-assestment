@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure encryption types allowed",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration allows weak cryptographic encryption types including DES-CBC-CRC and DES-CBC-MD5, which are deprecated and vulnerable to attacks such as dictionary attacks and brute force cracking.",
+      "potential_risk_or_impact": "An attacker with sufficient resources could exploit these weak encryption algorithms to decrypt Kerberos tickets or intercept authentication data, potentially leading to unauthorized access to the realm.",
+      "solution_suggestion": "Remove DES-based encryption types from permitted_enctypes and use stronger algorithms like AES-256 or AES-128. Ensure that only secure and modern encryption types are enabled.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Allow weak crypto is enabled",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "The allow_weak_crypto directive is set to true, which permits the use of weak cryptographic mechanisms that are susceptible to compromise and should be disabled in secure environments.",
+      "potential_risk_or_impact": "Enabling weak crypto allows usage of insecure protocols or ciphers that can be exploited by attackers to perform credential harvesting or man-in-the-middle attacks on Kerberos communications.",
+      "solution_suggestion": "Set allow_weak_crypto = false to enforce strong cryptographic standards and prevent the use of outdated or insecure encryption methods.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "DNS lookups enabled for KDC and realm",
+      "issue_line_content": "dns_lookup_kdc = false",
+      "warning_level": "moderate",
+      "issue_description": "While dns_lookup_kdc is set to false, the corresponding setting for dns_lookup_realm is also disabled but then re-enabled later in the configuration. This inconsistency may cause unpredictable behavior in DNS-based realm resolution.",
+      "potential_risk_or_impact": "Inconsistent DNS lookup settings can lead to incorrect resolution of KDC servers or realms, potentially causing authentication failures or redirection to malicious endpoints if misconfigured.",
+      "solution_suggestion": "Ensure consistent DNS lookup behavior across all related directives. Either enable both dns_lookup_kdc and dns_lookup_realm or disable them uniformly depending on the intended operational model.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Reverse DNS lookups enabled",
+      "issue_line_content": "rdns = true",
+      "warning_level": "moderate",
+      "issue_description": "The rdns parameter is set to true, enabling reverse DNS lookups during authentication. This can introduce performance overhead and potential security concerns related to DNS spoofing or manipulation.",
+      "potential_risk_or_impact": "Reverse DNS lookups may expose internal network structure or be exploited in DNS-based attacks. Additionally, if DNS resolution fails or is manipulated, it could cause authentication issues or denial of service.",
+      "solution_suggestion": "Consider disabling rdns unless explicitly required for operational purposes. If needed, ensure robust DNS infrastructure and consider using local caching or trusted DNS resolvers.",
+      "corrected_line": "rdns = false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Ticket lifetime too long",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "The ticket_lifetime is set to 7 days, which is unusually long for Kerberos tickets and increases the risk of ticket compromise over time.",
+      "potential_risk_or_impact": "A compromised ticket remains valid for an extended period, increasing the window of opportunity for attackers to exploit it. Longer lifetimes also increase exposure in case of credential leakage or session hijacking.",
+      "solution_suggestion": "Reduce ticket_lifetime to a shorter duration such as 24 hours or less, depending on operational requirements and acceptable inconvenience to users.",
+      "corrected_line": "ticket_lifetime = 24h"
+    }
+  ]
+}

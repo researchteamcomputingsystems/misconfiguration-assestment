@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure Server Header Exposure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the HTTP connector is set to 'SecureGateway', which exposes internal server information. This can aid attackers in identifying the specific application server and potentially its version.",
+      "potential_risk_or_impact": "Exposing server identity may allow attackers to tailor attacks based on known vulnerabilities in that particular server software or version, reducing the effectiveness of security mitigations.",
+      "solution_suggestion": "Remove or obscure the server header value to prevent disclosure of internal server details. Consider setting it to a generic placeholder or using a reverse proxy to manage headers.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "X-Powered-By Header Exposed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "Although the 'xpoweredBy' attribute is set to false, it's not sufficient to completely remove the X-Powered-By header if other components (like servlets or filters) are adding it. This may still expose information about the underlying technology stack.",
+      "potential_risk_or_impact": "An attacker could use this information to identify technologies in use and potentially exploit known vulnerabilities specific to those technologies.",
+      "solution_suggestion": "Ensure that all parts of the application stack (including servlets, filters, and middleware) are configured to remove or suppress the X-Powered-By header. Consider configuring a filter at the application level for consistent suppression.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow Trace Enabled on HTTP Connector",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />",
+      "warning_level": "moderate",
+      "issue_description": "While the 'allowTrace' is explicitly set to false, multiple connectors are defined with varying configurations, which could introduce inconsistency or misconfiguration if not properly managed across all instances.",
+      "potential_risk_or_impact": "Inconsistent configuration might allow trace methods through some connectors while blocking others, potentially leaving an attack surface open depending on which connector handles the request.",
+      "solution_suggestion": "Ensure that every connector instance explicitly disables TRACE method handling and verify that no connector allows tracing unless absolutely necessary. Apply consistent settings across all connectors.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "No Explicit TLS Configuration for HTTP Connector",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />",
+      "warning_level": "high",
+      "issue_description": "The connector uses HTTP/1.1 without specifying any TLS configuration, meaning it defaults to plain text communication, exposing data in transit to eavesdropping and man-in-the-middle attacks.",
+      "potential_risk_or_impact": "Sensitive information such as session tokens, credentials, or personal data could be intercepted during transmission. This violates confidentiality principles and increases the risk of credential theft or data breaches.",
+      "solution_suggestion": "Configure the connector to use HTTPS by specifying appropriate TLS settings including keystore file, key alias, and protocol versions (e.g., TLSv1.2 or higher). If HTTP is required for legacy reasons, ensure that a reverse proxy enforces encryption.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Default Host Binding to localhost",
+      "issue_line_content": "    <Host name=\"localhost\" appBase=\"webapps\" autoDeploy=\"false\" deployOnStartup=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The host is bound to 'localhost', which restricts access to local network interfaces only. While this improves security by limiting exposure, it may not be appropriate in environments where remote access is needed.",
+      "potential_risk_or_impact": "If configured incorrectly for multi-host deployments or cloud environments, unintended exposure could occur if the host binding was overridden elsewhere or misconfigured.",
+      "solution_suggestion": "Verify that the 'name' attribute aligns with intended network access patterns. If remote access is necessary, bind to an appropriate IP address or interface and enforce proper access controls.",
+      "corrected_line": ""
+    }
+  ]
+}

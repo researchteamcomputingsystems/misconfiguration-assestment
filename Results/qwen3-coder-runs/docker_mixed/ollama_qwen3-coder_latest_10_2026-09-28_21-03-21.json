@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure Seccomp Profile Configuration",
+      "issue_line_content": "seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The seccomp profile is set to 'unconfined', which disables syscall filtering and allows containers to perform all system calls. This removes an important security boundary that would otherwise restrict container capabilities.",
+      "potential_risk_or_impact": "An attacker who compromises a container could leverage unrestricted syscalls to escape the container environment, escalate privileges, or access host resources in ways that should normally be restricted.",
+      "solution_suggestion": "Set the seccomp profile to 'default' or a custom hardened profile that restricts unnecessary system calls. Consider using Docker's default profile or a more restrictive one such as 'docker-default'.",
+      "corrected_line": "seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure Insecure Registries Configuration",
+      "issue_line_content": "insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The configuration includes an insecure registry, which allows Docker to pull images from registries that do not use TLS or valid certificates. This exposes the system to man-in-the-middle attacks during image transfer.",
+      "potential_risk_or_impact": "An attacker on the network could intercept and modify container images, potentially injecting malicious code into running containers. This undermines the integrity of deployed applications.",
+      "solution_suggestion": "Remove the insecure registry from the list unless it is strictly required for development purposes. If necessary, ensure that only trusted registries are allowed and enforce TLS validation where possible.",
+      "corrected_line": "insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "User Namespace Remapping Not Enabled",
+      "issue_line_content": "userns-remap\": \"\"",
+      "warning_level": "moderate",
+      "issue_description": "The userns-remap option is not enabled. User namespace remapping is a security feature that isolates container users from the host system, reducing potential privilege escalation risks.",
+      "potential_risk_or_impact": "If a container is compromised and an attacker gains access to it, they might be able to escalate privileges on the host if user namespaces are not properly isolated.",
+      "solution_suggestion": "Enable user namespace remapping by setting a valid user mapping. For example, configure 'userns-remap': 'default' or define a specific user for mapping in /etc/subuid and /etc/subgid.",
+      "corrected_line": "userns-remap\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "No New Privileges Not Enabled",
+      "issue_line_content": "no-new-privileges\": false",
+      "warning_level": "moderate",
+      "issue_description": "The no-new-privileges setting is disabled, meaning that processes within containers can gain additional privileges beyond what the container was started with. This reduces protection against privilege escalation.",
+      "potential_risk_or_impact": "If an attacker exploits a vulnerability in a running container, they may be able to acquire new privileges that would otherwise be restricted due to no-new-privileges being enabled.",
+      "solution_suggestion": "Enable the 'no-new-privileges' setting to prevent processes from gaining additional privileges beyond those already granted to them. This should be set to true in all container configurations.",
+      "corrected_line": "no-new-privileges\": true"
+    }
+  ]
+}

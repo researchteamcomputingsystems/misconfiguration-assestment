@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure plugin loading without validation",
+      "issue_line_content": "plugin-load-add = server_audit",
+      "warning_level": "moderate",
+      "issue_description": "The server_audit plugin is loaded using plugin-load-add, which allows dynamic loading of plugins. If the plugin is not properly secured or validated, it could introduce security vulnerabilities or be exploited for unauthorized access.",
+      "potential_risk_or_impact": "An attacker who gains access to a privileged account might use a compromised audit plugin to bypass logging mechanisms or inject malicious code into the database system.",
+      "solution_suggestion": "Ensure that only trusted and verified plugins are loaded. Validate plugin integrity and source before enabling them. Consider using a more restrictive method of plugin loading if supported by the MariaDB version.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS version may be outdated",
+      "issue_line_content": "tls-version = TLSv1.2,TLSv1.3",
+      "warning_level": "moderate",
+      "issue_description": "While TLS 1.2 and 1.3 are considered secure, older versions of MariaDB may not support the latest TLS standards or may default to less secure configurations when TLS 1.2 is used alone.",
+      "potential_risk_or_impact": "If the server supports older TLS versions in addition to these, it could be vulnerable to known attacks against those protocols.",
+      "solution_suggestion": "Ensure that only TLSv1.3 is enabled if possible, or at minimum ensure that TLS 1.2 and higher are enforced while disabling older versions like TLS 1.0 and 1.1.",
+      "corrected_line": ""
+    }
+  ]
+}

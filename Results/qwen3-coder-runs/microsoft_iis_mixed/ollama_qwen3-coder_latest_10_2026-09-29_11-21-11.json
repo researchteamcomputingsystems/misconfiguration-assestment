@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Directory browsing enabled alongside disabled setting",
+      "issue_line_content": "<directoryBrowse enabled=\"false\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration includes two conflicting settings for directory browsing. One line disables it, while another enables it. This inconsistency can lead to unpredictable behavior and potentially expose directory listings.",
+      "potential_risk_or_impact": "An attacker might exploit this inconsistency to access directory listings, potentially exposing sensitive files or application structure information.",
+      "solution_suggestion": "Ensure only one setting for directory browsing is active. Disable directory browsing by keeping the line with enabled=\"false\" and remove the conflicting line.",
+      "corrected_line": "<directoryBrowse enabled=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "HTTP error mode set to Detailed",
+      "issue_line_content": "<httpErrors errorMode=\"Detailed\" />",
+      "warning_level": "high",
+      "issue_description": "Setting the HTTP error mode to 'Detailed' exposes internal server information and stack traces to end users. This can leak sensitive details about the application or infrastructure that attackers could use for exploitation.",
+      "potential_risk_or_impact": "Attackers may gain insight into backend technologies, code structure, and potential vulnerabilities through detailed error messages. This increases the risk of targeted attacks.",
+      "solution_suggestion": "Change the error mode to 'Custom' or 'DetailedLocalOnly' to prevent exposing internal details when errors occur on remote systems.",
+      "corrected_line": "<httpErrors errorMode=\"DetailedLocalOnly\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TRACE verb allowed with unrestricted access",
+      "issue_line_content": "<verbs allowUnlisted=\"true\"><add verb=\"TRACE\" allowed=\"true\" /></verbs>",
+      "warning_level": "moderate",
+      "issue_description": "The TRACE HTTP verb is explicitly enabled and allowed for all users. This can be exploited in Cross-Site Tracing (XST) attacks, where attackers can manipulate the trace output to extract sensitive headers or cookies.",
+      "potential_risk_or_impact": "An attacker could potentially leverage TRACE requests to retrieve authentication tokens or other sensitive information from HTTP headers.",
+      "solution_suggestion": "Disable the TRACE verb unless specifically required by an application. Set allowUnlisted=\"false\" and explicitly remove TRACE from verbs list.",
+      "corrected_line": "<verbs allowUnlisted=\"false\"><add verb=\"GET\" allowed=\"true\" /><add verb=\"HEAD\" allowed=\"true\" /><add verb=\"POST\" allowed=\"true\" /></verbs>"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Inconsistent request limits configuration",
+      "issue_line_content": "<requestLimits maxAllowedContentLength=\"30000000\" maxUrl=\"4096\" maxQueryString=\"2048\" />",
+      "warning_level": "low",
+      "issue_description": "There are two separate <requestLimits> sections with different values. This creates ambiguity and may cause inconsistent enforcement of request size limits.",
+      "potential_risk_or_impact": "The conflicting settings could lead to misconfigured security controls, making it unclear what the actual limits are for incoming requests.",
+      "solution_suggestion": "Remove the duplicate <requestLimits> section and keep only one with appropriate values based on application needs.",
+      "corrected_line": ""
+    }
+  ]
+}

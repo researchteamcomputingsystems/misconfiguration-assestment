@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak Authentication Services Configuration",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NONE)",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.AUTHENTICATION_SERVICES directive is set to (NONE), which disables all authentication mechanisms. This configuration prevents any form of user authentication, effectively making the database inaccessible to legitimate users.",
+      "potential_risk_or_impact": "With no authentication enabled, the database becomes completely unusable for any authorized access. Additionally, it creates a potential denial-of-service condition where legitimate database operations cannot proceed due to lack of valid authentication methods.",
+      "solution_suggestion": "Configure appropriate authentication services such as (NTS) or (BEFORE) depending on environment requirements. Ensure that a secure and supported method is defined for authenticating users before allowing access to the database.",
+      "corrected_line": "SQLNET.AUTHENTICATION_SERVICES = (NTS)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Outdated SSL Version Configuration",
+      "issue_line_content": "SSL_VERSION = 1.2",
+      "warning_level": "moderate",
+      "issue_description": "The configuration specifies SSL version 1.2, which although not deprecated, is considered outdated for modern security standards. It does not support newer TLS versions that provide stronger encryption and improved security features.",
+      "potential_risk_or_impact": "Using an older TLS version may expose the system to vulnerabilities that have been patched in newer versions, such as those related to weak cipher suites or known protocol flaws.",
+      "solution_suggestion": "Update the SSL_VERSION directive to use a more current version like 1.3 or at least ensure that the server is configured to negotiate with higher TLS versions if supported by the client and application.",
+      "corrected_line": "SSL_VERSION = 1.3"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure Encryption Types Configuration",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)",
+      "warning_level": "moderate",
+      "issue_description": "While AES encryption is generally strong, specifying multiple key lengths including 128-bit may introduce a security risk. A lower bit length can be more vulnerable to brute-force attacks and should not be used unless strictly necessary.",
+      "potential_risk_or_impact": "Using weaker encryption algorithms increases the likelihood of data being intercepted or decrypted by adversaries who have sufficient computational power or resources.",
+      "solution_suggestion": "Use only the strongest supported encryption type, such as AES256. Remove 128 and 192-bit keys to enforce a higher level of security.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256)"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Weak Checksum Types Configuration",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256,SHA384,SHA512)",
+      "warning_level": "low",
+      "issue_description": "The configuration enables SHA256, SHA384, and SHA512 for checksums. Although these are secure hash functions, enabling all three might be excessive from a performance perspective and does not necessarily improve security.",
+      "potential_risk_or_impact": "While not inherently insecure, enabling multiple checksum types may cause unnecessary overhead during data transfer without additional security benefits.",
+      "solution_suggestion": "Select one primary checksum type that offers sufficient security (e.g., SHA512) while avoiding redundancy and performance impact.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA512)"
+    }
+  ]
+}

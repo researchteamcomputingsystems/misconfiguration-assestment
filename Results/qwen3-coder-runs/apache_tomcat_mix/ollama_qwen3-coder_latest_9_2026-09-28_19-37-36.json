@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent and conflicting Connector settings",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The Connector configuration includes multiple entries for the same port with conflicting or redundant settings. Specifically, the xpoweredBy and allowTrace parameters are set to both true and false across different instances, leading to undefined behavior.",
+      "potential_risk_or_impact": "Conflicting configurations may lead to inconsistent security policies where some headers or features are enabled while others are disabled, potentially exposing information or creating vulnerabilities depending on which settings are applied by the server runtime.",
+      "solution_suggestion": "Consolidate all Connector attributes into a single definition for port 8080, ensuring consistent and secure settings across all parameters. Remove redundant or conflicting entries to avoid ambiguity in how the service is configured.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" xpoweredBy=\"false\" allowTrace=\"false\" maxPostSize=\"2097152\" maxParameterCount=\"1000\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Privileged Context in ROOT application",
+      "issue_line_content": "      <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "The Context element for the ROOT application has privileged=\"true\", which grants full access to internal Tomcat APIs and resources. This can allow attackers who compromise the web application to gain elevated privileges within the container.",
+      "potential_risk_or_impact": "An attacker who successfully exploits a vulnerability in the ROOT application could leverage this privilege escalation to access sensitive system components, execute arbitrary code with higher permissions, or manipulate core Tomcat functionalities.",
+      "solution_suggestion": "Set privileged=\"false\" unless there is an explicit need for privileged access. If privileged functionality is required, ensure that it's isolated and properly secured with additional controls such as authentication and authorization checks.",
+      "corrected_line": "      <Context path=\"\" docBase=\"ROOT\" privileged=\"false\">"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Unrestricted auto-deployment and startup deployment",
+      "issue_line_content": "      <Host name=\"localhost\" appBase=\"webapps\" autoDeploy=\"true\" deployOnStartup=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The Host element enables both autoDeploy and deployOnStartup, which allows applications to be automatically deployed from the webapps directory upon startup or when changes occur. This can introduce risks if untrusted code is placed in the deployment directory.",
+      "potential_risk_or_impact": "If an attacker gains write access to the webapps directory, they could inject malicious applications that are automatically deployed and executed, leading to potential compromise of the entire server environment.",
+      "solution_suggestion": "Disable autoDeploy and deployOnStartup unless strictly necessary. Instead, manually manage deployments to reduce the risk of unintended or unauthorized application deployment.",
+      "corrected_line": "      <Host name=\"localhost\" appBase=\"webapps\" autoDeploy=\"false\" deployOnStartup=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Maximum POST size set to unlimited (-1)",
+      "issue_line_content": "    <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "low",
+      "issue_description": "The maxPostSize is set to -1, which disables the limit on POST data size. This can make the server vulnerable to denial-of-service attacks by consuming excessive memory or disk space through large requests.",
+      "potential_risk_or_impact": "A malicious actor could submit extremely large POST requests, causing resource exhaustion and potentially crashing the application or system due to lack of available memory or disk space.",
+      "solution_suggestion": "Set a reasonable limit for maxPostSize based on expected request sizes. For example, configure it to 10MB (10485760) or higher if needed, but avoid unlimited values.",
+      "corrected_line": "    <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    }
+  ]
+}

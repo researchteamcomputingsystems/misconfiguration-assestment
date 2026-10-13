@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP error details exposure",
+      "issue_line_content": "<httpErrors errorMode=\"DetailedLocalOnly\" existingResponse=\"Auto\" />",
+      "warning_level": "moderate",
+      "issue_description": "The httpErrors element is configured with errorMode set to DetailedLocalOnly, which may expose detailed internal error information to users in some scenarios. While it's better than Detailed, it can still leak information about the system or application under certain conditions.",
+      "potential_risk_or_impact": "An attacker might gain insights into backend technologies, file paths, or internal logic by observing detailed error messages returned to clients, potentially aiding further exploitation.",
+      "solution_suggestion": "Set errorMode to Custom or DetailedLocalOnly and explicitly define custom error pages that do not reveal system internals. Ensure all error responses are sanitized.",
+      "corrected_line": "<httpErrors errorMode=\"Custom\" existingResponse=\"Auto\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Limited request verb restrictions",
+      "issue_line_content": "<verbs allowUnlisted=\"false\"><add verb=\"GET\" allowed=\"true\" /><add verb=\"HEAD\" allowed=\"true\" /><add verb=\"POST\" allowed=\"true\" /></verbs>",
+      "warning_level": "low",
+      "issue_description": "The verbs section restricts to only GET, HEAD, and POST, but allows unlisted verbs to be rejected. This is acceptable for most web applications, but could be improved by listing explicitly allowed verbs without relying on allowUnlisted.",
+      "potential_risk_or_impact": "While not directly exploitable, it's a configuration that doesn't fully enforce least privilege principles for HTTP verbs. An unintended verb could bypass restrictions if misconfigured elsewhere.",
+      "solution_suggestion": "Explicitly list all allowed verbs and ensure no unused verbs are enabled. If possible, remove allowUnlisted=\"false\" to make behavior clearer.",
+      "corrected_line": "<verbs allowUnlisted=\"false\"><add verb=\"GET\" allowed=\"true\" /><add verb=\"HEAD\" allowed=\"true\" /><add verb=\"POST\" allowed=\"true\" /></verbs>"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Limited file extension filtering",
+      "issue_line_content": "<fileExtensions allowUnlisted=\"false\"><add fileExtension=\".html\" allowed=\"true\" /><add fileExtension=\".css\" allowed=\"true\" /><add fileExtension=\".js\" allowed=\"true\" /></fileExtensions>",
+      "warning_level": "low",
+      "issue_description": "Only a few common file extensions (.html, .css, .js) are explicitly allowed. Other potentially dangerous file types (e.g., .php, .asp) are rejected, but this configuration lacks flexibility for dynamic content or future expansion.",
+      "potential_risk_or_impact": "If the application requires additional file types, this configuration may need frequent updates and could introduce gaps in security if not maintained properly.",
+      "solution_suggestion": "Maintain a strict whitelist of allowed file extensions and regularly audit them based on actual usage. Consider automating checks for new file types introduced by updates.",
+      "corrected_line": "<fileExtensions allowUnlisted=\"false\"><add fileExtension=\".html\" allowed=\"true\" /><add fileExtension=\".css\" allowed=\"true\" /><add fileExtension=\".js\" allowed=\"true\" /></fileExtensions>"
+    }
+  ]
+}

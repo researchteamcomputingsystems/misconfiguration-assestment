@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP error details exposure",
+      "issue_line_content": "<httpErrors errorMode=\"DetailedLocalOnly\" existingResponse=\"Auto\" />",
+      "warning_level": "moderate",
+      "issue_description": "The httpErrors element is configured with errorMode set to DetailedLocalOnly, which may expose detailed error information to clients in certain scenarios. While it restricts detailed errors to local requests, this setting can still leak sensitive internal details if misconfigured or if the application does not properly validate request origins.",
+      "potential_risk_or_impact": "An attacker could potentially gather more information about the system internals by crafting specific HTTP requests that trigger errors, possibly leading to further exploitation or reconnaissance efforts.",
+      "solution_suggestion": "Set errorMode to Custom and define a generic error page for all users. Ensure no sensitive details are included in any custom error pages returned to clients.",
+      "corrected_line": "<httpErrors errorMode=\"Custom\" existingResponse=\"Auto\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure HTTP headers configuration",
+      "issue_line_content": "<add name=\"X-Content-Type-Options\" value=\"nosniff\" />",
+      "warning_level": "low",
+      "issue_description": "While X-Content-Type-Options is correctly set to nosniff, other important security headers such as Content Security Policy (CSP), Strict-Transport-Security (HSTS), or Permissions-Policy are missing. These headers provide additional protections against various attack vectors like XSS and clickjacking.",
+      "potential_risk_or_impact": "Missing CSP and HSTS headers leave the application vulnerable to cross-site scripting attacks, man-in-the-middle attacks, and potential misuse of browser features without explicit permission control.",
+      "solution_suggestion": "Add a Content Security Policy header and consider enabling Strict-Transport-Security for enforcing secure connections. Also, implement a Permissions-Policy header to restrict access to browser features.",
+      "corrected_line": ""
+    }
+  ]
+}

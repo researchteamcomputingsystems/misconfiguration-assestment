@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "X-Powered-By header exposed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "low",
+      "issue_description": "The X-Powered-By header is enabled, which reveals the underlying technology stack to attackers. This information can be used to tailor attacks specific to the detected framework or version.",
+      "potential_risk_or_impact": "Exposes internal technology details that may aid in targeted attacks against known vulnerabilities in the framework.",
+      "solution_suggestion": "Disable the X-Powered-By header by setting xpoweredBy=\"false\" to prevent information disclosure about the server software.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TRACE method enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The HTTP TRACE method is enabled, which can be exploited in Cross-Site Tracing (XST) attacks. This allows an attacker to potentially access sensitive data via the browser's trace mechanism.",
+      "potential_risk_or_impact": "An attacker might exploit this vulnerability to steal session cookies or other sensitive information from users visiting the application.",
+      "solution_suggestion": "Disable HTTP TRACE by setting allowTrace=\"false\" to mitigate potential XST attack vectors.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Unlimited POST size allowed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "The maximum POST size is set to unlimited (-1), which makes the server vulnerable to denial-of-service (DoS) attacks by uploading extremely large payloads.",
+      "potential_risk_or_impact": "An attacker can upload arbitrarily large files or data, consuming system resources and potentially causing a DoS condition.",
+      "solution_suggestion": "Set a reasonable limit for maxPostSize to prevent resource exhaustion; e.g., set it to 10485760 (10MB).",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited parameter count allowed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "The maximum number of parameters is set to unlimited (-1), which exposes the application to potential DoS attacks through parameter flooding.",
+      "potential_risk_or_impact": "An attacker could send an excessive number of parameters in a request, leading to performance degradation or crashes due to resource exhaustion.",
+      "solution_suggestion": "Set a reasonable limit on maxParameterCount; e.g., set it to 1000 to prevent abuse while allowing normal application usage.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"1000\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Connection timeout disabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" connectionTimeout=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "The connection timeout is set to unlimited (-1), which can lead to resource exhaustion if many idle connections remain open.",
+      "potential_risk_or_impact": "A large number of persistent open connections could exhaust available resources and affect service availability.",
+      "solution_suggestion": "Set a reasonable connection timeout value such as 20000 ms (20 seconds) to ensure timely cleanup of inactive connections.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" connectionTimeout=\"20000\" />"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Privileged context used without restrictions",
+      "issue_line_content": "      <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "The ROOT context is marked as privileged, which grants full access to the container's internal APIs. This poses a significant risk if misconfigured or exploited.",
+      "potential_risk_or_impact": "An attacker who gains control of an application deployed at the root path could exploit the privileged context to perform actions beyond normal application scope.",
+      "solution_suggestion": "Avoid using privileged contexts unless absolutely necessary and validate that proper access controls are in place. Consider removing privileged=\"true\" if not needed for the application's functionality.",
+      "corrected_line": "      <Context path=\"\" docBase=\"ROOT\" privileged=\"false\">"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "SameSite cookies not set",
+      "issue_line_content": "        <CookieProcessor className=\"org.apache.tomcat.util.http.Rfc6265CookieProcessor\" sameSiteCookies=\"unset\" />",
+      "warning_level": "moderate",
+      "issue_description": "The sameSiteCookies attribute is set to 'unset', which means cookies are not explicitly secured against cross-site request forgery (CSRF) attacks.",
+      "potential_risk_or_impact": "Applications may be vulnerable to CSRF attacks due to lack of SameSite cookie enforcement, potentially allowing unauthorized actions on behalf of authenticated users.",
+      "solution_suggestion": "Set sameSiteCookies=\"strict\" or sameSiteCookies=\"lax\" depending on application requirements to improve protection against CSRF.",
+      "corrected_line": "        <CookieProcessor className=\"org.apache.tomcat.util.http.Rfc6265CookieProcessor\" sameSiteCookies=\"strict\" />"
+    }
+  ]
+}

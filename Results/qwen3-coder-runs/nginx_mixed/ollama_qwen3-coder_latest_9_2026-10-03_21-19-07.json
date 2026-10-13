@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure SSL/TLS protocol versions enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The configuration enables outdated and insecure TLS versions including TLSv1 and TLSv1.1, which are vulnerable to known exploits such as POODLE and BEAST. These protocols lack modern security features and should not be used.",
+      "potential_risk_or_impact": "Enabling TLSv1 and TLSv1.1 allows attackers to perform protocol downgrade attacks or exploit known vulnerabilities in these versions, potentially leading to data interception or session hijacking.",
+      "solution_suggestion": "Disable outdated TLS versions and only allow TLSv1.2 and TLSv1.3. Ensure that the server supports these secure protocols and that clients can connect accordingly.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "Using 'ALL' as the cipher suite allows inclusion of weak and insecure ciphers, including those that are deprecated or known to be vulnerable. This significantly reduces the strength of encrypted connections.",
+      "potential_risk_or_impact": "An attacker could exploit weak cipher suites to break encryption and gain access to sensitive data transmitted over HTTPS, particularly if they can force the use of a weaker algorithm.",
+      "solution_suggestion": "Use a secure set of cipher suites that exclude weak algorithms. A recommended approach is to specify strong ciphers like ECDHE+AESGCM or ECDHE+CHACHA20 with appropriate key sizes and disable legacy ciphers.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Server tokens exposed in HTTP headers",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling server tokens reveals the software version, which can be exploited by attackers to identify potential vulnerabilities specific to that version. This practice increases attack surface by providing information about the underlying technology stack.",
+      "potential_risk_or_impact": "Attackers may leverage version-specific exploits or tailor attacks based on known weaknesses in the Nginx version used, increasing the probability of successful compromise.",
+      "solution_suggestion": "Disable server tokens to prevent exposure of Nginx version. Set 'server_tokens off;' to suppress version information in headers and error pages.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex enabled on web server",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling autoindex allows directory listing, which can expose files and directories accessible through the web server. If not properly secured, this may lead to unauthorized access to sensitive content.",
+      "potential_risk_or_impact": "Unauthorized users might discover and access unintended files or directories, possibly including configuration files, source code, logs, or other confidential data.",
+      "solution_suggestion": "Disable autoindex unless explicitly required. Remove or comment out the 'autoindex on;' directive to prevent directory listings from being served.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy SSL verification removes the validation of upstream server certificates, allowing man-in-the-middle attacks. This exposes traffic to potential tampering and impersonation.",
+      "potential_risk_or_impact": "An attacker could intercept or manipulate traffic between Nginx and backend services, potentially leading to credential theft, data leakage, or unauthorized access to backend systems.",
+      "solution_suggestion": "Enable proxy SSL verification by setting 'proxy_ssl_verify on;' and configure appropriate certificate paths using 'proxy_ssl_trusted_certificate' if needed for custom CA validation.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

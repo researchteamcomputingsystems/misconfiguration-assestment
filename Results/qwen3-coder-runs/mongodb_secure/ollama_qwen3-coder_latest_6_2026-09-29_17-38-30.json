@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB bindIp set to localhost only",
+      "issue_line_content": "bindIp: 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The MongoDB configuration binds only to the loopback interface, which restricts access to local processes only. While this limits exposure, it may prevent legitimate remote administrative or application connections if not properly configured with network policies or proxies.",
+      "potential_risk_or_impact": "If applications or administrators need to connect remotely to the database, this setting will block such access unless additional configuration like a reverse proxy or firewall rules are in place. It can also complicate deployment scenarios where remote connectivity is required.",
+      "solution_suggestion": "Ensure that bindIp includes all necessary IP addresses or interfaces for legitimate access. If only local access is intended, verify that no services require external connections or use a secure tunneling method like SSH port forwarding.",
+      "corrected_line": "bindIp: 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MongoDB TLS disabled protocols include deprecated TLS 1.0 and 1.1",
+      "issue_line_content": "disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "low",
+      "issue_description": "The configuration explicitly disables TLS 1.0 and 1.1, which is a good practice since these versions are considered insecure due to known vulnerabilities.",
+      "potential_risk_or_impact": "There is minimal risk associated with this setting as it removes support for outdated and insecure protocols. However, ensuring that only secure TLS versions (e.g., TLS 1.2 and higher) are enabled is critical.",
+      "solution_suggestion": "Ensure that TLS 1.2 or higher is enforced by verifying the configuration supports these secure protocols and that clients connecting to MongoDB are using compatible versions.",
+      "corrected_line": "disabledProtocols: TLS1_0,TLS1_1"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "MongoDB JavaScript execution is disabled",
+      "issue_line_content": "javascriptEnabled: false",
+      "warning_level": "low",
+      "issue_description": "JavaScript execution within MongoDB is disabled, which reduces the attack surface by preventing potentially malicious code injection via eval() or other JS-based operations.",
+      "potential_risk_or_impact": "This setting enhances security by limiting capabilities that could be exploited in certain types of attacks. It's a recommended hardening practice.",
+      "solution_suggestion": "Keep JavaScript execution disabled unless there is an explicit requirement for it in the application logic.",
+      "corrected_line": "javascriptEnabled: false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "MongoDB enableLocalhostAuthBypass is correctly disabled",
+      "issue_line_content": "enableLocalhostAuthBypass: false",
+      "warning_level": "low",
+      "issue_description": "The localhost authentication bypass feature has been disabled, which helps prevent unauthorized access when connecting locally to MongoDB without credentials.",
+      "potential_risk_or_impact": "This is a positive security control that ensures all local connections must authenticate properly, reducing the chance of accidental or unauthorized access from local users.",
+      "solution_suggestion": "Maintain this setting as it prevents potential privilege escalation via localhost bypasses.",
+      "corrected_line": "enableLocalhostAuthBypass: false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "MongoDB logging destination is set to file",
+      "issue_line_content": "destination: file",
+      "warning_level": "low",
+      "issue_description": "MongoDB logs are written to files, which is standard and acceptable. However, consider log rotation, access control, and secure storage for sensitive log information.",
+      "potential_risk_or_impact": "If not managed properly, logs may contain sensitive data or be accessible to unauthorized users, potentially leading to exposure of system information or credentials.",
+      "solution_suggestion": "Ensure that MongoDB log files are protected with appropriate permissions (e.g., owned by mongodb user and readable only by authorized processes). Implement log rotation and secure storage practices.",
+      "corrected_line": "destination: file"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "MongoDB processManagement fork enabled",
+      "issue_line_content": "fork: true",
+      "warning_level": "low",
+      "issue_description": "The MongoDB process is configured to fork into background mode, which is typical for service management in production environments.",
+      "potential_risk_or_impact": "While not inherently insecure, improper handling of the forking process can introduce complications during upgrades or when using containerized deployments. It may also complicate debugging and monitoring.",
+      "solution_suggestion": "Verify that MongoDB is managed properly by a system service manager (like systemd) rather than relying solely on forking behavior. This ensures proper lifecycle management and integration with monitoring tools.",
+      "corrected_line": "fork: true"
+    }
+  ]
+}

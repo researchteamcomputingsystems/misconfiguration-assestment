@@ -1,0 +1,104 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak cryptographic encryption enabled",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "The configuration enables weak cryptographic encryption, which allows the use of insecure algorithms that are vulnerable to attacks. This setting undermines the overall security posture by permitting the use of deprecated and compromised encryption methods.",
+      "potential_risk_or_impact": "An attacker could exploit weak encryption to intercept or manipulate communications, potentially leading to unauthorized access or data breaches. The system becomes vulnerable to cryptographic attacks such as brute-force or known-plaintext attacks.",
+      "solution_suggestion": "Disable weak crypto by setting allow_weak_crypto = false to enforce stronger encryption algorithms and prevent the use of insecure methods.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Use of deprecated DES encryption algorithms",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly permits the use of DES-based encryption types (des-cbc-crc and des-cbc-md5), which are known to be insecure due to their short key lengths and susceptibility to cryptanalysis. These algorithms are deprecated and should not be used in secure environments.",
+      "potential_risk_or_impact": "An attacker with sufficient computational resources could break DES encryption, leading to credential compromise or unauthorized access to protected data. This poses a significant risk to confidentiality and integrity of the system.",
+      "solution_suggestion": "Remove DES-based encryption types from permitted_enctypes and use stronger algorithms like AES-256 or similar. Ensure that only secure encryption methods are allowed in the configuration.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Default ticket encryption uses weak DES algorithm",
+      "issue_line_content": "default_tkt_enctypes = des-cbc-crc",
+      "warning_level": "high",
+      "issue_description": "The default ticket encryption is configured to use the DES algorithm, which is vulnerable to attacks and not suitable for modern security requirements. This setting makes Kerberos tickets susceptible to decryption or manipulation.",
+      "potential_risk_or_impact": "If an attacker intercepts a Kerberos ticket encrypted with DES, they may be able to recover credentials or impersonate users, resulting in unauthorized access or privilege escalation.",
+      "solution_suggestion": "Change default_tkt_enctypes to use a secure encryption type such as aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128 to ensure that tickets are encrypted using strong cryptographic methods.",
+      "corrected_line": "default_tkt_enctypes = aes256-cts-hmac-sha384-192"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Default TGS encryption uses weak DES algorithm",
+      "issue_line_content": "default_tgs_enctypes = des-cbc-crc",
+      "warning_level": "high",
+      "issue_description": "The default TGS (Ticket Granting Service) encryption is set to use DES, which is considered insecure and deprecated. This weak cipher can be exploited to compromise authentication tokens and session integrity.",
+      "potential_risk_or_impact": "An attacker who gains access to a TGS ticket encrypted with DES may be able to impersonate users or gain unauthorized access to services protected by Kerberos authentication.",
+      "solution_suggestion": "Update default_tgs_enctypes to use a strong encryption type such as aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128 for improved security and compliance with modern cryptographic standards.",
+      "corrected_line": "default_tgs_enctypes = aes256-cts-hmac-sha384-192"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "DNS lookups enabled for realms",
+      "issue_line_content": "dns_lookup_realm = true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling DNS lookup for realms can introduce risks related to DNS-based attacks or cache poisoning. While not inherently insecure, this setting increases the attack surface and may expose unnecessary information about internal infrastructure.",
+      "potential_risk_or_impact": "If an attacker controls or compromises DNS records used in realm resolution, they might redirect authentication requests or manipulate identity assertions. It also increases the potential for reconnaissance.",
+      "solution_suggestion": "Consider disabling dns_lookup_realm if DNS-based realm resolution is not required, or implement additional protections such as DNSSEC to mitigate potential risks associated with DNS lookups.",
+      "corrected_line": "dns_lookup_realm = false"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Remote DNS resolution enabled",
+      "issue_line_content": "rdns = true",
+      "warning_level": "moderate",
+      "issue_description": "The rdns setting enables reverse DNS lookups, which can lead to performance degradation and potential exposure of internal network details. Reverse DNS queries may also be vulnerable to spoofing or manipulation.",
+      "potential_risk_or_impact": "An attacker could manipulate reverse DNS responses to obscure or misrepresent the source of authentication attempts, making tracing and monitoring more difficult. Additionally, excessive DNS lookups can affect service availability.",
+      "solution_suggestion": "Disable rdns if reverse DNS resolution is not necessary for your environment, or ensure that DNS queries are properly secured with DNSSEC to prevent spoofing.",
+      "corrected_line": "rdns = false"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Forwardable tickets enabled",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "Allowing forwardable tickets increases the risk of credential theft and lateral movement within a network. Forwarded tickets can be used to access additional services beyond the original context, potentially enabling privilege escalation.",
+      "potential_risk_or_impact": "If an attacker intercepts a forwardable ticket, they could use it to authenticate as the user on other systems, leading to unauthorized access or compromise of additional resources.",
+      "solution_suggestion": "Set forwardable = false unless there is a specific operational requirement for forwarding tickets. This reduces the risk of credential misuse in case of interception.",
+      "corrected_line": "forwardable = false"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "Proxiable tickets enabled",
+      "issue_line_content": "proxiable = true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling proxiable tickets allows intermediate services to act on behalf of a user, increasing the risk of unauthorized access if those services are compromised. This feature is often unnecessary in secure environments.",
+      "potential_risk_or_impact": "If a service acting as a proxy becomes compromised, an attacker could leverage the proxiable ticket to gain access to other systems or resources that the original user has access to.",
+      "solution_suggestion": "Disable proxiable tickets unless there's a strict operational need. Setting proxiable = false limits the scope of potential misuse in case of service compromise.",
+      "corrected_line": "proxiable = false"
+    },
+    {
+      "issue_id": "ISSUE-009",
+      "issue_name": "Long ticket lifetime increases risk",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "A long ticket lifetime of seven days increases the window during which compromised tickets can be exploited. This is especially concerning if tickets are not properly monitored or rotated.",
+      "potential_risk_or_impact": "If a ticket is stolen or intercepted, an attacker has up to seven days to exploit it, increasing the chance of successful unauthorized access. Extended lifetimes also reduce the effectiveness of credential rotation policies.",
+      "solution_suggestion": "Reduce ticket_lifetime to a shorter duration such as 24 hours or less depending on operational requirements, ensuring that tickets are frequently renewed and minimizing exposure time.",
+      "corrected_line": "ticket_lifetime = 24h"
+    },
+    {
+      "issue_id": "ISSUE-010",
+      "issue_name": "Long renewable ticket lifetime increases risk",
+      "issue_line_content": "renew_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "A long renewable ticket lifetime extends the period during which a compromised ticket can be renewed, increasing the window of vulnerability. This is particularly risky when combined with forwardable or proxiable settings.",
+      "potential_risk_or_impact": "If an attacker manages to obtain a renewable ticket, they can extend its validity over time, providing extended access without needing to re-authenticate. This could allow for prolonged unauthorized access.",
+      "solution_suggestion": "Set renew_lifetime to a shorter duration such as 24 hours or less, aligning with general security best practices and limiting the usefulness of stolen tickets.",
+      "corrected_line": "renew_lifetime = 24h"
+    }
+  ]
+}

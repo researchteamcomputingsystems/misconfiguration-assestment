@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP error mode set to DetailedLocalOnly",
+      "issue_line_content": "  <httpErrors errorMode=\"DetailedLocalOnly\" existingResponse=\"Auto\" />",
+      "warning_level": "moderate",
+      "issue_description": "The httpErrors errorMode is set to DetailedLocalOnly, which may expose detailed error information to local users while potentially leaking internal details to remote clients in some configurations. This can aid attackers in understanding the application's internal structure and behavior.",
+      "potential_risk_or_impact": "An attacker could gain insight into the server configuration or application internals through detailed error messages, possibly aiding further exploitation attempts.",
+      "solution_suggestion": "Consider using 'Custom' or 'Detailed' for errorMode if custom error pages are implemented, or use 'Medium' to reduce information disclosure while still providing useful debugging data for administrators.",
+      "corrected_line": "  <httpErrors errorMode=\"Medium\" existingResponse=\"Auto\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Limited verb filtering allows only GET, HEAD, POST",
+      "issue_line_content": "    <verbs allowUnlisted=\"false\"><add verb=\"GET\" allowed=\"true\" /><add verb=\"HEAD\" allowed=\"true\" /><add verb=\"POST\" allowed=\"true\" /></verbs>",
+      "warning_level": "low",
+      "issue_description": "While the configuration restricts verbs to only GET, HEAD, and POST, it does not explicitly block potentially dangerous HTTP methods such as PUT or DELETE. This may leave room for unintended functionality if other methods are enabled elsewhere.",
+      "potential_risk_or_impact": "If additional HTTP methods are allowed via inheritance or external configuration, this could enable modification or deletion of resources without proper authorization.",
+      "solution_suggestion": "Explicitly define all allowed verbs and ensure that any potentially dangerous methods like PUT or DELETE are explicitly denied unless required by the application logic.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Hidden segments include bin and App_Data directories",
+      "issue_line_content": "    <hiddenSegments><add segment=\"bin\" /><add segment=\"App_Data\" /></hiddenSegments>",
+      "warning_level": "moderate",
+      "issue_description": "The configuration hides the 'bin' and 'App_Data' directories from directory browsing, which is good. However, these directories may still be accessible directly if not properly protected by access controls or authentication.",
+      "potential_risk_or_impact": "If sensitive files are stored in 'bin' or 'App_Data' without proper access restrictions, an attacker might gain unauthorized access to compiled assemblies or application data.",
+      "solution_suggestion": "Ensure that the 'bin' and 'App_Data' directories have strict file permissions and are protected by appropriate authorization rules to prevent unintended access.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure encryption types allowed",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly permits the use of DES encryption algorithms, which are cryptographically weak and vulnerable to various attacks including brute force and differential cryptanalysis. These algorithms are deprecated and should not be used in secure environments.",
+      "potential_risk_or_impact": "An attacker could exploit the weak DES encryption to decrypt Kerberos tickets or intercept communications, potentially leading to unauthorized access or privilege escalation within the domain.",
+      "solution_suggestion": "Remove or replace 'des-cbc-crc' and 'des-cbc-md5' from the permitted_enctypes list. Use stronger encryption types such as aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak crypto is explicitly allowed",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly enables weak cryptographic settings. This can allow older or insecure encryption methods to be used, which significantly reduces the overall security posture of the Kerberos implementation.",
+      "potential_risk_or_impact": "Enabling weak crypto allows for potential downgrade attacks and exposes systems to exploitation by adversaries capable of breaking weak encryption standards, weakening protection against eavesdropping or man-in-the-middle attacks.",
+      "solution_suggestion": "Set 'allow_weak_crypto' to false to disable usage of weak cryptographic algorithms. Ensure that only strong encryption types are permitted in the system.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Reverse DNS lookups enabled",
+      "issue_line_content": "rdns = true",
+      "warning_level": "moderate",
+      "issue_description": "Reverse DNS resolution is enabled, which may expose internal network topology information and could be used as part of reconnaissance efforts. Additionally, it can introduce performance overhead or failure points if DNS services are unavailable.",
+      "potential_risk_or_impact": "An attacker might use reverse DNS lookups to gather information about internal hostnames or network structure, potentially aiding further exploitation attempts. Also, reliance on DNS for authentication adds complexity and failure risk.",
+      "solution_suggestion": "Disable reverse DNS lookups by setting 'rdns = false' if internal network structure is not required for authentication purposes.",
+      "corrected_line": "rdns = false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Forwardable tickets enabled",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration allows forwardable Kerberos tickets, meaning that authenticated sessions can be forwarded to other systems. While useful in some environments, it increases the attack surface if those systems are compromised.",
+      "potential_risk_or_impact": "If a system with a forwardable ticket is compromised, an attacker could potentially use that ticket to gain access to additional systems on the network without needing additional credentials.",
+      "solution_suggestion": "Consider disabling forwardable tickets unless there's a specific operational requirement. Set 'forwardable = false' to reduce risk of credential forwarding attacks.",
+      "corrected_line": "forwardable = false"
+    }
+  ]
+}

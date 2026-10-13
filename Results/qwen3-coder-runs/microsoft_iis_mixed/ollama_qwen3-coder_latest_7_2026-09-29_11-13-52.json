@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Directory browsing enabled despite being disabled",
+      "issue_line_content": "<directoryBrowse enabled=\"false\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration sets directory browsing to false, but then immediately re-enables it with a second directive. This creates a conflict where the first setting is overridden by the second, resulting in directory browsing being enabled.",
+      "potential_risk_or_impact": "Enabling directory browsing may expose directory contents, potentially revealing sensitive files or application structure that could aid attackers in identifying vulnerabilities or accessing restricted resources.",
+      "solution_suggestion": "Remove the conflicting second directive (<directoryBrowse enabled=\"true\" />) and ensure only one setting for directory browsing is present. If directory browsing should be disabled, keep the first line with enabled=\"false\".",
+      "corrected_line": "<directoryBrowse enabled=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Detailed error messages exposed in production environment",
+      "issue_line_content": "<httpErrors errorMode=\"Detailed\" />",
+      "warning_level": "high",
+      "issue_description": "The configuration uses 'errorMode=Detailed', which exposes detailed internal server error information to clients. This can reveal sensitive system details, such as file paths, stack traces, or database structures.",
+      "potential_risk_or_impact": "Attackers can exploit the detailed error messages to gain insights into the application's architecture and underlying systems, potentially aiding in crafting targeted attacks like SQL injection or path traversal exploits.",
+      "solution_suggestion": "Change 'errorMode' to 'Custom' or 'DetailedLocalOnly'. Use custom error pages for remote users while retaining detailed errors locally during development. For production environments, always prefer 'DetailedLocalOnly' or 'Custom'.",
+      "corrected_line": "<httpErrors errorMode=\"DetailedLocalOnly\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TRACE verb allowed and unlisted verbs enabled",
+      "issue_line_content": "<verbs allowUnlisted=\"true\"><add verb=\"TRACE\" allowed=\"true\" /></verbs>",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly allows the TRACE HTTP verb, which is used in Cross-Site Tracing (XST) attacks. Additionally, 'allowUnlisted' is set to true, enabling potentially dangerous verbs that are not explicitly defined.",
+      "potential_risk_or_impact": "Allowing TRACE can expose internal server information via cross-site tracing, especially if the server does not properly sanitize responses. Enabling unlisted verbs increases the attack surface by permitting undocumented HTTP methods.",
+      "solution_suggestion": "Disable the TRACE verb and set 'allowUnlisted' to false. Explicitly define only necessary HTTP verbs (e.g., GET, POST, HEAD) and remove the TRACE verb from the list of allowed verbs.",
+      "corrected_line": "<verbs allowUnlisted=\"false\"><add verb=\"GET\" allowed=\"true\" /><add verb=\"HEAD\" allowed=\"true\" /><add verb=\"POST\" allowed=\"true\" /></verbs>"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Inconsistent request limits with conflicting values",
+      "issue_line_content": "<requestLimits maxAllowedContentLength=\"30000000\" maxUrl=\"4096\" maxQueryString=\"2048\" />",
+      "warning_level": "moderate",
+      "issue_description": "Multiple <requestLimits> sections exist with conflicting values for the same parameters. The first section sets limits, but a second one overrides them with higher or different values.",
+      "potential_risk_or_impact": "Conflicting request limit configurations may lead to inconsistent behavior, potentially allowing oversized requests that could cause denial-of-service conditions or resource exhaustion.",
+      "solution_suggestion": "Ensure only one <requestLimits> section exists and define consistent limits. Align the maxAllowedContentLength with application needs while preventing excessively large payloads that might introduce DoS risks.",
+      "corrected_line": "<requestLimits maxAllowedContentLength=\"4294967295\" maxUrl=\"65535\" maxQueryString=\"65535\" />"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Anonymous authentication is enabled",
+      "issue_line_content": "  - --anonymous-auth=true",
+      "warning_level": "high",
+      "issue_description": "The --anonymous-auth flag is set to true, which allows anonymous requests to the API server. This configuration bypasses authentication and permits unauthenticated access to Kubernetes resources.",
+      "potential_risk_or_impact": "An attacker can gain unauthorized access to cluster resources without needing valid credentials. This could lead to data exposure, privilege escalation, or further compromise of the cluster.",
+      "solution_suggestion": "Set --anonymous-auth=false to disable anonymous access and enforce authentication for all requests.",
+      "corrected_line": "  - --anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure authorization mode is used",
+      "issue_line_content": "  - --authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The API server uses the AlwaysAllow authorization mode, which grants full access to all authenticated users. This bypasses any role-based or attribute-based access controls.",
+      "potential_risk_or_impact": "Any user who can authenticate to the cluster will have unrestricted access to all resources, potentially leading to privilege escalation and complete control over the Kubernetes environment.",
+      "solution_suggestion": "Use a more secure authorization mode such as RBAC (Role-Based Access Control) or Webhook-based authorization to enforce fine-grained permissions.",
+      "corrected_line": "  - --authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Profiling endpoint is enabled",
+      "issue_line_content": "  - --profiling=true",
+      "warning_level": "moderate",
+      "issue_description": "The profiling endpoint is enabled, exposing internal performance and memory information that could be used by attackers for exploitation or reconnaissance.",
+      "potential_risk_or_impact": "Attackers may leverage profiling data to identify potential vulnerabilities in the API server's code or memory layout, aiding in advanced attack techniques like heap spraying or other exploit development.",
+      "solution_suggestion": "Disable profiling by setting --profiling=false unless specifically required for debugging or performance analysis in a controlled environment.",
+      "corrected_line": "  - --profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit log path is not configured",
+      "issue_line_content": "  - --audit-log-path=",
+      "warning_level": "moderate",
+      "issue_description": "The audit log path is set to an empty string, disabling audit logging. Without audit logs, it's impossible to track and monitor API server activities.",
+      "potential_risk_or_impact": "Without audit logs, there is no visibility into who accessed or modified cluster resources, hindering incident response and compliance efforts.",
+      "solution_suggestion": "Configure a proper audit log path such as --audit-log-path=/var/log/kubernetes/audit.log to enable logging of all API server requests.",
+      "corrected_line": "  - --audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Insecure port is exposed",
+      "issue_line_content": "  - --insecure-port=8080",
+      "warning_level": "high",
+      "issue_description": "The insecure port is enabled and listening on port 8080. This allows unencrypted communication between clients and the API server, exposing traffic to eavesdropping.",
+      "potential_risk_or_impact": "Unencrypted traffic can be intercepted and manipulated, potentially exposing sensitive information like authentication tokens, configuration data, or control commands.",
+      "solution_suggestion": "Disable the insecure port by setting --insecure-port=0 or ensure it is only accessible within a secure internal network segment with proper encryption in place.",
+      "corrected_line": "  - --insecure-port=0"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Service account lookup is disabled",
+      "issue_line_content": "  - --service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "Disabling service account lookup reduces security by preventing verification of service accounts against Kubernetes secrets and roles.",
+      "potential_risk_or_impact": "If enabled, service account lookups provide an additional layer of validation for authenticating pods using service accounts. Disabling this can increase risk if misconfigured or exploited.",
+      "solution_suggestion": "Enable service account lookup by setting --service-account-lookup=true to ensure proper verification of service account credentials.",
+      "corrected_line": "  - --service-account-lookup=true"
+    }
+  ]
+}

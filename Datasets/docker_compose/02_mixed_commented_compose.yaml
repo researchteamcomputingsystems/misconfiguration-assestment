@@ -1,0 +1,23 @@
+services:
+  app:
+    image: example/webapp:1.0.0
+    # SECURE: Makes the container root filesystem read-only, limiting persistence and modification after compromise.
+    read_only: true
+    # SECURE: Drops all Linux capabilities by default, minimizing kernel-level privileges available to the container.
+    cap_drop: [ALL]
+    # SECURE: Prevents processes in the container from gaining additional privileges through setuid/setgid or similar mechanisms.
+    security_opt: [no-new-privileges:true]
+    # SECURE: Runs the application as a non-root numeric UID/GID instead of container root.
+    user: '10001:10001'
+    # SECURE: Explicitly keeps privileged mode disabled, avoiding near-host-level device/capability access.
+    privileged: false
+    # INSECURE: Grants the container extensive host capabilities and device access, severely weakening container isolation.
+    privileged: true
+    # INSECURE: Runs the service as root inside the container, increasing impact of application compromise.
+    user: '0:0'
+    # INSECURE: Adds the highly privileged SYS_ADMIN capability, substantially expanding kernel attack surface and container escape impact.
+    cap_add: [SYS_ADMIN]
+    # INSECURE: Publishes the service on all host IPv4 interfaces, unnecessarily expanding network exposure when only local access is required.
+    ports: ['0.0.0.0:8080:8080']
+    # INSECURE: Mounts the Docker daemon socket into the container; access to this socket can effectively provide control over the Docker host.
+    volumes: ['/var/run/docker.sock:/var/run/docker.sock']

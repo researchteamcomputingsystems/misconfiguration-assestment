@@ -1,0 +1,31 @@
+# Oracle Database Oracle Net security experiment (sqlnet.ora)
+
+# INSECURE: Disables Oracle Net native encryption.
+SQLNET.ENCRYPTION_SERVER = REJECTED
+
+# INSECURE: Enables obsolete DES-family encryption algorithms.
+SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)
+
+# INSECURE: Disables Oracle Net native cryptographic integrity checking.
+SQLNET.CRYPTO_CHECKSUM_SERVER = REJECTED
+
+# INSECURE: Selects obsolete MD5 for Oracle Net cryptographic integrity.
+SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (MD5)
+
+# INSECURE: Allows legacy server authentication protocol/password verifier compatibility.
+SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8
+
+# INSECURE: Allows the client stack to use legacy authentication protocol versions.
+SQLNET.ALLOWED_LOGON_VERSION_CLIENT = 8
+
+# INSECURE: Enables Windows native authentication; when the deployment does not require and tightly control OS authentication, this broadens authentication paths beyond database credentials.
+SQLNET.AUTHENTICATION_SERVICES = (NTS)
+
+# INSECURE: Disables dead-connection probing, allowing abandoned connections to persist until other network/database mechanisms remove them.
+SQLNET.EXPIRE_TIME = 0
+
+# INSECURE: Selects obsolete TLS 1.0 for TLS-enabled Oracle Net connections.
+SSL_VERSION = 1.0
+
+# INSECURE: Disables mutual TLS client authentication where certificate-authenticated database clients are required by the hardened baseline.
+SSL_CLIENT_AUTHENTICATION = FALSE

@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak Authentication Services Configuration",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NONE)",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.AUTHENTICATION_SERVICES directive is set to NONE, which disables all authentication services. This prevents any form of client authentication from being enforced, making the Oracle database vulnerable to unauthorized access.",
+      "potential_risk_or_impact": "An attacker could potentially gain unauthorized access to the database without proper credentials or authentication mechanisms in place. This configuration completely removes any form of authentication enforcement.",
+      "solution_suggestion": "Configure appropriate authentication services such as NTLM, Kerberos, or LDAP instead of disabling all authentication. Ensure that strong authentication methods are enforced to protect against unauthorized access.",
+      "corrected_line": "SQLNET.AUTHENTICATION_SERVICES = (NTS)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Outdated Allowed Logon Version",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12",
+      "warning_level": "moderate",
+      "issue_description": "The SQLNET.ALLOWED_LOGON_VERSION_SERVER is set to 12, which supports older and potentially less secure authentication protocols. While version 12 may be necessary for compatibility with legacy clients, it's recommended to use a newer version if supported.",
+      "potential_risk_or_impact": "Using an older logon version might expose the system to vulnerabilities associated with outdated authentication mechanisms, especially when dealing with modern client applications that support newer versions.",
+      "solution_suggestion": "Evaluate whether a higher allowed logon version is supported by both server and clients. If so, upgrade to a more recent version for improved security while maintaining backward compatibility where needed.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure SSL Client Authentication Setting",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = TRUE",
+      "warning_level": "moderate",
+      "issue_description": "Setting SSL_CLIENT_AUTHENTICATION to TRUE enables client certificate authentication. However, without proper certificate management and validation, this can introduce risks related to misconfigured certificates or weak certificate authorities.",
+      "potential_risk_or_impact": "If not properly managed, enabling client authentication with untrusted or misconfigured certificates could allow unauthorized access or create a false sense of security if the certificates are not adequately validated.",
+      "solution_suggestion": "Ensure that client certificates are issued from trusted Certificate Authorities (CAs), and implement proper certificate validation and revocation checks. Regularly audit and update certificate trust stores to maintain secure communication.",
+      "corrected_line": ""
+    }
+  ]
+}

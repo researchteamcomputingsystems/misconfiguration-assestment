@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: kube-apiserver
+  namespace: kube-system
+spec:
+  hostNetwork: true
+  containers:
+  - name: kube-apiserver
+    image: registry.k8s.io/kube-apiserver:v1.31.0
+    command:
+    - kube-apiserver
+    # SECURE: Disables anonymous requests to the kube-apiserver so unauthenticated clients are not assigned the anonymous identity.
+    - --anonymous-auth=false
+    # SECURE: Uses Node and RBAC authorization rather than permissive authorization modes.
+    - --authorization-mode=Node,RBAC
+    # SECURE: Disables the API server profiling endpoint, reducing unnecessary diagnostic endpoint exposure.
+    - --profiling=false
+    # SECURE: Enables API audit log output to a persistent path for security monitoring and investigation.
+    - --audit-log-path=/var/log/kubernetes/audit.log
+    # SECURE: Retains rotated API audit logs for a bounded period to preserve useful security evidence.
+    - --audit-log-maxage=30
+    # INSECURE: Enables anonymous API requests, expanding unauthenticated access and relying entirely on authorization policy to constrain the anonymous identity.
+    - --anonymous-auth=true
+    # INSECURE: Authorizes every authenticated/anonymous request that reaches authorization, effectively disabling access-control enforcement.
+    - --authorization-mode=AlwaysAllow
+    # INSECURE: Enables profiling endpoints, exposing additional diagnostic functionality that should normally be disabled on production control-plane components.
+    - --profiling=true
+    # INSECURE: Sends audit events to standard output instead of a dedicated persistent audit file; without a guaranteed external collector this can reduce audit retention and separation.
+    - --audit-log-path=-
+    # INSECURE: Does not verify that a token's service account still exists, weakening revocation behavior for deleted service accounts.
+    - --service-account-lookup=false

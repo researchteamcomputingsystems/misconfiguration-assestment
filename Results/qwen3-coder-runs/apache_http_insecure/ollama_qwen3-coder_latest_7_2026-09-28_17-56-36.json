@@ -1,0 +1,94 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Verbose Server Tokens Exposure",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is set to 'Full', which exposes detailed version information about the Apache server and its modules. This level of detail can be exploited by attackers to identify specific vulnerabilities in the server software.",
+      "potential_risk_or_impact": "An attacker may use the exposed version information to target known exploits or misconfigurations specific to that version of Apache, potentially leading to unauthorized access or compromise.",
+      "solution_suggestion": "Change ServerTokens to 'Prod' or 'Minimal' to reduce information disclosure. This will prevent exposing detailed server version information while still allowing the server to function normally.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Server Signature Enabled",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "low",
+      "issue_description": "Enabling ServerSignature reveals additional information about the server, such as its version and modules, in error pages. This can aid attackers in identifying potential vulnerabilities.",
+      "potential_risk_or_impact": "Attackers can gather more information about the server configuration and software versions through error messages, which may be used to exploit known weaknesses.",
+      "solution_suggestion": "Set ServerSignature to 'Off' to prevent the display of detailed server information in error responses. This reduces information leakage without affecting functionality.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "HTTP TRACE Method Enabled",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "high",
+      "issue_description": "The TraceEnable directive is enabled, allowing the TRACE HTTP method. This can lead to Cross-Site Tracing (XST) attacks, where malicious scripts can read sensitive headers and potentially gain access to credentials.",
+      "potential_risk_or_impact": "An attacker could exploit this vulnerability to perform cross-site tracing and extract authentication tokens or other sensitive data from HTTP headers in the context of a victim's browser.",
+      "solution_suggestion": "Disable the TRACE method by setting TraceEnable to 'Off'. This prevents the possibility of Cross-Site Tracing attacks and enhances overall security posture.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Extended KeepAliveTimeout Value",
+      "issue_line_content": "KeepAliveTimeout 120",
+      "warning_level": "moderate",
+      "issue_description": "The KeepAliveTimeout is set to 120 seconds, which is unusually high. This can increase resource consumption and expose the server to longer-lived connections that may be exploited.",
+      "potential_risk_or_impact": "A prolonged KeepAliveTimeout increases the time during which connections remain open and active, potentially allowing attackers to hold onto persistent connections for extended periods, increasing resource utilization or exploitation opportunities.",
+      "solution_suggestion": "Reduce the KeepAliveTimeout value to a more reasonable setting such as 5-15 seconds. This helps minimize unnecessary connection overhead while maintaining performance.",
+      "corrected_line": "KeepAliveTimeout 15"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Overly Permissive Directory Access Control",
+      "issue_line_content": "Require all granted",
+      "warning_level": "high",
+      "issue_description": "The <Directory> block uses 'Require all granted', which allows access from any client. This is extremely permissive and can expose sensitive content or functionality to unauthorized users.",
+      "potential_risk_or_impact": "Any user on the internet can access the directory contents, potentially exposing private files, application logic, or backend configuration details that could be leveraged for further attacks.",
+      "solution_suggestion": "Restrict access to specific IP addresses or trusted networks using 'Require ip <IP_ADDRESS>' or 'Require host <DOMAIN>'. Ensure only authorized entities have access to sensitive directories.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Directory Indexing Enabled",
+      "issue_line_content": "Options Indexes",
+      "warning_level": "moderate",
+      "issue_description": "The 'Indexes' option is enabled, allowing directory listings when no index file is present. This can expose directory structures and potentially sensitive files.",
+      "potential_risk_or_impact": "Directory listing may reveal internal structure of the web application or server, including hidden files or directories that contain sensitive information or application logic.",
+      "solution_suggestion": "Remove 'Indexes' from the Options directive to prevent automatic directory listings. Ensure that index files are present in all relevant directories.",
+      "corrected_line": "Options -Indexes"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "CGI Execution Enabled Without Proper Restrictions",
+      "issue_line_content": "Options ExecCGI",
+      "warning_level": "moderate",
+      "issue_description": "Enabling 'ExecCGI' allows execution of CGI scripts, which can introduce security risks if not properly controlled or restricted.",
+      "potential_risk_or_impact": "Unrestricted CGI execution can lead to arbitrary code execution if malicious scripts are uploaded or injected into the directory, compromising system integrity.",
+      "solution_suggestion": "Limit CGI execution to trusted directories and ensure proper input validation and sanitization. Consider disabling ExecCGI unless necessary for specific applications.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "AllowOverride All Permits Excessive Control",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "high",
+      "issue_description": "Setting AllowOverride to 'All' permits .htaccess files in the directory and subdirectories to override server configuration directives. This can lead to misconfigurations or unauthorized access control changes.",
+      "potential_risk_or_impact": "Malicious actors with write access to the directory could use .htaccess files to alter server behavior, introduce backdoors, or bypass security controls, especially in shared hosting environments.",
+      "solution_suggestion": "Set AllowOverride to a more restrictive value like 'None' or only allow specific overrides needed for application functionality. Avoid using 'All' unless absolutely necessary and fully controlled.",
+      "corrected_line": "AllowOverride None"
+    },
+    {
+      "issue_id": "ISSUE-009",
+      "issue_name": "FileETag All May Leak Sensitive Information",
+      "issue_line_content": "FileETag All",
+      "warning_level": "moderate",
+      "issue_description": "Using FileETag 'All' includes the file's mtime, size, and inode in ETags. This can expose internal filesystem details, aiding attackers in gathering information about files and directories.",
+      "potential_risk_or_impact": "An attacker could potentially deduce file modification times or other metadata from ETag headers, which might help in crafting targeted attacks or identifying sensitive files based on timestamps.",
+      "solution_suggestion": "Use a more limited ETag configuration such as 'FileETag MTime Size' or 'FileETag None' to reduce information leakage while preserving functionality.",
+      "corrected_line": "FileETag MTime Size"
+    }
+  ]
+}

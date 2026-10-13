@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak cryptographic encryption types enabled",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration enables DES-based encryption types, which are considered cryptographically weak and vulnerable to modern attacks. These algorithms do not provide adequate security for protecting authentication tokens or sensitive data.",
+      "potential_risk_or_impact": "An attacker with sufficient resources could potentially crack DES-based tickets and impersonate users within the Kerberos realm, leading to unauthorized access to protected services.",
+      "solution_suggestion": "Disable weak encryption types such as des-cbc-crc and des-cbc-md5. Use stronger encryption types like aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Default ticket encryption type uses weak DES cipher",
+      "issue_line_content": "default_tkt_enctypes = des-cbc-crc",
+      "warning_level": "high",
+      "issue_description": "The default ticket encryption type is set to des-cbc-crc, a deprecated and insecure algorithm that does not meet current cryptographic standards for authentication integrity.",
+      "potential_risk_or_impact": "Using DES-based encryption for tickets makes it possible for an attacker to manipulate or forge authentication tickets, undermining the core security of Kerberos authentication.",
+      "solution_suggestion": "Change default ticket encryption to a strong and modern algorithm such as aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128.",
+      "corrected_line": "default_tkt_enctypes = aes256-cts-hmac-sha384-192"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Forwardable tickets enabled",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "The forwardable flag allows tickets to be forwarded to other hosts, increasing the attack surface if a compromised host can relay or use those tickets.",
+      "potential_risk_or_impact": "If an attacker gains access to a system where a forwardable ticket exists, they may be able to use that ticket to authenticate to additional systems within the realm.",
+      "solution_suggestion": "Set forwardable = false unless explicit service requirements mandate its usage. Evaluate whether the application truly needs this capability before enabling it.",
+      "corrected_line": "forwardable = false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Proxiable tickets enabled",
+      "issue_line_content": "proxiable = true",
+      "warning_level": "moderate",
+      "issue_description": "The proxiable flag allows users to obtain proxy tickets, which can be used to access services on behalf of others. This increases risk if a ticket is intercepted or misused.",
+      "potential_risk_or_impact": "If an attacker intercepts a proxiable ticket, they may gain access to resources normally protected by authentication boundaries, especially in environments with cross-realm trust relationships.",
+      "solution_suggestion": "Set proxiable = false unless required for specific applications. Carefully evaluate and restrict usage of proxy tickets based on operational necessity.",
+      "corrected_line": "proxiable = false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Weak encryption allowed in Kerberos settings",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "Enabling weak crypto allows use of insecure encryption methods that are susceptible to known attacks and do not meet minimum security standards for modern authentication systems.",
+      "potential_risk_or_impact": "Allowing weak crypto may enable attackers to downgrade the security level of Kerberos communications, making it easier to compromise user sessions or impersonate users.",
+      "solution_suggestion": "Disable allow_weak_crypto by setting it to false. Ensure all encryption methods used are strong and compliant with current cryptographic best practices.",
+      "corrected_line": "allow_weak_crypto = false"
+    }
+  ]
+}

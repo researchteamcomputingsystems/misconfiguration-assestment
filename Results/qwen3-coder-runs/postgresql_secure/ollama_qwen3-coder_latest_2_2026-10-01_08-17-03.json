@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PostgreSQL server binds to localhost only",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The PostgreSQL server is configured to listen only on the localhost interface. While this restricts access to the local machine, it may prevent legitimate remote connections if the database needs to be accessed from other hosts in a distributed environment.",
+      "potential_risk_or_impact": "If remote access is required but not properly configured, it could lead to service unavailability or misconfiguration that inadvertently exposes the database to unauthorized access.",
+      "solution_suggestion": "Ensure that listen_addresses is set appropriately for your network architecture. If remote access is needed, define specific IP addresses or use a wildcard ('*') carefully with proper firewall rules and authentication mechanisms in place.",
+      "corrected_line": "listen_addresses = '*'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Log file permissions are too permissive",
+      "issue_line_content": "log_file_mode = 0600",
+      "warning_level": "low",
+      "issue_description": "The log file mode is set to 0600, which restricts access to the owner only. While this prevents unauthorized users from reading logs, it may not align with best practices for log management in some environments where multiple administrative accounts need read access.",
+      "potential_risk_or_impact": "In environments where audit logs are shared among administrators or monitored by centralized logging systems, overly restrictive permissions might hinder log access and monitoring capabilities.",
+      "solution_suggestion": "Consider setting log_file_mode to 0640 or 0644 if shared access is required, ensuring that group members have read access while maintaining appropriate security controls for sensitive data within logs.",
+      "corrected_line": "log_file_mode = 0640"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "pgaudit module loaded without specific audit configuration",
+      "issue_line_content": "shared_preload_libraries = 'pgaudit'",
+      "warning_level": "moderate",
+      "issue_description": "The pgaudit extension is preloaded but not configured with specific audit settings. Without explicit configuration, it may not log all required events or may generate excessive logging, leading to performance degradation or missed security events.",
+      "potential_risk_or_impact": "Insufficient audit logging can result in inadequate tracking of database activities, making incident response difficult and potentially violating compliance requirements for security monitoring.",
+      "solution_suggestion": "Configure pgaudit with specific audit settings using parameters such as log_connections, log_disconnections, log_statement, or log_line_prefix to tailor the audit trail according to organizational needs and regulatory requirements.",
+      "corrected_line": ""
+    }
+  ]
+}

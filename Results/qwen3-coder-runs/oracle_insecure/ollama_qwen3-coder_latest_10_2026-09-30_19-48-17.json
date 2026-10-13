@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak encryption algorithms enabled for Oracle Net",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration enables DES and DES40 encryption algorithms which are considered weak and vulnerable to cryptanalysis. These algorithms do not provide adequate protection for data in transit.",
+      "potential_risk_or_impact": "An attacker with sufficient resources could potentially decrypt network traffic, leading to exposure of sensitive data such as database credentials or transactional information.",
+      "solution_suggestion": "Disable DES and DES40 encryption types and use stronger algorithms like AES-256. Update the SQLNET.ENCRYPTION_TYPES_SERVER directive to include only secure options such as (AES256,AES192,AES128).",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Use of deprecated SSL version 1.0",
+      "issue_line_content": "SSL_VERSION = 1.0",
+      "warning_level": "high",
+      "issue_description": "SSL version 1.0 is obsolete and has known security vulnerabilities including POODLE attack susceptibility. Modern applications should not use this protocol.",
+      "potential_risk_or_impact": "An attacker could exploit known vulnerabilities in SSL 1.0 to perform man-in-the-middle attacks or decrypt intercepted communications.",
+      "solution_suggestion": "Update the SSL_VERSION parameter to use TLS 1.2 or higher. For Oracle, it's recommended to use TLS versions 1.2 and 1.3 for secure communication.",
+      "corrected_line": "SSL_VERSION = 1.2"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak cryptographic checksum algorithm enabled",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (MD5)",
+      "warning_level": "high",
+      "issue_description": "The configuration uses MD5 for cryptographic checksums, which is considered cryptographically broken and unsuitable for security-sensitive applications.",
+      "potential_risk_or_impact": "An attacker could potentially forge network packets or manipulate data integrity checks due to the weaknesses in MD5 hashing.",
+      "solution_suggestion": "Replace MD5 with a stronger hash algorithm such as SHA-256. Update SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER to include (SHA256).",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256)"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Authentication service using NTS (NT Service) without additional controls",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NTS)",
+      "warning_level": "moderate",
+      "issue_description": "Using only NTS for authentication may not provide sufficient security in environments requiring multi-factor or stronger authentication mechanisms. It relies on Windows authentication which might be insufficient.",
+      "potential_risk_or_impact": "If the underlying Windows authentication mechanism is compromised, it could allow unauthorized access to database resources without additional verification steps.",
+      "solution_suggestion": "Consider enabling additional authentication services like Kerberos or using certificate-based authentication for enhanced security. Evaluate if NTS alone meets organizational security requirements.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "No expiration time set for client connections",
+      "issue_line_content": "SQLNET.EXPIRE_TIME = 0",
+      "warning_level": "moderate",
+      "issue_description": "Setting EXPIRE_TIME to zero disables automatic session timeout, which can lead to prolonged access if a connection is left open or unattended.",
+      "potential_risk_or_impact": "Long-lived sessions increase the risk of unauthorized access if a client machine is compromised or if a user leaves their session open without logging out.",
+      "solution_suggestion": "Set SQLNET.EXPIRE_TIME to an appropriate value based on organizational policies, typically between 5-15 minutes to balance usability and security.",
+      "corrected_line": "SQLNET.EXPIRE_TIME = 10"
+    }
+  ]
+}

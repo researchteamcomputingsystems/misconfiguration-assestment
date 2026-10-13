@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting listen_addresses settings",
+      "issue_line_content": "listen_addresses = '*'",
+      "warning_level": "high",
+      "issue_description": "The listen_addresses parameter is set twice in the configuration file with conflicting values. First it is set to 'localhost', then overridden to '*'. This can lead to unpredictable behavior and potential exposure of the PostgreSQL service to external networks.",
+      "potential_risk_or_impact": "An attacker might gain access to the database if the service becomes publicly exposed due to the override to '*' binding all interfaces, especially when combined with weak authentication or lack of proper firewall rules.",
+      "solution_suggestion": "Remove the duplicate or conflicting entries and ensure that only one setting is applied. If external access is required, specify a restricted list of IP addresses instead of '*'.",
+      "corrected_line": "listen_addresses = 'localhost'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Password encryption method overridden to MD5",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "moderate",
+      "issue_description": "The password_encryption setting is overridden from its default (scram-sha-256) to 'md5', which is a weaker hashing algorithm. MD5 is known to be vulnerable to collision attacks and does not provide sufficient protection for stored passwords.",
+      "potential_risk_or_impact": "If the database is compromised, attackers can more easily crack password hashes using rainbow tables or brute-force techniques due to the weaker encryption method used.",
+      "solution_suggestion": "Revert to the default 'scram-sha-256' encryption method for better security against password cracking attacks. Ensure all users' passwords are updated accordingly if necessary.",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak TLS version allowed",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "high",
+      "issue_description": "The ssl_min_protocol_version is set to 'TLSv1', which supports outdated and insecure protocols. TLS 1.0 has known vulnerabilities including POODLE and BEAST, making it unsuitable for modern security requirements.",
+      "potential_risk_or_impact": "An attacker could exploit known weaknesses in TLS 1.0 to perform downgrade attacks or intercept encrypted communication between clients and the database server.",
+      "solution_suggestion": "Set ssl_min_protocol_version to at least 'TLSv1.2' to ensure only secure protocol versions are used for connections. Consider enabling 'TLSv1.3' if supported by the client applications.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Logging disabled for disconnections",
+      "issue_line_content": "log_disconnections = on",
+      "warning_level": "moderate",
+      "issue_description": "While log_connections is enabled, log_disconnections is set to 'on', which means that disconnected sessions will be logged. However, depending on other settings like log_line_prefix or logging_collector, the actual level of detail and visibility may be limited.",
+      "potential_risk_or_impact": "Reduced visibility into connection termination events could hinder forensic analysis during security incidents where tracking user session end times is important.",
+      "solution_suggestion": "Ensure that appropriate logging parameters are configured to capture detailed disconnection information, such as log_line_prefix and log_statement. Review log retention policies and monitoring systems.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Insecure log file permissions",
+      "issue_line_content": "log_file_mode = 0644",
+      "warning_level": "moderate",
+      "issue_description": "The log_file_mode is set to 0644, which allows group and others read access to log files. This can expose sensitive information contained in logs if they are not properly secured.",
+      "potential_risk_or_impact": "Sensitive data such as SQL queries or user authentication details may be accessible to unauthorized users who have read permissions on the log files.",
+      "solution_suggestion": "Set log_file_mode to 0600 so that only the owner (typically postgres) can read and write the log file. This ensures that sensitive information remains protected.",
+      "corrected_line": "log_file_mode = 0600"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+services:
+  app:
+    image: example/webapp:1.0.0
+    privileged: true
+    user: '0:0'
+    cap_add: [ALL]
+    security_opt: [seccomp=unconfined]
+    read_only: false
+    pid: host
+    network_mode: host
+    volumes: ['/var/run/docker.sock:/var/run/docker.sock']
+    ports: ['0.0.0.0:8080:8080']
+    pids_limit: -1

@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent PermitRootLogin setting",
+      "issue_line_content": "PermitRootLogin no",
+      "warning_level": "high",
+      "issue_description": "The PermitRootLogin directive is set to 'no' in one line and 'yes' in another, creating a configuration conflict. Only the last occurrence in the file will take effect, potentially leaving the system vulnerable to root login if the 'yes' setting is used.",
+      "potential_risk_or_impact": "If the system uses the 'PermitRootLogin yes' setting, it allows direct root login via SSH, which significantly increases the risk of unauthorized access. This can lead to full system compromise if credentials are guessed or compromised.",
+      "solution_suggestion": "Ensure that only one instance of PermitRootLogin is present in the configuration file and set to 'no'. This prevents any potential conflicts and enforces secure SSH settings.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "SSH empty passwords allowed",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The PermitEmptyPasswords directive is set to 'yes', allowing SSH login with empty passwords. This poses a significant security risk as it permits authentication without any password, which can be exploited by attackers.",
+      "potential_risk_or_impact": "An attacker who gains access to the system or bypasses other authentication mechanisms could log in using an empty password, gaining unauthorized access to the system and potentially full privileges.",
+      "solution_suggestion": "Set PermitEmptyPasswords to 'no' to prevent login with empty passwords. This ensures that all SSH logins require a valid password for authentication.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Excessive MaxAuthTries value",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The MaxAuthTries directive is set to '10', which allows up to ten authentication attempts before disconnecting the client. This may allow for brute-force attacks if not combined with additional protections like fail2ban or IP restrictions.",
+      "potential_risk_or_impact": "An attacker could attempt to guess SSH passwords repeatedly, and with 10 attempts allowed, it might be easier to succeed without detection or blocking by rate-limiting mechanisms.",
+      "solution_suggestion": "Reduce MaxAuthTries to a lower value such as '3' or '5' to reduce the effectiveness of brute-force attacks. Ensure that fail2ban or similar tools are configured to block repeated failed login attempts.",
+      "corrected_line": "MaxAuthTries 3"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "X11 forwarding enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "The X11Forwarding directive is set to 'yes', enabling X11 forwarding for SSH connections. While this can be useful, it introduces an additional attack surface and potential exposure if not properly secured.",
+      "potential_risk_or_impact": "If an attacker gains access to a session with X11 forwarding enabled, they could potentially intercept or manipulate graphical sessions, especially if the remote system is compromised or improperly configured.",
+      "solution_suggestion": "Unless explicitly required for legitimate use cases, disable X11 forwarding by setting X11Forwarding to 'no'. If needed, ensure that X11 forwarding is used securely and only from trusted hosts.",
+      "corrected_line": "X11Forwarding no"
+    }
+  ]
+}

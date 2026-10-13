@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Host network access enabled for kube-apiserver Pod",
+      "issue_line_content": "  hostNetwork: true",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver Pod is configured to use the host network namespace, which exposes all host network interfaces and ports directly to the container. This significantly increases the attack surface and reduces isolation between the Pod and the host system.",
+      "potential_risk_or_impact": "An attacker who compromises the kube-apiserver process could potentially gain access to the underlying host's network interfaces and services, leading to privilege escalation or lateral movement within the cluster. It also bypasses any network policies applied to the Pod.",
+      "solution_suggestion": "Avoid using hostNetwork unless absolutely necessary. If host-level networking is required, consider implementing strict network policies and additional security controls such as Pod Security Standards (e.g., restricted profile). Evaluate whether the use of hostNetwork can be removed or replaced with proper service exposure mechanisms.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing TLS configuration for kube-apiserver",
+      "issue_line_content": "    - kube-apiserver",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver is missing explicit TLS configuration parameters such as --tls-cert-file and --tls-private-key-file, which are critical for securing communication between clients and the API server. Without these, the API server may not enforce encrypted communication.",
+      "potential_risk_or_impact": "Without proper TLS settings, communication with the kube-apiserver could be intercepted or manipulated, leading to credential exposure or unauthorized access to cluster resources.",
+      "solution_suggestion": "Ensure that --tls-cert-file and --tls-private-key-file are specified to configure secure TLS communication. Additionally, consider setting --client-ca-file for client certificate validation if applicable.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Audit log size limit not enforced with rotation",
+      "issue_line_content": "    - --audit-log-maxsize=100",
+      "warning_level": "moderate",
+      "issue_description": "While the maximum audit log file size is set to 100 MB (--audit-log-maxsize=100), there's no indication of how often logs are rotated or retained. This may result in large log files or disk space exhaustion if rotation isn't properly managed.",
+      "potential_risk_or_impact": "Large audit logs can lead to disk space issues, potentially causing denial-of-service or performance degradation on the node hosting the API server.",
+      "solution_suggestion": "Ensure that audit log rotation is handled via system-level tools like logrotate or container runtime configurations. Consider increasing --audit-log-maxbackup if more historical data is needed, but monitor disk usage accordingly.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure SSL/TLS protocol versions enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables TLSv1 and TLSv1.1, which are deprecated and vulnerable to known security flaws such as POODLE and BEAST attacks. These versions should not be used in modern deployments.",
+      "potential_risk_or_impact": "Enabling outdated TLS versions allows for exploitation of known vulnerabilities that can lead to man-in-the-middle attacks or data interception. Attackers may leverage these weaknesses to decrypt communications or impersonate services.",
+      "solution_suggestion": "Disable deprecated TLS versions (TLSv1 and TLSv1.1) and only allow secure versions such as TLSv1.2 and TLSv1.3. Ensure the server supports and prefers strong cipher suites.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL ciphersuite configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The use of 'ALL' in ssl_ciphers enables all available ciphers, including weak and insecure ones. This is a major security risk as it allows negotiation of outdated or compromised cryptographic algorithms.",
+      "potential_risk_or_impact": "An attacker could negotiate a connection using weak or broken ciphers, potentially leading to decryption of traffic or session hijacking. It also exposes the system to known attacks like Logjam and FREAK.",
+      "solution_suggestion": "Define a secure set of cipher suites that exclude weak algorithms such as those using RC4, DES, or 3DES. Prefer modern AEAD ciphers and ensure strong key exchange mechanisms are used.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Server tokens exposed in HTTP headers",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "Enabling server_tokens on exposes the Nginx version in HTTP response headers, which can aid attackers in identifying potential vulnerabilities specific to that version.",
+      "potential_risk_or_impact": "Exposing version information helps attackers tailor attacks specifically against known vulnerabilities in Nginx versions. It reduces the effectiveness of security by obscurity and increases attack surface visibility.",
+      "solution_suggestion": "Set server_tokens off to hide version details from HTTP headers, improving resistance to version-specific attacks.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex enabled for web root",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The autoindex directive is enabled, which allows directory listings of the web root. This can expose sensitive files or directories to unauthorized users.",
+      "potential_risk_or_impact": "Directory listing can reveal internal file structure, potentially exposing configuration files, logs, source code, or other sensitive assets that are not meant to be publicly accessible.",
+      "solution_suggestion": "Disable autoindex unless explicitly required for functionality. If directory browsing is necessary, restrict access via authentication or IP allowlists.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy_ssl_verify removes validation of SSL certificates for proxied upstream services, increasing risk of man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept communication between Nginx and backend servers by presenting a forged certificate. This leads to potential data leakage or unauthorized access to internal systems.",
+      "solution_suggestion": "Enable proxy_ssl_verify and set appropriate CA paths for validating upstream SSL certificates. This ensures only trusted endpoints are accepted.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Unlimited client body size allowed",
+      "issue_line_content": "client_max_body_size 0;",
+      "warning_level": "moderate",
+      "issue_description": "Setting client_max_body_size to 0 removes any limit on uploaded file sizes, potentially exposing the server to denial-of-service or resource exhaustion attacks.",
+      "potential_risk_or_impact": "An attacker could upload arbitrarily large files, consuming disk space and CPU resources, leading to service disruption or system instability.",
+      "solution_suggestion": "Set a reasonable limit for client_max_body_size based on application needs. For example, use 10M or higher depending on acceptable payload sizes.",
+      "corrected_line": "client_max_body_size 10M;"
+    }
+  ]
+}

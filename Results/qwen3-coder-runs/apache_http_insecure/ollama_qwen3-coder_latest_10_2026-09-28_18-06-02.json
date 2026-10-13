@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Information disclosure through ServerSignature and ServerTokens",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The ServerSignature directive is set to 'On', which allows Apache to display detailed server information in error pages and directory listings. Combined with ServerTokens set to 'Full', this exposes the exact version of Apache and operating system details.",
+      "potential_risk_or_impact": "An attacker can use this information to identify known vulnerabilities specific to that Apache version or OS, potentially aiding exploitation efforts.",
+      "solution_suggestion": "Set ServerSignature to 'Off' and ServerTokens to 'Prod' to prevent exposing detailed server version information.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Information disclosure through ServerTokens set to Full",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "Setting ServerTokens to 'Full' reveals not only the Apache version but also the operating system details, which can be used by attackers for fingerprinting and targeting known vulnerabilities.",
+      "potential_risk_or_impact": "This exposes detailed server information that could aid in targeted attacks against specific versions of Apache or underlying OS components.",
+      "solution_suggestion": "Change ServerTokens to 'Prod' or 'Minimal' to hide sensitive version details from public-facing responses.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "HTTP TRACE method enabled",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "high",
+      "issue_description": "The TraceEnable directive is set to 'On', allowing the HTTP TRACE method. This can lead to Cross-Site Tracing (XST) attacks where an attacker can steal cookies or authentication tokens via a malicious script.",
+      "potential_risk_or_impact": "An attacker could exploit this vulnerability to perform cross-site tracing and potentially gain access to session cookies or sensitive data in the HTTP request.",
+      "solution_suggestion": "Disable the TRACE method by setting TraceEnable to 'Off'.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory permissions allow excessive access",
+      "issue_line_content": "Require all granted",
+      "warning_level": "high",
+      "issue_description": "The <Directory> block uses 'Require all granted', which allows full access to the directory without any access restrictions, creating a security risk if files are not properly secured.",
+      "potential_risk_or_impact": "Any user or process with access to the web server can read and execute content in this directory, leading to unauthorized access to sensitive data.",
+      "solution_suggestion": "Restrict access based on IP addresses, authentication mechanisms, or roles as appropriate. For example, use Require ip 127.0.0.1 or Require valid-user.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Directory indexing enabled",
+      "issue_line_content": "Options Indexes",
+      "warning_level": "moderate",
+      "issue_description": "The 'Indexes' option allows directory listings when no index file is present, exposing the internal structure of directories.",
+      "potential_risk_or_impact": "Attackers may gain insight into application architecture and locate sensitive files or hidden resources through directory listing.",
+      "solution_suggestion": "Remove 'Indexes' from Options to prevent directory browsing unless explicitly needed for specific use cases.",
+      "corrected_line": "Options -Indexes"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Includes and ExecCGI options enabled without proper controls",
+      "issue_line_content": "Options Includes",
+      "warning_level": "high",
+      "issue_description": "Enabling 'Includes' allows server-side includes, which can be exploited if not properly managed. Similarly, 'ExecCGI' allows execution of CGI scripts, increasing attack surface.",
+      "potential_risk_or_impact": "Exploitation of these features may allow an attacker to inject malicious code or execute arbitrary commands on the server, leading to full compromise.",
+      "solution_suggestion": "Avoid enabling Includes and ExecCGI unless strictly necessary. If needed, apply strict controls and input validation for included files.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "AllowOverride set to All",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "high",
+      "issue_description": "Setting AllowOverride to 'All' allows .htaccess files in subdirectories to override Apache configuration, which can introduce unintended behavior and increase risk of misconfiguration.",
+      "potential_risk_or_impact": "Malicious actors could place specially crafted .htaccess files to modify server behavior or inject code, bypassing centralized controls.",
+      "solution_suggestion": "Limit AllowOverride to only required options such as 'None' or specific directives like 'AuthConfig' and 'FileInfo'.",
+      "corrected_line": "AllowOverride None"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "FileETag All enabled",
+      "issue_line_content": "FileETag All",
+      "warning_level": "low",
+      "issue_description": "Using 'FileETag All' includes file modification time, size, and inode in ETag headers. While this improves cache handling, it may expose internal metadata.",
+      "potential_risk_or_impact": "Exposing internal file metadata such as timestamps or inode numbers can aid attackers in understanding server filesystem structure.",
+      "solution_suggestion": "Use 'FileETag MTime' or 'FileETag Size' to reduce information leakage while maintaining cache performance.",
+      "corrected_line": "FileETag MTime"
+    }
+  ]
+}

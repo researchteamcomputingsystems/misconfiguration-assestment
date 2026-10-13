@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure SSL/TLS protocol versions enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables TLSv1 and TLSv1.1, which are deprecated and vulnerable to security weaknesses such as POODLE and BEAST attacks. These versions lack modern cryptographic protections.",
+      "potential_risk_or_impact": "Enabling outdated TLS versions increases exposure to known vulnerabilities that could allow attackers to intercept or manipulate encrypted communications.",
+      "solution_suggestion": "Disable TLSv1 and TLSv1.1, and only support TLSv1.2 and TLSv1.3 for secure communication.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak and insecure SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "Using 'ALL' as the cipher list enables a wide range of weak and deprecated ciphers, including those with known vulnerabilities like RC4, DES, and 3DES. This severely undermines the security of TLS connections.",
+      "potential_risk_or_impact": "An attacker could exploit weak cipher suites to perform downgrade attacks or decrypt intercepted traffic, leading to confidentiality breaches.",
+      "solution_suggestion": "Use a secure and modern set of ciphers that prioritize forward secrecy and strong encryption algorithms such as ECDHE with AES-GCM or ChaCha20.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Autoindex enabled in web server configuration",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling autoindex allows directory listing of files, which may expose sensitive content or structure of the file system to unauthorized users.",
+      "potential_risk_or_impact": "Directory listings could reveal internal paths, filenames, or potentially sensitive files, increasing the risk of information disclosure.",
+      "solution_suggestion": "Disable autoindex unless specifically required for directory browsing functionality. Set it to 'off' in production environments.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy SSL verification makes the server vulnerable to man-in-the-middle (MITM) attacks when communicating with backend services, as it does not validate certificates.",
+      "potential_risk_or_impact": "An attacker could intercept communication between Nginx and a backend service, potentially gaining access to sensitive data or modifying requests/responses.",
+      "solution_suggestion": "Enable proxy SSL verification by setting 'proxy_ssl_verify on;' and define the CA bundle using 'proxy_ssl_trusted_certificate'.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Server tokens exposed in HTTP response headers",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "Exposing server version information through 'server_tokens on;' can help attackers tailor attacks based on known vulnerabilities specific to that version.",
+      "potential_risk_or_impact": "Attackers may use the exposed version information to identify potential attack vectors or exploits targeting the exact Nginx version in use.",
+      "solution_suggestion": "Set server_tokens off to prevent exposing internal software versions in HTTP headers.",
+      "corrected_line": "server_tokens off;"
+    }
+  ]
+}

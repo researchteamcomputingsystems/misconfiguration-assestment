@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP Server exposes full version information",
+      "issue_line_content": "ServerTokens Prod",
+      "warning_level": "low",
+      "issue_description": "The ServerTokens Prod directive is configured to expose the server version in HTTP response headers. While this setting is less revealing than 'Full', it still provides some information that could aid an attacker in identifying specific Apache versions and potential vulnerabilities.",
+      "potential_risk_or_impact": "An attacker can gather information about the exact Apache version, which may help in identifying known exploits or misconfigurations specific to that version.",
+      "solution_suggestion": "Set ServerTokens Minimal or Off to reduce information exposure. This prevents revealing server version details in headers while maintaining functionality.",
+      "corrected_line": "ServerTokens Minimal"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Directory allows all access without restriction",
+      "issue_line_content": "Require all granted",
+      "warning_level": "high",
+      "issue_description": "The <Directory \"/var/www/html\"> block grants full access to all users with the 'Require all granted' directive. This is highly insecure and violates the principle of least privilege by allowing unrestricted access to web content.",
+      "potential_risk_or_impact": "Any user can access, modify, or delete files within the directory, potentially leading to data theft, service disruption, or compromise of sensitive content.",
+      "solution_suggestion": "Limit access to specific users or IP addresses using 'Require ip', 'Require host', or other restrictive directives. Only allow necessary access based on operational requirements.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Directory allows execution of CGI scripts",
+      "issue_line_content": "Options -Indexes -Includes -ExecCGI",
+      "warning_level": "moderate",
+      "issue_description": "Although ExecCGI is disabled, the presence of 'Options' directive in a directory block can be risky if not properly managed. If other directives or inherited settings allow CGI execution, it could lead to arbitrary code execution.",
+      "potential_risk_or_impact": "If any part of the configuration enables CGI execution or includes scripts that are not properly secured, an attacker may execute malicious code on the server.",
+      "solution_suggestion": "Ensure that the Options directive explicitly disables all unnecessary options and verify that no other configurations enable CGI execution unless required.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "No explicit HTTPS redirection configured",
+      "issue_line_content": "Listen 80",
+      "warning_level": "moderate",
+      "issue_description": "The server listens only on port 80 (HTTP), which means all traffic is unencrypted. Without HTTPS redirection, users may be exposed to man-in-the-middle attacks or eavesdropping.",
+      "potential_risk_or_impact": "Sensitive data transmitted over HTTP can be intercepted and read by attackers. Additionally, modern browsers may flag such sites as insecure.",
+      "solution_suggestion": "Configure SSL/TLS certificates and redirect all HTTP traffic to HTTPS using mod_rewrite or similar modules. Ensure HSTS headers are enabled for additional protection.",
+      "corrected_line": ""
+    }
+  ]
+}

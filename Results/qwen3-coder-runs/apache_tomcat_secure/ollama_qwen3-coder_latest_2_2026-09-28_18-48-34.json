@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure Server Header Exposure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the Connector configuration exposes the server type and version in HTTP response headers. This information can be used by attackers to identify vulnerable software versions and tailor attacks accordingly.",
+      "potential_risk_or_impact": "Exposing server identity increases attack surface by revealing software type and potentially version-specific vulnerabilities that could be exploited.",
+      "solution_suggestion": "Remove or set the 'server' attribute to a generic value, or use a reverse proxy with custom headers to obscure the actual server information.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Multiple Insecure Connector Definitions",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "There are multiple definitions of the same HTTP connector with different attributes, which may lead to configuration conflicts or inconsistent behavior. Some settings like 'xpoweredBy', 'allowTrace', and others are defined in separate lines but not consistently applied across all connectors.",
+      "potential_risk_or_impact": "Configuration inconsistencies can result in unexpected access controls, reduced security posture, and unpredictable application behavior during runtime.",
+      "solution_suggestion": "Consolidate all connector settings into a single, well-defined connector definition to ensure consistent behavior and eliminate redundancy.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Missing TLS Configuration for Secure Connections",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "high",
+      "issue_description": "The HTTP connector does not define any TLS configuration, meaning that all communication is unencrypted and susceptible to eavesdropping, man-in-the-middle attacks, and credential exposure.",
+      "potential_risk_or_impact": "All data transmitted over HTTP is visible to attackers on the network, including potentially sensitive session tokens or personal information.",
+      "solution_suggestion": "Configure HTTPS connector with strong TLS settings (e.g., TLS 1.2 or higher) and valid SSL certificates; redirect HTTP traffic to HTTPS if necessary.",
+      "corrected_line": ""
+    }
+  ]
+}

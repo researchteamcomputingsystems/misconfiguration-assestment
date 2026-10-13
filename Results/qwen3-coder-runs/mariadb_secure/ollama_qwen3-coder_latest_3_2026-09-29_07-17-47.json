@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB server audit plugin loaded without proper configuration",
+      "issue_line_content": "plugin-load-add = server_audit",
+      "warning_level": "moderate",
+      "issue_description": "The server_audit plugin is loaded but not configured to log specific events or set a log file destination. This may result in excessive logging, performance degradation, or failure to capture required audit data.",
+      "potential_risk_or_impact": "Insufficient audit logging can lead to undetected unauthorized access attempts or privilege misuse. Additionally, misconfigured plugins may cause service instability or excessive disk usage if not monitored.",
+      "solution_suggestion": "Configure the server_audit plugin with appropriate settings such as audit_log_file, audit_log_policy, and audit_log_format to ensure meaningful audit records are generated without overwhelming system resources.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure TLS version configuration",
+      "issue_line_content": "tls-version = TLSv1.2,TLSv1.3",
+      "warning_level": "moderate",
+      "issue_description": "While TLS 1.2 and 1.3 are acceptable, the explicit inclusion of both versions may allow legacy systems or misconfigured clients to negotiate older, weaker protocols if not strictly enforced. Additionally, specifying only these two versions implies that any default TLS behavior from MariaDB's configuration might be overridden in unexpected ways.",
+      "potential_risk_or_impact": "An attacker could potentially downgrade the connection to an insecure protocol if not all client systems enforce strict TLS version negotiation. Although unlikely due to modern defaults, it introduces a potential attack vector for man-in-the-middle scenarios.",
+      "solution_suggestion": "Explicitly disable older TLS versions in the MariaDB configuration or use more restrictive options like ssl_cipher to ensure only strong ciphers and protocols are accepted.",
+      "corrected_line": ""
+    }
+  ]
+}

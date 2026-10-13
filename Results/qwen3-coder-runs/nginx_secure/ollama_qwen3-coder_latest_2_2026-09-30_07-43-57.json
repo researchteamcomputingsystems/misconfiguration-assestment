@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak SSL/TLS cipher suite configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The configured SSL cipher suite includes 'HIGH' but excludes only aNULL, MD5, and 3DES. This may still allow weak or deprecated ciphers that are vulnerable to attacks such as POODLE, BEAST, or CRIME.",
+      "potential_risk_or_impact": "An attacker could potentially exploit weak cipher suites to perform man-in-the-middle attacks or decrypt traffic if any of the allowed ciphers have known vulnerabilities.",
+      "solution_suggestion": "Use a more restrictive cipher suite that explicitly avoids known weak algorithms and includes only strong, modern ciphers like ECDHE+AESGCM or ECDHE+CHACHA20. Consider using Mozilla's recommended configuration for server-side TLS settings.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing HSTS header",
+      "issue_line_content": "add_header Referrer-Policy \"strict-origin-when-cross-origin\" always;",
+      "warning_level": "low",
+      "issue_description": "The HTTP Strict Transport Security (HSTS) header is not included in the configuration. HSTS ensures that browsers connect to the server only over HTTPS and prevents downgrade attacks.",
+      "potential_risk_or_impact": "Without HSTS, users may be susceptible to SSL stripping attacks or forced to use insecure connections if they access the site via HTTP initially.",
+      "solution_suggestion": "Add the 'Strict-Transport-Security' header to enforce HTTPS usage for all future requests. Include max-age and includeSubDomains directives for better protection.",
+      "corrected_line": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;"
+    }
+  ]
+}

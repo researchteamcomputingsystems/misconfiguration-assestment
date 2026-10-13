@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB TLS is disabled",
+      "issue_line_content": "tls:\n    mode: disabled",
+      "warning_level": "high",
+      "issue_description": "The MongoDB configuration disables TLS encryption for incoming connections. This exposes data in transit to interception and man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker on the network can capture or modify communications between clients and the MongoDB instance, potentially accessing sensitive data or injecting malicious commands.",
+      "solution_suggestion": "Enable TLS by setting 'tls.mode' to 'requireTLS' or 'preferTLS'. Ensure valid certificates are configured for secure communication.",
+      "corrected_line": "tls:\n    mode: requireTLS"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MongoDB authorization is disabled",
+      "issue_line_content": "authorization: disabled",
+      "warning_level": "high",
+      "issue_description": "MongoDB's authentication and authorization mechanisms are disabled. This allows any user to connect without credentials and perform all operations.",
+      "potential_risk_or_impact": "Any individual with network access can read, write, or delete data in the database without restriction. This could result in unauthorized data modification or exposure.",
+      "solution_suggestion": "Enable authorization by setting 'authorization' to 'enabled'. Configure appropriate user roles and permissions for access control.",
+      "corrected_line": "authorization: enabled"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "MongoDB JavaScript execution is enabled",
+      "issue_line_content": "javascriptEnabled: true",
+      "warning_level": "moderate",
+      "issue_description": "MongoDB allows JavaScript execution in queries and aggregation pipelines. This can lead to performance degradation and potential code injection if untrusted input is processed.",
+      "potential_risk_or_impact": "If MongoDB processes user-supplied data in JavaScript expressions, it may be vulnerable to DoS or arbitrary code execution under certain conditions.",
+      "solution_suggestion": "Disable JavaScript execution unless explicitly required by applications. Set 'javascriptEnabled' to false and review application requirements.",
+      "corrected_line": "javascriptEnabled: false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "MongoDB binds to all network interfaces",
+      "issue_line_content": "bindIp: 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MongoDB instance listens on all network interfaces, making it accessible from any host on the network. This increases exposure and attack surface.",
+      "potential_risk_or_impact": "An attacker who gains access to the network can connect directly to the MongoDB service without needing additional credentials or bypasses.",
+      "solution_suggestion": "Restrict 'bindIp' to specific internal IP addresses or loopback interfaces only (e.g., 127.0.0.1). Ensure firewall rules are applied to restrict external access.",
+      "corrected_line": "bindIp: 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "MongoDB maxIncomingConnections set to extremely high value",
+      "issue_line_content": "maxIncomingConnections: 1000000",
+      "warning_level": "moderate",
+      "issue_description": "The maximum number of incoming connections is set to a very high value, which may lead to resource exhaustion and denial-of-service vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could attempt to exhaust system resources by establishing many simultaneous connections, leading to service disruption or performance degradation.",
+      "solution_suggestion": "Set 'maxIncomingConnections' to a reasonable limit based on expected load. Consider monitoring connection usage and adjusting accordingly.",
+      "corrected_line": "maxIncomingConnections: 1000"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "MongoDB enableLocalhostAuthBypass is enabled",
+      "issue_line_content": "enableLocalhostAuthBypass: true",
+      "warning_level": "high",
+      "issue_description": "Enabling localhost authentication bypass allows users to access the database without authentication when connecting from localhost. This is a significant security risk.",
+      "potential_risk_or_impact": "If an attacker gains access to a local account on the machine, they can bypass authentication and gain full database access without credentials.",
+      "solution_suggestion": "Disable 'enableLocalhostAuthBypass' to enforce proper authentication even for localhost connections. This ensures consistent access controls across all interfaces.",
+      "corrected_line": "enableLocalhostAuthBypass: false"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "MongoDB logging does not append to log file",
+      "issue_line_content": "logAppend: false",
+      "warning_level": "low",
+      "issue_description": "Log entries are overwritten instead of being appended to the log file. This reduces the ability to audit activities over time.",
+      "potential_risk_or_impact": "In case of an incident, historical logs may be lost or incomplete, making forensic analysis difficult.",
+      "solution_suggestion": "Set 'logAppend' to true to ensure that new log entries are added to the end of the file rather than replacing previous content.",
+      "corrected_line": "logAppend: true"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "MongoDB operation profiling is enabled for all operations",
+      "issue_line_content": "mode: all",
+      "warning_level": "moderate",
+      "issue_description": "MongoDB operation profiling is set to profile all operations, which can significantly impact performance and generate large log volumes.",
+      "potential_risk_or_impact": "High logging overhead could affect database performance or fill disk space quickly. Profiling logs might also reveal sensitive information about query patterns.",
+      "solution_suggestion": "Adjust 'operationProfiling.mode' to a more restrictive setting such as 'slowOps', which only profiles slow operations, reducing resource impact and log size.",
+      "corrected_line": "mode: slowOps"
+    }
+  ]
+}

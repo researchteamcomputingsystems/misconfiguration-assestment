@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure Seccomp Profile Configuration",
+      "issue_line_content": "seccomp-profile: \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The seccomp profile is set to 'unconfined', which disables the security restrictions imposed by seccomp. This allows containers to make unrestricted system calls, potentially bypassing kernel security controls.",
+      "potential_risk_or_impact": "An attacker who compromises a container could use unrestricted system calls to escalate privileges or access sensitive resources on the host system, undermining container isolation and host security.",
+      "solution_suggestion": "Set the seccomp profile to a more restrictive option like 'default' or a custom profile that limits system call usage. Ensure the profile is appropriate for the application running inside the container.",
+      "corrected_line": "seccomp-profile: \"default\""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure Registry Access via Insecure Registries",
+      "issue_line_content": "insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The configuration includes an insecure registry, allowing Docker to pull images over HTTP instead of HTTPS. This makes the system vulnerable to man-in-the-middle attacks during image transfers.",
+      "potential_risk_or_impact": "An attacker on the network could intercept or modify container images being pulled from the insecure registry, leading to code injection or compromise of running containers.",
+      "solution_suggestion": "Remove the insecure registry entry if HTTPS is available, or ensure that the registry is properly secured with TLS and valid certificates. If an insecure registry must be used, isolate it within a secure network segment.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Live Restore Enabled Without Proper Resource Management",
+      "issue_line_content": "live-restore\": true",
+      "warning_level": "moderate",
+      "issue_description": "The live restore feature is enabled, which allows containers to persist across daemon restarts. While useful for availability, it can complicate resource management and introduce issues during upgrades or maintenance.",
+      "potential_risk_or_impact": "If not properly managed, live restore may lead to inconsistent container states after updates or system disruptions, potentially causing service interruptions or data corruption.",
+      "solution_suggestion": "Ensure proper testing and validation of the live restore configuration. Consider disabling it if strict resource management is required, especially during upgrades or maintenance windows.",
+      "corrected_line": "live-restore: false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "User Namespace Remap Not Configured",
+      "issue_line_content": "userns-remap\": \"\"",
+      "warning_level": "moderate",
+      "issue_description": "The user namespace remapping is not configured, which can reduce container isolation and increase the risk of privilege escalation on the host system.",
+      "potential_risk_or_impact": "Without proper user namespace mapping, containers may share the same user namespace as the host, increasing potential for privilege escalation or unauthorized access to host resources.",
+      "solution_suggestion": "Configure a dedicated user namespace remapping to isolate containers from the host's user namespace. This typically involves setting up a user namespace mapping in /etc/subuid and /etc/subgid files.",
+      "corrected_line": "userns-remap: \"default\""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "No New Privileges Disabled",
+      "issue_line_content": "no-new-privileges\": false",
+      "warning_level": "moderate",
+      "issue_description": "The no-new-privileges setting is disabled, which allows processes to gain new privileges beyond their current capabilities. This weakens the security posture of the system.",
+      "potential_risk_or_impact": "If a process is compromised, it may be able to escalate its privileges and gain access to additional system resources or services that would otherwise be restricted.",
+      "solution_suggestion": "Enable the no-new-privileges setting to prevent processes from gaining additional privileges beyond their current capabilities. This improves defense-in-depth against privilege escalation attacks.",
+      "corrected_line": "no-new-privileges: true"
+    }
+  ]
+}

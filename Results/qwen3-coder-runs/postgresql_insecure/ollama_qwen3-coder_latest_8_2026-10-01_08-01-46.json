@@ -1,0 +1,94 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PostgreSQL listens on all network interfaces",
+      "issue_line_content": "listen_addresses = '*'",
+      "warning_level": "high",
+      "issue_description": "The PostgreSQL server is configured to listen on all network interfaces, which exposes the database service to external network access without any access controls. This can lead to unauthorized access if the system is not properly firewalled or secured.",
+      "potential_risk_or_impact": "An attacker who gains access to the network can connect directly to the PostgreSQL instance and potentially perform data exfiltration, modification, or injection attacks. If weak authentication or default credentials are used, this could result in full database compromise.",
+      "solution_suggestion": "Restrict listen_addresses to specific IP addresses or localhost (127.0.0.1) to limit access to trusted hosts only. Ensure that any network access is controlled by firewall rules and secure connections via SSL/TLS are enforced.",
+      "corrected_line": "listen_addresses = 'localhost'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "SSL is disabled for PostgreSQL connections",
+      "issue_line_content": "ssl = off",
+      "warning_level": "high",
+      "issue_description": "PostgreSQL's SSL encryption is turned off, meaning all communication between clients and the database server is sent in plaintext. This exposes sensitive data such as passwords, SQL queries, and results to interception.",
+      "potential_risk_or_impact": "An attacker who can intercept network traffic can capture authentication credentials, read or manipulate SQL commands, and extract sensitive information from the database without needing additional privileges.",
+      "solution_suggestion": "Enable SSL by setting ssl = on. Additionally configure ssl_cert_file and ssl_key_file to enforce encrypted connections. Ensure that client applications are also configured to use SSL for connection security.",
+      "corrected_line": "ssl = on"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "MD5 password encryption used instead of SCRAM",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration uses MD5-based password hashing for authentication, which is considered weak and vulnerable to rainbow table attacks. Modern PostgreSQL versions support SCRAM-SHA-256 which provides stronger security.",
+      "potential_risk_or_impact": "If an attacker gains access to the password hash database, they can more easily brute-force or crack passwords using known MD5-based techniques. This may allow unauthorized access to databases.",
+      "solution_suggestion": "Change password_encryption to 'scram-sha-256' to use a stronger hashing algorithm. Note that existing users will need to reset their passwords after making this change.",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Logging of connections is disabled",
+      "issue_line_content": "log_connections = off",
+      "warning_level": "moderate",
+      "issue_description": "The log_connections parameter is set to off, preventing logging of connection attempts. This reduces visibility into who connects to the database and when, making it harder to detect suspicious activity.",
+      "potential_risk_or_impact": "Without logging connection events, it becomes difficult to audit access or identify unauthorized users attempting to connect to the system. It also hinders forensic analysis after a security incident.",
+      "solution_suggestion": "Enable log_connections by setting it to on to record successful connection attempts. Also consider enabling log_disconnections for tracking failed login attempts.",
+      "corrected_line": "log_connections = on"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Logging of disconnections is disabled",
+      "issue_line_content": "log_disconnections = off",
+      "warning_level": "moderate",
+      "issue_description": "The log_disconnections parameter is disabled, meaning failed connection attempts are not logged. This limits the ability to detect and respond to unauthorized access attempts.",
+      "potential_risk_or_impact": "Failed login attempts may indicate brute-force or credential-guessing attacks. Without logging these events, it's harder to track such threats or trigger automated response mechanisms.",
+      "solution_suggestion": "Enable log_disconnections by setting it to on. This will help in monitoring and analyzing failed connection attempts for potential security incidents.",
+      "corrected_line": "log_disconnections = on"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Logging collector is disabled",
+      "issue_line_content": "logging_collector = off",
+      "warning_level": "moderate",
+      "issue_description": "The logging_collector is turned off, which prevents PostgreSQL from collecting logs into separate log files. This disables centralized and structured logging for audit purposes.",
+      "potential_risk_or_impact": "Without proper log collection, it's difficult to maintain a comprehensive audit trail of database activities, especially in regulated environments where compliance requires detailed logging.",
+      "solution_suggestion": "Enable logging_collector by setting it to on. Also configure log_directory and log_filename to define where logs are stored and how they are named.",
+      "corrected_line": "logging_collector = on"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "SQL statement logging is disabled",
+      "issue_line_content": "log_statement = 'none'",
+      "warning_level": "moderate",
+      "issue_description": "The log_statement parameter is set to 'none', which means that SQL statements are not logged. This makes it difficult to monitor or audit what queries are being executed.",
+      "potential_risk_or_impact": "If a malicious user gains access, their actions may go unnoticed because no query logs exist for review. It also complicates troubleshooting and performance monitoring.",
+      "solution_suggestion": "Set log_statement to either 'mod' (for modified or inserted rows) or 'all' (to log all SQL statements). Be cautious of performance impact when using 'all'.",
+      "corrected_line": "log_statement = 'mod'"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "Log file permissions are too permissive",
+      "issue_line_content": "log_file_mode = 0666",
+      "warning_level": "high",
+      "issue_description": "The log_file_mode is set to 0666, which allows read and write access for all users. This creates a risk that unauthorized users can modify or access sensitive log data.",
+      "potential_risk_or_impact": "An attacker with access to the system could tamper with logs to hide malicious activity or extract information from them. It also violates standard Unix permissions best practices.",
+      "solution_suggestion": "Set log_file_mode to 0600 so that only the owner (typically postgres user) can read and write the log files, ensuring confidentiality of audit trails.",
+      "corrected_line": "log_file_mode = 0600"
+    },
+    {
+      "issue_id": "ISSUE-009",
+      "issue_name": "TLS version is set to outdated TLSv1",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "high",
+      "issue_description": "The minimum allowed TLS protocol version is set to TLSv1, which is deprecated and known to be insecure due to vulnerabilities like POODLE and BEAST. It should be upgraded to at least TLSv1.2.",
+      "potential_risk_or_impact": "Using outdated TLS versions allows attackers to exploit known weaknesses in older encryption standards. This could lead to man-in-the-middle attacks or decryption of intercepted communications.",
+      "solution_suggestion": "Set ssl_min_protocol_version to 'TLSv1.2' or higher (e.g., 'TLSv1.3') to enforce secure communication protocols. Verify that client applications support the selected version before applying changes.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    }
+  ]
+}

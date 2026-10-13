@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak cryptographic encryption types enabled",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration enables DES encryption types, which are considered cryptographically weak and vulnerable to modern attacks. These algorithms provide insufficient security for authentication and data protection.",
+      "potential_risk_or_impact": "An attacker with sufficient resources could potentially break the encryption used in Kerberos tickets, leading to credential compromise or unauthorized access to services relying on Kerberos authentication.",
+      "solution_suggestion": "Remove DES-based encryption types from permitted_enctypes. Use stronger algorithms such as aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128, depending on your environment's compatibility.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure allow_weak_crypto setting",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "The allow_weak_crypto directive is set to true, which permits the use of weak cryptographic mechanisms even when stronger alternatives are available. This increases vulnerability to attacks that exploit weak crypto.",
+      "potential_risk_or_impact": "This setting allows Kerberos to accept and use weak encryption methods, undermining the overall security posture and potentially exposing authentication tokens or session data to decryption or replay attacks.",
+      "solution_suggestion": "Set allow_weak_crypto to false to enforce the use of strong cryptographic algorithms only. Ensure that all systems in the realm support these stronger ciphers before making this change.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Unrestricted forwardable ticket setting",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "The forwardable ticket setting is enabled, allowing tickets to be forwarded across hosts. While useful in some environments, it can increase the attack surface if not properly controlled.",
+      "potential_risk_or_impact": "If an attacker compromises a host that has a forwardable ticket, they may be able to use it to impersonate users on other systems within the same realm, especially if those systems are not adequately protected.",
+      "solution_suggestion": "Review whether forwardable tickets are necessary for your environment. If not required, disable this setting to reduce exposure. Consider using host-based access controls or restricting delegation to specific services where needed.",
+      "corrected_line": "forwardable = false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "DNS lookup settings conflict",
+      "issue_line_content": "dns_lookup_kdc = false",
+      "warning_level": "low",
+      "issue_description": "There is a configuration inconsistency between DNS lookups for KDC and reverse DNS settings. The dns_lookup_kdc is set to false but rdns is set to true, which may lead to confusion or unexpected behavior regarding hostname resolution.",
+      "potential_risk_or_impact": "This inconsistency can cause unpredictable behavior in how Kerberos resolves hostnames, potentially leading to failed authentication attempts or incorrect service identification depending on how the underlying system handles DNS resolution.",
+      "solution_suggestion": "Ensure consistent configuration of DNS lookup behaviors. If KDC lookups are disabled, consider disabling reverse DNS as well unless explicitly required for other parts of your infrastructure.",
+      "corrected_line": ""
+    }
+  ]
+}

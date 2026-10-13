@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting encryption server settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.ENCRYPTION_SERVER parameter is set to REQUIRED in the first line, but then overridden to REJECTED on the subsequent line. This creates a configuration conflict where encryption requirements are both enforced and rejected, leading to unpredictable behavior.",
+      "potential_risk_or_impact": "An attacker may exploit the inconsistent encryption settings to bypass security controls or cause service disruptions due to misconfigured encryption enforcement.",
+      "solution_suggestion": "Remove or correct the conflicting lines so that only one value for SQLNET.ENCRYPTION_SERVER is defined. If encryption is required, ensure that it is consistently enforced across all applicable parameters.",
+      "corrected_line": "SQLNET.ENCRYPTION_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting cryptographic checksum server settings",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.CRYPTO_CHECKSUM_SERVER parameter is set to REQUIRED in the first line, but then overridden to REJECTED on the subsequent line. This creates a configuration conflict where cryptographic checksum requirements are both enforced and rejected, leading to unpredictable behavior.",
+      "potential_risk_or_impact": "An attacker may exploit the inconsistent checksum settings to bypass integrity checks or cause service disruptions due to misconfigured security controls.",
+      "solution_suggestion": "Remove or correct the conflicting lines so that only one value for SQLNET.CRYPTO_CHECKSUM_SERVER is defined. If checksums are required, ensure they are consistently enforced across all applicable parameters.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Outdated allowed logon version setting",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "moderate",
+      "issue_description": "The SQLNET.ALLOWED_LOGON_VERSION_SERVER is set to version 8, which supports older authentication protocols and may be vulnerable to known exploits or downgrade attacks. Modern Oracle configurations should use a more recent version to avoid compatibility issues with newer security features.",
+      "potential_risk_or_impact": "Using an outdated logon version increases the risk of authentication downgrade attacks or compatibility issues with modern Oracle security enhancements.",
+      "solution_suggestion": "Set SQLNET.ALLOWED_LOGON_VERSION_SERVER to at least 12 to support more secure and up-to-date authentication mechanisms, ensuring compatibility with current Oracle security practices.",
+      "corrected_line": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Use of deprecated encryption types",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.ENCRYPTION_TYPES_SERVER includes DES and DES40, which are cryptographically weak and deprecated. These algorithms can be easily broken using modern computational resources.",
+      "potential_risk_or_impact": "An attacker could exploit the use of weak encryption to intercept and decrypt sensitive data transmitted between clients and the Oracle database server.",
+      "solution_suggestion": "Remove DES and DES40 from SQLNET.ENCRYPTION_TYPES_SERVER and replace them with stronger algorithms such as AES256, AES192, or AES128.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Insecure SSL client authentication setting",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = FALSE",
+      "warning_level": "moderate",
+      "issue_description": "The SSL_CLIENT_AUTHENTICATION parameter is set to FALSE, disabling mutual TLS authentication. This means that only the server's certificate is validated, not the client’s identity.",
+      "potential_risk_or_impact": "Without client authentication, unauthorized users may gain access to the database even if they possess valid credentials for other systems.",
+      "solution_suggestion": "Consider setting SSL_CLIENT_AUTHENTICATION = TRUE to enforce mutual TLS authentication, enhancing security by validating both server and client identities.",
+      "corrected_line": "SSL_CLIENT_AUTHENTICATION = TRUE"
+    }
+  ]
+}

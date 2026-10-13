@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure SSL/TLS cipher suite configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The configured SSL cipher suite includes the 'HIGH' strength ciphers but also explicitly excludes certain weak algorithms. However, the exclusion of 3DES and MD5 is insufficient to fully mitigate known vulnerabilities in older cipher suites that may still be considered acceptable by some implementations.",
+      "potential_risk_or_impact": "An attacker could potentially exploit weak cipher suites to perform downgrade attacks or decrypt traffic if any of the excluded algorithms are inadvertently enabled elsewhere.",
+      "solution_suggestion": "Use a more restrictive set of ciphers that prioritize forward secrecy and exclude all legacy ciphers. Consider using Mozilla's recommended intermediate configuration or a custom list that includes only strong, modern TLS ciphers.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing HSTS header",
+      "issue_line_content": "add_header X-Content-Type-Options \"nosniff\" always;",
+      "warning_level": "low",
+      "issue_description": "While the configuration includes a security header for preventing MIME type sniffing, it does not include the HTTP Strict Transport Security (HSTS) header which enforces secure connections over HTTPS.",
+      "potential_risk_or_impact": "Without HSTS, users may be vulnerable to protocol downgrade attacks or man-in-the-middle scenarios where an attacker forces traffic to HTTP instead of HTTPS.",
+      "solution_suggestion": "Add the 'Strict-Transport-Security' header with a sufficient max-age value (e.g., 31536000) and includeSubDomains directive to enforce secure connections across all subdomains.",
+      "corrected_line": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak keepalive timeout value",
+      "issue_line_content": "keepalive_timeout 15s;",
+      "warning_level": "low",
+      "issue_description": "The configured keepalive timeout is relatively short, which may increase the overhead of establishing new connections for clients with long-running requests or poor network conditions.",
+      "potential_risk_or_impact": "While not directly a security issue, it can impact performance and availability under certain load conditions by forcing more frequent connection establishment cycles.",
+      "solution_suggestion": "Consider increasing the keepalive timeout to 30 seconds or higher depending on application needs, but ensure this aligns with expected client behavior and network characteristics.",
+      "corrected_line": "keepalive_timeout 30s;"
+    }
+  ]
+}

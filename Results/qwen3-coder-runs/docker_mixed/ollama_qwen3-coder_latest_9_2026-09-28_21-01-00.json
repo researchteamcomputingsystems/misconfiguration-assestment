@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Docker insecure registries are configured",
+      "issue_line_content": "  \"insecure-registries\": [\n    \"registry.example.com:5000\"\n  ]",
+      "warning_level": "high",
+      "issue_description": "The Docker daemon is configured to allow connections to an insecure registry, which bypasses TLS verification. This can expose the system to man-in-the-middle attacks and allows potentially malicious images to be pulled without cryptographic validation.",
+      "potential_risk_or_impact": "An attacker who controls or compromises the network between the Docker host and the insecure registry could inject malicious container images into the system. This leads to potential code execution, privilege escalation, or data compromise.",
+      "solution_suggestion": "Remove the insecure registry from the list unless absolutely necessary for development environments, and ensure all registries use valid TLS certificates. If an internal registry is required, configure it securely with proper certificate management and access controls.",
+      "corrected_line": "  \"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Docker seccomp profile is set to unconfined",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The Docker daemon's seccomp profile is set to 'unconfined', which disables syscall restrictions. This allows containers to perform potentially dangerous system calls that could be exploited by attackers.",
+      "potential_risk_or_impact": "Containers running with unconfined seccomp profiles can bypass kernel security controls, increasing the risk of privilege escalation and container breakout attacks.",
+      "solution_suggestion": "Set the seccomp profile to a more restrictive value such as 'default' or a custom profile tailored for your environment. Ensure that necessary syscalls are allowed while restricting dangerous ones.",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Docker live-restore is enabled",
+      "issue_line_content": "\"live-restore\": true",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon's live-restore option is enabled, which allows containers to continue running during daemon restarts. While this improves availability, it can complicate security updates and may introduce unexpected behavior if not carefully managed.",
+      "potential_risk_or_impact": "If the Docker daemon is restarted without proper handling of container state or if there are issues with resource management, enabling live-restore could lead to inconsistent container states or failed restarts. Additionally, it may mask underlying infrastructure problems.",
+      "solution_suggestion": "Evaluate whether live-restore is truly needed for your use case. If enabled, ensure regular monitoring and testing of restart procedures. Consider disabling it if frequent updates or hardening practices are required.",
+      "corrected_line": "\"live-restore\": false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Docker userland-proxy is disabled",
+      "issue_line_content": "\"userland-proxy\": false",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon has userland-proxy disabled, which means that port mappings use iptables rules instead of a proxy process. This can have implications for certain network topologies and may require additional firewall configurations.",
+      "potential_risk_or_impact": "Disabling userland-proxy might cause issues with specific network setups or container networking modes where the proxy is needed for proper handling of port mappings and service discovery.",
+      "solution_suggestion": "Review the impact of disabling userland-proxy in your environment. Ensure that iptables rules are correctly configured and tested to maintain secure and predictable container networking behavior.",
+      "corrected_line": "\"userland-proxy\": true"
+    }
+  ]
+}

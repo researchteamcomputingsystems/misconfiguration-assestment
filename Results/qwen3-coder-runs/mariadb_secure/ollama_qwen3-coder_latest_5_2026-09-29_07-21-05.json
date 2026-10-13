@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure plugin loading without validation",
+      "issue_line_content": "plugin-load-add = server_audit",
+      "warning_level": "moderate",
+      "issue_description": "The server_audit plugin is loaded using plugin-load-add, which allows dynamic loading of plugins. If the plugin is not properly validated or comes from an untrusted source, it could introduce security vulnerabilities or be exploited for privilege escalation.",
+      "potential_risk_or_impact": "An attacker who gains access to a privileged account or can influence plugin loading may be able to inject malicious code into the database process through the loaded plugin.",
+      "solution_suggestion": "Ensure that any dynamically loaded plugins are from trusted sources and have been properly vetted. Consider using explicit plugin validation mechanisms if available, and restrict plugin directories to only include known safe locations.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS version may be outdated or misconfigured",
+      "issue_line_content": "tls-version = TLSv1.2,TLSv1.3",
+      "warning_level": "moderate",
+      "issue_description": "While TLSv1.2 and TLSv1.3 are secure, the configuration does not explicitly disable older versions like TLSv1.1 or earlier, which can still be enabled by default in some MariaDB installations. If older versions are enabled, they may introduce vulnerabilities.",
+      "potential_risk_or_impact": "If older TLS versions are inadvertently enabled, they could be exploited due to known weaknesses such as POODLE or BEAST attacks.",
+      "solution_suggestion": "Explicitly disable older TLS versions by setting `tls-version = TLSv1.2,TLSv1.3` and verify that no legacy protocols are enabled through other configuration settings or defaults.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Unrestricted file import location",
+      "issue_line_content": "secure-file-priv = /var/lib/mysql-files",
+      "warning_level": "low",
+      "issue_description": "The secure-file-priv setting restricts where files can be imported or exported, but the directory specified is not sufficiently restrictive. It may allow access to other system resources if not properly secured.",
+      "potential_risk_or_impact": "If an attacker has access to this directory or can manipulate file permissions, they might be able to read/write sensitive files, leading to data exposure or privilege escalation.",
+      "solution_suggestion": "Ensure that the secure-file-priv directory is owned by the MariaDB user and has strict permissions (e.g., chmod 700). Also, monitor access to this location for unauthorized usage.",
+      "corrected_line": ""
+    }
+  ]
+}

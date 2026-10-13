@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB server audit plugin loaded without configuration",
+      "issue_line_content": "plugin-load-add = server_audit",
+      "warning_level": "moderate",
+      "issue_description": "The server_audit plugin is loaded but not configured, which may lead to excessive logging or performance degradation. The plugin can generate a large volume of audit logs if not properly tuned.",
+      "potential_risk_or_impact": "Uncontrolled logging can consume disk space and affect system performance. If not monitored, it may also hide security events due to log volume.",
+      "solution_suggestion": "Configure the server_audit plugin with specific audit policies (e.g., which actions to log) and ensure appropriate log rotation is in place to avoid disk exhaustion.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure TLS version support",
+      "issue_line_content": "tls-version = TLSv1.2,TLSv1.3",
+      "warning_level": "moderate",
+      "issue_description": "While TLS 1.2 and 1.3 are supported, older versions like TLS 1.0 and 1.1 are not explicitly disabled. Although they are not included in the list, the configuration does not enforce strict exclusion of deprecated protocols.",
+      "potential_risk_or_impact": "Supporting older TLS versions increases exposure to known vulnerabilities such as POODLE or BEAST attacks that target legacy protocol features.",
+      "solution_suggestion": "Explicitly disable older TLS versions by setting 'tls-version' to only include 'TLSv1.2' and 'TLSv1.3', ensuring no fallback to insecure protocols.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    }
+  ]
+}

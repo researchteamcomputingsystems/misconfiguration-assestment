@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent SSL protocols configuration",
+      "issue_line_content": "ssl_protocols TLSv1.2 TLSv1.3;",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_protocols directive is defined twice with different values in the same context, which can lead to unexpected behavior or override issues.",
+      "potential_risk_or_impact": "This inconsistency could result in a misconfigured SSL setup where only one set of protocols is active, potentially exposing the server to outdated or insecure TLS versions depending on how the configuration is processed.",
+      "solution_suggestion": "Ensure that ssl_protocols is defined only once with a secure and consistent list of supported TLS versions. It's recommended to use only TLSv1.2 and TLSv1.3.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL ciphers configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "Although the ssl_ciphers directive is specified, it's overridden by a later declaration with less secure settings, indicating an inconsistent or potentially outdated cipher suite.",
+      "potential_risk_or_impact": "Using a weak or outdated cipher suite may expose the server to attacks such as POODLE or BEAST due to support for insecure encryption algorithms.",
+      "solution_suggestion": "Use a strong and modern cipher suite that avoids known vulnerable protocols. Consider using a stricter list of ciphers like ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS.",
+      "corrected_line": "ssl_ciphers ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Server tokens enabled in HTTP response headers",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "Enabling server_tokens can expose detailed information about the web server version, which may be leveraged by attackers to target known vulnerabilities.",
+      "potential_risk_or_impact": "Exposing Nginx version information increases the attack surface, as an attacker can tailor attacks specifically against known vulnerabilities in that version.",
+      "solution_suggestion": "Set server_tokens off to prevent revealing the Nginx version in HTTP response headers and reduce information disclosure risk.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Use of insecure SSL ciphers ALL",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The use of 'ALL' as the value for ssl_ciphers enables all available ciphers, including those considered weak or insecure.",
+      "potential_risk_or_impact": "Allowing all ciphers can expose the service to various cryptographic attacks including downgrade attacks and exploitation of weak cipher suites. This significantly increases the risk of compromise.",
+      "solution_suggestion": "Replace 'ALL' with a curated list of strong, secure cipher suites that exclude known weak or deprecated algorithms.",
+      "corrected_line": "ssl_ciphers ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Autoindex enabled for web directory listing",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling autoindex allows Nginx to list directory contents, which may expose sensitive files or internal structure of the application.",
+      "potential_risk_or_impact": "Directory listings can reveal file names, paths, and potentially sensitive content that could aid an attacker in performing further reconnaissance or exploiting vulnerabilities.",
+      "solution_suggestion": "Disable autoindex unless explicitly required. Set autoindex off to prevent automatic directory browsing.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy_ssl_verify removes the verification of upstream server certificates, increasing the risk of man-in-the-middle (MITM) attacks.",
+      "potential_risk_or_impact": "An attacker who intercepts traffic between Nginx and the backend server could impersonate the backend, potentially allowing unauthorized access to internal resources or data.",
+      "solution_suggestion": "Enable proxy_ssl_verify and specify a CA bundle for certificate validation when communicating with upstream servers.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

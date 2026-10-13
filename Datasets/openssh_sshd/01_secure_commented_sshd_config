@@ -1,0 +1,32 @@
+# Dataset: 10 secure OpenSSH server settings.
+# Reference basis: CIS-style SSH hardening recommendations; validate against the CIS benchmark for your exact OS/version.
+
+# SECURE 1: Prevents direct remote login as root, reducing exposure of the most privileged account.
+PermitRootLogin no
+
+# SECURE 2: Empty passwords are never accepted for SSH authentication.
+PermitEmptyPasswords no
+
+# SECURE 3: Limits authentication attempts per connection to reduce brute-force opportunities; CIS Linux benchmarks commonly recommend 4 or fewer.
+MaxAuthTries 4
+
+# SECURE 4: Disables trust based on legacy .rhosts/shosts mechanisms.
+IgnoreRhosts yes
+
+# SECURE 5: Disables host-based authentication, avoiding implicit trust of client hosts.
+HostbasedAuthentication no
+
+# SECURE 6: Disables X11 forwarding, reducing unnecessary attack surface when graphical forwarding is not required.
+X11Forwarding no
+
+# SECURE 7: Disables user-controlled environment processing, which can otherwise alter the session environment in unsafe ways.
+PermitUserEnvironment no
+
+# SECURE 8: Disables SSH agent forwarding to reduce credential-agent exposure on the server when forwarding is not needed.
+AllowAgentForwarding no
+
+# SECURE 9: Disables TCP forwarding to prevent SSH from being used as an unrestricted network tunnel when forwarding is not required.
+AllowTcpForwarding no
+
+# SECURE 10: Disables tunnel-device forwarding, avoiding creation of layer-2/layer-3 tunnels through SSH.
+PermitTunnel no

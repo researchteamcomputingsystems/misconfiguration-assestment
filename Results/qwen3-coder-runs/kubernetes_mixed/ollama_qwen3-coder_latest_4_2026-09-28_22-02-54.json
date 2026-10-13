@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Anonymous authentication is enabled despite explicit disabling",
+      "issue_line_content": "  - --anonymous-auth=true",
+      "warning_level": "high",
+      "issue_description": "The configuration enables anonymous authentication, which allows unauthenticated access to the API server. This directly contradicts another setting that explicitly disables it and creates a security vulnerability by permitting unauthorized access.",
+      "potential_risk_or_impact": "An attacker can gain access to the Kubernetes API without providing credentials, potentially allowing them to read cluster information, manipulate workloads, or escalate privileges within the cluster.",
+      "solution_suggestion": "Remove or correct the conflicting --anonymous-auth=true flag and ensure that anonymous authentication is disabled consistently across all relevant settings.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Authorization mode overridden with insecure AlwaysAllow",
+      "issue_line_content": "  - --authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The authorization mode is set to AlwaysAllow, which permits all requests regardless of identity or role. This bypasses any access control mechanisms and renders RBAC ineffective.",
+      "potential_risk_or_impact": "Any user or process with access to the API server can perform any action within the cluster without restriction, leading to potential privilege escalation and complete compromise.",
+      "solution_suggestion": "Change the authorization mode to use a more secure policy such as RBAC alone or Node,RBAC in combination with other mechanisms to enforce access controls.",
+      "corrected_line": "--authorization-mode=Node,RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Profiling is enabled in production environment",
+      "issue_line_content": "  - --profiling=true",
+      "warning_level": "moderate",
+      "issue_description": "The profiling endpoint is enabled, which exposes performance data and internal details about the API server that could be exploited for reconnaissance or further attacks.",
+      "potential_risk_or_impact": "Attackers can access sensitive profiling information that may reveal implementation details, helping them identify potential attack vectors or exploit weaknesses in the application logic.",
+      "solution_suggestion": "Disable profiling in production environments to prevent exposure of internal performance data and reduce the attack surface.",
+      "corrected_line": "--profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit log path is set to stdout instead of a persistent file",
+      "issue_line_content": "  - --audit-log-path=-",
+      "warning_level": "moderate",
+      "issue_description": "Setting the audit log path to '-' directs logs to stdout, which can lead to loss of audit trail if logs are not captured and persisted properly in containerized environments.",
+      "potential_risk_or_impact": "Loss of audit trails reduces visibility into cluster activity, making it difficult to detect malicious behavior or investigate security incidents after they occur.",
+      "solution_suggestion": "Ensure audit logs are directed to a persistent storage location with appropriate retention policies and access controls to maintain an audit trail.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service account lookup is disabled",
+      "issue_line_content": "  - --service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "Disabling service account lookup prevents the API server from validating tokens and authenticating service accounts, potentially leading to unauthorized access if service accounts are misconfigured.",
+      "potential_risk_or_impact": "Without proper service account validation, malicious actors could impersonate legitimate services or gain unauthorized access using compromised service account tokens.",
+      "solution_suggestion": "Enable service account lookup by setting --service-account-lookup=true to ensure that service accounts are properly validated during authentication.",
+      "corrected_line": "--service-account-lookup=true"
+    }
+  ]
+}

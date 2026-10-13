@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak SSL/TLS cipher suite configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The configured SSL cipher suite includes 'HIGH' which may include weak or deprecated ciphers, and while it excludes aNULL, MD5, and 3DES, it does not explicitly enforce strong modern cipher suites that are recommended for current security standards.",
+      "potential_risk_or_impact": "An attacker could potentially exploit weaker cipher suites to perform downgrade attacks or intercept communications if the server supports legacy or insecure ciphers that are not properly excluded.",
+      "solution_suggestion": "Use a more restrictive and secure cipher suite such as ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS, aligned with current best practices for TLS security.",
+      "corrected_line": "ssl_ciphers ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing HSTS header",
+      "issue_line_content": "add_header X-Content-Type-Options \"nosniff\" always;",
+      "warning_level": "low",
+      "issue_description": "While the configuration includes a security header for content type options, it is missing the HTTP Strict Transport Security (HSTS) header which enforces secure connections over HTTPS and prevents protocol downgrade attacks.",
+      "potential_risk_or_impact": "Without HSTS, users may be exposed to man-in-the-middle attacks or forced to use insecure HTTP connections, especially if they initially access the site via HTTP.",
+      "solution_suggestion": "Add the 'Strict-Transport-Security' header with an appropriate max-age value (e.g., 31536000; includeSubDomains; preload) to enforce HTTPS usage.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Dataset: 5 secure + 5 insecure OpenSSH server settings.
+# Reference basis: CIS-style SSH hardening recommendations; validate against the CIS benchmark for your exact OS/version.
+
+# SECURE 1: Direct root SSH login is disabled.
+PermitRootLogin no
+
+# INSECURE 1: Permits authentication to accounts with empty passwords if password authentication is in use.
+PermitEmptyPasswords yes
+
+# SECURE 2: Restricts authentication attempts to four per connection, reducing brute-force exposure.
+MaxAuthTries 4
+
+# INSECURE 2: Enables legacy rhosts/shosts trust processing; hardened configurations should ignore these files.
+IgnoreRhosts no
+
+# SECURE 3: Host-based authentication is disabled.
+HostbasedAuthentication no
+
+# INSECURE 3: Enables X11 forwarding, adding unnecessary attack surface on servers that do not require graphical forwarding.
+X11Forwarding yes
+
+# SECURE 4: Prevents users from supplying environment options through SSH-controlled environment mechanisms.
+PermitUserEnvironment no
+
+# INSECURE 4: Allows direct root SSH login, exposing the highest-privilege account to remote authentication attempts.
+PermitRootLogin yes
+
+# SECURE 5: SSH tunnel-device forwarding is disabled.
+PermitTunnel no
+
+# INSECURE 5: Allows substantially more authentication attempts than the commonly recommended CIS limit of 4 or fewer.
+MaxAuthTries 10

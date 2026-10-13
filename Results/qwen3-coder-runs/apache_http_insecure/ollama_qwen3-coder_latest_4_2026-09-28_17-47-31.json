@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Server signature disclosure enabled",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The ServerSignature directive is set to 'On', which causes Apache to include additional information about the server version and modules in error pages and directory listings. This can expose sensitive details that aid attackers in identifying potential vulnerabilities.",
+      "potential_risk_or_impact": "Attackers may use the disclosed server information to tailor attacks specific to known vulnerabilities in that version of Apache or its modules, increasing the chance of successful exploitation.",
+      "solution_suggestion": "Set ServerSignature to 'Off' to prevent the disclosure of server-specific details in error messages and directory listings. Alternatively, consider using ServerTokens Prod for a minimal server token output.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Server tokens set to full disclosure",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is set to 'Full', which includes detailed version information in the Server header sent by Apache. This level of detail can be exploited by attackers to target specific vulnerabilities.",
+      "potential_risk_or_impact": "An attacker can determine the exact Apache version and modules installed, allowing them to search for known exploits or vulnerabilities that are specific to those versions.",
+      "solution_suggestion": "Change ServerTokens to 'Prod' or 'Minor' to reduce information exposure. 'Prod' will show only the product name without version details, which is recommended for production environments.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "HTTP TRACE method enabled",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "high",
+      "issue_description": "The TraceEnable directive is set to 'On', which allows the HTTP TRACE method. This can be exploited in Cross-Site Tracing (XST) attacks, particularly when combined with client-side scripting.",
+      "potential_risk_or_impact": "An attacker could potentially access sensitive cookies or authentication tokens through a TRACE request, especially if SameSite cookies are not enforced and the server allows cross-origin requests.",
+      "solution_suggestion": "Disable HTTP TRACE by setting TraceEnable to 'Off'. This prevents the use of the TRACE method which is generally unnecessary for most web applications and can be a security risk.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory listing enabled without restriction",
+      "issue_line_content": "Options Indexes",
+      "warning_level": "moderate",
+      "issue_description": "The 'Indexes' option is enabled in the directory configuration, which allows Apache to display directory listings when no index file (e.g., index.html) is present. This can expose sensitive files or structures.",
+      "potential_risk_or_impact": "Directory listing may reveal internal directory structure, hidden files, or backup copies of source code that could be exploited by an attacker.",
+      "solution_suggestion": "Remove 'Indexes' from the Options directive to prevent automatic directory listings. Ensure that a proper index file is present in each directory or explicitly disable indexing with 'Options -Indexes'.",
+      "corrected_line": "Options -Indexes"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "CGI execution allowed without restrictions",
+      "issue_line_content": "Options ExecCGI",
+      "warning_level": "moderate",
+      "issue_description": "The 'ExecCGI' option is enabled, allowing execution of CGI scripts within the directory. Without proper access controls or sandboxing, this can lead to unauthorized script execution.",
+      "potential_risk_or_impact": "If an attacker gains write access to a directory with ExecCGI enabled, they may be able to upload and execute malicious scripts that could compromise the server or exfiltrate data.",
+      "solution_suggestion": "Restrict CGI execution to trusted locations only. Consider removing ExecCGI unless it's necessary for a specific application. Use more granular access controls if CGI is needed.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "AllowOverride set to All",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "high",
+      "issue_description": "The AllowOverride directive is set to 'All', which allows .htaccess files in subdirectories to override server-wide settings. This increases the risk of misconfigurations or malicious overrides.",
+      "potential_risk_or_impact": "If an attacker can upload a malicious .htaccess file, they may be able to bypass security restrictions or change Apache behavior in unintended ways.",
+      "solution_suggestion": "Limit AllowOverride to only the necessary options such as 'None', 'AuthConfig', or 'FileInfo'. Avoid using 'All' unless absolutely required for application functionality.",
+      "corrected_line": "AllowOverride None"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "FileETag set to All",
+      "issue_line_content": "FileETag All",
+      "warning_level": "low",
+      "issue_description": "The FileETag directive is set to 'All', which includes file size, modification time, and inode number in the ETag header. While not inherently insecure, it can expose more information about files than necessary.",
+      "potential_risk_or_impact": "The extra ETag details may aid in fingerprinting or tracking files across different systems or sessions, potentially increasing privacy concerns.",
+      "solution_suggestion": "Consider using 'FileETag MTime' or 'FileETag Size' to limit the information exposed by ETags. Only include what's needed for cache validation purposes.",
+      "corrected_line": "FileETag MTime"
+    }
+  ]
+}

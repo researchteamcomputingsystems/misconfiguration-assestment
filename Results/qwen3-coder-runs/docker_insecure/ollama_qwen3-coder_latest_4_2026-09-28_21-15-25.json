@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure registries are configured without TLS verification",
+      "issue_line_content": "\"insecure-registries\": [\n    \"registry.example.com:5000\"\n  ]",
+      "warning_level": "high",
+      "issue_description": "The configuration includes an insecure registry that allows communication over HTTP without TLS verification. This exposes the system to man-in-the-middle attacks and potential credential theft during image pulls.",
+      "potential_risk_or_impact": "An attacker on the network can intercept or modify container images being pulled from the registry, potentially injecting malicious code into running containers. It also risks exposing authentication tokens or credentials used for accessing private registries.",
+      "solution_suggestion": "Remove the insecure registry entry and ensure all communication with the registry uses TLS. If a local registry is required, configure it securely with proper certificates and enable TLS verification.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Seccomp profile is set to unconfined",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The seccomp profile is set to 'unconfined', which disables syscall restrictions. This removes a critical layer of sandboxing that limits what system calls containers can make, increasing attack surface and potential privilege escalation risks.",
+      "potential_risk_or_impact": "Malicious or compromised containers could perform unrestricted system calls, potentially leading to privilege escalation, host breakout, or information disclosure through direct access to kernel functions.",
+      "solution_suggestion": "Set the seccomp profile to a more restrictive policy such as 'default' or a custom profile that limits container capabilities. Consider using Docker's default seccomp profile or a hardened custom one tailored to your needs.",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Docker debug mode is enabled",
+      "issue_line_content": "\"debug\": true",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon is running in debug mode, which outputs verbose logging information including potentially sensitive details about internal operations. This may expose system internals or configuration to unauthorized parties.",
+      "potential_risk_or_impact": "Verbose logs generated in debug mode might include secrets, credentials, or internal paths that could aid attackers in further exploitation. Additionally, excessive logging can impact performance and disk space usage.",
+      "solution_suggestion": "Disable the debug flag unless actively troubleshooting issues. Debug logs should not be enabled in production environments due to their verbosity and information disclosure risk.",
+      "corrected_line": "\"debug\": false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Log driver is set to none",
+      "issue_line_content": "\"log-driver\": \"none\"",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon has its logging driver set to 'none', disabling all container logs. While this might reduce disk usage, it prevents monitoring and auditing of container activity.",
+      "potential_risk_or_impact": "Without any logs, it becomes difficult to detect anomalies, troubleshoot issues, or meet compliance requirements for audit trails. Logs are essential for forensic analysis after a security incident.",
+      "solution_suggestion": "Use an appropriate logging driver such as 'json-file' with rotation policies instead of disabling logs entirely. This allows centralized log management and ensures visibility into container behavior.",
+      "corrected_line": "\"log-driver\": \"json-file\""
+    }
+  ]
+}

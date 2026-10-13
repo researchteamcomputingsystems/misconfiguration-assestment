@@ -1,0 +1,94 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Verbose Server Tokens Exposure",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is set to 'Full', which exposes detailed server version information in HTTP headers. This level of detail can be exploited by attackers to identify specific software versions and potential vulnerabilities.",
+      "potential_risk_or_impact": "An attacker may leverage the detailed server version information to target known exploits for that specific Apache version, increasing the risk of successful compromise.",
+      "solution_suggestion": "Set ServerTokens to 'Prod' or 'Minimal' to reduce information disclosure. This prevents exposing exact version details while still allowing basic identification of the server type.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Server Signature Enabled",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "low",
+      "issue_description": "Enabling ServerSignature adds server version and configuration details to error pages. While not directly exploitable, it provides additional information that could aid attackers in fingerprinting the system.",
+      "potential_risk_or_impact": "Attackers can gather more detailed information about the web server setup during reconnaissance, potentially aiding in targeting known vulnerabilities.",
+      "solution_suggestion": "Set ServerSignature to 'Off' to suppress version details from error responses. This reduces the attack surface by limiting what is disclosed.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "HTTP TRACE Method Enabled",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "high",
+      "issue_description": "The TraceEnable directive is enabled, allowing the HTTP TRACE method. This can lead to Cross-Site Tracing (XST) attacks where an attacker may be able to read sensitive cookies or headers through a malicious script.",
+      "potential_risk_or_impact": "An attacker can exploit this vulnerability to perform cross-site tracing and potentially extract authentication tokens or other sensitive information transmitted in HTTP headers.",
+      "solution_suggestion": "Disable the TRACE method by setting TraceEnable to 'Off'. This prevents potential exploitation of XST vulnerabilities.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Excessive Timeout Value",
+      "issue_line_content": "Timeout 600",
+      "warning_level": "moderate",
+      "issue_description": "The Timeout directive is set to 600 seconds, which allows connections to remain open for an extended period. This can be exploited to cause resource exhaustion under certain conditions.",
+      "potential_risk_or_impact": "Long timeouts may contribute to resource exhaustion attacks or prolong exposure windows if a connection becomes compromised or idle.",
+      "solution_suggestion": "Reduce the timeout value to a more reasonable limit, such as 300 seconds (5 minutes), balancing operational needs with security risk mitigation.",
+      "corrected_line": "Timeout 300"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Directory Indexing Enabled",
+      "issue_line_content": "Options Indexes",
+      "warning_level": "moderate",
+      "issue_description": "The 'Indexes' option is enabled for the document root directory, which allows users to browse directories when no index file is present. This can expose unintended files or sensitive content.",
+      "potential_risk_or_impact": "Unintended exposure of directory listings may reveal internal structure, configuration files, or other sensitive content that should not be publicly accessible.",
+      "solution_suggestion": "Remove 'Indexes' from the Options directive to prevent automatic directory listing. Ensure appropriate index files exist for each directory.",
+      "corrected_line": "Options -Indexes"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "CGI Execution Enabled Without Restrictions",
+      "issue_line_content": "Options ExecCGI",
+      "warning_level": "high",
+      "issue_description": "The 'ExecCGI' option allows execution of CGI scripts within the directory. If not properly restricted, this could allow attackers to execute arbitrary code on the server.",
+      "potential_risk_or_impact": "If malicious scripts are uploaded or injected into directories with ExecCGI enabled, they may be executed and lead to full compromise of the system.",
+      "solution_suggestion": "Restrict CGI execution to specific subdirectories or disable it entirely unless required. Ensure proper validation and sanitization if CGI is necessary.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Overly Permissive Directory Access Control",
+      "issue_line_content": "Require all granted",
+      "warning_level": "high",
+      "issue_description": "The 'Require all granted' directive allows access to all users, bypassing any access restrictions. This can result in unauthorized access to sensitive files or directories.",
+      "potential_risk_or_impact": "Any user who accesses the server can potentially gain access to protected content, undermining confidentiality and integrity controls.",
+      "solution_suggestion": "Implement stricter access controls using specific Require directives such as 'Require ip', 'Require valid-user', or other authentication methods based on environment requirements.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "AllowOverride All Permits Dangerous Configuration Changes",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "high",
+      "issue_description": "The AllowOverride directive is set to 'All', which allows .htaccess files to override server configuration directives. This can allow users with write access to directories to modify critical settings.",
+      "potential_risk_or_impact": "An attacker who gains write access to a directory could use .htaccess to bypass security restrictions, introduce malicious configurations, or escalate privileges.",
+      "solution_suggestion": "Limit AllowOverride to only necessary options such as 'None' or specific overrides like 'AuthConfig'. Review all .htaccess files for compliance with security policies.",
+      "corrected_line": "AllowOverride None"
+    },
+    {
+      "issue_id": "ISSUE-009",
+      "issue_name": "ETag Generation May Reveal File Information",
+      "issue_line_content": "FileETag All",
+      "warning_level": "low",
+      "issue_description": "Using 'FileETag All' generates ETags that include file inode numbers and modification time, potentially leaking information about the underlying filesystem.",
+      "potential_risk_or_impact": "In some cases, ETag values can be used to infer file attributes or predict file changes, which could aid in targeted attacks or reconnaissance efforts.",
+      "solution_suggestion": "Use 'FileETag MTime' or 'FileETag Size' instead of 'All' to limit the information disclosed in ETags while maintaining functionality.",
+      "corrected_line": "FileETag MTime"
+    }
+  ]
+}

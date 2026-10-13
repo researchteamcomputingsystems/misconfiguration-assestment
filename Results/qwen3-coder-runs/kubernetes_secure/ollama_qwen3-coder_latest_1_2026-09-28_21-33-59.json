@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Host network access enabled for kube-apiserver Pod",
+      "issue_line_content": "  hostNetwork: true",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver Pod is configured to use the host network namespace, which allows it to bind to any port on the host machine. This increases the attack surface and can lead to privilege escalation or lateral movement within the cluster.",
+      "potential_risk_or_impact": "An attacker who compromises the kube-apiserver container could potentially access other services running on the host or exploit network-level vulnerabilities to gain further access to the node.",
+      "solution_suggestion": "Avoid using hostNetwork unless absolutely necessary. If possible, configure the Pod to run in a dedicated network namespace and use appropriate service definitions to expose required ports securely.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure audit log configuration",
+      "issue_line_content": "    - --audit-log-path=/var/log/kubernetes/audit.log",
+      "warning_level": "moderate",
+      "issue_description": "The audit log path is set to a fixed location on the filesystem without proper permissions or rotation controls. If not properly managed, it may allow unauthorized access to sensitive audit data.",
+      "potential_risk_or_impact": "If the audit logs are not protected with appropriate file permissions or rotated regularly, they could be accessed by unauthorized users or filled up due to lack of size limits, leading to denial of service or information disclosure.",
+      "solution_suggestion": "Ensure that audit log files have strict permissions (e.g., owned by root and not world-readable), and implement log rotation with sufficient retention policies. Consider using a centralized logging solution for better management.",
+      "corrected_line": ""
+    }
+  ]
+}

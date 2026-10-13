@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure server header disclosure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the Connector configuration explicitly sets a custom server header, which can expose internal system information to potential attackers. While this may be intentional for branding, it's generally recommended to minimize information disclosure.",
+      "potential_risk_or_impact": "Exposing internal software details through server headers helps attackers identify specific versions and components that may have known vulnerabilities or exploits.",
+      "solution_suggestion": "Consider removing or obfuscating the custom server header value if not strictly necessary for branding purposes. Alternatively, use a generic placeholder like 'Apache' to reduce information leakage without affecting functionality.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "X-Powered-By header enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "Enabling the X-Powered-By header reveals information about the underlying technology stack to clients, which can be leveraged by attackers to tailor attacks specific to that platform.",
+      "potential_risk_or_impact": "Attackers can exploit knowledge of the backend technologies to find targeted vulnerabilities and attack vectors. For example, revealing Java or Tomcat versions allows for version-specific exploitation.",
+      "solution_suggestion": "Disable the X-Powered-By header by setting xpoweredBy=\"false\" in the Connector configuration to prevent unnecessary exposure of platform details.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow TRACE method enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "high",
+      "issue_description": "Enabling the TRACE HTTP method can expose systems to Cross-Site Tracing (XST) attacks, where malicious scripts can steal cookies and session tokens.",
+      "potential_risk_or_impact": "An attacker using the TRACE method could potentially access sensitive client-side data including authentication cookies and session information via cross-site scripting techniques.",
+      "solution_suggestion": "Disable the TRACE method by setting allowTrace=\"false\" in the Connector configuration to mitigate potential XST vulnerabilities.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited POST size allowed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "Setting maxPostSize to -1 disables any limit on POST request size, making the server vulnerable to denial-of-service attacks via large payload submissions.",
+      "potential_risk_or_impact": "A malicious user could submit extremely large POST requests to consume server resources and cause a denial-of-service condition.",
+      "solution_suggestion": "Set a reasonable upper bound for maxPostSize (e.g., 10MB) to prevent excessive resource consumption while still allowing legitimate use cases.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged context configured",
+      "issue_line_content": "      <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "The Context element has privileged=\"true\", which grants full access to the container's internal APIs. This increases the risk of privilege escalation and compromise if an attacker gains control of an application running within this context.",
+      "potential_risk_or_impact": "If a web application hosted under a privileged context is compromised, an attacker could potentially gain administrative access to the entire Tomcat server and its resources.",
+      "solution_suggestion": "Set privileged=\"false\" unless absolutely required for functionality. If necessary, ensure strict access controls and isolation of applications running under this context.",
+      "corrected_line": "      <Context path=\"\" docBase=\"ROOT\" privileged=\"false\">"
+    }
+  ]
+}

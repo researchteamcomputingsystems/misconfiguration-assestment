@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB binds to localhost only",
+      "issue_line_content": "bindIp: 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The MongoDB configuration binds only to the localhost interface, which limits remote access but may not be suitable for all deployment scenarios where external connectivity is required.",
+      "potential_risk_or_impact": "If external access is needed and this setting is not adjusted properly, it could lead to service unavailability or misconfiguration in a distributed setup.",
+      "solution_suggestion": "Ensure that the bindIp value includes all necessary IP addresses or interfaces for legitimate access, especially if MongoDB is part of a cluster or accessed remotely. If remote access is required, ensure appropriate firewall rules and authentication are configured.",
+      "corrected_line": "bindIp: 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS protocol versions may be outdated",
+      "issue_line_content": "disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "low",
+      "issue_description": "The configuration disables TLS 1.0 and 1.1, which is good practice as these versions are considered deprecated due to known vulnerabilities. However, it's important that newer versions like TLS 1.2 or 1.3 are enabled.",
+      "potential_risk_or_impact": "While disabling older protocols improves security posture, relying solely on this without explicit enabling of secure modern TLS versions can still leave gaps if not explicitly verified.",
+      "solution_suggestion": "Explicitly enable strong TLS versions such as TLS 1.2 and/or 1.3 to ensure secure communication. Consider reviewing the MongoDB documentation for recommended TLS settings based on your version.",
+      "corrected_line": "disabledProtocols: TLS1_0,TLS1_1"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Fork process management enabled",
+      "issue_line_content": "fork: true",
+      "warning_level": "low",
+      "issue_description": "Enabling fork=true causes MongoDB to run as a background daemon. While common, it introduces operational complexity and potential issues with service management.",
+      "potential_risk_or_impact": "Using fork=true may complicate monitoring, logging, and recovery processes. It also increases the chance of mismanagement or improper shutdowns if not handled carefully.",
+      "solution_suggestion": "Consider using system-level process managers like systemd instead of relying on MongoDB's built-in forking behavior. This provides better control over service lifecycle and integration with OS features.",
+      "corrected_line": "fork: false"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PostgreSQL server listens only on localhost",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The PostgreSQL server is configured to listen only on the localhost interface. While this limits external access, it may not be suitable for environments where remote database connections are required or when using containerized deployments that require network accessibility.",
+      "potential_risk_or_impact": "If remote access is needed but not properly configured, administrators might inadvertently expose the service to unauthorized networks or fail to set up secure connection methods such as SSL/TLS with proper client authentication.",
+      "solution_suggestion": "Ensure that listen_addresses is appropriately configured for your deployment environment. For production systems requiring remote access, consider setting it to specific IP addresses or '*' while also enforcing strong access controls and using encrypted connections via SSL.",
+      "corrected_line": "listen_addresses = '*'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure log file permissions",
+      "issue_line_content": "log_file_mode = 0600",
+      "warning_level": "moderate",
+      "issue_description": "The log file mode is set to 0600, which restricts access to the owner only. However, this does not account for group or other permissions that may be required by system logging daemons or audit tools.",
+      "potential_risk_or_impact": "If the PostgreSQL process runs under a user that is not the file owner, or if other users need read access to logs for compliance or monitoring purposes, these restrictive permissions could hinder operational activities.",
+      "solution_suggestion": "Adjust log_file_mode to allow appropriate group access while maintaining restricted access for others. A common practice is to use 0640, which allows the owner full access and group read-only access.",
+      "corrected_line": "log_file_mode = 0640"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Use of deprecated pgaudit extension loading method",
+      "issue_line_content": "shared_preload_libraries = 'pgaudit'",
+      "warning_level": "low",
+      "issue_description": "While the pgaudit extension is correctly loaded via shared_preload_libraries, this approach may be considered outdated depending on the PostgreSQL version and deployment method. Modern installations often prefer using the standard extension mechanism.",
+      "potential_risk_or_impact": "This configuration may not align with best practices in newer PostgreSQL versions or containerized deployments where extensions are managed differently.",
+      "solution_suggestion": "Verify that pgaudit is installed correctly and consider updating to use the more modern method of installing and enabling extensions. Ensure compatibility with your PostgreSQL version before making changes.",
+      "corrected_line": ""
+    }
+  ]
+}

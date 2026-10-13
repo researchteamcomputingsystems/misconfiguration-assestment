@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP server exposes full version information",
+      "issue_line_content": "ServerTokens Prod",
+      "warning_level": "low",
+      "issue_description": "The ServerTokens Prod directive is set to expose the full server version in HTTP headers. While this may be useful for debugging, it provides attackers with detailed information about the server software and version.",
+      "potential_risk_or_impact": "Exposing server version information helps attackers identify known vulnerabilities specific to that Apache version or related components, potentially facilitating targeted exploitation.",
+      "solution_suggestion": "Consider setting ServerTokens Minimal or Off to reduce information disclosure. This limits the exposure of internal server details without affecting functionality.",
+      "corrected_line": "ServerTokens Minimal"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Directory allows all access without restrictions",
+      "issue_line_content": "Require all granted",
+      "warning_level": "moderate",
+      "issue_description": "The directory block grants full access to the web root (/var/www/html) with Require all granted. This may allow unauthorized users to read or execute files they shouldn't have access to, especially if the site contains sensitive content.",
+      "potential_risk_or_impact": "An attacker who gains access to the server could potentially browse and retrieve sensitive data from the web directory, assuming no other controls are in place.",
+      "solution_suggestion": "Restrict access to specific IP addresses or use more granular permissions. Ensure that only authorized users or systems can access critical files.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "HTTP server is not configured for secure headers",
+      "issue_line_content": "FileETag None",
+      "warning_level": "low",
+      "issue_description": "While FileETag None disables ETags, there are no security headers such as X-Frame-Options, X-XSS-Protection, or Content Security Policy (CSP) configured. These headers help protect against various types of attacks like clickjacking and XSS.",
+      "potential_risk_or_impact": "Lack of security headers increases the risk of browser-based attacks including cross-site scripting and clickjacking, which could lead to unauthorized actions on behalf of users.",
+      "solution_suggestion": "Add appropriate security headers to mitigate common web vulnerabilities. For example, configure X-Frame-Options, X-XSS-Protection, and CSP directives via mod_headers module.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "HTTP server listens on unencrypted HTTP port 80",
+      "issue_line_content": "Listen 80",
+      "warning_level": "moderate",
+      "issue_description": "The server is configured to listen on port 80, which is the default HTTP port. This means all traffic is sent in plaintext unless an SSL redirect is implemented.",
+      "potential_risk_or_impact": "Unencrypted communication exposes credentials and sensitive data during transmission, making it vulnerable to man-in-the-middle attacks or eavesdropping.",
+      "solution_suggestion": "Configure a redirect from HTTP (port 80) to HTTPS (port 443), or implement SSL/TLS on the server. Ensure that all traffic is routed through encrypted channels.",
+      "corrected_line": ""
+    }
+  ]
+}

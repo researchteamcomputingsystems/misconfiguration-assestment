@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting listen_addresses settings",
+      "issue_line_content": "listen_addresses = '*'",
+      "warning_level": "high",
+      "issue_description": "The listen_addresses parameter is set twice in the configuration file with conflicting values. First it is set to 'localhost', and then overridden to '*'. This creates a security risk by exposing the PostgreSQL service on all network interfaces, potentially allowing unauthorized access from external networks.",
+      "potential_risk_or_impact": "An attacker may gain unauthorized remote access to the PostgreSQL database if the service is not properly firewalled or protected. This could lead to data exposure, manipulation, or complete system compromise depending on the privileges of connected users.",
+      "solution_suggestion": "Remove or comment out the redundant listen_addresses = '*' line and ensure that only a specific interface (e.g., localhost or a designated internal IP) is used to bind PostgreSQL. Use a secure configuration such as listen_addresses = 'localhost' for local access only.",
+      "corrected_line": "listen_addresses = 'localhost'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure password encryption method",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "moderate",
+      "issue_description": "The password_encryption setting is configured to use MD5, which is considered weak and deprecated for modern security requirements. MD5-based password hashes are vulnerable to rainbow table attacks and should be replaced with a stronger hashing algorithm like SCRAM-SHA-256.",
+      "potential_risk_or_impact": "If an attacker gains access to the password hash storage (e.g., through SQL injection or database breach), they can more easily brute-force or crack MD5-based passwords compared to SCRAM-SHA-256. This increases the risk of unauthorized user account access.",
+      "solution_suggestion": "Change the password_encryption setting from 'md5' to 'scram-sha-256'. This will require users to reconnect after changing the setting, as existing MD5 passwords will be migrated automatically during login attempts.",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak TLS protocol version",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "high",
+      "issue_description": "The ssl_min_protocol_version is set to 'TLSv1', which is an obsolete and insecure TLS version. TLS 1.0 has known vulnerabilities including POODLE and BEAST, and it is no longer considered acceptable for secure communications.",
+      "potential_risk_or_impact": "Using TLS 1.0 exposes the PostgreSQL connection to known cryptographic weaknesses that can allow man-in-the-middle attacks or data interception. It also violates modern security standards and compliance requirements like PCI DSS.",
+      "solution_suggestion": "Set ssl_min_protocol_version to at least 'TLSv1.2' (preferably 'TLSv1.3') to ensure secure communication between clients and the database server. Restart PostgreSQL for changes to take effect.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure log file permissions",
+      "issue_line_content": "log_file_mode = 0644",
+      "warning_level": "moderate",
+      "issue_description": "The log_file_mode is set to 0644, which allows read access for group and others. This can expose sensitive information contained in PostgreSQL logs, including SQL queries, connection details, or potentially even credentials if improperly logged.",
+      "potential_risk_or_impact": "If attackers gain access to the PostgreSQL log directory, they may read log files that contain sensitive data, potentially leading to exposure of database structure, user activity, or partial credential information. This could aid in further attacks or reconnaissance.",
+      "solution_suggestion": "Set log_file_mode to 0600 to restrict log file access only to the owner (typically postgres user). Ensure that the directory containing logs is also secured with appropriate permissions.",
+      "corrected_line": "log_file_mode = 0600"
+    }
+  ]
+}

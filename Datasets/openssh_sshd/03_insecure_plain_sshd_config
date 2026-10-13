@@ -1,0 +1,10 @@
+PermitRootLogin yes
+PermitEmptyPasswords yes
+MaxAuthTries 10
+IgnoreRhosts no
+HostbasedAuthentication yes
+X11Forwarding yes
+PermitUserEnvironment yes
+AllowAgentForwarding yes
+AllowTcpForwarding yes
+PermitTunnel yes

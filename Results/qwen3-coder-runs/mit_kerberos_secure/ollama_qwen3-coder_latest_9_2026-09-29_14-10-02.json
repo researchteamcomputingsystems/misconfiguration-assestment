@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak encryption types allowed",
+      "issue_line_content": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128 aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96",
+      "warning_level": "moderate",
+      "issue_description": "The configuration allows several encryption types, including some that are considered weak or deprecated. Specifically, the use of HMAC-SHA1-based encryption suites (aes256-cts-hmac-sha1-96 and aes128-cts-hmac-sha1-96) is discouraged due to known vulnerabilities in SHA-1.",
+      "potential_risk_or_impact": "Using weak cryptographic algorithms can expose the Kerberos tickets to potential attacks such as collision attacks on SHA-1, which may lead to credential compromise or impersonation.",
+      "solution_suggestion": "Remove or disable the SHA-1-based encryption types and prefer stronger HMAC-SHA2-based suites. Ensure only modern and secure encryption types are permitted.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Ticket lifetime set to 10 hours",
+      "issue_line_content": "ticket_lifetime = 10h",
+      "warning_level": "low",
+      "issue_description": "The ticket lifetime is set to 10 hours, which might be too long for some environments. While this may not pose an immediate security risk, it increases the window during which a compromised ticket could be used.",
+      "potential_risk_or_impact": "If a Kerberos ticket is intercepted or stolen, having a longer ticket lifetime allows more time for unauthorized usage before expiration, increasing potential exposure.",
+      "solution_suggestion": "Consider reducing the ticket_lifetime to a shorter duration (e.g., 1-2 hours) depending on organizational policies and operational needs. Evaluate whether shorter lifetimes align with acceptable user experience.",
+      "corrected_line": "ticket_lifetime = 2h"
+    }
+  ]
+}

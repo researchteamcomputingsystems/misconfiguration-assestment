@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PHP version information is exposed",
+      "issue_line_content": "expose_php = On",
+      "warning_level": "moderate",
+      "issue_description": "The 'expose_php' directive is set to 'On', which allows the PHP version to be disclosed in HTTP headers and error messages. This exposure can provide attackers with information about the backend technology stack.",
+      "potential_risk_or_impact": "An attacker can determine the PHP version, which may help in identifying known vulnerabilities specific to that version and planning targeted attacks.",
+      "solution_suggestion": "Set 'expose_php' to 'Off' to prevent disclosure of the PHP version in headers and error messages.",
+      "corrected_line": "expose_php = Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Error messages are displayed publicly",
+      "issue_line_content": "display_errors = On",
+      "warning_level": "high",
+      "issue_description": "The 'display_errors' directive is set to 'On', causing PHP error messages to be shown directly in the browser output. This can expose sensitive internal information such as file paths, database structure, or code logic to users.",
+      "potential_risk_or_impact": "Attackers may exploit publicly displayed errors for reconnaissance purposes, potentially leading to further exploitation via SQL injection, path traversal, or other vulnerabilities.",
+      "solution_suggestion": "Set 'display_errors' to 'Off' and ensure all PHP errors are logged securely instead of being shown to end users.",
+      "corrected_line": "display_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "URL include functionality is enabled",
+      "issue_line_content": "allow_url_include = On",
+      "warning_level": "high",
+      "issue_description": "The 'allow_url_include' directive allows PHP to include files from remote URLs. This can lead to remote code execution if user input is not properly sanitized, especially when combined with insecure file handling practices.",
+      "potential_risk_or_impact": "An attacker could inject malicious code via a URL included in a parameter, resulting in arbitrary code execution on the server.",
+      "solution_suggestion": "Set 'allow_url_include' to 'Off' to disable remote file inclusion functionality for improved security.",
+      "corrected_line": "allow_url_include = Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Dynamic loading of extensions is enabled",
+      "issue_line_content": "enable_dl = On",
+      "warning_level": "moderate",
+      "issue_description": "The 'enable_dl' directive allows dynamic loading of PHP extensions at runtime. This feature can be exploited by attackers to load malicious modules if not properly controlled, increasing the attack surface.",
+      "potential_risk_or_impact": "If an attacker gains control over a script that uses dynamic loading, they may inject harmful code or modules into the application environment.",
+      "solution_suggestion": "Disable 'enable_dl' by setting it to 'Off' unless absolutely necessary for specific use cases and with strict access controls in place.",
+      "corrected_line": "enable_dl = Off"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Session cookies lack HTTPOnly flag",
+      "issue_line_content": "session.cookie_httponly = 0",
+      "warning_level": "high",
+      "issue_description": "The 'session.cookie_httponly' directive is set to '0', meaning that session cookies are accessible via JavaScript. This makes them vulnerable to cross-site scripting (XSS) attacks, allowing attackers to hijack sessions.",
+      "potential_risk_or_impact": "An attacker who successfully injects malicious scripts into a web page can read sensitive session cookies and impersonate authenticated users.",
+      "solution_suggestion": "Set 'session.cookie_httponly' to '1' to prevent JavaScript access to session cookies, mitigating XSS-based session hijacking risks.",
+      "corrected_line": "session.cookie_httponly = 1"
+    }
+  ]
+}

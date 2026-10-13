@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent PermitRootLogin setting",
+      "issue_line_content": "PermitRootLogin no",
+      "warning_level": "high",
+      "issue_description": "The PermitRootLogin directive is set to 'no' in one line and 'yes' in another, creating a configuration conflict. The last occurrence in the file takes effect, but the inconsistency indicates a potential misconfiguration or oversight.",
+      "potential_risk_or_impact": "If the system is configured with PermitRootLogin yes, it allows direct root login over SSH, which increases exposure to brute-force attacks and privilege escalation attempts. This setting can be exploited by attackers attempting to gain full administrative access without needing to first compromise a regular user account.",
+      "solution_suggestion": "Ensure only one instance of PermitRootLogin is present in the configuration file and set it to 'no' to disable direct root login over SSH. This aligns with security best practices for reducing attack surface and enforcing proper authentication boundaries.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PermitEmptyPasswords enabled",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The PermitEmptyPasswords directive is set to 'yes', allowing SSH users to authenticate with empty passwords. This is a critical security flaw that enables unauthorized access if any user has an empty password.",
+      "potential_risk_or_impact": "An attacker who gains access to a system with a user account having no password can gain immediate access without authentication, potentially leading to full system compromise. It also violates fundamental security principles of requiring strong authentication for all users.",
+      "solution_suggestion": "Set PermitEmptyPasswords to 'no' in the SSH configuration file to prevent login attempts using empty passwords. This change requires a restart or reload of the SSH daemon to take effect.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "X11Forwarding enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "X11 forwarding is enabled, which allows graphical applications to be displayed remotely. While useful for some environments, it introduces additional attack surface and potential exposure if not properly secured.",
+      "potential_risk_or_impact": "If X11 forwarding is used in an insecure network environment or by users with malicious intent, it can expose sensitive graphical sessions to interception or manipulation. It also increases the complexity of securing SSH access and could allow for privilege escalation through compromised GUI applications.",
+      "solution_suggestion": "Disable X11Forwarding unless specifically required. If needed, ensure that X11 forwarding is restricted to trusted users or networks using Match blocks in the SSH configuration file. Consider using alternative secure remote desktop solutions if graphical access is necessary.",
+      "corrected_line": "X11Forwarding no"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "MaxAuthTries set too high",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The MaxAuthTries directive is configured to 10, which allows up to 10 authentication attempts before disconnecting the client. This value is relatively high and could increase susceptibility to brute-force attacks.",
+      "potential_risk_or_impact": "An attacker performing a brute-force attack on SSH login credentials may be able to make more than 4 unsuccessful attempts (as defined by an earlier line) without being disconnected, increasing the chance of successfully guessing a password or bypassing authentication mechanisms.",
+      "solution_suggestion": "Reduce MaxAuthTries to a lower value such as 3 or 4 to limit the number of login attempts and reduce exposure to brute-force attacks while still allowing legitimate users to retry authentication in case of typo errors.",
+      "corrected_line": "MaxAuthTries 4"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent SSL protocol configuration",
+      "issue_line_content": "ssl_protocols TLSv1.2 TLSv1.3;",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_protocols directive is defined twice in the configuration, with different values. The first definition sets TLSv1.2 and TLSv1.3, while the second one includes older protocols like TLSv1 and TLSv1.1 which are considered weak and deprecated.",
+      "potential_risk_or_impact": "Using outdated TLS versions increases vulnerability to known attacks such as POODLE and BEAST. An attacker may exploit these vulnerabilities if the server accepts connections using insecure protocols.",
+      "solution_suggestion": "Ensure only secure TLS versions (TLSv1.2 and TLSv1.3) are allowed in ssl_protocols directive. Remove any older or deprecated versions to avoid weakening security posture.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "Although this line specifies a strong set of ciphers, it is overridden by the subsequent definition of ssl_ciphers ALL which enables all available ciphers including those considered weak or insecure.",
+      "potential_risk_or_impact": "Allowing weak cipher suites like RC4, DES, or low-bit RSA keys can expose data to decryption attacks and weaken the overall TLS security of the connection.",
+      "solution_suggestion": "Explicitly define a secure set of ciphers that excludes weak algorithms. Replace ssl_ciphers ALL with a list of recommended strong ciphers such as ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS.",
+      "corrected_line": "ssl_ciphers ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS;"
+    },
+    {
+      "issue_name": "Server tokens exposed",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "Enabling server tokens reveals detailed version information about the Nginx server, which can be exploited by attackers to identify known vulnerabilities specific to that version.",
+      "potential_risk_or_impact": "Exposing Nginx version information may aid in targeted attacks against known exploits or misconfigurations related to that particular version.",
+      "solution_suggestion": "Set server_tokens off to prevent exposing internal software versions and reduce attack surface by hiding the exact server type and version.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex enabled on HTTPS server block",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The autoindex directive is enabled, allowing directory listings of the web root. This can expose sensitive file structures and potentially lead to unauthorized access to files.",
+      "potential_risk_or_impact": "Directory listing may reveal internal file structure, configuration files, or other sensitive resources that could be used in further attacks or information gathering.",
+      "solution_suggestion": "Disable autoindex unless explicitly required for directory browsing. It's generally recommended to keep this off to avoid unintended exposure of server content.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy_ssl_verify removes the validation of SSL certificates for upstream services, making the system vulnerable to man-in-the-middle (MITM) attacks.",
+      "potential_risk_or_impact": "An attacker who intercepts communication between Nginx and backend servers could impersonate them without detection. This compromises confidentiality and integrity of data exchanged with upstream services.",
+      "solution_suggestion": "Enable proxy_ssl_verify on to ensure that SSL certificates presented by the upstream server are validated properly. Also set proxy_ssl_trusted_certificate if needed for certificate chain verification.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

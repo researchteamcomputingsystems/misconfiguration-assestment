@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak encryption types enabled",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration enables DES-based encryption types, which are cryptographically weak and vulnerable to modern attacks. DES is deprecated due to its short key length and susceptibility to brute-force attacks.",
+      "potential_risk_or_impact": "An attacker with sufficient resources could potentially break the encryption used in Kerberos tickets, leading to credential compromise or impersonation within the realm.",
+      "solution_suggestion": "Remove or disable DES-based encryption types such as des-cbc-crc and des-cbc-md5. Use stronger encryption algorithms like aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128 instead.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Default ticket encryption uses weak DES cipher",
+      "issue_line_content": "default_tkt_enctypes = des-cbc-crc",
+      "warning_level": "high",
+      "issue_description": "The default ticket encryption type is set to des-cbc-crc, which is a weak cryptographic algorithm and poses significant security risks. Tickets encrypted with DES can be cracked using modern computational power.",
+      "potential_risk_or_impact": "If an attacker intercepts Kerberos tickets, they may be able to decrypt them using known vulnerabilities in the DES cipher, potentially gaining unauthorized access to services or resources.",
+      "solution_suggestion": "Change the default ticket encryption type to a strong algorithm such as aes256-cts-hmac-sha384-192. This ensures that Kerberos tickets are encrypted with robust cryptography.",
+      "corrected_line": "default_tkt_enctypes = aes256-cts-hmac-sha384-192"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "DNS lookup for realms enabled",
+      "issue_line_content": "dns_lookup_realm = true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling DNS lookups for realms can expose internal network topology and increase attack surface. It may also lead to unnecessary exposure of domain information.",
+      "potential_risk_or_impact": "An attacker could use DNS enumeration techniques to discover internal domains or subdomains, which might aid in further reconnaissance efforts.",
+      "solution_suggestion": "Consider disabling DNS lookups for realms if the realm names are known and static. Alternatively, implement strict DNS policies to limit what can be resolved.",
+      "corrected_line": "dns_lookup_realm = false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Forwardable tickets enabled",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "The forwardable attribute allows tickets to be forwarded to other hosts, increasing the potential attack surface. If a compromised host has forwardable tickets, an attacker could use them on other systems.",
+      "potential_risk_or_impact": "If an attacker compromises a system with forwardable tickets, they can potentially access services on other hosts using those tickets, expanding their scope of access.",
+      "solution_suggestion": "Disable the forwardable attribute unless there is a specific requirement for ticket forwarding. Set forwardable = false to prevent unauthorized ticket forwarding.",
+      "corrected_line": "forwardable = false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxiable tickets enabled",
+      "issue_line_content": "proxiable = true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling proxy tickets allows delegation of authentication to other services. While useful in some environments, it increases risk if not carefully controlled.",
+      "potential_risk_or_impact": "If an attacker gains access to a proxiable ticket, they can potentially impersonate users on behalf of the service that issued the ticket, especially in environments where trust is implicit.",
+      "solution_suggestion": "Disable the proxiable attribute unless delegation is required. Setting proxiable = false reduces the risk associated with unauthorized proxying.",
+      "corrected_line": "proxiable = false"
+    }
+  ]
+}

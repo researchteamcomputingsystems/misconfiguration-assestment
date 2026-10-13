@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PostgreSQL listens on all network interfaces",
+      "issue_line_content": "listen_addresses = '*'",
+      "warning_level": "high",
+      "issue_description": "The PostgreSQL server is configured to listen on all network interfaces, which exposes the database service to potential remote access from any host. This creates an unnecessary attack surface and increases the risk of unauthorized access if proper firewall rules or authentication are not enforced.",
+      "potential_risk_or_impact": "An attacker could potentially connect to the PostgreSQL instance remotely without proper authentication or authorization controls, leading to data exposure, manipulation, or compromise of database integrity and confidentiality.",
+      "solution_suggestion": "Restrict the listen_addresses parameter to only those IP addresses that require access to the PostgreSQL service. If remote access is needed, ensure it's through a secure channel (e.g., VPN) and properly secured with strong authentication mechanisms.",
+      "corrected_line": "listen_addresses = 'localhost'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "SSL/TLS encryption is disabled for PostgreSQL connections",
+      "issue_line_content": "ssl = off",
+      "warning_level": "high",
+      "issue_description": "PostgreSQL is configured to disable SSL/TLS encryption for client-server communications. This allows sensitive data such as credentials, queries, and results to be transmitted in plaintext over the network, making them vulnerable to interception.",
+      "potential_risk_or_impact": "An attacker who intercepts network traffic can read authentication tokens, SQL commands, and returned data. This may lead to credential theft, data leakage, or unauthorized database access.",
+      "solution_suggestion": "Enable SSL/TLS encryption by setting ssl = on and configuring appropriate certificates. Ensure that all clients connecting to the PostgreSQL instance use encrypted connections.",
+      "corrected_line": "ssl = on"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Password encryption uses MD5 algorithm",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "moderate",
+      "issue_description": "PostgreSQL is configured to store passwords using the MD5 hashing algorithm, which is considered weak and outdated for password storage. Modern systems should use more secure alternatives like SCRAM-SHA-256.",
+      "potential_risk_or_impact": "If an attacker gains access to the password hash table or database dump, they could more easily brute-force or crack MD5-hashed passwords due to its known vulnerabilities and availability of rainbow tables.",
+      "solution_suggestion": "Change the password_encryption setting to 'scram-sha-256' to enforce stronger hashing for new passwords. Existing users will need to reset their passwords after this change.",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Connection logging is disabled",
+      "issue_line_content": "log_connections = off",
+      "warning_level": "moderate",
+      "issue_description": "The PostgreSQL configuration disables connection logging, which prevents tracking of who connects to the database and when. This reduces visibility into potential unauthorized access attempts or suspicious behavior.",
+      "potential_risk_or_impact": "Without connection logs, it becomes difficult to detect or audit login attempts, especially if malicious actors try to gain unauthorized access. Audit trails are essential for forensic analysis.",
+      "solution_suggestion": "Enable log_connections to track successful connections and improve monitoring capabilities. Also consider enabling log_disconnections for failed attempts.",
+      "corrected_line": "log_connections = on"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Log file permissions are too permissive",
+      "issue_line_content": "log_file_mode = 0666",
+      "warning_level": "moderate",
+      "issue_description": "The log file permissions are set to 0666, allowing read and write access for all users on the system. This exposes potentially sensitive information contained in PostgreSQL logs.",
+      "potential_risk_or_impact": "Any user on the system can read or modify PostgreSQL log files, which may contain database queries, connection details, or other confidential data, increasing the risk of privilege escalation or data leakage.",
+      "solution_suggestion": "Set log_file_mode to a more restrictive value such as 0600 so that only the owner (typically postgres user) can read and write the logs.",
+      "corrected_line": "log_file_mode = 0600"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Use of outdated TLS protocol version",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "high",
+      "issue_description": "PostgreSQL is configured to allow connections using TLSv1, which is a deprecated and insecure version of the Transport Layer Security protocol. It has known vulnerabilities such as POODLE and BEAST.",
+      "potential_risk_or_impact": "Using TLSv1 allows attackers to exploit known weaknesses in the protocol to perform man-in-the-middle attacks or decrypt intercepted communications, compromising data confidentiality and integrity.",
+      "solution_suggestion": "Set ssl_min_protocol_version to 'TLSv1.2' or higher to enforce secure encryption protocols. Ensure client compatibility before making this change.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    }
+  ]
+}

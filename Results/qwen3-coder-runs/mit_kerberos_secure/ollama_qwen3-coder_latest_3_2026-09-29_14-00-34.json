@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Kerberos encryption types allow weak algorithms",
+      "issue_line_content": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128 aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96",
+      "warning_level": "moderate",
+      "issue_description": "The permitted_enctypes directive includes weak cryptographic algorithms such as HMAC-SHA1, which are vulnerable to collision attacks and provide reduced security compared to SHA-2 based algorithms. While AES256 and AES128 are acceptable, the inclusion of SHA-1 based encryption types compromises overall security posture.",
+      "potential_risk_or_impact": "An attacker with sufficient resources may exploit weaknesses in HMAC-SHA1 to perform credential compromise or downgrade attacks, potentially leading to unauthorized access to Kerberos-protected services. This is especially concerning if the environment does not enforce stronger ciphers by default.",
+      "solution_suggestion": "Remove or de-prioritize SHA-1 based encryption types (e.g., aes256-cts-hmac-sha1-96, aes128-cts-hmac-sha1-96) from the permitted_enctypes list and ensure that only strong algorithms like AES256 with HMAC-SHA384 or AES128 with HMAC-SHA256 are allowed.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Kerberos ticket lifetime may be too long for security",
+      "issue_line_content": "ticket_lifetime = 10h",
+      "warning_level": "low",
+      "issue_description": "The ticket_lifetime setting of 10 hours is relatively long and increases the window during which a stolen Kerberos ticket could be used without detection. While acceptable in some environments, it may not align with strict security policies that require shorter-lived tickets.",
+      "potential_risk_or_impact": "If a Kerberos ticket is intercepted or compromised, an attacker can use it for up to 10 hours before renewal is required, increasing the potential for unauthorized access or misuse of credentials.",
+      "solution_suggestion": "Consider reducing the ticket_lifetime to a shorter duration (e.g., 8 hours or less) based on organizational security policies and risk tolerance. This helps minimize the impact of a compromised ticket.",
+      "corrected_line": "ticket_lifetime = 8h"
+    }
+  ]
+}

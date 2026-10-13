@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP error mode set to DetailedLocalOnly",
+      "issue_line_content": "    <httpErrors errorMode=\"DetailedLocalOnly\" existingResponse=\"Auto\" />",
+      "warning_level": "moderate",
+      "issue_description": "The httpErrors errorMode is set to DetailedLocalOnly, which may expose detailed error information to local users while still potentially revealing sensitive details in some scenarios. Although it restricts remote exposure, it does not fully prevent information leakage that could aid attackers in understanding the system architecture or application behavior.",
+      "potential_risk_or_impact": "An attacker with access to the server could potentially gain insights into the internal workings of the web application through detailed error messages, which might facilitate further exploitation or reconnaissance efforts.",
+      "solution_suggestion": "Consider setting errorMode to 'Custom' and define custom error pages that do not expose technical details. Alternatively, use 'Detailed' only in development environments with strict access controls, but ensure all production environments enforce sanitized error handling.",
+      "corrected_line": "    <httpErrors errorMode=\"Custom\" existingResponse=\"Auto\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Request filtering allows unlisted verbs and file extensions",
+      "issue_line_content": "        <verbs allowUnlisted=\"false\"><add verb=\"GET\" allowed=\"true\" /><add verb=\"HEAD\" allowed=\"true\" /><add verb=\"POST\" allowed=\"true\" /></verbs>",
+      "warning_level": "low",
+      "issue_description": "While the configuration explicitly sets allowUnlisted to false for verbs and file extensions, it still allows only a limited set of verbs (GET, HEAD, POST). Other HTTP methods such as PUT or DELETE are not explicitly permitted but also not blocked by default. This is generally acceptable if only standard methods are needed.",
+      "potential_risk_or_impact": "The configuration does not block all possible verbs and file types, which could be a concern if the application does not strictly require certain methods or extensions. However, since allowUnlisted is set to false, it limits exposure compared to default settings.",
+      "solution_suggestion": "Ensure that only necessary HTTP verbs and file extensions are allowed. If additional methods like PUT or DELETE are required, explicitly add them; otherwise, keep the list minimal for security.",
+      "corrected_line": ""
+    }
+  ]
+}

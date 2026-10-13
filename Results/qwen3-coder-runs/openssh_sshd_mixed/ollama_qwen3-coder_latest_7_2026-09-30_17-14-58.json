@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "SSH root login is enabled",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon permits direct authentication to the root account. Allowing remote users to authenticate directly as root removes the additional privilege-escalation boundary normally provided by logging in with an unprivileged account.",
+      "potential_risk_or_impact": "An attacker who obtains or successfully guesses root authentication credentials could immediately gain full administrative access to the system. It also increases the exposure of the most privileged account to remote authentication attacks.",
+      "solution_suggestion": "Disable direct SSH root login and require administrators to authenticate using individual non-root accounts before elevating privileges using sudo or an equivalent mechanism. Verify that a working administrative account exists before applying the change.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Empty passwords are permitted",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon allows authentication using empty passwords. This is a critical security flaw that permits unauthorized access if an attacker can exploit this configuration.",
+      "potential_risk_or_impact": "An attacker who gains access to a system with empty password authentication enabled could bypass all authentication and gain full control of the system without providing any credentials.",
+      "solution_suggestion": "Disable PermitEmptyPasswords by setting it to 'no'. This ensures that no authentication can proceed if a user's password is blank.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Maximum authentication attempts is set too high",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The maximum number of authentication attempts is set to 10, which may allow an attacker to perform a brute-force attack with more tries before being locked out.",
+      "potential_risk_or_impact": "An attacker performing a brute-force or dictionary attack on SSH could try up to 10 passwords per connection attempt before the session is terminated. This increases the chance of successful credential guessing.",
+      "solution_suggestion": "Reduce MaxAuthTries to a lower value such as 3 or 4 to limit brute-force attempts and reduce the risk of credential compromise.",
+      "corrected_line": "MaxAuthTries 4"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "X11 forwarding is enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "X11 forwarding allows graphical applications to be displayed on a remote host, which can introduce security risks if not properly controlled.",
+      "potential_risk_or_impact": "Enabling X11 forwarding exposes the system to potential interception of GUI sessions and may allow attackers to execute malicious commands through forwarded X11 connections.",
+      "solution_suggestion": "Disable X11 forwarding unless explicitly required for legitimate use cases. If necessary, ensure that X11 access is restricted using appropriate controls like xhost or SSH's built-in X11 forwarding restrictions.",
+      "corrected_line": "X11Forwarding no"
+    }
+  ]
+}

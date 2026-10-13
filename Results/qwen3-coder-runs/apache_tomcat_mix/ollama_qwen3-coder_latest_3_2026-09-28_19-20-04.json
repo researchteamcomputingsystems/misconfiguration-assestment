@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent and conflicting Connector settings",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The Connector directive is defined multiple times with different attributes in the same configuration, which can lead to unpredictable behavior and potential misconfigurations. The settings like 'server', 'xpoweredBy', and 'allowTrace' are inconsistently applied across multiple declarations.",
+      "potential_risk_or_impact": "Misconfigured connectors may expose unintended service information or allow unexpected HTTP methods, increasing the attack surface of the web application.",
+      "solution_suggestion": "Consolidate all Connector settings into a single declaration with consistent and secure configurations. Remove duplicate entries to avoid conflicts.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "X-Powered-By header exposed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "low",
+      "issue_description": "The X-Powered-By header is enabled, which reveals the underlying technology stack (e.g., Tomcat) to potential attackers. This information can be used to tailor attacks based on known vulnerabilities in that specific platform.",
+      "potential_risk_or_impact": "Exposing the server type helps attackers target exploits specific to the web server or application framework being used.",
+      "solution_suggestion": "Set xpoweredBy to false to hide the server identification from HTTP headers.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TRACE method enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The allowTrace directive is set to true, enabling the HTTP TRACE method. This can be exploited in Cross-Site Tracing (XST) attacks, allowing an attacker to potentially retrieve sensitive cookies or session data.",
+      "potential_risk_or_impact": "An attacker may exploit this feature to perform cross-site tracing, potentially accessing sensitive information such as authentication tokens via JavaScript.",
+      "solution_suggestion": "Disable the TRACE method by setting allowTrace to false to mitigate XST vulnerabilities.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited POST size allowed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "The maxPostSize is set to -1, indicating unlimited POST request size. This can lead to denial-of-service (DoS) attacks by consuming excessive server resources or disk space.",
+      "potential_risk_or_impact": "An attacker could flood the server with large POST requests, causing resource exhaustion and potentially crashing the application or system.",
+      "solution_suggestion": "Set a reasonable limit on maxPostSize to prevent resource exhaustion while still allowing legitimate requests. For example, set it to 10MB (10485760 bytes).",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged context configured with empty path",
+      "issue_line_content": "  <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "The Context element has privileged=true and an empty path, meaning it is mapped to the root context. This allows full access to the application's internal functionality, which could be exploited for privilege escalation or unauthorized administrative actions.",
+      "potential_risk_or_impact": "An attacker who gains control of this context could potentially perform high-privilege operations like deploying malicious applications or modifying system settings.",
+      "solution_suggestion": "Avoid setting privileged=\"true\" on root contexts unless absolutely necessary. If required, ensure strict access controls and validate all input thoroughly.",
+      "corrected_line": ""
+    }
+  ]
+}

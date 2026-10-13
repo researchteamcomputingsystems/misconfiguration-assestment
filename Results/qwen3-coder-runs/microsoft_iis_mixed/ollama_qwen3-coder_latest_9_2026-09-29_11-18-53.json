@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Directory browsing enabled despite being disabled earlier",
+      "issue_line_content": "<directoryBrowse enabled=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables directory browsing after previously disabling it. This inconsistency can lead to unintended exposure of directory contents, potentially revealing sensitive files or application structure.",
+      "potential_risk_or_impact": "An attacker may gain access to files and directories that were intended to be hidden, increasing the attack surface and potentially exposing sensitive information.",
+      "solution_suggestion": "Ensure consistent configuration by disabling directory browsing throughout the file. Remove or correct any conflicting directives.",
+      "corrected_line": "<directoryBrowse enabled=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Detailed error messages exposed to external clients",
+      "issue_line_content": "<httpErrors errorMode=\"Detailed\" />",
+      "warning_level": "high",
+      "issue_description": "The errorMode is set to 'Detailed', which can expose internal system details, including paths, component names, and stack traces. This information helps attackers understand the application's architecture and may aid in exploitation.",
+      "potential_risk_or_impact": "Attackers can exploit detailed error messages to discover vulnerabilities such as SQL injection points, file inclusion flaws, or misconfigured components, leading to more targeted attacks.",
+      "solution_suggestion": "Set errorMode to 'Custom' or 'DetailedLocalOnly' to prevent sensitive details from being displayed to external users while still allowing detailed errors for local development environments.",
+      "corrected_line": "<httpErrors errorMode=\"DetailedLocalOnly\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TRACE verb allowed with unrestricted access",
+      "issue_line_content": "<add verb=\"TRACE\" allowed=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The TRACE HTTP verb is enabled, which can be used in Cross-Site Tracing (XST) attacks. These attacks can allow attackers to bypass certain security controls by capturing sensitive headers from cross-origin requests.",
+      "potential_risk_or_impact": "An attacker may use the TRACE method to extract cookies or other sensitive headers, enabling session hijacking or information leakage across domains.",
+      "solution_suggestion": "Remove or explicitly deny the TRACE verb unless it is required for specific legacy applications. Enforce a strict security policy against unnecessary HTTP verbs.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Inconsistent request limits defined multiple times",
+      "issue_line_content": "<requestLimits maxAllowedContentLength=\"4294967295\" maxUrl=\"65535\" maxQueryString=\"65535\" />",
+      "warning_level": "low",
+      "issue_description": "The request limits are defined twice with conflicting values. The second definition overrides the first, but this redundancy can cause confusion during maintenance and lead to unintended configurations.",
+      "potential_risk_or_impact": "Misunderstanding of current request limits may result in denial-of-service attacks or resource exhaustion due to overly permissive settings.",
+      "solution_suggestion": "Remove duplicate or redundant configuration lines and ensure a single, well-documented set of request limits is applied.",
+      "corrected_line": "<requestLimits maxAllowedContentLength=\"30000000\" maxUrl=\"4096\" maxQueryString=\"2048\" />"
+    }
+  ]
+}

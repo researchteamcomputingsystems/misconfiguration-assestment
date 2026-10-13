@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Detailed error messages exposed to users",
+      "issue_line_content": "<customErrors mode=\"Off\" />",
+      "warning_level": "high",
+      "issue_description": "The customErrors mode is set to Off, which exposes detailed server-side error information to end users. This can reveal sensitive internal system details such as file paths, database structures, or code-level errors that could aid an attacker in launching targeted attacks.",
+      "potential_risk_or_impact": "An attacker may exploit the detailed error messages to gather information about the application's architecture and backend systems, potentially leading to more sophisticated exploitation techniques like SQL injection or path traversal.",
+      "solution_suggestion": "Set customErrors mode to 'On' or 'RemoteOnly' to prevent detailed error information from being displayed to users. This helps mitigate information disclosure risks while still allowing developers to see errors during development.",
+      "corrected_line": "<customErrors mode=\"On\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Directory browsing enabled",
+      "issue_line_content": "<directoryBrowse enabled=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "Directory browsing is enabled, which allows users to list the contents of directories on the web server. This can expose sensitive files, configuration details, or other internal assets that should not be publicly accessible.",
+      "potential_risk_or_impact": "An attacker could browse directories and potentially discover unencrypted credentials, source code, backup files, or other sensitive data that might lead to privilege escalation or further compromise of the system.",
+      "solution_suggestion": "Disable directory browsing by setting enabled=\"false\". This prevents users from listing directory contents unless explicitly configured otherwise through specific file permissions.",
+      "corrected_line": "<directoryBrowse enabled=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow double escaping in request filtering",
+      "issue_line_content": "allowDoubleEscaping=\"true\"",
+      "warning_level": "high",
+      "issue_description": "Enabling allowDoubleEscaping allows attackers to bypass certain input validation rules by using double-encoded characters. This can be exploited in scenarios where the server or application does not properly sanitize inputs, leading to potential injection attacks.",
+      "potential_risk_or_impact": "An attacker could exploit this setting to circumvent security filters and inject malicious content into requests, possibly resulting in cross-site scripting (XSS), SQL injection, or other injection-based vulnerabilities.",
+      "solution_suggestion": "Set allowDoubleEscaping=\"false\" to prevent double escaping of input. This ensures that all inputs are handled consistently without bypassing validation mechanisms.",
+      "corrected_line": "allowDoubleEscaping=\"false\""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "TRACE verb allowed",
+      "issue_line_content": "<add verb=\"TRACE\" allowed=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The TRACE HTTP method is enabled, which can be used in conjunction with cross-site scripting (XSS) attacks to access cookies or other sensitive headers. This is especially concerning when combined with features like CORS or header-based authentication.",
+      "potential_risk_or_impact": "An attacker may use the TRACE verb to perform a cross-site tracing attack (XST), potentially capturing authentication tokens or session cookies in HTTP responses, thereby enabling unauthorized access to protected resources.",
+      "solution_suggestion": "Remove or disable the TRACE verb from the allowed verbs list. If required for diagnostics, consider using alternative methods like logging instead of enabling this verb in production environments.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Wildcard access control origin header",
+      "issue_line_content": "<add name=\"Access-Control-Allow-Origin\" value=\"*\" />",
+      "warning_level": "high",
+      "issue_description": "The Access-Control-Allow-Origin header is set to '*', which allows any domain to make cross-origin requests to the server. This poses a significant risk if the application handles sensitive data or user authentication.",
+      "potential_risk_or_impact": "An attacker could host malicious code on another domain and use CORS to access sensitive data from the server, potentially leading to data leakage or unauthorized actions performed under a user's identity.",
+      "solution_suggestion": "Replace '*' with a specific origin or list of allowed origins. For example, set value=\"https://yourdomain.com\" to restrict cross-origin requests to trusted domains only.",
+      "corrected_line": "<add name=\"Access-Control-Allow-Origin\" value=\"https://yourdomain.com\" />"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "X-Powered-By header reveals framework details",
+      "issue_line_content": "<add name=\"X-Powered-By\" value=\"ASP.NET\" />",
+      "warning_level": "low",
+      "issue_description": "The X-Powered-By header exposes that the application is built using ASP.NET. This information helps attackers tailor their attacks specifically to known vulnerabilities in that framework version.",
+      "potential_risk_or_impact": "Knowing the underlying framework allows an attacker to target known exploits or misconfigurations specific to ASP.NET, increasing the chance of successful compromise.",
+      "solution_suggestion": "Remove or modify the X-Powered-By header to avoid revealing the technology stack. You can do this by adding a custom response header or disabling it in web.config.",
+      "corrected_line": ""
+    }
+  ]
+}

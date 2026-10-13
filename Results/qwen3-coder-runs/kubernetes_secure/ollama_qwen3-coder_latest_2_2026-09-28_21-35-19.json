@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Host network access enabled for kube-apiserver Pod",
+      "issue_line_content": "  hostNetwork: true",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver Pod is configured to use the host network namespace, which allows it direct access to the host's network interfaces and ports. This significantly increases the attack surface and can lead to privilege escalation or lateral movement within the cluster.",
+      "potential_risk_or_impact": "An attacker who compromises the kube-apiserver process could gain access to all network interfaces and services running on the host machine, potentially leading to further compromise of the node or other workloads. It also bypasses any network policies that might otherwise restrict access to the API server.",
+      "solution_suggestion": "Avoid using hostNetwork unless absolutely necessary. If possible, isolate the kube-apiserver in its own dedicated network namespace with appropriate firewall rules and network policies to limit exposure. Ensure strict control over which components are allowed to communicate directly with the host network.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing TLS configuration for kube-apiserver",
+      "issue_line_content": "    image: registry.k8s.io/kube-apiserver:v1.31.0",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver is missing explicit TLS configuration parameters such as --tls-cert-file and --tls-private-key-file, which are required for secure communication. While the image may include default certificates, these are often insecure or non-standard.",
+      "potential_risk_or_impact": "Without proper TLS configuration, the API server may be vulnerable to man-in-the-middle attacks, unauthorized access, and data interception. This could allow attackers to obtain sensitive information, impersonate services, or manipulate cluster state.",
+      "solution_suggestion": "Explicitly configure TLS settings using --tls-cert-file and --tls-private-key-file to specify secure certificate files. Ensure that certificates are issued by a trusted CA and include appropriate SANs (Subject Alternative Names).",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Audit log size limit not enforced with maxsize parameter",
+      "issue_line_content": "    - --audit-log-maxsize=100",
+      "warning_level": "moderate",
+      "issue_description": "The audit log maximum size is set to 100 MB, but the configuration does not explicitly enforce rotation behavior or specify a minimum disk space threshold. This could result in logs growing without bounds and potentially exhausting disk space.",
+      "potential_risk_or_impact": "If audit logs are not rotated properly, they may fill up the filesystem, causing denial-of-service conditions or preventing logging of critical events. It can also make it difficult to maintain compliance with audit requirements due to large log files.",
+      "solution_suggestion": "Ensure that audit log rotation is properly configured using --audit-log-maxsize along with --audit-log-maxage and --audit-log-maxbackup. Monitor disk usage and configure alerts when available space falls below a safe threshold.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Service account key file path is not secured",
+      "issue_line_content": "    - --service-account-key-file=/etc/kubernetes/pki/sa.pub",
+      "warning_level": "moderate",
+      "issue_description": "The service account key file location is exposed in a default or public directory (/etc/kubernetes/pki/). If permissions are not properly set, this could expose the signing keys used for service accounts, allowing attackers to impersonate legitimate workloads.",
+      "potential_risk_or_impact": "If an attacker gains access to the service account key file, they could issue tokens with elevated privileges and impersonate services in the cluster. This could lead to privilege escalation or unauthorized access to resources.",
+      "solution_suggestion": "Ensure that the service account key file has restrictive permissions (e.g., 600) and is stored in a secure location that restricts access to only necessary processes, such as the API server container. Consider using Kubernetes secrets instead of mounting files directly.",
+      "corrected_line": ""
+    }
+  ]
+}

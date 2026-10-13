@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak SSL/TLS cipher suite configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The configured SSL cipher suite includes the 'HIGH' strength ciphers but excludes only aNULL, MD5, and 3DES. This leaves room for potentially weaker or deprecated ciphers that may be susceptible to attacks.",
+      "potential_risk_or_impact": "An attacker could potentially exploit weak or outdated cipher suites to perform downgrade attacks or break encryption, especially if other less secure options are enabled due to the broad 'HIGH' selection.",
+      "solution_suggestion": "Use a more restrictive and modern cipher suite that explicitly includes only strong, forward-secret ciphers such as ECDHE+AESGCM or ECDHE+CHACHA20. Consider using Mozilla's recommended intermediate configuration for better compatibility and security.",
+      "corrected_line": "ssl_ciphers \"ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256\";"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure client timeout values",
+      "issue_line_content": "client_body_timeout 10s;",
+      "warning_level": "low",
+      "issue_description": "The configured client body timeout of 10 seconds is relatively short and may cause issues with large uploads or slow clients. While not directly insecure, it can affect usability and potentially lead to DoS-like conditions if not properly tuned.",
+      "potential_risk_or_impact": "Clients performing large file uploads might experience connection timeouts, leading to degraded user experience or potential service unavailability under high load or poor network conditions.",
+      "solution_suggestion": "Adjust the timeout value based on expected upload sizes and client capabilities. A more reasonable default may be 60 seconds or higher for typical web applications.",
+      "corrected_line": "client_body_timeout 60s;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Short keepalive timeout",
+      "issue_line_content": "keepalive_timeout 15s;",
+      "warning_level": "low",
+      "issue_description": "The keepalive timeout of 15 seconds is quite short for HTTP/1.1 connections, which may result in excessive connection overhead and reduced performance under high traffic loads.",
+      "potential_risk_or_impact": "Frequent new connections can increase latency and resource usage on the server, potentially leading to performance degradation or increased CPU load.",
+      "solution_suggestion": "Increase the keepalive timeout to allow for better reuse of persistent connections. A value of 60-90 seconds is often suitable depending on the application's needs.",
+      "corrected_line": "keepalive_timeout 60s;"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+services:
+  app:
+    image: example/webapp:1.0.0
+    # SECURE: Makes the container root filesystem read-only, limiting persistence and modification after compromise.
+    read_only: true
+    # SECURE: Drops all Linux capabilities by default, minimizing kernel-level privileges available to the container.
+    cap_drop: [ALL]
+    # SECURE: Prevents processes in the container from gaining additional privileges through setuid/setgid or similar mechanisms.
+    security_opt: [no-new-privileges:true]
+    # SECURE: Runs the application as a non-root numeric UID/GID instead of container root.
+    user: '10001:10001'
+    # SECURE: Explicitly keeps privileged mode disabled, avoiding near-host-level device/capability access.
+    privileged: false
+    # SECURE: Limits the number of processes the container may create, helping mitigate fork-bomb and PID-exhaustion attacks.
+    pids_limit: 200
+    # SECURE: Places an explicit memory ceiling on the service, reducing host resource-exhaustion impact.
+    mem_limit: 512m
+    # SECURE: Limits CPU consumption by the service, constraining resource-exhaustion impact on the host.
+    cpus: '1.0'
+    # SECURE: Publishes the application port only on the host loopback interface rather than all network interfaces.
+    ports: ['127.0.0.1:8080:8080']
+    # SECURE: Provides a bounded temporary filesystem with noexec, nosuid, and nodev restrictions instead of requiring writable persistent root storage.
+    tmpfs: ['/tmp:rw,noexec,nosuid,nodev,size=64m']

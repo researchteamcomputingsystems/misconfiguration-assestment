@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Anonymous authentication is enabled",
+      "issue_line_content": "    - --anonymous-auth=true",
+      "warning_level": "high",
+      "issue_description": "The --anonymous-auth flag is set to true, which allows anonymous access to the Kubernetes API server. This bypasses normal authentication mechanisms and can lead to unauthorized access if not properly controlled.",
+      "potential_risk_or_impact": "An attacker could gain access to the cluster's API without providing credentials, potentially leading to privilege escalation, data exfiltration, or further compromise of the system.",
+      "solution_suggestion": "Disable anonymous authentication by setting --anonymous-auth=false. Ensure that all clients are authenticated via a supported method such as certificates or tokens.",
+      "corrected_line": "    - --anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Authorization mode set to AlwaysAllow",
+      "issue_line_content": "    - --authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The --authorization-mode flag is set to AlwaysAllow, which grants all authenticated users full access to the cluster. This setting bypasses any authorization controls and is extremely insecure.",
+      "potential_risk_or_impact": "Any user with valid credentials will be able to perform any action on the cluster, including modifying or deleting resources, escalating privileges, and accessing sensitive data.",
+      "solution_suggestion": "Set the authorization mode to a more secure option like RBAC (Role-Based Access Control) or ABAC (Attribute-Based Access Control), ensuring that users have only necessary permissions.",
+      "corrected_line": "    - --authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Profiling is enabled",
+      "issue_line_content": "    - --profiling=true",
+      "warning_level": "moderate",
+      "issue_description": "The --profiling flag is enabled, which exposes profiling data about the API server. This information can be used by attackers to gain insights into system behavior and potentially identify vulnerabilities.",
+      "potential_risk_or_impact": "Exposure of profiling data may help attackers understand internal structures and processes of the API server, increasing the risk of targeted attacks or exploitation of known weaknesses.",
+      "solution_suggestion": "Disable profiling unless absolutely necessary for debugging purposes. Set --profiling=false to reduce attack surface.",
+      "corrected_line": "    - --profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit log path is not configured",
+      "issue_line_content": "    - --audit-log-path=",
+      "warning_level": "moderate",
+      "issue_description": "The --audit-log-path flag is set to an empty string, meaning audit logs are not being written to disk. This prevents tracking of API server activities and hampers incident response efforts.",
+      "potential_risk_or_impact": "Without audit logging, it becomes difficult to detect unauthorized access attempts or malicious activity within the cluster. This also violates compliance requirements for monitoring and accountability.",
+      "solution_suggestion": "Configure a proper path for audit logs, e.g., --audit-log-path=/var/log/kube-apiserver-audit.log. Ensure that the directory exists and has appropriate permissions.",
+      "corrected_line": "    - --audit-log-path=/var/log/kube-apiserver-audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service account lookup is disabled",
+      "issue_line_content": "    - --service-account-lookup=false",
+      "warning_level": "high",
+      "issue_description": "The --service-account-lookup flag is set to false, disabling verification of service accounts during authentication. This can allow unauthorized access if service accounts are improperly managed.",
+      "potential_risk_or_impact": "Disabling service account lookup increases the risk of impersonation attacks and allows potentially malicious actors to masquerade as legitimate service accounts.",
+      "solution_suggestion": "Enable service account lookup by setting --service-account-lookup=true. This ensures that only valid service accounts can be used for authentication.",
+      "corrected_line": "    - --service-account-lookup=true"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Request timeout is set to zero",
+      "issue_line_content": "    - --request-timeout=0",
+      "warning_level": "moderate",
+      "issue_description": "The --request-timeout flag is set to 0, which disables request timeouts. This can lead to resource exhaustion or denial-of-service conditions if requests take too long.",
+      "potential_risk_or_impact": "A lack of request timeout limits may cause the API server to hang indefinitely on slow or malicious requests, resulting in unavailability for legitimate users.",
+      "solution_suggestion": "Set a reasonable timeout value (e.g., --request-timeout=30s) to prevent indefinite hanging and ensure system responsiveness under load.",
+      "corrected_line": "    - --request-timeout=30s"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Insecure port is enabled",
+      "issue_line_content": "    - --insecure-port=8080",
+      "warning_level": "high",
+      "issue_description": "The --insecure-port flag is set to 8080, exposing the API server on an insecure port without TLS encryption. This allows plaintext communication and exposes sensitive information.",
+      "potential_risk_or_impact": "Data transmitted over the insecure port can be intercepted or modified by attackers, leading to credential theft, data exposure, or man-in-the-middle attacks.",
+      "solution_suggestion": "Disable the insecure port by setting --insecure-port=0 or ensure that it is properly secured behind a reverse proxy with TLS enabled.",
+      "corrected_line": "    - --insecure-port=0"
+    }
+  ]
+}

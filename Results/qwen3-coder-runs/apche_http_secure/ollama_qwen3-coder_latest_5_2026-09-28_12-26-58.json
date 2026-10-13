@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP Server exposes full version information",
+      "issue_line_content": "ServerTokens Prod",
+      "warning_level": "low",
+      "issue_description": "The ServerTokens Prod directive reveals the server version in the HTTP response headers, which can expose potentially exploitable version-specific vulnerabilities to attackers.",
+      "potential_risk_or_impact": "An attacker may use the exposed server version to identify known exploits or misconfigurations specific to that version of Apache.",
+      "solution_suggestion": "Use ServerTokens Minimal or Off to reduce information disclosure. Alternatively, set it to 'Prod' with additional mod_security rules to mask headers if necessary.",
+      "corrected_line": "ServerTokens Minimal"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Directory allows all access without restriction",
+      "issue_line_content": "Require all granted",
+      "warning_level": "moderate",
+      "issue_description": "The <Directory> block grants full access to the web root directory without specifying any restrictions, which could allow unauthorized file access or modification.",
+      "potential_risk_or_impact": "An attacker who gains access to the web server may be able to read sensitive files or upload malicious content if not properly restricted by other means.",
+      "solution_suggestion": "Restrict access to specific users or groups using Require user or Require group directives. Avoid using 'Require all granted' unless absolutely necessary and validated.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "HTTP TRACE method is enabled",
+      "issue_line_content": "TraceEnable Off",
+      "warning_level": "low",
+      "issue_description": "While TraceEnable Off is set, it's still important to verify that the directive is properly supported and effective in preventing HTTP TRACE requests that could be used for XSS or CSRF attacks.",
+      "potential_risk_or_impact": "If the directive is not correctly enforced, an attacker might exploit the TRACE method to bypass security controls, particularly when combined with other vulnerabilities like XSS.",
+      "solution_suggestion": "Ensure that TraceEnable is explicitly set and validated. Consider adding a custom header or response filter to prevent TRACE methods from being accepted.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "KeepAliveTimeout is set too high",
+      "issue_line_content": "KeepAliveTimeout 5",
+      "warning_level": "low",
+      "issue_description": "A KeepAliveTimeout of 5 seconds may be sufficient for typical traffic but can contribute to resource exhaustion under high load or DoS attack conditions.",
+      "potential_risk_or_impact": "If an attacker sends many persistent connections, a longer KeepAliveTimeout could increase connection overhead and potentially aid in resource exhaustion attacks.",
+      "solution_suggestion": "Consider reducing the KeepAliveTimeout to 2-3 seconds for better performance under load and reduced risk of DoS-related issues.",
+      "corrected_line": "KeepAliveTimeout 3"
+    }
+  ]
+}

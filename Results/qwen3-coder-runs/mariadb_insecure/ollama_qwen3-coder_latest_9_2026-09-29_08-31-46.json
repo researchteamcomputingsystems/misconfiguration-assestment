@@ -1,0 +1,104 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB bound to all interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to bind to all network interfaces using '0.0.0.0'. This exposes the database service to external networks without any access control, increasing the risk of unauthorized access.",
+      "potential_risk_or_impact": "An attacker can directly connect to the MariaDB instance from any network location if firewalls or other network restrictions are not in place. This could lead to data theft, privilege escalation, or complete compromise of the database server.",
+      "solution_suggestion": "Restrict the bind address to a specific internal IP address or localhost (127.0.0.1) to prevent external connections unless explicitly required by the deployment architecture. Ensure that only trusted networks can access the database through firewalls or other network controls.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local file import enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The 'local-infile' option is enabled, which allows clients to load local files into the database using the LOAD DATA LOCAL INFILE statement. This can be exploited in conjunction with SQL injection vulnerabilities.",
+      "potential_risk_or_impact": "If an attacker exploits a SQL injection vulnerability and has access to the MariaDB server's file system, they may be able to read arbitrary files or perform further attacks using loaded data.",
+      "solution_suggestion": "Disable local file loading unless it is strictly necessary for application functionality. If needed, ensure that strict file permissions are enforced on the server and consider restricting access via user privileges.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Symbolic links enabled",
+      "issue_line_content": "symbolic-links = 1",
+      "warning_level": "moderate",
+      "issue_description": "Enabling symbolic links in MariaDB may allow unintended access to files outside of the data directory, especially if a database is created with user-defined paths.",
+      "potential_risk_or_impact": "A malicious actor could potentially traverse symbolic links to gain access to sensitive system files or directories that should be isolated from the database server.",
+      "solution_suggestion": "Disable symbolic link support in MariaDB unless there is an explicit requirement for it. Set this option to 0 to prevent potential file traversal attacks.",
+      "corrected_line": "symbolic-links = 0"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Secure file privilege not set",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "moderate",
+      "issue_description": "The 'secure-file-priv' directive is set to an empty value, meaning the database can load or export files from any location on the filesystem. This bypasses the default security restrictions.",
+      "potential_risk_or_impact": "An attacker with access to a database user could potentially read or write arbitrary files on the system if file operations are allowed without restriction.",
+      "solution_suggestion": "Set 'secure-file-priv' to a specific directory path where file operations are permitted, such as '/var/lib/mysql-files/'. This limits where files can be imported or exported.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files/"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Name resolution disabled",
+      "issue_line_content": "skip-name-resolve = 0",
+      "warning_level": "low",
+      "issue_description": "The 'skip-name-resolve' directive is disabled, which means that hostname lookups will be performed during authentication. This can introduce performance and security concerns.",
+      "potential_risk_or_impact": "Host name resolution can lead to delays in login attempts or potential DNS-related issues. Additionally, it may allow for indirect access if hostnames are not properly managed.",
+      "solution_suggestion": "Enable 'skip-name-resolve' to disable hostname lookups during authentication, improving both performance and security by using IP addresses directly.",
+      "corrected_line": "skip-name-resolve = 1"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "SSL disabled",
+      "issue_line_content": "skip-ssl",
+      "warning_level": "high",
+      "issue_description": "The 'skip-ssl' directive disables SSL/TLS encryption for connections to the MariaDB server, exposing data in transit.",
+      "potential_risk_or_impact": "All data exchanged between clients and the database is transmitted in plaintext, making it vulnerable to eavesdropping, man-in-the-middle attacks, and credential theft.",
+      "solution_suggestion": "Enable SSL/TLS encryption by removing or commenting out 'skip-ssl' and configuring appropriate certificates. Ensure that all client connections use encrypted communication.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Outdated TLS versions allowed",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1",
+      "warning_level": "high",
+      "issue_description": "Support for outdated and insecure TLS versions (TLSv1.0, TLSv1.1) is enabled, which are vulnerable to various known exploits like POODLE and BEAST.",
+      "potential_risk_or_impact": "Enabling legacy TLS versions allows attackers to downgrade connections and exploit vulnerabilities in older cryptographic protocols, compromising the confidentiality and integrity of communications.",
+      "solution_suggestion": "Restrict allowed TLS versions to at least TLSv1.2 or higher. Remove support for TLSv1.0 and TLSv1.1 from the configuration.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "Log warnings disabled",
+      "issue_line_content": "skip-log-warnings",
+      "warning_level": "low",
+      "issue_description": "The 'skip-log-warnings' directive disables warning logging, which may hinder troubleshooting or detection of potential security incidents.",
+      "potential_risk_or_impact": "Without proper warning logs, administrators might miss critical events such as failed login attempts or configuration errors that could indicate malicious activity or misconfigurations.",
+      "solution_suggestion": "Re-enable warnings logging to help detect and respond to unusual behavior in the database system. Ensure log retention policies are followed for audit purposes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-009",
+      "issue_name": "High max connection errors threshold",
+      "issue_line_content": "max-connect-errors = 999999999",
+      "warning_level": "moderate",
+      "issue_description": "The maximum number of connection errors before a host is blocked is set to an extremely high value, reducing protection against brute-force or denial-of-service attacks.",
+      "potential_risk_or_impact": "An attacker could repeatedly attempt to connect to the server without being blocked, increasing the chance of successful brute-force attempts or causing resource exhaustion.",
+      "solution_suggestion": "Set a more reasonable limit for 'max-connect-errors' (e.g., 1000), so that repeated failed connection attempts from a host will trigger a temporary block.",
+      "corrected_line": "max-connect-errors = 1000"
+    },
+    {
+      "issue_id": "ISSUE-010",
+      "issue_name": "Audit logging disabled",
+      "issue_line_content": "server-audit-logging = OFF",
+      "warning_level": "moderate",
+      "issue_description": "Server audit logging is turned off, limiting visibility into user activities and potential security events within the database.",
+      "potential_risk_or_impact": "Without proper auditing, it becomes difficult to track unauthorized access attempts, privilege changes, or suspicious queries that could indicate malicious behavior.",
+      "solution_suggestion": "Enable audit logging by setting 'server-audit-logging = ON' and configure appropriate audit plugins for detailed tracking of database activity.",
+      "corrected_line": "server-audit-logging = ON"
+    }
+  ]
+}

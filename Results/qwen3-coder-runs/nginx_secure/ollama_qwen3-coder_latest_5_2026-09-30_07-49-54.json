@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure SSL/TLS cipher configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The configured SSL ciphers include 'HIGH' which may still allow weak encryption suites. The exclusion of MD5 and 3DES is good, but the use of 'HIGH' does not guarantee strong security and can be vulnerable to attacks if older or weaker cipher suites are included in that category.",
+      "potential_risk_or_impact": "An attacker could potentially exploit known weaknesses in the HIGH cipher suite to perform downgrade attacks or decrypt traffic if any part of the suite is compromised.",
+      "solution_suggestion": "Explicitly define a strong set of cipher suites and avoid using generic terms like 'HIGH'. Use a curated list of secure ciphers that are resistant to known vulnerabilities such as POODLE, BEAST, and others.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing HSTS header",
+      "issue_line_content": "add_header Referrer-Policy \"strict-origin-when-cross-origin\" always;",
+      "warning_level": "low",
+      "issue_description": "The configuration does not include the Strict-Transport-Security (HSTS) header, which is essential for enforcing secure HTTPS connections and protecting against protocol downgrade attacks.",
+      "potential_risk_or_impact": "Without HSTS, users may be exposed to man-in-the-middle attacks if they navigate to the site over HTTP before being redirected to HTTPS.",
+      "solution_suggestion": "Add the HSTS header to enforce secure connections. Include a reasonable max-age value and includeSubDomains directive for comprehensive protection.",
+      "corrected_line": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Unrestricted client body size limit",
+      "issue_line_content": "client_body_timeout 10s;",
+      "warning_level": "low",
+      "issue_description": "While the client body timeout is set, there is no explicit restriction on the maximum allowed request body size. This can expose the server to denial-of-service attacks via large file uploads or excessive data.",
+      "potential_risk_or_impact": "An attacker could potentially exhaust server resources by uploading very large files or sending large amounts of data in a single request, leading to resource exhaustion or service disruption.",
+      "solution_suggestion": "Set a reasonable limit for client body size using the 'client_max_body_size' directive. Consider setting this based on application needs while still mitigating DoS risks.",
+      "corrected_line": "client_max_body_size 10M;"
+    }
+  ]
+}

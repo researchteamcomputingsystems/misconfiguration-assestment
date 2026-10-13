@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB binds to localhost only",
+      "issue_line_content": "bindIp: 127.0.0.1",
+      "warning_level": "low",
+      "issue_description": "The MongoDB instance is configured to bind only to the localhost interface, which limits its accessibility to local processes only. While this may be appropriate for some environments, it can prevent legitimate remote access in configurations where MongoDB needs to be accessible from other hosts.",
+      "potential_risk_or_impact": "If MongoDB must be accessed remotely, binding only to 127.0.0.1 will block all external connections and break the intended functionality of the database service.",
+      "solution_suggestion": "If remote access is required, configure bindIp to include the appropriate IP addresses or interfaces that should be allowed to connect to MongoDB. Ensure network ACLs and firewalls are in place to restrict access appropriately.",
+      "corrected_line": "bindIp: 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MongoDB TLS disabled protocols not explicitly configured",
+      "issue_line_content": "disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "moderate",
+      "issue_description": "The configuration disables TLS 1.0 and TLS 1.1, which is good practice. However, it does not explicitly define the minimum acceptable TLS version, potentially leaving open the possibility of using weak or deprecated versions if not enforced by default in the MongoDB version being used.",
+      "potential_risk_or_impact": "An attacker might exploit an older TLS version that is not explicitly disabled, especially if MongoDB's default behavior changes or if the configuration file is misinterpreted by a different version of the software.",
+      "solution_suggestion": "Explicitly specify a minimum TLS version (e.g., TLS 1.2) to ensure strong encryption is enforced across all connections. This may require additional documentation or configuration depending on MongoDB version and deployment specifics.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "MongoDB fork process management setting enabled",
+      "issue_line_content": "fork: true",
+      "warning_level": "low",
+      "issue_description": "The MongoDB instance is configured to fork into the background using the fork option. This can complicate logging and monitoring in containerized or orchestration environments, where systemd or other process managers are preferred for managing service lifecycle.",
+      "potential_risk_or_impact": "In containerized deployments, using fork may interfere with process management, leading to issues with health checks, log aggregation, or service restarts. It also makes debugging harder since logs may not be properly associated with the main process.",
+      "solution_suggestion": "Consider using a process manager like systemd or a container orchestration platform to manage MongoDB lifecycle instead of relying on MongoDB's internal forking behavior.",
+      "corrected_line": ""
+    }
+  ]
+}

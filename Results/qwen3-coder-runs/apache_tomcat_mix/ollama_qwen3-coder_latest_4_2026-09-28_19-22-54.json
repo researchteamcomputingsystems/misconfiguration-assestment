@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple conflicting Connector configurations for port 8080",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "high",
+      "issue_description": "The configuration defines multiple Connector elements for the same port (8080) with conflicting settings, such as xpoweredBy and allowTrace being set to both true and false, which can cause unpredictable behavior or security gaps.",
+      "potential_risk_or_impact": "Conflicting configurations may lead to inconsistent HTTP response headers or disabled security features depending on which Connector is processed first, potentially exposing the application to fingerprinting attacks or bypassing protection mechanisms.",
+      "solution_suggestion": "Remove duplicate or conflicting Connector definitions for port 8080 and consolidate them into a single, secure configuration that enforces consistent security policies across all HTTP connections.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Allow TRACE method enabled on HTTP connector",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "Enabling the TRACE HTTP method can expose the application to Cross-Site Tracing (XST) attacks, which may allow an attacker to bypass security controls and access sensitive information.",
+      "potential_risk_or_impact": "An attacker could exploit the TRACE method to perform cross-site tracing, potentially extracting cookies or other sensitive headers from client requests, leading to session hijacking or privilege escalation.",
+      "solution_suggestion": "Disable the TRACE method by setting allowTrace=\"false\" in the Connector configuration. This aligns with modern security best practices for web servers.",
+      "corrected_line": "    <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "X-Powered-By header exposed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "low",
+      "issue_description": "The X-Powered-By header reveals the underlying technology stack (e.g., Tomcat), making it easier for attackers to identify potential vulnerabilities associated with that version.",
+      "potential_risk_or_impact": "Exposing server-side technologies can aid attackers in targeting known exploits or misconfigurations specific to those platforms, reducing the effectiveness of security by obscurity.",
+      "solution_suggestion": "Set xpoweredBy=\"false\" to suppress the X-Powered-By header and reduce information disclosure.",
+      "corrected_line": "    <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unrestricted maximum POST size allows potential DoS",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "Setting maxPostSize to -1 removes any limit on POST request size, which can result in resource exhaustion or denial-of-service conditions if malicious users upload large payloads.",
+      "potential_risk_or_impact": "An attacker could send extremely large requests that consume server resources, leading to performance degradation or complete service unavailability due to memory exhaustion or disk space issues.",
+      "solution_suggestion": "Set a reasonable maxPostSize limit (e.g., 10MB) to prevent excessive resource consumption while still allowing normal application usage.",
+      "corrected_line": "    <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged context configured without proper access control",
+      "issue_line_content": "  <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "The ROOT context is marked as privileged, which grants it elevated access to the server's internal APIs and resources. If not properly isolated, this can lead to privilege escalation or unauthorized access.",
+      "potential_risk_or_impact": "A compromised application running under a privileged context could potentially access sensitive system components or escalate privileges within the container or host environment.",
+      "solution_suggestion": "Ensure that the privileged attribute is only used when necessary and that strict access controls are enforced. Avoid using privileged contexts unless required for specific functionalities like JSP servlets or custom security realms.",
+      "corrected_line": ""
+    }
+  ]
+}

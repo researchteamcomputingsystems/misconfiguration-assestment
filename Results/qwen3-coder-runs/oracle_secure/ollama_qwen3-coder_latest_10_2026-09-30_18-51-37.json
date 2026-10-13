@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak Authentication Services Configuration",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NONE)",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.AUTHENTICATION_SERVICES directive is set to (NONE), which disables all authentication mechanisms. This configuration effectively prevents any client from connecting to the Oracle database, as no valid authentication method is available.",
+      "potential_risk_or_impact": "This setting will completely block access to the Oracle database, leading to service disruption and denial of service for legitimate users attempting to connect.",
+      "solution_suggestion": "Configure appropriate authentication services such as (NTS) for Windows or (BEQ, NTS) for Unix/Linux systems. Ensure that the configuration allows for secure authentication mechanisms while preventing unauthorized access.",
+      "corrected_line": "SQLNET.AUTHENTICATION_SERVICES = (BEQ, NTS)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Outdated SSL Version Configuration",
+      "issue_line_content": "SSL_VERSION = 1.2",
+      "warning_level": "moderate",
+      "issue_description": "The SSL_VERSION is set to 1.2, which although more secure than older versions like 1.0 or 1.1, is not the latest version supported by modern Oracle Database implementations. It may be vulnerable to known weaknesses in TLS 1.2.",
+      "potential_risk_or_impact": "Using an outdated SSL version increases exposure to potential vulnerabilities and reduces overall security posture against advanced attacks targeting weak cryptographic protocols.",
+      "solution_suggestion": "Update the SSL_VERSION to 1.3 if supported by the Oracle Database version, or at minimum ensure it aligns with current best practices for TLS/SSL support in your environment. Check compatibility with client applications before updating.",
+      "corrected_line": "SSL_VERSION = 1.3"
+    }
+  ]
+}

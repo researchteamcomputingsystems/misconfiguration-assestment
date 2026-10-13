@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak Authentication Services Configuration",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NONE)",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.AUTHENTICATION_SERVICES parameter is set to (NONE), which disables all authentication mechanisms. This configuration prevents any form of user authentication, making it impossible for users to connect to the Oracle database.",
+      "potential_risk_or_impact": "This will completely prevent legitimate users from accessing the database, leading to denial-of-service for authorized users and potentially causing business disruption if not properly managed.",
+      "solution_suggestion": "Configure appropriate authentication services such as (NTS) for Windows or (BEQ, Kerberos5) for Unix/Linux environments depending on the environment's security requirements. Ensure that authentication is enabled while maintaining secure practices like strong password policies and multi-factor authentication where applicable.",
+      "corrected_line": "SQLNET.AUTHENTICATION_SERVICES = (NTS, BEQ, Kerberos5)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure SSL Client Authentication Setting",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = TRUE",
+      "warning_level": "moderate",
+      "issue_description": "The SSL_CLIENT_AUTHENTICATION parameter is set to TRUE, requiring client certificates for authentication. While this adds an extra layer of security, it also introduces complexity and potential failure points if not properly managed.",
+      "potential_risk_or_impact": "If the certificate infrastructure is misconfigured or compromised, clients may be denied access or potentially impersonated, increasing risk of unauthorized access. Additionally, managing client certificates at scale can introduce operational overhead.",
+      "solution_suggestion": "Ensure that the certificate authority (CA) used for client authentication is properly secured and trusted. Implement a robust certificate lifecycle management process including issuance, renewal, revocation, and audit logging. Consider using automated tools to manage certificate distribution and rotation.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent SSL protocol configuration",
+      "issue_line_content": "ssl_protocols TLSv1.2 TLSv1.3;",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_protocols directive is defined twice in the configuration with conflicting values. The first definition enables only TLSv1.2 and TLSv1.3, while the second one includes older protocols like TLSv1 and TLSv1.1 which are deprecated and vulnerable to attacks.",
+      "potential_risk_or_impact": "Including older TLS versions such as TLSv1 and TLSv1.1 exposes the service to known vulnerabilities including POODLE and BEAST attacks, reducing overall security posture.",
+      "solution_suggestion": "Remove the conflicting ssl_protocols directive and ensure only secure and modern TLS versions (TLSv1.2 and TLSv1.3) are allowed for SSL connections.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "While the ssl_ciphers directive attempts to exclude weak algorithms, it still includes 'HIGH' which may be interpreted differently across implementations and could include less secure options depending on OpenSSL version.",
+      "potential_risk_or_impact": "Using potentially insecure cipher suites can allow an attacker to perform downgrade attacks or exploit known weaknesses in encryption, compromising data confidentiality.",
+      "solution_suggestion": "Use a more restrictive set of ciphers that explicitly prioritize strong algorithms such as ECDHE and AES-GCM. Avoid using deprecated or weak ciphers like 3DES or MD5.",
+      "corrected_line": "ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256';"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure server_tokens directive usage",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "The server_tokens directive is set to 'on', which exposes Nginx version information in HTTP headers and error pages. This level of detail can help attackers identify potential vulnerabilities specific to that version.",
+      "potential_risk_or_impact": "Exposing Nginx version may assist an attacker in identifying known exploits or vulnerabilities associated with the installed version, especially if it's outdated.",
+      "solution_suggestion": "Set server_tokens to 'off' to suppress version information from responses and error messages.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Use of insecure SSL cipher ALL",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The ssl_ciphers directive includes 'ALL', which enables all available ciphers including those considered weak or obsolete. This significantly increases the risk of cryptographic compromise.",
+      "potential_risk_or_impact": "Allowing all ciphers allows an attacker to negotiate with the server using the weakest available cipher suite, undermining end-to-end encryption security.",
+      "solution_suggestion": "Replace 'ALL' with a strong, curated list of cipher suites that prioritize forward secrecy and modern encryption algorithms. Prefer ECDHE-based ciphers over RSA-based ones where possible.",
+      "corrected_line": "ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256';"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Autoindex enabled in production environment",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The autoindex directive is enabled, which allows directory listings of files and folders under the configured root path. This can reveal sensitive file structures to unauthorized users.",
+      "potential_risk_or_impact": "Directory listing may expose internal application structure, hidden files, or sensitive directories that could be exploited by attackers to gain more insight into the server layout or locate potential vulnerabilities.",
+      "solution_suggestion": "Disable autoindex unless explicitly required for development or testing purposes. Ensure access controls are properly enforced to prevent unintended exposure of content.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The proxy_ssl_verify directive is set to 'off', disabling certificate validation for proxied requests. This leaves the application vulnerable to man-in-the-middle (MITM) attacks.",
+      "potential_risk_or_impact": "Disabling SSL verification allows an attacker to impersonate upstream services without detection, potentially leading to data interception or injection of malicious content.",
+      "solution_suggestion": "Enable proxy_ssl_verify and specify a trusted CA bundle using proxy_ssl_trusted_certificate for secure communication between Nginx and backend servers.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

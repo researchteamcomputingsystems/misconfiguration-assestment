@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure seccomp profile configuration",
+      "issue_line_content": "seccomp-profile: \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The seccomp profile is set to 'unconfined', which disables system call filtering for containers. This removes an important security boundary that restricts the system calls available to processes within the container.",
+      "potential_risk_or_impact": "An attacker who compromises a container could potentially exploit unrestricted system calls to escape the container environment and gain access to the host system or other containers.",
+      "solution_suggestion": "Set the seccomp profile to a more restrictive policy such as 'default' or a custom profile that limits system calls based on the application's needs. Use Docker's default profile unless specific system calls are required.",
+      "corrected_line": "seccomp-profile: \"default\""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure registry access via insecure-registries",
+      "issue_line_content": "insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The configuration includes an insecure registry that allows pulling images over HTTP without TLS encryption. This exposes the system to man-in-the-middle attacks and potential image tampering.",
+      "potential_risk_or_impact": "An attacker on the network can intercept or modify container images during transfer, potentially introducing malicious code into the running containers.",
+      "solution_suggestion": "Use a secure registry with HTTPS and valid TLS certificates. Remove entries from insecure-registries if possible, and ensure all image pulls use encrypted connections.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "User namespace remapping disabled",
+      "issue_line_content": "userns-remap\": \"",
+      "warning_level": "moderate",
+      "issue_description": "The userns-remap option is not configured, meaning containers may run with full host-level privileges. This can reduce isolation between containers and the host system.",
+      "potential_risk_or_impact": "If a container is compromised, an attacker could potentially escalate privileges or access other parts of the host due to lack of user namespace isolation.",
+      "solution_suggestion": "Enable user namespace remapping by setting 'userns-remap' to a valid user or group (e.g., 'dockremap'). This improves container isolation and limits potential damage from container escapes.",
+      "corrected_line": "userns-remap\": \"dockremap\""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Live restore enabled without proper session handling",
+      "issue_line_content": "live-restore\": true",
+      "warning_level": "moderate",
+      "issue_description": "The live-restore option is enabled, which preserves container state across daemon restarts. However, it requires careful session management and can interfere with security updates or changes.",
+      "potential_risk_or_impact": "If the Docker daemon is restarted without proper handling of container sessions, containers may continue running in an inconsistent state, potentially leading to data corruption or unexpected behavior.",
+      "solution_suggestion": "Ensure that live restore is used only when necessary and that appropriate session management and monitoring tools are in place. Consider disabling it if regular restarts are part of the operational cycle.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Userland proxy disabled",
+      "issue_line_content": "userland-proxy\": false",
+      "warning_level": "low",
+      "issue_description": "The userland proxy is disabled, which can cause performance issues when port mapping is used in containers. It may also impact certain advanced networking features.",
+      "potential_risk_or_impact": "While not a direct security risk, disabling the userland proxy might lead to reduced compatibility with some container networking setups and could affect application behavior in edge cases.",
+      "solution_suggestion": "Consider enabling the userland proxy if specific network scenarios require it, especially when using complex port mapping or advanced routing rules. Otherwise, keep as is but monitor for compatibility issues.",
+      "corrected_line": ""
+    }
+  ]
+}

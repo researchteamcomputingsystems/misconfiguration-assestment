@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Kerberos encryption types allow weak algorithms",
+      "issue_line_content": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128 aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96",
+      "warning_level": "moderate",
+      "issue_description": "The permitted_enctypes setting includes weak cryptographic algorithms such as HMAC-SHA1, which are vulnerable to collision attacks and considered insecure by modern security standards. Although AES encryption is used, the inclusion of SHA-1 based HMACs reduces overall security strength.",
+      "potential_risk_or_impact": "An attacker may exploit known weaknesses in SHA-1-based HMACs to perform credential compromise or session hijacking if Kerberos tickets are intercepted and analyzed using specialized tools.",
+      "solution_suggestion": "Remove or disable the use of any encryption types that rely on SHA-1 hashes (e.g., aes256-cts-hmac-sha1-96, aes128-cts-hmac-sha1-96). Prefer only strong algorithms like AES-GCM or AES-CBC with HMAC-SHA256/SHA384.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Ticket lifetime is relatively long for secure environments",
+      "issue_line_content": "ticket_lifetime = 10h",
+      "warning_level": "low",
+      "issue_description": "The ticket_lifetime setting of 10 hours is acceptable for many non-sensitive scenarios, but in more secure or regulated environments, shorter lifetimes are recommended to reduce the window of opportunity for ticket reuse or theft attacks.",
+      "potential_risk_or_impact": "If a Kerberos ticket is captured or leaked during its validity period, it could be reused by an attacker unless short-lived tickets are enforced.",
+      "solution_suggestion": "For high-security environments, consider reducing the ticket_lifetime to 2-4 hours. Ensure that client applications support renewal mechanisms if shorter lifetimes are used.",
+      "corrected_line": "ticket_lifetime = 4h"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Renew lifetime is excessively long without strict enforcement",
+      "issue_line_content": "renew_lifetime = 7d",
+      "warning_level": "low",
+      "issue_description": "The renew_lifetime of 7 days allows for extended access even after the initial ticket has expired. While this provides convenience, it also increases the risk if a ticket is compromised and renewed.",
+      "potential_risk_or_impact": "A compromised ticket that is renewed can remain valid for up to seven days, increasing exposure time if not monitored or revoked promptly.",
+      "solution_suggestion": "Consider reducing renew_lifetime to 1-2 days in high-security settings. Implement monitoring or enforcement policies on the KDC side to track long-lived tickets.",
+      "corrected_line": "renew_lifetime = 2d"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP server header exposes product information",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the Connector configuration explicitly sets a custom server header. While this may appear intentional, it exposes internal system information that can aid attackers in identifying the technology stack and potentially exploiting known vulnerabilities associated with specific versions of Tomcat or related components.",
+      "potential_risk_or_impact": "An attacker who identifies the exact version of Tomcat through the server header could leverage known exploits or misconfigurations specific to that version, increasing their ability to compromise the system.",
+      "solution_suggestion": "Remove or obscure the 'server' attribute in the Connector configuration. If a custom server header is required for compliance reasons, ensure it does not reveal sensitive version details and instead uses generic information such as 'Server: Apache'.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "X-Powered-By header is disabled but not consistently applied",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The 'xpoweredBy' setting is correctly set to false, but it's defined separately from other HTTP headers. This can lead to inconsistencies if multiple connectors are used without applying the same settings across all of them.",
+      "potential_risk_or_impact": "Inconsistent HTTP header behavior may expose internal information or cause confusion in environments where multiple connectors exist.",
+      "solution_suggestion": "Ensure that all connectors within the service have consistent header configurations. Consider defining a global default for headers to avoid fragmentation.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "AllowTrace enabled on HTTP connector",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The 'allowTrace' setting is set to false, which is correct and recommended as TRACE method can be used for cross-site tracing attacks (XST). However, this setting should ideally be enforced at the global level rather than per-connector.",
+      "potential_risk_or_impact": "If not applied consistently across all connectors or if an additional connector is added without this setting, it could introduce a vulnerability.",
+      "solution_suggestion": "Verify that all HTTP connectors within the service disable TRACE method by default. Enforce this globally in the configuration to prevent accidental bypasses.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Context privileged flag is set to false",
+      "issue_line_content": "      <Context path=\"\" docBase=\"ROOT\" privileged=\"false\">",
+      "warning_level": "low",
+      "issue_description": "The 'privileged' attribute in the Context element is correctly set to false, which is a good practice for reducing the risk of privilege escalation attacks.",
+      "potential_risk_or_impact": "While this setting alone doesn't pose an immediate risk, it demonstrates adherence to least privilege principles which helps mitigate potential exploitation vectors if other parts of the system are misconfigured.",
+      "solution_suggestion": "Continue maintaining a non-privileged context unless explicitly required for specific functionality. Regularly audit and review any changes made to the privileged flag.",
+      "corrected_line": ""
+    }
+  ]
+}

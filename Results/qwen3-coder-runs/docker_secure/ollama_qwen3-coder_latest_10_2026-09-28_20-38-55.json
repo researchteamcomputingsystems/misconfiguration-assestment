@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Authorization plugin is enabled without proper validation",
+      "issue_line_content": "authorization-plugins: [\"authz-broker\"]",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon is configured to use an authorization plugin named 'authz-broker'. While this can provide additional access controls, the effectiveness of this plugin depends on its implementation and configuration. If not properly configured or if the plugin itself has vulnerabilities, it may not effectively enforce security policies.",
+      "potential_risk_or_impact": "An attacker who gains control over the authorization plugin or its configuration could potentially bypass access restrictions and gain unauthorized access to Docker resources or containers.",
+      "solution_suggestion": "Ensure that the 'authz-broker' plugin is securely configured, regularly updated, and audited for vulnerabilities. Validate the plugin's behavior and confirm it enforces strict access controls according to organizational security policies.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "User namespace remapping is set to default",
+      "issue_line_content": "userns-remap: \"default\"",
+      "warning_level": "low",
+      "issue_description": "The Docker daemon's user namespace remapping is set to 'default', which typically maps the root user inside a container to a non-root user on the host. While this improves security by limiting container privileges, using the default mapping can still allow for privilege escalation if not properly managed.",
+      "potential_risk_or_impact": "Using the default user namespace remapping may reduce protection against container escape attacks and could expose more privileges than necessary in certain environments.",
+      "solution_suggestion": "Configure explicit user namespace remapping to ensure that containers run with minimal required privileges. Consider setting up dedicated mappings for each user or service running containers.",
+      "corrected_line": ""
+    }
+  ]
+}

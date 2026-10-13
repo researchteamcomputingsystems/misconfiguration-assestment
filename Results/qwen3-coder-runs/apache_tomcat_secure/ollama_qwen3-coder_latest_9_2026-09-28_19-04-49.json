@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure Server Header Exposure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the Connector configuration exposes the server type and version in HTTP response headers. This provides attackers with information about the backend technology stack, which can be used to tailor attacks specific to that software.",
+      "potential_risk_or_impact": "Exposing server identification allows attackers to target known vulnerabilities specific to the version of Tomcat being used, increasing the likelihood of successful exploitation.",
+      "solution_suggestion": "Remove or obscure the 'server' attribute from the Connector configuration to prevent exposure of internal server details in HTTP headers. Alternatively, use a generic header name if required by compatibility requirements.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Multiple Insecure Connector Configurations",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "high",
+      "issue_description": "The configuration includes multiple connector definitions with conflicting or redundant settings for the same port (8080). This may lead to unexpected behavior, including potential security misconfigurations where not all attributes are applied correctly.",
+      "potential_risk_or_impact": "Misconfigured connectors could allow unauthorized access or interfere with security controls like TLS enforcement, potentially exposing sensitive data or enabling attack vectors such as HTTP request smuggling.",
+      "solution_suggestion": "Consolidate the connector definitions into a single, well-defined configuration that specifies all necessary attributes clearly without duplication. Ensure no conflicting settings exist across multiple declarations for the same port.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow Trace Enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "While the 'allowTrace' is set to false, it's not consistently enforced across all connectors in the configuration. The presence of multiple connector elements increases the risk that one might be misconfigured.",
+      "potential_risk_or_impact": "If any instance of the connector has allowTrace enabled (even implicitly), it could expose the system to Cross-Site Tracing (XST) attacks, allowing attackers to retrieve sensitive data through TRACE method usage.",
+      "solution_suggestion": "Ensure that all Connector elements explicitly disable the TRACE method by setting allowTrace=\"false\". Additionally, verify the configuration file does not inadvertently override this setting elsewhere.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    }
+  ]
+}

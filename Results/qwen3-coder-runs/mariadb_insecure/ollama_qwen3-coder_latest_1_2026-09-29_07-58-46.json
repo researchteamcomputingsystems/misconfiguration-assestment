@@ -1,0 +1,104 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB binds to all network interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to bind to all network interfaces (0.0.0.0), exposing the database service to external connections without restriction. This creates an unnecessary attack surface and allows unauthorized access from any host.",
+      "potential_risk_or_impact": "An attacker who gains network access to the host or can reach the MariaDB port may be able to connect directly to the database, potentially leading to data theft, manipulation, or privilege escalation if weak credentials are used.",
+      "solution_suggestion": "Restrict the bind address to only trusted interfaces such as localhost (127.0.0.1) or specific internal IP addresses. Ensure that remote access is controlled via firewall rules or secure tunnels like SSH.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local file loading is enabled in MariaDB",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "high",
+      "issue_description": "The local-infile option allows clients to load data from local files using the LOAD DATA LOCAL INFILE statement. If not properly restricted, this can lead to unauthorized file access or privilege escalation attacks.",
+      "potential_risk_or_impact": "A malicious user with access to the database might use this feature to read arbitrary files on the server's filesystem, possibly including sensitive configuration files or credentials.",
+      "solution_suggestion": "Disable local-infile unless strictly required for specific applications. Set 'local-infile = 0' to prevent client-side file loading.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Symbolic links are enabled in MariaDB",
+      "issue_line_content": "symbolic-links = 1",
+      "warning_level": "moderate",
+      "issue_description": "Enabling symbolic links can introduce security risks, particularly when handling untrusted input or data sources. It may allow attackers to traverse the filesystem through symbolic link manipulation.",
+      "potential_risk_or_impact": "If an attacker can influence where symbolic links are created or accessed within MariaDB's data directory, they may gain access to unintended directories or files on the system.",
+      "solution_suggestion": "Unless explicitly needed for compatibility or special use cases, disable symbolic-links support by setting 'symbolic-links = 0'.",
+      "corrected_line": "symbolic-links = 0"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Secure file privilege is not set",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "moderate",
+      "issue_description": "When secure-file-priv is unset, MariaDB defaults to allowing import/export operations from any location accessible to the database user. This poses a risk of arbitrary file access or write operations.",
+      "potential_risk_or_impact": "An attacker who gains access to a low-privilege account may still be able to read or write files in unexpected locations if secure-file-priv is not enforced.",
+      "solution_suggestion": "Set secure-file-priv to a specific directory path that restricts file I/O operations. For example, 'secure-file-priv = /var/lib/mysql-files/' to limit access to a dedicated secure folder.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files/"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Name resolution is enabled in MariaDB",
+      "issue_line_content": "skip-name-resolve = 0",
+      "warning_level": "low",
+      "issue_description": "Enabling name resolution for connections can cause performance degradation and potential DNS-based denial-of-service issues. Additionally, it increases attack surface by relying on external DNS resolution.",
+      "potential_risk_or_impact": "An attacker could potentially exploit DNS lookups to disrupt service availability or redirect authentication attempts using forged DNS responses.",
+      "solution_suggestion": "Disable name resolution by setting 'skip-name-resolve = 1' to enforce numeric IP address-based connections only.",
+      "corrected_line": "skip-name-resolve = 1"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "SSL is disabled in MariaDB",
+      "issue_line_content": "skip-ssl",
+      "warning_level": "high",
+      "issue_description": "Disabling SSL encryption means that all communication between the database client and server is transmitted in plaintext, making it vulnerable to eavesdropping, man-in-the-middle attacks, and credential interception.",
+      "potential_risk_or_impact": "Network traffic containing sensitive data (e.g., passwords, query results) can be captured by attackers on the same network segment or through network monitoring tools.",
+      "solution_suggestion": "Enable SSL/TLS encryption for MariaDB connections. Ensure proper certificates are configured and enforce encrypted connections using 'ssl-ca', 'ssl-cert', and 'ssl-key' directives.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Outdated TLS versions allowed in MariaDB",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1",
+      "warning_level": "high",
+      "issue_description": "Support for outdated TLS versions (TLS 1.0 and 1.1) is insecure and vulnerable to known cryptographic weaknesses such as POODLE and BEAST attacks.",
+      "potential_risk_or_impact": "An attacker could exploit these outdated protocols to perform downgrade attacks or decrypt intercepted communications, compromising confidentiality and integrity of database traffic.",
+      "solution_suggestion": "Set tls-version to at least TLSv1.2 or higher (e.g., 'tls-version = TLSv1.2,TLSv1.3') to enforce secure encryption standards.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "Warning logging is suppressed in MariaDB",
+      "issue_line_content": "skip-log-warnings",
+      "warning_level": "low",
+      "issue_description": "Disabling warning logs reduces observability and makes troubleshooting more difficult, especially for operational issues that could affect availability or performance.",
+      "potential_risk_or_impact": "Operational anomalies or configuration errors may go unnoticed without warnings being logged, potentially leading to degraded service or unexplained failures.",
+      "solution_suggestion": "Re-enable warning logging by removing 'skip-log-warnings' or explicitly enabling it with 'log-warnings = 1' to ensure visibility into potential operational issues.",
+      "corrected_line": "log-warnings = 1"
+    },
+    {
+      "issue_id": "ISSUE-009",
+      "issue_name": "Unlimited maximum connection errors allowed in MariaDB",
+      "issue_line_content": "max-connect-errors = 999999999",
+      "warning_level": "moderate",
+      "issue_description": "Setting max-connect-errors to a very high value effectively disables protection against repeated failed login attempts, increasing the risk of brute-force attacks.",
+      "potential_risk_or_impact": "An attacker could repeatedly attempt to connect to the database without triggering automatic IP blocking or account lockout mechanisms, facilitating prolonged unauthorized access attempts.",
+      "solution_suggestion": "Set max-connect-errors to a reasonable value such as 1000 or higher but not excessively large. This will help prevent brute-force attacks while maintaining operational tolerance.",
+      "corrected_line": "max-connect-errors = 1000"
+    },
+    {
+      "issue_id": "ISSUE-010",
+      "issue_name": "Audit logging is disabled in MariaDB",
+      "issue_line_content": "server-audit-logging = OFF",
+      "warning_level": "moderate",
+      "issue_description": "Disabling audit logging reduces the ability to monitor and detect suspicious or unauthorized database activities, especially critical for compliance with security standards.",
+      "potential_risk_or_impact": "Without audit logs, tracking access patterns, failed attempts, or changes in data may become difficult, hindering incident response and forensic analysis during potential breaches.",
+      "solution_suggestion": "Enable audit logging to capture important events like login attempts, DDL/DML statements, and privilege changes. Configure the audit log destination and filter settings appropriately.",
+      "corrected_line": "server-audit-logging = ON"
+    }
+  ]
+}

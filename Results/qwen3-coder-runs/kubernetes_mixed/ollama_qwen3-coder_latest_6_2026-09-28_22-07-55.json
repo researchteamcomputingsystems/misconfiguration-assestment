@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Anonymous authentication is enabled despite explicit disable",
+      "issue_line_content": "  - --anonymous-auth=true",
+      "warning_level": "high",
+      "issue_description": "The --anonymous-auth flag is set to true, which allows unauthenticated requests to the API server. This directly contradicts the explicit disabling of anonymous authentication earlier in the configuration and creates a significant security vulnerability.",
+      "potential_risk_or_impact": "An attacker can access the Kubernetes API without authentication, potentially leading to privilege escalation, unauthorized resource manipulation, or complete cluster compromise.",
+      "solution_suggestion": "Set --anonymous-auth=false to ensure that all requests must be authenticated before being processed by the API server.",
+      "corrected_line": "  - --anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting authorization mode settings",
+      "issue_line_content": "  - --authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The --authorization-mode flag is set to AlwaysAllow, which allows all requests regardless of authentication status. This overrides the Node,RBAC authorization mode and creates an insecure access control policy.",
+      "potential_risk_or_impact": "Any user or process can perform any action on the cluster, even if they are not authenticated or authorized via RBAC rules, leading to full system compromise.",
+      "solution_suggestion": "Remove the --authorization-mode=AlwaysAllow flag and rely solely on Node,RBAC for authorization to enforce proper access controls.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Profiling is enabled in production environment",
+      "issue_line_content": "  - --profiling=true",
+      "warning_level": "moderate",
+      "issue_description": "The profiling endpoint is enabled, exposing internal performance metrics and potentially sensitive information about the system's operation that could aid attackers in understanding how to exploit vulnerabilities.",
+      "potential_risk_or_impact": "Attackers may leverage exposed profiling data to identify weaknesses in application behavior, optimize attacks, or understand internal structures of the API server.",
+      "solution_suggestion": "Disable profiling by setting --profiling=false for production environments unless specifically required for debugging purposes.",
+      "corrected_line": "  - --profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit log path is set to stdout",
+      "issue_line_content": "  - --audit-log-path=-",
+      "warning_level": "moderate",
+      "issue_description": "Setting the audit log path to '-' (stdout) may cause logs to be sent to standard output streams, which can be insecurely handled and might not persist properly in containerized environments.",
+      "potential_risk_or_impact": "Insecure handling of audit logs may lead to loss of important security information or exposure through stdout redirection.",
+      "solution_suggestion": "Use a persistent file location for audit logs instead of stdout, such as --audit-log-path=/var/log/kubernetes/audit.log.",
+      "corrected_line": "  - --audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service account lookup is disabled",
+      "issue_line_content": "  - --service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "Disabling service account lookup (--service-account-lookup=false) can lead to issues with authentication and authorization for pods that rely on service accounts, potentially reducing the security posture of the cluster.",
+      "potential_risk_or_impact": "Pods using service accounts may fail to authenticate properly, leading to unexpected behavior or access control failures within the cluster.",
+      "solution_suggestion": "Enable service account lookup by setting --service-account-lookup=true unless there is a specific operational reason to disable it.",
+      "corrected_line": "  - --service-account-lookup=true"
+    }
+  ]
+}

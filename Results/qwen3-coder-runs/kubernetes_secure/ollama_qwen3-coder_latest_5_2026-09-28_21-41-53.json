@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Host network access enabled for kube-apiserver Pod",
+      "issue_line_content": "  hostNetwork: true",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver Pod is configured to use the host network namespace, which allows it to bind to any port on the host machine. This increases the attack surface and can lead to privilege escalation or lateral movement within the cluster.",
+      "potential_risk_or_impact": "An attacker who compromises the kube-apiserver container could potentially exploit host-level network interfaces and services, gaining access to other containers or systems running on the same node.",
+      "solution_suggestion": "Avoid using hostNetwork unless absolutely necessary. If it's required, ensure strict pod security policies are enforced and that the Pod has minimal required privileges. Consider isolating the kube-apiserver in a dedicated node with restricted access.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing audit log rotation configuration",
+      "issue_line_content": "  - --audit-log-maxsize=100",
+      "warning_level": "moderate",
+      "issue_description": "The audit log maximum size is set to 100 MB, but there's no explicit configuration for how often logs should be rotated or retained. This can lead to disk space exhaustion and potential loss of critical audit information.",
+      "potential_risk_or_impact": "If audit logs grow too large without rotation, they may fill up the disk space on the node, causing system instability or denial-of-service. Additionally, older logs may be lost if retention policies are not properly enforced.",
+      "solution_suggestion": "Configure additional parameters such as --audit-log-maxbackup and --audit-log-maxage to ensure proper log rotation and retention. Also, consider implementing external logging solutions for long-term storage and analysis.",
+      "corrected_line": "--audit-log-maxsize=100"
+    }
+  ]
+}

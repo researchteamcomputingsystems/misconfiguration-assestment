@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure SSL/TLS configuration allows weak cipher suites",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_ciphers directive includes the 'HIGH' strength ciphers but still excludes certain weak algorithms like MD5 and 3DES. However, the 'HIGH' designation is not strictly defined and may include cipher suites that are considered weak or deprecated by modern security standards.",
+      "potential_risk_or_impact": "Using potentially weak cipher suites could expose the service to downgrade attacks or allow an attacker with sufficient resources to break encryption using outdated methods.",
+      "solution_suggestion": "Use a more restrictive list of cipher suites that aligns with current best practices such as those recommended by Mozilla's SSL Configuration Generator. It is advisable to exclude all weak, legacy, and deprecated cipher suites explicitly.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing HSTS header configuration",
+      "issue_line_content": "add_header X-Content-Type-Options \"nosniff\" always;",
+      "warning_level": "low",
+      "issue_description": "While the X-Content-Type-Options header is set, there is no inclusion of the Strict-Transport-Security (HSTS) header. HSTS helps protect against protocol downgrade attacks and cookie hijacking by instructing browsers to use only HTTPS.",
+      "potential_risk_or_impact": "Without HSTS, users might be vulnerable to man-in-the-middle attacks if they accidentally connect over HTTP or if there are misconfigurations that allow protocol downgrades.",
+      "solution_suggestion": "Add the Strict-Transport-Security header with an appropriate max-age value and includeSubDomains directive. For example: add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;",
+      "corrected_line": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;"
+    }
+  ]
+}

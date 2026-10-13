@@ -1,0 +1,104 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB binds to all network interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to bind to all available network interfaces (0.0.0.0), which exposes the database service to external networks without any access control.",
+      "potential_risk_or_impact": "An attacker can directly connect to the database from external networks, potentially leading to unauthorized access, data exfiltration, or privilege escalation if weak authentication is used.",
+      "solution_suggestion": "Restrict the bind address to a specific interface (e.g., 127.0.0.1) or a private network IP to limit access to trusted hosts only.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local file loading is enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The 'local-infile' option allows clients to load local files from the client host into tables using LOAD DATA LOCAL INFILE, which can be exploited for privilege escalation or data exfiltration.",
+      "potential_risk_or_impact": "An attacker with access to a client application that uses this feature could potentially load malicious files and gain unauthorized access or manipulate sensitive data.",
+      "solution_suggestion": "Disable local file loading unless explicitly required by an application, using 'local-infile = 0'.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Symbolic links are enabled",
+      "issue_line_content": "symbolic-links = 1",
+      "warning_level": "moderate",
+      "issue_description": "Enabling symbolic links in MariaDB can lead to path traversal vulnerabilities and unexpected behavior when processing data files.",
+      "potential_risk_or_impact": "If not properly managed, symbolic links could allow attackers to access or modify system files outside of the intended database directory.",
+      "solution_suggestion": "Disable symbolic link support unless strictly required for functionality using 'symbolic-links = 0'.",
+      "corrected_line": "symbolic-links = 0"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Secure file privileges not set",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "moderate",
+      "issue_description": "The 'secure-file-priv' option is empty, allowing users to read or write files anywhere on the filesystem, increasing the risk of data leakage or malicious file injection.",
+      "potential_risk_or_impact": "An attacker could potentially execute arbitrary code or extract sensitive data by writing or reading files from unintended locations.",
+      "solution_suggestion": "Set 'secure-file-priv' to a specific directory path where file operations are allowed, e.g., '/var/lib/mysql-files/'.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files/"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Name resolution is not skipped",
+      "issue_line_content": "skip-name-resolve = 0",
+      "warning_level": "low",
+      "issue_description": "Skipping name resolution can improve performance and security by avoiding DNS lookups. This setting disables that optimization.",
+      "potential_risk_or_impact": "It may increase response times and open potential attack vectors through DNS-related issues, although not directly exploitable.",
+      "solution_suggestion": "Consider enabling 'skip-name-resolve = 1' to prevent reverse DNS lookups for improved performance and security.",
+      "corrected_line": "skip-name-resolve = 1"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "SSL is disabled",
+      "issue_line_content": "skip-ssl",
+      "warning_level": "high",
+      "issue_description": "Disabling SSL/TLS encryption for database connections means that all communication between clients and the server will be sent in plaintext, exposing sensitive data.",
+      "potential_risk_or_impact": "An attacker who intercepts network traffic can view or manipulate login credentials, query payloads, and returned results without any encryption protection.",
+      "solution_suggestion": "Enable SSL/TLS support by removing 'skip-ssl' and configuring appropriate certificates using parameters like 'ssl-ca', 'ssl-cert', and 'ssl-key'.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Weak TLS versions allowed",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1",
+      "warning_level": "high",
+      "issue_description": "Allowing deprecated TLS versions (TLSv1.0 and TLSv1.1) creates vulnerabilities due to known weaknesses such as POODLE, BEAST, and others.",
+      "potential_risk_or_impact": "Using outdated TLS versions increases the risk of man-in-the-middle attacks or session hijacking if an attacker can exploit these flaws.",
+      "solution_suggestion": "Use only secure TLS protocols like TLSv1.2 or higher via 'tls-version = TLSv1.2,TLSv1.3'.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "Warning logs are suppressed",
+      "issue_line_content": "skip-log-warnings",
+      "warning_level": "moderate",
+      "issue_description": "Suppressing warning-level log messages reduces observability for troubleshooting and monitoring potential issues.",
+      "potential_risk_or_impact": "It becomes harder to detect misconfigurations or abnormal behavior that might affect service stability or security.",
+      "solution_suggestion": "Re-enable warnings logging unless there's a compelling reason to suppress them, especially in production environments.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-009",
+      "issue_name": "Unlimited maximum connection errors",
+      "issue_line_content": "max-connect-errors = 999999999",
+      "warning_level": "low",
+      "issue_description": "Setting a very high limit on max-connect-errors can reduce protection against brute-force login attempts or denial-of-service attacks.",
+      "potential_risk_or_impact": "An attacker could attempt to connect many times without being blocked, increasing the chance of successful brute-force access or exhausting resources.",
+      "solution_suggestion": "Set a reasonable value for 'max-connect-errors', such as 1000, to provide better defense against repeated connection failures.",
+      "corrected_line": "max-connect-errors = 1000"
+    },
+    {
+      "issue_id": "ISSUE-010",
+      "issue_name": "Audit logging is disabled",
+      "issue_line_content": "server-audit-logging = OFF",
+      "warning_level": "moderate",
+      "issue_description": "Disabling server audit logging removes the ability to track and monitor access or changes made within the database system.",
+      "potential_risk_or_impact": "Without audit logs, detecting unauthorized access, privilege abuse, or data manipulation becomes difficult, complicating forensic analysis after incidents.",
+      "solution_suggestion": "Enable audit logging by setting 'server-audit-logging = ON' and configure appropriate log destinations for compliance and security monitoring.",
+      "corrected_line": "server-audit-logging = ON"
+    }
+  ]
+}

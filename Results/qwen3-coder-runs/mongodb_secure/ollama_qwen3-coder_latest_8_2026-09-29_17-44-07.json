@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB bindIp set to localhost only",
+      "issue_line_content": "bindIp: 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The MongoDB configuration binds only to the localhost interface, which limits access to local applications. While this can be secure in some environments, it may prevent legitimate remote access if required for distributed applications.",
+      "potential_risk_or_impact": "If remote access is needed but not properly configured, legitimate users or services might be unable to connect to the database. This could also lead to misconfigurations when trying to enable remote connections later.",
+      "solution_suggestion": "Ensure that MongoDB's bindIp setting aligns with network topology and access requirements. If remote access is necessary, explicitly define allowed IP addresses or ranges instead of binding to all interfaces.",
+      "corrected_line": "bindIp: 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MongoDB fork process management",
+      "issue_line_content": "fork: true",
+      "warning_level": "low",
+      "issue_description": "The MongoDB configuration uses the 'fork' directive to run the process in the background. This is standard practice but should be used carefully with monitoring tools and service managers.",
+      "potential_risk_or_impact": "While not inherently insecure, improper management of forked processes can complicate logging, monitoring, and recovery procedures. It may also interfere with containerized environments or systemd-based systems.",
+      "solution_suggestion": "Use a proper init system or container orchestration platform (e.g., systemd, Docker) to manage MongoDB instead of relying on the fork directive for process management. Ensure consistent logging and monitoring practices are in place.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Authorization plugin enabled without sufficient hardening",
+      "issue_line_content": "authorization-plugins: [\"authz-broker\"]",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon is configured to use an authorization plugin named 'authz-broker'. While authorization plugins can enhance security, their effectiveness depends on the implementation and configuration of the plugin itself. If not properly configured or if the plugin has vulnerabilities, it could allow unauthorized access or privilege escalation.",
+      "potential_risk_or_impact": "An attacker who exploits a vulnerability in the authz-broker plugin could gain unauthorized access to Docker resources or escalate privileges within the container environment.",
+      "solution_suggestion": "Ensure that the 'authz-broker' plugin is securely configured and regularly updated. Evaluate whether additional controls are needed for managing access to Docker resources, especially if it's used in a shared or untrusted environment.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "User namespace remapping set to default",
+      "issue_line_content": "userns-remap: \"default\"",
+      "warning_level": "low",
+      "issue_description": "The Docker daemon is using the default user namespace remapping. While this provides some level of isolation, it may not be sufficient for environments where stronger security boundaries are required.",
+      "potential_risk_or_impact": "If containers are compromised, an attacker might be able to escape the container environment more easily due to limited user namespace isolation.",
+      "solution_suggestion": "Consider configuring a custom user namespace remapping range to provide better isolation between host and container users. Ensure that the mapping is consistent across all hosts in a cluster.",
+      "corrected_line": ""
+    }
+  ]
+}

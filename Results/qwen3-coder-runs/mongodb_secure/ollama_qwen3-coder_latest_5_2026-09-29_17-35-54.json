@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB binds to localhost only",
+      "issue_line_content": "bindIp: 127.0.0.1",
+      "warning_level": "low",
+      "issue_description": "The MongoDB instance is configured to bind only to the loopback interface, which restricts access to local processes only. While this prevents external connections, it may not align with deployment requirements where remote access is needed.",
+      "potential_risk_or_impact": "If remote access is required for legitimate operations, binding to localhost alone would block such access unless additional configuration or proxying is implemented.",
+      "solution_suggestion": "If remote access is necessary, ensure that the bindIp value includes the appropriate network interfaces. Otherwise, verify that this restrictive setting aligns with the intended deployment architecture.",
+      "corrected_line": "bindIp: 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MongoDB TLS configuration may not be fully enforced",
+      "issue_line_content": "tls:\n    mode: requireTLS",
+      "warning_level": "moderate",
+      "issue_description": "While 'requireTLS' is enabled, it does not prevent unencrypted connections if a client bypasses TLS requirements. This can lead to accidental plaintext data transmission unless properly enforced by network policies or firewall rules.",
+      "potential_risk_or_impact": "An attacker who gains access to the network layer might be able to intercept or manipulate traffic that should be encrypted, especially if clients connect directly without enforcing TLS.",
+      "solution_suggestion": "Ensure that all external connections are routed through a secure TLS proxy or enforce strict firewall rules to block non-TLS connections. Additionally, verify that the server enforces TLS at the network level.",
+      "corrected_line": "tls:\n    mode: requireTLS"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "MongoDB JavaScript execution is disabled",
+      "issue_line_content": "javascriptEnabled: false",
+      "warning_level": "low",
+      "issue_description": "JavaScript execution in MongoDB is disabled, which reduces the attack surface by preventing code injection via eval or similar mechanisms. This is a recommended security practice.",
+      "potential_risk_or_impact": "No immediate risk from this setting; however, it should be maintained for consistency with secure default practices and to prevent accidental enabling of JavaScript execution.",
+      "solution_suggestion": "Keep 'javascriptEnabled' set to false unless there is a documented requirement to execute JavaScript in MongoDB queries or stored procedures. Regular audits should ensure no unintended changes occur.",
+      "corrected_line": "javascriptEnabled: false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "MongoDB authentication enabled but no explicit user management policies defined",
+      "issue_line_content": "authorization: enabled",
+      "warning_level": "moderate",
+      "issue_description": "Authorization is enabled, which is good, but there are no specific configurations or policies related to user roles, access controls, or authentication methods. This leaves room for insecure default behavior or misconfigured permissions.",
+      "potential_risk_or_impact": "Without explicit role-based access control (RBAC) settings and user management policies, MongoDB might default to overly permissive access rules that allow unauthorized data access or modification.",
+      "solution_suggestion": "Define strict RBAC policies with minimal required privileges for each user role. Use strong authentication mechanisms such as SCRAM-SHA-256 and disable legacy password-based methods where possible.",
+      "corrected_line": "authorization: enabled"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "MongoDB fork process management may increase security risk",
+      "issue_line_content": "fork: true",
+      "warning_level": "moderate",
+      "issue_description": "Using 'fork: true' creates a daemon process that runs in the background. While this is common for long-running services, it can complicate debugging and monitoring, especially in containerized or orchestrated environments.",
+      "potential_risk_or_impact": "If not properly monitored or managed, background processes may run with elevated privileges or become unresponsive without clear visibility into their status or health.",
+      "solution_suggestion": "Consider using systemd or other process managers that provide better control over service lifecycle, logging, and monitoring. Ensure proper supervision and alerting mechanisms are in place when forking is used.",
+      "corrected_line": "fork: true"
+    }
+  ]
+}

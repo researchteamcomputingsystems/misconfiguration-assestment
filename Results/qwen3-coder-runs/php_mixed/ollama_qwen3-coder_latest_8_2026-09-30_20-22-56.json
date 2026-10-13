@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PHP version information exposed",
+      "issue_line_content": "expose_php = On",
+      "warning_level": "moderate",
+      "issue_description": "The 'expose_php' directive is set to 'On', which allows the PHP version number to be exposed in HTTP headers and error messages. This information can be used by attackers to identify potentially vulnerable versions of PHP.",
+      "potential_risk_or_impact": "An attacker could use the exposed PHP version to target known vulnerabilities specific to that version, increasing the likelihood of successful exploitation.",
+      "solution_suggestion": "Set 'expose_php' to 'Off' to prevent disclosure of the PHP version in headers and error messages.",
+      "corrected_line": "expose_php = Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Error messages displayed publicly",
+      "issue_line_content": "display_errors = On",
+      "warning_level": "high",
+      "issue_description": "The 'display_errors' directive is set to 'On', which causes PHP errors to be shown directly in the browser. This can expose sensitive information such as file paths, database credentials, or internal application logic.",
+      "potential_risk_or_impact": "An attacker could exploit error messages to gain insights into the application's structure and potentially identify vulnerabilities or sensitive data.",
+      "solution_suggestion": "Set 'display_errors' to 'Off' in production environments and ensure errors are logged instead of displayed to users.",
+      "corrected_line": "display_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "URL include functionality enabled",
+      "issue_line_content": "allow_url_include = On",
+      "warning_level": "high",
+      "issue_description": "The 'allow_url_include' directive is set to 'On', which allows PHP to include files from remote URLs. This feature significantly increases the attack surface and can lead to remote code execution if user input is not properly sanitized.",
+      "potential_risk_or_impact": "An attacker could potentially execute arbitrary code by including a malicious script hosted on a remote server, especially when user-supplied data is used in include functions.",
+      "solution_suggestion": "Set 'allow_url_include' to 'Off' to disable the ability to include files from remote URLs.",
+      "corrected_line": "allow_url_include = Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Dynamic extension loading enabled",
+      "issue_line_content": "enable_dl = On",
+      "warning_level": "high",
+      "issue_description": "The 'enable_dl' directive is set to 'On', enabling dynamic loading of PHP extensions at runtime. This can pose a security risk if not properly controlled, as it allows arbitrary code execution via loaded libraries.",
+      "potential_risk_or_impact": "An attacker who gains control over a script could potentially load malicious extensions and execute arbitrary code on the system.",
+      "solution_suggestion": "Set 'enable_dl' to 'Off' to prevent dynamic loading of PHP extensions, reducing the risk of unauthorized code execution.",
+      "corrected_line": "enable_dl = Off"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Session cookie HTTPOnly flag disabled",
+      "issue_line_content": "session.cookie_httponly = 0",
+      "warning_level": "moderate",
+      "issue_description": "The 'session.cookie_httponly' directive is set to '0', which disables the HttpOnly flag on session cookies. This makes sessions vulnerable to cross-site scripting (XSS) attacks where an attacker could steal session tokens.",
+      "potential_risk_or_impact": "If a user's browser is compromised by XSS, the attacker could access session cookies and hijack the user's session.",
+      "solution_suggestion": "Set 'session.cookie_httponly' to '1' to ensure that session cookies are not accessible via client-side scripts.",
+      "corrected_line": "session.cookie_httponly = 1"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# MariaDB server configuration experimental dataset
+[mariadb]
+
+bind-address = 127.0.0.1
+
+local-infile = 0
+
+skip-symbolic-links
+
+secure-file-priv = /var/lib/mysql-files
+
+skip-name-resolve
+
+ssl
+
+tls-version = TLSv1.2,TLSv1.3
+
+log-warnings = 2
+
+max-connect-errors = 100
+
+plugin-load-add = server_audit

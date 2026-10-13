@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak SSL/TLS cipher configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_ciphers directive uses a weak configuration that allows some deprecated and insecure cipher suites. While it excludes aNULL, MD5, and 3DES, the 'HIGH' strength designation is not sufficient to guarantee secure ciphers, especially when combined with other weak settings.",
+      "potential_risk_or_impact": "An attacker may exploit known vulnerabilities in older or weaker ciphers to perform downgrade attacks or decrypt traffic. This could compromise confidentiality of data transmitted over HTTPS.",
+      "solution_suggestion": "Use a more restrictive cipher suite that explicitly includes only modern, secure algorithms such as ECDHE with AES-GCM or ChaCha20-Poly1305, while excluding any legacy or weak ciphers.",
+      "corrected_line": "ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-Poly1305:ECDHE-RSA-CHACHA20-Poly1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256';"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure server tokens exposure",
+      "issue_line_content": "server_tokens off;",
+      "warning_level": "low",
+      "issue_description": "Although the directive 'server_tokens off' is present, it's likely not sufficient in all contexts since Nginx version and module support can vary. The server tokens may still be exposed via other mechanisms like HTTP headers or error pages.",
+      "potential_risk_or_impact": "Exposure of server version information helps attackers identify known vulnerabilities specific to that version of Nginx, which could lead to targeted exploitation.",
+      "solution_suggestion": "Ensure all server version information is hidden by using 'add_header Server \"\";' in addition to 'server_tokens off;', and check custom error pages for version leakage.",
+      "corrected_line": "add_header Server \"\";"
+    }
+  ]
+}

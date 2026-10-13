@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting listen_addresses configuration",
+      "issue_line_content": "listen_addresses = '*'",
+      "warning_level": "high",
+      "issue_description": "The listen_addresses parameter is set to '*' which allows PostgreSQL to accept connections from any IP address. This creates a significant exposure risk as it binds the service to all network interfaces, potentially allowing unauthorized access from external networks.",
+      "potential_risk_or_impact": "An attacker could remotely connect to the PostgreSQL instance if firewall rules are not properly configured, leading to potential data breaches, privilege escalation, or denial-of-service attacks.",
+      "solution_suggestion": "Set listen_addresses to a specific IP address or subnet that is intended for database access. For example, use 'localhost' or a dedicated internal network IP.",
+      "corrected_line": "listen_addresses = 'localhost'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak TLS version configuration",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "high",
+      "issue_description": "The ssl_min_protocol_version is set to 'TLSv1', which is an outdated and insecure protocol. TLS 1.0 has known vulnerabilities including POODLE, BEAST, and others that can be exploited by attackers.",
+      "potential_risk_or_impact": "Using TLS 1.0 exposes the PostgreSQL service to known cryptographic weaknesses and potential man-in-the-middle attacks, compromising confidentiality and integrity of data transmitted over the connection.",
+      "solution_suggestion": "Upgrade ssl_min_protocol_version to at least 'TLSv1.2' or preferably 'TLSv1.3'. Ensure that older protocols are disabled in the SSL/TLS configuration.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure log file permissions",
+      "issue_line_content": "log_file_mode = 0644",
+      "warning_level": "moderate",
+      "issue_description": "The log_file_mode is set to 0644, which grants read and write access to the owner and read-only access to group and others. This can pose a risk if sensitive information is logged in plain text.",
+      "potential_risk_or_impact": "If logs contain sensitive data such as passwords or API keys, an attacker with access to the filesystem could read these files due to overly permissive file permissions.",
+      "solution_suggestion": "Set log_file_mode to 0600 to ensure only the owner (typically postgres user) can read and write the log file. This prevents unauthorized access to potentially sensitive information in logs.",
+      "corrected_line": "log_file_mode = 0600"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Inconsistent password_encryption setting",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "moderate",
+      "issue_description": "The password_encryption is set to 'md5', which is less secure than the recommended 'scram-sha-256'. MD5-based hashing is vulnerable to rainbow table attacks and lacks resistance against modern brute-force techniques.",
+      "potential_risk_or_impact": "Using MD5 for password hashing increases the risk of credential compromise through offline attacks, especially if users reuse passwords across systems.",
+      "solution_suggestion": "Change password_encryption to 'scram-sha-256' which provides better protection against dictionary and brute-force attacks by using Salted Challenge Response Authentication Mechanism (SCRAM).",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Disabled connection logging",
+      "issue_line_content": "log_connections = off",
+      "warning_level": "moderate",
+      "issue_description": "The log_connections setting is turned off, which disables logging of connection attempts to the database. This reduces visibility into potential unauthorized access or misuse of the database service.",
+      "potential_risk_or_impact": "Without connection logging, it becomes difficult to detect suspicious activity such as repeated failed login attempts or unexpected connections from unknown sources.",
+      "solution_suggestion": "Enable log_connections by setting it to 'on' to track all successful and failed connection attempts. This helps with forensic analysis and monitoring for unauthorized access.",
+      "corrected_line": "log_connections = on"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Disabled disconnection logging",
+      "issue_line_content": "log_disconnections = off",
+      "warning_level": "moderate",
+      "issue_description": "The log_disconnections setting is disabled, meaning that disconnection events (such as client disconnects) are not logged. This limits the ability to monitor and audit user sessions.",
+      "potential_risk_or_impact": "Lack of disconnection logs makes it harder to identify abnormal session termination patterns or unauthorized access that results in a client dropping the connection.",
+      "solution_suggestion": "Enable log_disconnections by setting it to 'on' so that all disconnection events are recorded, improving auditability and security monitoring capabilities.",
+      "corrected_line": "log_disconnections = on"
+    }
+  ]
+}

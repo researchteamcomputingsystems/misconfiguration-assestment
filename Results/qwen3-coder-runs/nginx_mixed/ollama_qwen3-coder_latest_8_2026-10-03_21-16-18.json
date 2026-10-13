@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent SSL protocol configuration",
+      "issue_line_content": "ssl_protocols TLSv1.2 TLSv1.3;",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_protocols directive is defined twice in the configuration with conflicting values. The first definition specifies TLSv1.2 and TLSv1.3, while the second defines older protocols including TLSv1 and TLSv1.1 which are deprecated and vulnerable to attacks.",
+      "potential_risk_or_impact": "Using outdated TLS versions increases exposure to known vulnerabilities such as POODLE and BEAST, potentially allowing attackers to intercept or manipulate encrypted communications.",
+      "solution_suggestion": "Remove the conflicting ssl_protocols directive that includes insecure TLS versions (TLSv1, TLSv1.1) and ensure only secure TLS versions like TLSv1.2 and TLSv1.3 are used.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "While the ssl_ciphers directive attempts to exclude weak ciphers, it includes the 'HIGH' strength ciphers which may still include vulnerable or outdated algorithms. The use of 'ALL' in a second definition further weakens security.",
+      "potential_risk_or_impact": "Weak cipher suites could allow an attacker to perform downgrade attacks or exploit known weaknesses in encryption, compromising confidentiality of data in transit.",
+      "solution_suggestion": "Use a more restrictive and secure set of cipher suites that explicitly exclude any deprecated or weak algorithms. Consider using Mozilla's recommended intermediate configuration for better compatibility and security.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Server tokens exposed in HTTP headers",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "The server_tokens directive is set to 'on', which reveals the Nginx version in HTTP response headers. This information can be used by attackers to identify potential exploits specific to that version.",
+      "potential_risk_or_impact": "Exposing the Nginx version allows attackers to tailor their attack strategies based on known vulnerabilities associated with particular versions of the web server software.",
+      "solution_suggestion": "Set server_tokens to 'off' to hide the Nginx version from HTTP headers, reducing the amount of information available to potential attackers.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unsecure proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The proxy_ssl_verify directive is explicitly set to 'off', disabling verification of SSL certificates when proxying requests. This makes the system vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "With certificate verification disabled, an attacker could intercept and modify traffic between the Nginx server and backend services without detection, leading to data compromise or unauthorized access.",
+      "solution_suggestion": "Enable proxy_ssl_verify by setting it to 'on' and configure a trusted CA bundle for certificate validation. Ensure proper handling of certificate errors in production environments.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Autoindex enabled on HTTPS server block",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The autoindex directive is enabled in the HTTPS server block, which allows directory listings of files served by Nginx. This can expose sensitive file structures and potentially reveal private content.",
+      "potential_risk_or_impact": "Directory listing may disclose internal structure of directories, including paths to configuration files or other sensitive assets that should not be publicly accessible.",
+      "solution_suggestion": "Disable autoindex unless explicitly required for specific use cases. If directory browsing is necessary, implement appropriate access controls and authentication mechanisms.",
+      "corrected_line": "autoindex off;"
+    }
+  ]
+}

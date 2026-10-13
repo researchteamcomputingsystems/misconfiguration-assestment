@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure Server Header Exposure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the Connector configuration exposes the server identifier 'SecureGateway' in HTTP response headers. This provides attackers with information about the server type and potentially its version, aiding in targeted attacks.",
+      "potential_risk_or_impact": "Exposing server identifiers can help attackers tailor exploits to known vulnerabilities specific to that server software, reducing the effectiveness of security mitigations and increasing attack surface visibility.",
+      "solution_suggestion": "Remove or obscure the 'server' attribute to prevent exposing internal server identification. Consider using a generic server header or customizing it appropriately without revealing sensitive details.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Multiple HTTP Connectors with Same Port",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "low",
+      "issue_description": "The configuration defines multiple Connector elements for the same port (8080) with different attributes. This may lead to ambiguity in how traffic is handled, especially if these connectors are not properly differentiated or used correctly.",
+      "potential_risk_or_impact": "While this does not introduce direct security vulnerabilities, it could cause operational confusion and misrouting of requests, potentially leading to unintended behavior during application deployment or scaling.",
+      "solution_suggestion": "Ensure that only one active Connector is defined per port. If multiple connectors are needed for different purposes (e.g., HTTP vs HTTPS), they should be configured on separate ports or with distinct protocols and configurations.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Missing Secure Cookie Attributes",
+      "issue_line_content": "        <CookieProcessor className=\"org.apache.tomcat.util.http.Rfc6265CookieProcessor\" sameSiteCookies=\"strict\" />",
+      "warning_level": "moderate",
+      "issue_description": "Although SameSiteCookies is set to 'strict', there are no explicit settings for secure flag or HttpOnly attributes on cookies. These additional flags enhance protection against XSS and CSRF attacks.",
+      "potential_risk_or_impact": "Without the secure and HttpOnly flags, cookies may be transmitted over insecure connections or accessed via client-side scripts, increasing exposure to cross-site scripting (XSS) and session hijacking risks.",
+      "solution_suggestion": "Explicitly configure cookie security settings including 'secure' and 'httpOnly' flags in your CookieProcessor or through application-level configurations. Ensure that sessions are only transmitted over HTTPS and cannot be accessed by JavaScript.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP Server exposed on port 80 without TLS/SSL",
+      "issue_line_content": "Listen 80",
+      "warning_level": "high",
+      "issue_description": "The Apache HTTP Server is configured to listen on the standard HTTP port 80, which transmits data in plaintext. This exposes sensitive information and communications to interception and manipulation.",
+      "potential_risk_or_impact": "An attacker can perform man-in-the-middle attacks, capture credentials or session tokens, and eavesdrop on transmitted data without encryption.",
+      "solution_suggestion": "Configure the server to use HTTPS by setting up TLS/SSL with a valid certificate. Redirect all HTTP traffic to HTTPS using a 301 redirect in the configuration.",
+      "corrected_line": "Listen 443\nSSLEngine on"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure directory permissions allowing full access",
+      "issue_line_content": "Require all granted",
+      "warning_level": "moderate",
+      "issue_description": "The Directory block allows all access without any specific authorization controls. While it restricts indexing and CGI execution, broad access may be unintended or insecure in some environments.",
+      "potential_risk_or_impact": "Unrestricted access to the document root could allow an attacker to read or manipulate files if other misconfigurations exist.",
+      "solution_suggestion": "Apply more granular access controls using specific user or group requirements. Consider limiting access based on IP address ranges where appropriate.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Missing ETag headers may impact caching behavior",
+      "issue_line_content": "FileETag None",
+      "warning_level": "low",
+      "issue_description": "The FileETag directive is set to 'None', which removes ETag headers from responses. While this can help prevent cache poisoning in some cases, it also disables a standard HTTP caching mechanism.",
+      "potential_risk_or_impact": "This change might affect performance or compatibility with certain CDN or reverse proxy configurations that rely on ETags for cache invalidation.",
+      "solution_suggestion": "Consider using 'MTime Size' instead of None to maintain useful cache control while mitigating known vulnerabilities associated with ETag generation.",
+      "corrected_line": "FileETag MTime Size"
+    }
+  ]
+}

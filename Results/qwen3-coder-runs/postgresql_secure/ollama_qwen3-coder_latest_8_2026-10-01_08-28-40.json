@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PostgreSQL server bound to localhost only",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The PostgreSQL server is configured to listen only on the localhost interface. While this restricts external access, it may be insufficient for environments where remote connections are required but need to be properly secured.",
+      "potential_risk_or_impact": "If remote access is needed, this configuration alone does not provide protection against unauthorized network access or man-in-the-middle attacks unless additional controls such as firewall rules, SSL/TLS, and authentication mechanisms are enforced at the network layer.",
+      "solution_suggestion": "Ensure that listen_addresses is set appropriately based on deployment needs. If external access is required, enforce strict network-level access control using firewalls and secure communication protocols (e.g., TLS). Consider setting it to a specific IP address or list of addresses if not all interfaces are intended for database access.",
+      "corrected_line": "listen_addresses = '*'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure log file permissions",
+      "issue_line_content": "log_file_mode = 0600",
+      "warning_level": "moderate",
+      "issue_description": "The log file permissions are set to 0600, which restricts access to the owner only. However, this can lead to issues if PostgreSQL runs under a different user than expected or when logs are rotated and not handled correctly.",
+      "potential_risk_or_impact": "If logs are not properly secured during rotation or accessed by unintended users, sensitive information may be exposed, potentially including database queries or authentication attempts.",
+      "solution_suggestion": "Ensure that log file permissions allow the PostgreSQL user to write to logs while preventing other users from reading them. A more secure approach might involve setting up log directory permissions and using proper log rotation practices that maintain appropriate ownership and access control.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Use of 'ddl' for log_statement",
+      "issue_line_content": "log_statement = 'ddl'",
+      "warning_level": "low",
+      "issue_description": "The log_statement setting is configured to 'ddl', which logs all Data Definition Language commands. While this provides useful auditing capabilities, it may generate a large volume of logs in high-traffic environments.",
+      "potential_risk_or_impact": "Excessive logging can increase disk usage and impact performance. In some cases, it might also expose schema changes or access patterns that could be leveraged by attackers.",
+      "solution_suggestion": "Consider using 'all' or 'mod' for more comprehensive auditing, or use 'none' if audit logging is not required. Evaluate whether the log volume is acceptable in your environment and adjust accordingly.",
+      "corrected_line": "log_statement = 'all'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "SSL minimum protocol version set to TLSv1.2",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1.2'",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_min_protocol_version is set to TLSv1.2, which is acceptable but not the latest recommended standard. TLSv1.3 offers better security and performance.",
+      "potential_risk_or_impact": "While TLSv1.2 is currently secure, it lacks some of the improvements in TLSv1.3 such as improved handshake efficiency and stronger cryptographic protections. Using TLSv1.3 would provide a more future-proof and secure configuration.",
+      "solution_suggestion": "Update ssl_min_protocol_version to 'TLSv1.3' if supported by the PostgreSQL version and client applications, ensuring compatibility before making changes.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.3'"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure registries are configured without TLS verification",
+      "issue_line_content": "\"insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The configuration enables access to an insecure registry without TLS verification, which allows man-in-the-middle attacks and exposes container images to tampering during transit.",
+      "potential_risk_or_impact": "An attacker on the network can intercept or modify container image data in transit. This could lead to execution of malicious code if compromised images are pulled and run.",
+      "solution_suggestion": "Remove the insecure registry from the list or configure it with proper TLS certificates and enable verification via tlsverify.",
+      "corrected_line": "\"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Seccomp profile is set to unconfined",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The seccomp profile is set to 'unconfined', disabling system call filtering which significantly increases the attack surface by allowing containers to perform unrestricted system calls.",
+      "potential_risk_or_impact": "A compromised container could execute arbitrary system calls, potentially escalating privileges or accessing sensitive resources outside of its intended scope.",
+      "solution_suggestion": "Set seccomp-profile to a hardened profile such as 'default' or a custom restrictive profile that limits allowed system calls.",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Debug mode is enabled in Docker daemon configuration",
+      "issue_line_content": "\"debug\": true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling debug mode can expose internal state and verbose logging information that may aid attackers in understanding system behavior or identifying vulnerabilities.",
+      "potential_risk_or_impact": "Verbose logs might include sensitive operational details, increasing the risk of information disclosure. Debug mode also impacts performance and can be exploited by attackers to gather more insight into the system.",
+      "solution_suggestion": "Disable debug mode unless actively troubleshooting issues in a controlled environment.",
+      "corrected_line": "\"debug\": false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Log driver is configured to none",
+      "issue_line_content": "\"log-driver\": \"none\"",
+      "warning_level": "moderate",
+      "issue_description": "Disabling logging by setting log-driver to 'none' removes visibility into container activity, making it difficult to detect anomalies or security incidents.",
+      "potential_risk_or_impact": "Lack of logs makes incident response and forensic analysis more challenging. It also prevents monitoring for suspicious behavior.",
+      "solution_suggestion": "Use an appropriate logging driver like json-file, syslog, or journald to ensure audit trails are maintained while adhering to local compliance requirements.",
+      "corrected_line": "\"log-driver\": \"json-file\""
+    }
+  ]
+}

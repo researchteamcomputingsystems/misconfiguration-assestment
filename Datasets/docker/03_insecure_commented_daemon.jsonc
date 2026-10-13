@@ -1,0 +1,22 @@
+{
+  // INSECURE: Enables unrestricted default-bridge inter-container communication.
+  "icc": true,
+  // INSECURE: Disables daemon-wide user namespace remapping.
+  "userns-remap": "",
+  // INSECURE: Allows containers to gain privileges through mechanisms that would otherwise be blocked by no-new-privileges.
+  "no-new-privileges": false,
+  // INSECURE: Configures an insecure registry and weakens registry transport protections.
+  "insecure-registries": ["registry.example.com:5000"],
+  // INSECURE: Disables the default seccomp syscall filter.
+  "seccomp-profile": "unconfined",
+  // INSECURE: Disables TLS for daemon TCP communication; if the daemon is exposed over TCP, traffic and authentication are not protected by TLS.
+  "tls": false,
+  // INSECURE: Disables verification of remote TLS peers; on a TCP-exposed daemon this removes mutual certificate verification.
+  "tlsverify": false,
+  // INSECURE: Disables container logging at the daemon level, reducing auditability and incident-response visibility.
+  "log-driver": "none",
+  // INSECURE: Enables daemon debug logging in production, which can increase sensitive operational information exposure and log volume.
+  "debug": true,
+  // INSECURE: No authorization plugin is configured, so deployments requiring policy enforcement at the Docker API lack that additional authorization control.
+  "authorization-plugins": []
+}

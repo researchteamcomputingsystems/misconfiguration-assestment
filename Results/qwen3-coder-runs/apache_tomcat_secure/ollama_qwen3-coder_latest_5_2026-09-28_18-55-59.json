@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP server header exposes version information",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the Connector configuration explicitly sets a custom server header value, which may expose internal system information. While not inherently insecure, it can aid attackers in identifying specific software versions and potentially exploit known vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could use this information to tailor attacks against known vulnerabilities associated with the reported server name and version.",
+      "solution_suggestion": "Consider removing or obfuscating the custom server header. Alternatively, configure the application server to suppress or modify the server header entirely for improved security posture.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "X-Powered-By header disclosure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "Although the 'xpoweredBy' attribute is set to false, it's not a standard configuration for Tomcat connectors and does not effectively prevent disclosure of framework information in HTTP headers.",
+      "potential_risk_or_impact": "Informational disclosure that could aid an attacker in identifying technologies used by the application server.",
+      "solution_suggestion": "Ensure the X-Powered-By header is disabled via servlet filter or container-level settings, as this attribute alone does not provide sufficient protection.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow TRACE method enabled on HTTP connector",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The 'allowTrace' attribute is set to false, which is the correct configuration and prevents the TRACE HTTP method from being used, reducing potential risks such as Cross-Site Tracing (XST).",
+      "potential_risk_or_impact": "No direct risk since the setting is correctly disabled. However, other configurations or application logic may still allow TRACE methods.",
+      "solution_suggestion": "Ensure that any additional configurations or filters also prevent TRACE usage, especially in front-end proxies like Apache or Nginx.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "No explicit TLS configuration for HTTP connector",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "high",
+      "issue_description": "The connector is configured to listen on port 8080 using HTTP/1.1 but does not specify a secure transport layer (e.g., HTTPS). This exposes all traffic in plaintext and makes the system vulnerable to eavesdropping, man-in-the-middle attacks, and session hijacking.",
+      "potential_risk_or_impact": "Sensitive data transmitted over this connection could be intercepted or modified by attackers due to lack of encryption. Also increases exposure to various network-level threats.",
+      "solution_suggestion": "Configure a separate HTTPS connector with appropriate TLS settings, including strong cipher suites, certificate validation, and secure protocol versions (e.g., TLS 1.2+).",
+      "corrected_line": ""
+    }
+  ]
+}

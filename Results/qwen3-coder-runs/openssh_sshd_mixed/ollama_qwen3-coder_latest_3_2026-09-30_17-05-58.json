@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "SSH root login is enabled",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon permits direct authentication to the root account. Allowing remote users to authenticate directly as root removes the additional privilege-escalation boundary normally provided by logging in with an unprivileged account.",
+      "potential_risk_or_impact": "An attacker who obtains or successfully guesses root authentication credentials could immediately gain full administrative access to the system. It also increases the exposure of the most privileged account to remote authentication attacks.",
+      "solution_suggestion": "Disable direct SSH root login and require administrators to authenticate using individual non-root accounts before elevating privileges using sudo or an equivalent mechanism. Verify that a working administrative account exists before applying the change.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "SSH empty passwords are permitted",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon permits authentication using empty passwords. This configuration allows any user to authenticate without providing a password, which is an extreme security risk.",
+      "potential_risk_or_impact": "An attacker who can guess or obtain an account with an empty password could gain unauthorized access to the system. This setting removes all barriers for unauthorized access through password-based methods.",
+      "solution_suggestion": "Disable permit empty passwords by setting PermitEmptyPasswords to no. Ensure that all accounts require a valid password for authentication.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "SSH X11 forwarding is enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "The SSH daemon permits X11 forwarding, which allows graphical applications to be displayed on the client machine. While useful for some users, it can expose the system to potential security risks if not properly managed.",
+      "potential_risk_or_impact": "If an attacker compromises a user session with X11 forwarding enabled, they may be able to intercept or manipulate graphical sessions and potentially escalate privileges through insecure X11 configurations or man-in-the-middle attacks.",
+      "solution_suggestion": "Ensure that X11 forwarding is only enabled for trusted users. Consider disabling it globally unless explicitly required. If needed, use secure X11 forwarding mechanisms (e.g., with proper xauth setup).",
+      "corrected_line": "X11Forwarding no"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "SSH authentication attempts are limited too high",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The maximum number of authentication attempts is set to 10, which allows a significant number of login attempts before the connection is closed. This setting may make brute-force attacks easier.",
+      "potential_risk_or_impact": "An attacker attempting to guess valid credentials might succeed in gaining access due to the relatively high number of allowed attempts before being disconnected.",
+      "solution_suggestion": "Reduce MaxAuthTries to a lower value such as 3 or 4 to reduce the effectiveness of brute-force attacks while minimizing legitimate user inconvenience.",
+      "corrected_line": "MaxAuthTries 4"
+    }
+  ]
+}

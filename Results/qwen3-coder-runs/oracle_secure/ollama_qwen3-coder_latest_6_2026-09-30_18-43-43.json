@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak Authentication Services Configuration",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NONE)",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.AUTHENTICATION_SERVICES directive is set to (NONE), which disables all authentication services. This configuration effectively prevents any form of client authentication, making the Oracle database vulnerable to unauthorized access.",
+      "potential_risk_or_impact": "An attacker who gains network access to the database can connect without providing credentials, leading to full unauthorized access and potential data compromise or exfiltration.",
+      "solution_suggestion": "Set SQLNET.AUTHENTICATION_SERVICES to include appropriate authentication methods such as (NTS) for Windows authentication or (BEQ) for local process authentication. Ensure strong authentication mechanisms are enforced.",
+      "corrected_line": "SQLNET.AUTHENTICATION_SERVICES = (NTS,BEQ)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Outdated SSL Version Usage",
+      "issue_line_content": "SSL_VERSION = 1.2",
+      "warning_level": "moderate",
+      "issue_description": "While SSL version 1.2 is an improvement over older versions, it is considered outdated and potentially insecure due to known vulnerabilities in the TLS protocol stack. Oracle recommends using TLS 1.3 for secure communications.",
+      "potential_risk_or_impact": "Using SSL 1.2 may expose the database to attacks that exploit known weaknesses in earlier TLS implementations, including downgrade attacks or cipher suite vulnerabilities.",
+      "solution_suggestion": "Upgrade to TLS 1.3 or at least TLS 1.2 with strong cipher suites. Configure Oracle to enforce use of modern TLS versions and disable older protocols like SSLv2 and SSLv3.",
+      "corrected_line": "SSL_VERSION = 1.3"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure Client Authentication Setting",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = TRUE",
+      "warning_level": "moderate",
+      "issue_description": "Enabling SSL_CLIENT_AUTHENTICATION can be insecure if client certificates are not properly managed or validated. It also increases complexity and can introduce denial-of-service risks if clients fail to present valid certificates.",
+      "potential_risk_or_impact": "If improperly configured, client certificate validation can allow unauthorized access or lead to service unavailability when legitimate clients cannot authenticate due to certificate issues.",
+      "solution_suggestion": "Verify that client certificates are properly issued and validated. If not required for your environment, consider disabling SSL_CLIENT_AUTHENTICATION to reduce complexity and potential failure points.",
+      "corrected_line": "SSL_CLIENT_AUTHENTICATION = FALSE"
+    }
+  ]
+}

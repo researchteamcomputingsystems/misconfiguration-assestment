@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Authorization plugin enabled without proper security review",
+      "issue_line_content": "authorization-plugins: [\"authz-broker\"]",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon is configured to use an authorization plugin named 'authz-broker'. While this can enhance security by enforcing access controls, the plugin itself must be properly secured and audited. If the plugin is misconfigured or compromised, it could allow unauthorized actions or bypass security measures.",
+      "potential_risk_or_impact": "If the authz-broker plugin has vulnerabilities or is improperly configured, it may lead to privilege escalation or unauthorized access to Docker resources. Additionally, if not properly maintained, it can become a vector for persistent attacks.",
+      "solution_suggestion": "Ensure that the 'authz-broker' plugin is from a trusted source, regularly updated, and reviewed for security compliance. Monitor its behavior and logs closely to detect any anomalies or unauthorized actions. Consider disabling the plugin temporarily during audits if not actively needed.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "User namespace remapping set to default",
+      "issue_line_content": "userns-remap: \"default\"",
+      "warning_level": "low",
+      "issue_description": "The Docker daemon is configured with user namespace remapping set to 'default'. This means that the user namespaces are not explicitly mapped, which can reduce isolation between containers and host users. While this may be acceptable in controlled environments, it increases risk in less secure setups.",
+      "potential_risk_or_impact": "In environments where strict container isolation is required, using default user namespace remapping can allow for privilege escalation or information leakage between containers and the host system. It reduces security boundaries that would otherwise be enforced by explicit mappings.",
+      "solution_suggestion": "Explicitly define a user namespace mapping in /etc/subuid and /etc/subgid files, and configure 'userns-remap' to use these mappings instead of 'default'. This enhances container isolation and reduces potential attack surfaces.",
+      "corrected_line": ""
+    }
+  ]
+}

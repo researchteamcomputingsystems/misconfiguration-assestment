@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Server signature exposure",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "low",
+      "issue_description": "The ServerSignature directive is set to 'On', which causes Apache to display detailed server information including the version number in error pages and directory listings. This exposes potentially useful information to attackers.",
+      "potential_risk_or_impact": "Exposing the exact Apache version can help attackers identify known vulnerabilities specific to that version, aiding in targeted exploitation efforts.",
+      "solution_suggestion": "Set ServerSignature to 'Off' to prevent disclosure of server version details in error responses and directory listings. Consider setting ServerTokens to 'Prod' or a custom value for further obfuscation if needed.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TraceEnable enabled",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "moderate",
+      "issue_description": "The TraceEnable directive is set to 'On', allowing the HTTP TRACE method. This can be exploited in Cross-Site Tracing (XST) attacks, which may allow an attacker to bypass certain security measures such as SameSite cookies.",
+      "potential_risk_or_impact": "An attacker could potentially use the TRACE method to retrieve sensitive information from server responses or exploit XST vulnerabilities to access authenticated sessions.",
+      "solution_suggestion": "Disable HTTP TRACE by setting TraceEnable to 'Off'. This prevents potential exploitation of Cross-Site Tracing vulnerabilities and enhances overall security posture.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Directory access controls too permissive",
+      "issue_line_content": "Require all granted",
+      "warning_level": "high",
+      "issue_description": "The <Directory> block uses 'Require all granted', which allows unrestricted access to the directory. Combined with Options Indexes, Includes, and ExecCGI, this creates a significant risk of unauthorized access and execution of scripts.",
+      "potential_risk_or_impact": "Unrestricted access to the web root may allow attackers to upload malicious files, execute arbitrary code via CGI scripts, or view sensitive files through directory indexing.",
+      "solution_suggestion": "Restrict access to specific IP addresses or authenticated users using more granular controls such as Require ip or Require valid-user. Remove 'Require all granted' and apply appropriate authorization rules based on the application's requirements.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory listing enabled",
+      "issue_line_content": "Options Indexes",
+      "warning_level": "moderate",
+      "issue_description": "The 'Indexes' option is enabled, which allows directory listings to be generated if no index file (e.g., index.html) exists in the directory. This exposes internal directory structure and potentially sensitive content.",
+      "potential_risk_or_impact": "Directory listing may reveal the presence of backup files, configuration files, or other sensitive resources that could aid in further attacks.",
+      "solution_suggestion": "Remove 'Indexes' from the Options directive to prevent automatic directory listings. Ensure that appropriate index files are present or use a custom error page instead.",
+      "corrected_line": "Options -Indexes"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "AllowOverride set to All",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "high",
+      "issue_description": "The AllowOverride directive is set to 'All', which allows .htaccess files in subdirectories to override Apache configuration settings. This can lead to unintended access control bypasses and privilege escalation risks.",
+      "potential_risk_or_impact": "If an attacker gains write access to a directory, they may be able to inject malicious directives into .htaccess files that could compromise the entire site or allow privilege escalation.",
+      "solution_suggestion": "Set AllowOverride to a more restrictive value such as 'None' or only 'FileInfo' if necessary. Only enable overrides when absolutely required for functionality and ensure proper file permissions are enforced.",
+      "corrected_line": "AllowOverride None"
+    }
+  ]
+}

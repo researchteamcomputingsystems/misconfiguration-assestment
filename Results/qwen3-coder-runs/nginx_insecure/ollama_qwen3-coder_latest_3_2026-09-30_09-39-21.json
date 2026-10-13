@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "TLS Protocol Versions Allow Deprecated and Insecure Protocols",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The configuration enables TLSv1, TLSv1.1, and TLSv1.2 protocols. TLSv1 and TLSv1.1 are deprecated and contain known vulnerabilities that allow for attacks such as POODLE and BEAST.",
+      "potential_risk_or_impact": "An attacker can exploit weaknesses in TLSv1 or TLSv1.1 to perform downgrade attacks, decrypt communications, or bypass encryption. This significantly compromises the confidentiality and integrity of data in transit.",
+      "solution_suggestion": "Disable TLSv1 and TLSv1.1, and only allow TLSv1.2 or higher. Ensure that the server supports at least TLSv1.2 with strong cipher suites.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL Ciphers Allow Insecure Encryption",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The use of 'ALL' in ssl_ciphers includes weak, outdated, and insecure ciphers such as those using RC4, DES, or 3DES. This allows for downgrade attacks and makes the service vulnerable to known cryptographic weaknesses.",
+      "potential_risk_or_impact": "An attacker can leverage weak cipher suites to perform man-in-the-middle (MITM) attacks, decrypt intercepted traffic, or exploit vulnerabilities in older algorithms like RC4 or DES.",
+      "solution_suggestion": "Use a secure and modern list of ciphers that excludes weak algorithms. Consider using Mozilla's recommended configuration for intermediate security settings.",
+      "corrected_line": "ssl_ciphers ECDHE-RSA-AES256-GCM-SHA512:DHE-RSA-AES256-GCM-SHA512:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384;ssl_prefer_server_ciphers off;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Server Tokens Reveals Version Information",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling server_tokens exposes the version of Nginx, which can be used by attackers to identify potential vulnerabilities specific to that version.",
+      "potential_risk_or_impact": "An attacker with knowledge of a vulnerable Nginx version may exploit known bugs or security flaws in that version to compromise the system. This increases attack surface by providing information for targeted exploitation.",
+      "solution_suggestion": "Set server_tokens off to hide Nginx version details from HTTP headers and error pages.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex Enabled on Web Root",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "high",
+      "issue_description": "Enabling autoindex allows directory listings to be generated, exposing file and folder structures on the web server. This can lead to sensitive files being discovered.",
+      "potential_risk_or_impact": "Directory listing may reveal internal structure, hidden files, or sensitive resources such as configuration files or backups that are not meant to be publicly accessible.",
+      "solution_suggestion": "Disable autoindex unless specifically required for directory browsing functionality. Set autoindex off in the server block.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL Verification Disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy_ssl_verify removes verification of the SSL certificate presented by backend services, which opens up the system to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker can intercept and manipulate communication between Nginx and backend services if they control the network path. This can result in data leakage or service manipulation.",
+      "solution_suggestion": "Enable proxy_ssl_verify and configure appropriate CA certificates for verification to ensure secure communication with backend services.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Client Body Size Unrestricted",
+      "issue_line_content": "client_max_body_size 0;",
+      "warning_level": "moderate",
+      "issue_description": "Setting client_max_body_size to 0 removes any limit on upload size, which could lead to denial-of-service attacks or resource exhaustion.",
+      "potential_risk_or_impact": "A malicious user can upload extremely large files that consume server resources and potentially cause a denial of service. This also increases storage usage and bandwidth consumption.",
+      "solution_suggestion": "Set a reasonable limit on client body size, such as 10M or more depending on application requirements, but not unlimited.",
+      "corrected_line": "client_max_body_size 10M;"
+    }
+  ]
+}

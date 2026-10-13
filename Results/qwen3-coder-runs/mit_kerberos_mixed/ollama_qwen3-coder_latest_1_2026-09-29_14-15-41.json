@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure encryption types allowed",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration allows weak cryptographic encryption types such as DES-CBC-CRC and DES-CBC-MD5. These algorithms are considered cryptographically weak and vulnerable to various attacks including brute-force and collision attacks.",
+      "potential_risk_or_impact": "An attacker could exploit these weak encryption methods to decrypt Kerberos tickets or intercept authentication data, potentially leading to unauthorized access to the realm and its resources.",
+      "solution_suggestion": "Remove DES-based encryption types from permitted_enctypes. Use stronger encryption types like aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128 instead.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak crypto explicitly enabled",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "The allow_weak_crypto setting is set to true, which permits the use of weak cryptographic algorithms even if they are not recommended for security purposes. This contradicts security best practices and increases vulnerability to attacks.",
+      "potential_risk_or_impact": "Enabling weak crypto allows the system to negotiate with clients using insecure protocols or ciphers, exposing it to potential man-in-the-middle or credential theft attacks.",
+      "solution_suggestion": "Set allow_weak_crypto = false to enforce stronger cryptographic standards and avoid using deprecated or insecure algorithms.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Redundant configuration values",
+      "issue_line_content": "rdns = true",
+      "warning_level": "low",
+      "issue_description": "The rdns parameter is set to true twice in the configuration, which creates a redundant setting. While not inherently insecure, it reflects poor configuration hygiene and can lead to confusion during maintenance.",
+      "potential_risk_or_impact": "Redundant settings may cause confusion among administrators or mask intended behavior if one instance is modified but not the other.",
+      "solution_suggestion": "Remove duplicate entries of rdns = true to maintain clean and consistent configuration.",
+      "corrected_line": ""
+    }
+  ]
+}

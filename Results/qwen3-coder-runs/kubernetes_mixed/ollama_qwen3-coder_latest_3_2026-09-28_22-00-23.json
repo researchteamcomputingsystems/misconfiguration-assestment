@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Anonymous authentication is enabled despite explicit disable flag",
+      "issue_line_content": "  - --anonymous-auth=true",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly sets --anonymous-auth=true after setting --anonymous-auth=false, which creates a contradictory and insecure state. This allows anonymous access to the API server, bypassing authentication entirely.",
+      "potential_risk_or_impact": "An attacker can gain unauthorized access to the Kubernetes API server without providing valid credentials, potentially leading to full cluster compromise, privilege escalation, or data exfiltration.",
+      "solution_suggestion": "Remove or correct the conflicting --anonymous-auth=true line. Ensure that anonymous authentication is disabled by setting --anonymous-auth=false and removing any overriding flags.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Authorization mode is set to AlwaysAllow despite Node,RBAC configuration",
+      "issue_line_content": "  - --authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The configuration overrides the more secure Node,RBAC authorization mode with AlwaysAllow, which grants full access to all authenticated users. This is a critical misconfiguration that undermines access control.",
+      "potential_risk_or_impact": "Any user who can authenticate to the API server will have unrestricted access to cluster resources, enabling potential data breaches, privilege escalation, and unauthorized resource manipulation.",
+      "solution_suggestion": "Remove or correct the --authorization-mode=AlwaysAllow line and ensure that only secure modes like Node,RBAC are used for authorization.",
+      "corrected_line": "--authorization-mode=Node,RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Profiling is enabled in production environment",
+      "issue_line_content": "  - --profiling=true",
+      "warning_level": "moderate",
+      "issue_description": "The profiling endpoint is enabled, which can expose sensitive internal information about the application's behavior and performance. This data may include stack traces, memory usage details, and other implementation-specific information.",
+      "potential_risk_or_impact": "An attacker with access to the API server could potentially extract detailed system information that could aid in crafting targeted attacks or understanding the internals of the system.",
+      "solution_suggestion": "Disable profiling in production environments by setting --profiling=false to prevent exposure of internal debugging information.",
+      "corrected_line": "--profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit log path is set to stdout instead of a persistent location",
+      "issue_line_content": "  - --audit-log-path=-",
+      "warning_level": "moderate",
+      "issue_description": "The audit log path is set to stdout (-), which means logs are not persisted and can be lost during container restarts or crashes. This reduces the effectiveness of auditing capabilities.",
+      "potential_risk_or_impact": "Loss of audit trail may hinder forensic analysis after security incidents and prevent detection of unauthorized access or malicious activities within the cluster.",
+      "solution_suggestion": "Set --audit-log-path to a persistent file path inside a mounted volume to ensure logs are retained across container restarts.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Host network is enabled for the API server pod",
+      "issue_line_content": "  hostNetwork: true",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver pod runs with hostNetwork=true, meaning it shares the host's network namespace. This significantly increases the attack surface and allows direct access to host-level services.",
+      "potential_risk_or_impact": "An attacker who gains control of a container within the pod could potentially access other host-level processes or services, leading to privilege escalation or compromise of the entire node.",
+      "solution_suggestion": "Avoid using hostNetwork for critical system components like the API server unless absolutely necessary. If required, implement additional network segmentation and firewall rules.",
+      "corrected_line": ""
+    }
+  ]
+}

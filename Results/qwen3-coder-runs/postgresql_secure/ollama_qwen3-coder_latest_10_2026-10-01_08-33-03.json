@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PostgreSQL server bound to localhost only",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The PostgreSQL server is configured to listen only on the localhost interface. While this restricts external access, it may not be sufficient in environments where remote connections are required and proper network segmentation is not in place.",
+      "potential_risk_or_impact": "If the database needs to accept connections from remote hosts, binding only to localhost could prevent legitimate access unless additional configuration changes are made. This may also hinder operational flexibility or automation scripts that expect to connect externally.",
+      "solution_suggestion": "Ensure that the listen_addresses parameter is set appropriately for the deployment environment. If external access is required, configure it with specific IP addresses or use a more permissive setting like '*' but combine with proper firewall rules and authentication controls.",
+      "corrected_line": "listen_addresses = '*'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Log file permissions set to 0600",
+      "issue_line_content": "log_file_mode = 0600",
+      "warning_level": "low",
+      "issue_description": "The log file mode is set to 0600, which restricts access to the owner only. This is generally acceptable from a security standpoint but may limit administrative monitoring or debugging capabilities.",
+      "potential_risk_or_impact": "While this setting protects logs from unauthorized access, it might make it harder for system administrators or auditors to review log files during troubleshooting or compliance audits unless appropriate permissions are granted.",
+      "solution_suggestion": "Ensure that the log file permissions allow necessary access for authorized personnel without compromising security. Consider using a group with read access or adjusting ownership and permissions based on operational needs.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "pgaudit extension loaded without specific audit configuration",
+      "issue_line_content": "shared_preload_libraries = 'pgaudit'",
+      "warning_level": "moderate",
+      "issue_description": "The pgaudit extension is loaded via shared_preload_libraries, but no explicit audit settings are configured in the file. This means that default audit behavior might be applied, which may not meet compliance or security requirements.",
+      "potential_risk_or_impact": "Without explicit audit configuration, sensitive actions within PostgreSQL may not be audited, potentially leading to a lack of visibility into critical operations and non-compliance with regulatory standards requiring detailed logging.",
+      "solution_suggestion": "Configure pgaudit settings explicitly in the postgresql.conf file or via GUC parameters. Define which types of statements or activities should be audited according to organizational policies and compliance requirements.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Log statement set to DDL only",
+      "issue_line_content": "log_statement = 'ddl'",
+      "warning_level": "moderate",
+      "issue_description": "The log_statement setting is configured to capture only Data Definition Language (DDL) statements. This provides limited visibility into database activity, particularly regarding data manipulation or access.",
+      "potential_risk_or_impact": "By logging only DDL operations, potentially sensitive or important DML (Data Manipulation Language) and connection events may go unlogged, reducing forensic capability and audit coverage for security incidents.",
+      "solution_suggestion": "Adjust log_statement to include more comprehensive activity logging such as 'all' or a custom setting that includes DML statements and connections, depending on operational requirements and performance considerations.",
+      "corrected_line": "log_statement = 'all'"
+    }
+  ]
+}

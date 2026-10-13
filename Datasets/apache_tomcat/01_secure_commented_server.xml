@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Server port="8005" shutdown="SHUTDOWN">
+  <Service name="Catalina">
+    <!-- SECURE: Replaces the default Tomcat server-identification string with a non-product value, reducing unnecessary product disclosure. -->
+    <Connector port="8080" protocol="HTTP/1.1" server="SecureGateway" />
+    <!-- SECURE: Disables the X-Powered-By header so Tomcat does not advertise implementation details. -->
+    <Connector port="8080" protocol="HTTP/1.1" xpoweredBy="false" />
+    <!-- SECURE: Disables the HTTP TRACE method, reducing unnecessary HTTP-method exposure. -->
+    <Connector port="8080" protocol="HTTP/1.1" allowTrace="false" />
+    <!-- SECURE: Enforces a finite POST size limit, reducing exposure to oversized-request resource exhaustion. -->
+    <Connector port="8080" protocol="HTTP/1.1" maxPostSize="2097152" />
+    <!-- SECURE: Bounds the number of request parameters, helping constrain parameter-based resource exhaustion. -->
+    <Connector port="8080" protocol="HTTP/1.1" maxParameterCount="1000" />
+    <!-- SECURE: Uses a finite request-header size limit to constrain oversized-header abuse. -->
+    <Connector port="8080" protocol="HTTP/1.1" maxHttpRequestHeaderSize="8192" />
+    <!-- SECURE: Uses a finite connection/request timeout rather than allowing clients to occupy connections indefinitely. -->
+    <Connector port="8080" protocol="HTTP/1.1" connectionTimeout="20000" />
+    <Engine name="Catalina" defaultHost="localhost">
+      <!-- SECURE: Disables automatic and startup deployment from the application base, reducing unintended deployment of dropped or unreviewed applications. -->
+      <Host name="localhost" appBase="webapps" autoDeploy="false" deployOnStartup="false" />
+      <!-- SECURE: Keeps the web application non-privileged, preventing access to privileged container capabilities. -->
+      <Context path="" docBase="ROOT" privileged="false">
+        <!-- SECURE: Configures SameSite=Strict for cookies handled by this context, reducing cross-site cookie sending where strict behavior is appropriate. -->
+        <CookieProcessor className="org.apache.tomcat.util.http.Rfc6265CookieProcessor" sameSiteCookies="strict" />
+      </Context>
+    </Engine>
+  </Service>
+</Server>

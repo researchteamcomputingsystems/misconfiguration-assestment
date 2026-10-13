@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP server exposes full version information",
+      "issue_line_content": "ServerTokens Prod",
+      "warning_level": "low",
+      "issue_description": "The ServerTokens Prod directive configures Apache to return a minimal server signature that includes the product name but not the version. While this is an improvement over exposing detailed version information, it still reveals that the server is running Apache and its product name, which can be used by attackers for fingerprinting.",
+      "potential_risk_or_impact": "An attacker could potentially identify the exact software stack in use, aiding in targeted attacks or exploitation of known vulnerabilities specific to this version of Apache.",
+      "solution_suggestion": "To further reduce information disclosure, consider setting ServerTokens Minimal or Off to suppress any server identification entirely. This will help prevent attackers from gaining insights into the server environment.",
+      "corrected_line": "ServerTokens Minimal"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Directory access allows all requests without restrictions",
+      "issue_line_content": "Require all granted",
+      "warning_level": "moderate",
+      "issue_description": "The directive Require all granted in the /var/www/html directory block permits access to all users, including anonymous ones. While this may be intended for public content, it lacks specific authorization controls and could lead to unintended exposure if additional resources are added without corresponding restrictions.",
+      "potential_risk_or_impact": "If other sensitive files or directories are hosted under the same root path, they might inadvertently become publicly accessible due to the broad allowance. It also provides no mechanism for granular access control based on user identity or role.",
+      "solution_suggestion": "Implement more restrictive access controls using Require directives such as Require user, Require group, or Require ip depending on your needs. Alternatively, ensure that all content under this directory is intended for public consumption and consider using separate directories with stricter permissions for restricted data.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Directory allows symbolic link following",
+      "issue_line_content": "Options -Indexes -Includes -ExecCGI",
+      "warning_level": "low",
+      "issue_description": "Although the Options directive disables Indexes, Includes, and ExecCGI, it does not explicitly disable FollowSymLinks. If FollowSymLinks is enabled in the global context, symbolic links within the directory could allow traversal to unintended locations, especially if the server configuration allows symlink resolution.",
+      "potential_risk_or_impact": "If symlinks point outside the intended document root, they can cause directory traversal vulnerabilities that may expose sensitive files or directories beyond what was intended.",
+      "solution_suggestion": "Explicitly disable FollowSymLinks in the directory context using Options -FollowSymLinks to prevent potential unintended access via symbolic links. This ensures stricter control over file system access.",
+      "corrected_line": "Options -Indexes -Includes -ExecCGI -FollowSymLinks"
+    }
+  ]
+}

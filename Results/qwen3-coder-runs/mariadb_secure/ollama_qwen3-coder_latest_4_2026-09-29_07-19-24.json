@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB server audit plugin loaded without proper configuration",
+      "issue_line_content": "plugin-load-add = server_audit",
+      "warning_level": "moderate",
+      "issue_description": "The server_audit plugin is loaded but there are no associated configuration settings to define what should be audited, how logs are stored, or how long they are retained. This can lead to excessive logging or insufficient audit coverage.",
+      "potential_risk_or_impact": "Without proper configuration of the server_audit plugin, it may either generate too much log data consuming system resources or fail to capture critical security events. Incomplete auditing can hinder forensic analysis and compliance requirements.",
+      "solution_suggestion": "Configure the server_audit plugin with appropriate settings such as audit events to track (e.g., connection, query, DDL), where logs are stored, and retention policies. Refer to MariaDB documentation for detailed options like 'server_audit_events', 'server_audit_file_path', etc.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure TLS version configuration",
+      "issue_line_content": "tls-version = TLSv1.2,TLSv1.3",
+      "warning_level": "moderate",
+      "issue_description": "While TLSv1.2 and TLSv1.3 are supported, older versions like TLSv1.1 or earlier may still be enabled in the underlying system or other components. Additionally, some implementations may allow fallback to less secure protocols if not explicitly disabled.",
+      "potential_risk_or_impact": "If any older TLS version is allowed, it could expose the service to known vulnerabilities such as POODLE or BEAST attacks, potentially allowing an attacker to intercept or manipulate communications.",
+      "solution_suggestion": "Explicitly disable older TLS versions using 'ssl-tls-version' directive if available, and ensure only secure versions (TLSv1.2 and above) are accepted by the MariaDB server. Also verify that no other components in the stack support insecure protocols.",
+      "corrected_line": ""
+    }
+  ]
+}

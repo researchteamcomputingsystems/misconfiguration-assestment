@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB binds to localhost only",
+      "issue_line_content": "bindIp: 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The MongoDB configuration binds only to the localhost interface, which restricts access to the local machine. While this can be secure in some environments, it may prevent legitimate remote access if the database is intended to be accessed from other hosts.",
+      "potential_risk_or_impact": "If remote access is required but not properly configured, it could lead to service availability issues or misconfiguration that might expose the database unintentionally.",
+      "solution_suggestion": "Ensure that MongoDB is bound to appropriate IP addresses based on deployment requirements. If remote access is needed, explicitly configure bindIp with the correct network interfaces and ensure proper firewall rules are in place.",
+      "corrected_line": "bindIp: 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS disabled protocols include outdated versions",
+      "issue_line_content": "disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "low",
+      "issue_description": "The configuration disables TLS 1.0 and TLS 1.1, which is good practice as these versions are considered insecure due to known vulnerabilities like POODLE and BEAST. However, it does not explicitly enable newer versions like TLS 1.2 or 1.3.",
+      "potential_risk_or_impact": "While disabling older protocols improves security, not enabling strong TLS versions (e.g., TLS 1.2 or higher) could limit compatibility with modern clients and reduce overall encryption strength.",
+      "solution_suggestion": "Explicitly configure the system to prefer secure TLS versions such as TLS 1.2 or 1.3 where possible, ensuring that only secure protocols are used for communication.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Forking process management enabled",
+      "issue_line_content": "fork: true",
+      "warning_level": "low",
+      "issue_description": "The MongoDB configuration enables forking, which allows the process to fork into the background. This is a standard practice but can complicate monitoring and logging in containerized or orchestrated environments.",
+      "potential_risk_or_impact": "In environments where process lifecycle management is critical (e.g., Docker containers or Kubernetes), forking may interfere with health checks, logging, or graceful shutdowns.",
+      "solution_suggestion": "Consider disabling forking if running in a containerized environment or managed orchestration platform where process control is handled externally.",
+      "corrected_line": "fork: false"
+    }
+  ]
+}

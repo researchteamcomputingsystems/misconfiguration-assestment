@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "TLS is disabled for network connections",
+      "issue_line_content": "    mode: disabled",
+      "warning_level": "high",
+      "issue_description": "The TLS configuration is explicitly set to 'disabled', which means all network communications are unencrypted. This exposes data in transit to interception, man-in-the-middle attacks, and eavesdropping.",
+      "potential_risk_or_impact": "An attacker capable of intercepting network traffic can read or modify sensitive information transmitted between clients and the server. This includes authentication credentials, personal data, and operational commands.",
+      "solution_suggestion": "Enable TLS encryption by setting 'mode' to 'requireSSL' or 'preferSSL'. Additionally, configure secure TLS versions (e.g., TLS 1.2 or higher) and strong cipher suites to protect communications.",
+      "corrected_line": "    mode: requireSSL"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Authorization is disabled for database access",
+      "issue_line_content": "  authorization: disabled",
+      "warning_level": "high",
+      "issue_description": "Disabling authorization allows any user to connect to the database without authentication. This provides unrestricted access to all data and operations, violating basic security principles of access control.",
+      "potential_risk_or_impact": "Any individual with network access can read, modify, or delete database contents. This could lead to full system compromise, data loss, or unauthorized modification of critical information.",
+      "solution_suggestion": "Enable authorization by setting 'authorization' to 'enabled'. Configure appropriate user roles and permissions to enforce least privilege access controls.",
+      "corrected_line": "  authorization: enabled"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Localhost authentication bypass is enabled",
+      "issue_line_content": "  enableLocalhostAuthBypass: true",
+      "warning_level": "high",
+      "issue_description": "The 'enableLocalhostAuthBypass' setting allows users connecting from localhost to bypass authentication. This creates a potential backdoor if local accounts are compromised or misused.",
+      "potential_risk_or_impact": "An attacker with access to the local system can gain administrative privileges without needing valid credentials, especially in multi-user environments where local access is common.",
+      "solution_suggestion": "Disable localhost authentication bypass by setting 'enableLocalhostAuthBypass' to false. Ensure that all connections are properly authenticated regardless of network source.",
+      "corrected_line": "  enableLocalhostAuthBypass: false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "JavaScript execution is enabled in database",
+      "issue_line_content": "  javascriptEnabled: true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling JavaScript execution within the database introduces potential security risks, including injection vulnerabilities and code execution flaws. It also increases the attack surface.",
+      "potential_risk_or_impact": "If malicious input is processed through JavaScript-enabled features, it could result in arbitrary code execution or data leakage. This feature may be unnecessary for many applications.",
+      "solution_suggestion": "Disable JavaScript execution unless specifically required by application logic. Review whether database-side scripting is truly needed and assess alternative secure approaches.",
+      "corrected_line": "  javascriptEnabled: false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unlimited maximum incoming connections configured",
+      "issue_line_content": "maxIncomingConnections: 1000000",
+      "warning_level": "high",
+      "issue_description": "Setting the maximum number of incoming connections to one million exposes the system to potential denial-of-service attacks. An attacker could exhaust connection resources and prevent legitimate users from accessing the service.",
+      "potential_risk_or_impact": "A malicious actor could open a large number of simultaneous connections, exhausting server resources and causing legitimate requests to be rejected or dropped, resulting in service disruption.",
+      "solution_suggestion": "Set a reasonable limit on maximum incoming connections based on expected load and system capacity. Monitor usage patterns and adjust accordingly to prevent resource exhaustion.",
+      "corrected_line": "maxIncomingConnections: 10000"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Logging append mode is disabled",
+      "issue_line_content": "logAppend: false",
+      "warning_level": "low",
+      "issue_description": "When logAppend is disabled, logs are overwritten instead of appended to. This can cause loss of important audit trail information, especially during high-volume operations or system failures.",
+      "potential_risk_or_impact": "Loss of log data may hinder forensic analysis after a security incident or operational issue, making it harder to determine root causes or track unauthorized activity.",
+      "solution_suggestion": "Enable log append mode by setting 'logAppend' to true. This ensures that log entries are preserved over time and prevents accidental overwrites during system restarts or failures.",
+      "corrected_line": "logAppend: true"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Operation profiling is enabled for all operations",
+      "issue_line_content": "mode: all",
+      "warning_level": "moderate",
+      "issue_description": "Enabling operation profiling for all operations can introduce performance overhead and expose sensitive internal database behavior details that may aid attackers in understanding system structure.",
+      "potential_risk_or_impact": "High CPU and I/O usage due to profiling could degrade service availability. Also, detailed operation traces might reveal internal database structures or data access patterns to unauthorized users.",
+      "solution_suggestion": "Limit profiling to specific operations or periods when necessary for performance tuning. Avoid using 'all' mode in production environments unless strictly required.",
+      "corrected_line": "mode: slow"
+    }
+  ]
+}

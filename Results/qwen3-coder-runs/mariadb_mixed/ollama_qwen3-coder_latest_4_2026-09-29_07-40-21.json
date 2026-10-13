@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting bind-address settings",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The bind-address directive is set twice in the configuration, with conflicting values. The first setting binds to 127.0.0.1 (localhost only), while the second overrides it to 0.0.0.0 (all interfaces). This can lead to unexpected network exposure and misconfiguration.",
+      "potential_risk_or_impact": "An attacker may be able to access the MariaDB service from any network interface, increasing the attack surface and potential for unauthorized access or data exfiltration.",
+      "solution_suggestion": "Remove one of the conflicting bind-address lines and ensure that the service is only bound to the intended interface (preferably 127.0.0.1 if local access is sufficient).",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local file import enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "high",
+      "issue_description": "The local-infile directive is enabled, which allows clients to load data from local files using the LOAD DATA LOCAL INFILE statement. This can be exploited for privilege escalation or unauthorized file access if not properly restricted.",
+      "potential_risk_or_impact": "An attacker who gains access to a database user with appropriate privileges could use this feature to read arbitrary files from the filesystem, potentially accessing sensitive data.",
+      "solution_suggestion": "Disable local-infile unless absolutely necessary by setting local-infile = 0. Ensure that no applications require this functionality before making the change.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Empty secure-file-priv directive",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "moderate",
+      "issue_description": "The secure-file-priv directive is set to an empty value, which means the server will not enforce restrictions on where files can be read or written from. This can allow users to bypass file system access controls.",
+      "potential_risk_or_impact": "Without enforcement of secure-file-priv, users might upload or export data into unexpected directories or even overwrite system files, depending on how the database is configured.",
+      "solution_suggestion": "Set a specific directory path for secure-file-priv to restrict file operations within the database. For example: secure-file-priv = \"/var/lib/mysql-files\".",
+      "corrected_line": "secure-file-priv = \"/var/lib/mysql-files\""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Outdated TLS versions allowed",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "moderate",
+      "issue_description": "The configuration allows older TLS versions (TLSv1.0 and TLSv1.1), which are known to be vulnerable to various attacks such as POODLE, BEAST, and others.",
+      "potential_risk_or_impact": "Allowing weak TLS protocols increases the risk of man-in-the-middle attacks and data interception. Attackers can exploit these outdated versions to decrypt communications or inject malicious content.",
+      "solution_suggestion": "Update tls-version to only allow secure TLS versions such as TLSv1.2 and TLSv1.3, excluding older insecure versions.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    }
+  ]
+}

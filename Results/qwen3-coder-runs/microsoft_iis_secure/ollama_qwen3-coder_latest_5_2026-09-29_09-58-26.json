@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP error mode set to DetailedLocalOnly",
+      "issue_line_content": "  <httpErrors errorMode=\"DetailedLocalOnly\" existingResponse=\"Auto\" />",
+      "warning_level": "moderate",
+      "issue_description": "The httpErrors element is configured with errorMode set to DetailedLocalOnly, which can expose detailed server information to local users while still hiding it from remote clients. However, this setting may inadvertently reveal internal details about the application or server in certain circumstances.",
+      "potential_risk_or_impact": "An attacker who gains access to a local account on the server could potentially see more detailed error messages that might help them understand internal application behavior or infrastructure configuration.",
+      "solution_suggestion": "Consider using a more restrictive error mode such as 'Custom' and defining custom error pages to avoid revealing sensitive information in errors. Ensure all error handling is consistent and secure across environments.",
+      "corrected_line": "  <httpErrors errorMode=\"Custom\" existingResponse=\"Auto\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Request filtering does not limit file extensions explicitly for upload or execution",
+      "issue_line_content": "    <fileExtensions allowUnlisted=\"false\"><add fileExtension=\".html\" allowed=\"true\" /><add fileExtension=\".css\" allowed=\"true\" /><add fileExtension=\".js\" allowed=\"true\" /></fileExtensions>",
+      "warning_level": "moderate",
+      "issue_description": "While the configuration explicitly allows only certain file extensions, it does not prevent uploading or execution of files that are not listed, which can lead to potential vulnerabilities like arbitrary code execution if an attacker uploads a malicious file with a non-allowed extension.",
+      "potential_risk_or_impact": "If the application logic permits dynamic processing or serving of uploaded files without strict validation, attackers may exploit this by uploading files with unusual extensions that are not explicitly blocked but could be interpreted as executable by the server.",
+      "solution_suggestion": "Explicitly define all allowed file types in a whitelist and enforce these restrictions at both the application level and through IIS request filtering. Ensure that no unexpected file types can be uploaded or executed.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "X-Frame-Options header is correctly set to SAMEORIGIN",
+      "issue_line_content": "        <add name=\"X-Frame-Options\" value=\"SAMEORIGIN\" />",
+      "warning_level": "low",
+      "issue_description": "The X-Frame-Options header is correctly configured to SAMEORIGIN, which helps prevent clickjacking attacks by ensuring that the page cannot be embedded in a frame from another origin. This is considered a best practice.",
+      "potential_risk_or_impact": "No significant risk or impact due to this setting being properly enforced; it provides defense-in-depth against clickjacking.",
+      "solution_suggestion": "This configuration is acceptable as-is and aligns with recommended security practices for preventing clickjacking.",
+      "corrected_line": ""
+    }
+  ]
+}

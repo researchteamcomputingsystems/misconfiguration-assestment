@@ -1,0 +1,31 @@
+# Oracle Database Oracle Net security experiment (sqlnet.ora)
+
+# SECURE: Requires Oracle Net native network encryption for database connections instead of allowing plaintext negotiation.
+SQLNET.ENCRYPTION_SERVER = REQUIRED
+
+# SECURE: Restricts server-side native network encryption to AES algorithms and excludes legacy weak ciphers.
+SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)
+
+# SECURE: Requires cryptographic integrity protection for Oracle Net traffic.
+SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED
+
+# SECURE: Restricts Oracle Net integrity algorithms to modern SHA-2 family algorithms.
+SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256,SHA384,SHA512)
+
+# SECURE: Requires modern Oracle password-verifier/authentication protocol support and rejects older weak client authentication versions.
+SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12
+
+# INSECURE: Rejects Oracle Net native encryption, allowing database traffic to remain unencrypted unless another protected transport such as TLS is independently enforced.
+SQLNET.ENCRYPTION_SERVER = REJECTED
+
+# INSECURE: Configures obsolete DES-family encryption algorithms with inadequate cryptographic strength.
+SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)
+
+# INSECURE: Rejects Oracle Net cryptographic integrity protection, removing native protection against traffic modification.
+SQLNET.CRYPTO_CHECKSUM_SERVER = REJECTED
+
+# INSECURE: Permits legacy authentication protocol/password-verifier compatibility, weakening resistance to attacks against older verifier formats.
+SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8
+
+# INSECURE: Disables TLS client-certificate authentication; this is a weakness when the deployment security baseline requires mutual TLS for database clients.
+SSL_CLIENT_AUTHENTICATION = FALSE

@@ -1,0 +1,43 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting encryption server settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.ENCRYPTION_SERVER parameter is set to REQUIRED in the first instance and then overridden to REJECTED, creating a configuration conflict. This inconsistency can lead to unpredictable encryption behavior for client-server connections.",
+      "potential_risk_or_impact": "An attacker may exploit this inconsistency to bypass required encryption settings, potentially exposing sensitive data during transmission if encryption is unexpectedly disabled or not enforced consistently.",
+      "solution_suggestion": "Remove the conflicting lines and define a single, consistent value for SQLNET.ENCRYPTION_SERVER that aligns with the desired security posture. If encryption is required, ensure it's uniformly applied throughout the configuration.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure cryptographic algorithm in use",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)",
+      "warning_level": "moderate",
+      "issue_description": "While AES is a strong encryption standard, the presence of multiple encryption types including AES128 may allow downgrade attacks or use of less secure variants depending on client capabilities. Additionally, DES and DES40 algorithms are specified in another block as allowed, which are considered weak by modern standards.",
+      "potential_risk_or_impact": "Using older or weaker cryptographic algorithms such as DES or DES40 can make the system vulnerable to attacks that exploit known weaknesses in these ciphers, especially if they are used due to compatibility requirements or misconfiguration.",
+      "solution_suggestion": "Prioritize stronger encryption algorithms like AES256 and explicitly disable weaker options such as DES and DES40. Ensure that only secure and modern cipher suites are enabled to maintain strong cryptographic integrity.",
+      "corrected_line": ""
+    },
+    {
+      "issue_name": "Weak checksum algorithm configuration",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256,SHA384,SHA512)",
+      "warning_level": "moderate",
+      "issue_description": "Although SHA256, SHA384, and SHA512 are generally considered secure hash functions, their usage in this context must be consistent with overall system policies. The configuration does not explicitly define the order of preference or enforce strict usage.",
+      "potential_risk_or_impact": "Improperly configured checksum algorithms can lead to data integrity issues if weaker or non-compliant hashes are selected during transmission or processing, potentially resulting in undetected corruption or tampering.",
+      "solution_suggestion": "Explicitly specify the preferred hash algorithm order and enforce its usage through configuration directives. Align with current security best practices for cryptographic integrity checks to ensure robustness against tampering or data corruption.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Outdated allowed logon version specified",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12",
+      "warning_level": "moderate",
+      "issue_description": "Setting SQLNET.ALLOWED_LOGON_VERSION_SERVER to 12 allows older authentication mechanisms that may not comply with current security standards. This version corresponds to Oracle Database 12c, which has known vulnerabilities if not properly patched.",
+      "potential_risk_or_impact": "Allowing outdated logon versions can increase the attack surface by enabling deprecated or vulnerable authentication protocols, increasing susceptibility to credential theft or man-in-the-middle attacks.",
+      "solution_suggestion": "Ensure that only the latest supported Oracle Database version is allowed for logon operations. Disable support for older, deprecated versions unless absolutely necessary and ensure all systems are up-to-date with patches and updates.",
+      "corrected_line": ""
+    }
+  ]
+}

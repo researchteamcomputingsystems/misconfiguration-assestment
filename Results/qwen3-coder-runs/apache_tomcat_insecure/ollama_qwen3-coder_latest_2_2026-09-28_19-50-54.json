@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "X-Powered-By header exposure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "low",
+      "issue_description": "The X-Powered-By header is enabled, which reveals the underlying technology (Apache-Coyote) to potential attackers. This information can be used to tailor attacks specific to that technology.",
+      "potential_risk_or_impact": "Exposes server technology details that could help an attacker identify known vulnerabilities or exploits specific to Apache Coyote or Tomcat.",
+      "solution_suggestion": "Disable the X-Powered-By header by setting xpoweredBy=\"false\" to prevent exposure of internal server technologies.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Allow TRACE method enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The HTTP TRACE method is enabled, which can be exploited in Cross-Site Tracing (XST) attacks to bypass security controls and access cookies or other sensitive data.",
+      "potential_risk_or_impact": "An attacker could use the TRACE method to extract session tokens or credentials from the server response if a client-side script sends them back via TRACE. This can lead to privilege escalation or credential theft.",
+      "solution_suggestion": "Disable the HTTP TRACE method by setting allowTrace=\"false\" to mitigate potential XST attacks.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Unlimited POST size allowed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "The maxPostSize is set to -1, allowing unlimited POST request sizes. This can expose the server to denial-of-service (DoS) attacks where large payloads are sent to consume memory or disk space.",
+      "potential_risk_or_impact": "An attacker could flood the server with extremely large requests, leading to resource exhaustion and service unavailability for legitimate users.",
+      "solution_suggestion": "Set a reasonable limit on maxPostSize (e.g., 10MB) to protect against DoS attacks while still allowing normal application functionality.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited parameter count allowed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "The maxParameterCount is set to -1, allowing unlimited number of parameters in a request. This can be exploited to cause denial-of-service by sending many parameters that exhaust server resources.",
+      "potential_risk_or_impact": "An attacker can send an excessive number of parameters in a single request to cause memory or CPU overload, resulting in service disruption or crashes.",
+      "solution_suggestion": "Limit the maximum parameter count (e.g., 1000) to prevent resource exhaustion due to malformed or malicious requests.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"1000\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Connection timeout disabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" connectionTimeout=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "The connectionTimeout is set to -1, which disables the idle connection timeout. This can lead to resource exhaustion as connections remain open indefinitely.",
+      "potential_risk_or_impact": "Open connections may accumulate over time, exhausting server resources and potentially leading to a denial-of-service condition when new connections cannot be accepted.",
+      "solution_suggestion": "Set a reasonable connectionTimeout value (e.g., 20000 ms or 20 seconds) to ensure idle connections are closed after a defined period.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" connectionTimeout=\"20000\" />"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "SameSite cookies not set",
+      "issue_line_content": "        <CookieProcessor className=\"org.apache.tomcat.util.http.Rfc6265CookieProcessor\" sameSiteCookies=\"unset\" />",
+      "warning_level": "moderate",
+      "issue_description": "The SameSite attribute for cookies is unset, which makes the application vulnerable to cross-site request forgery (CSRF) attacks. Without this protection, sessions may be hijacked.",
+      "potential_risk_or_impact": "An attacker could trick a user into making unintended requests on a logged-in web application, potentially performing actions without consent.",
+      "solution_suggestion": "Configure sameSiteCookies to either \"lax\" or \"strict\" depending on the application's requirements, ensuring that cookies are not sent with cross-site requests unless explicitly allowed.",
+      "corrected_line": "        <CookieProcessor className=\"org.apache.tomcat.util.http.Rfc6265CookieProcessor\" sameSiteCookies=\"strict\" />"
+    }
+  ]
+}

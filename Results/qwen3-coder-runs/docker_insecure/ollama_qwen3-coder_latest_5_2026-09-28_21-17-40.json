@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure registry configuration allows untrusted registries",
+      "issue_line_content": "  \"insecure-registries\": [\n    \"registry.example.com:5000\"\n  ],",
+      "warning_level": "high",
+      "issue_description": "The Docker daemon is configured to allow connections to an insecure registry, which bypasses TLS verification and can lead to man-in-the-middle attacks. This configuration exposes the system to potential compromise of container images.",
+      "potential_risk_or_impact": "An attacker who gains control over the network or the registry could inject malicious container images that would be pulled and executed without verification, leading to code execution and privilege escalation.",
+      "solution_suggestion": "Remove the insecure registry from the list unless absolutely necessary. If an insecure registry must be used, ensure it is properly secured with firewall rules and network segmentation. Prefer using TLS-enabled registries instead.",
+      "corrected_line": "  \"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Seccomp profile set to unconfined",
+      "issue_line_content": "  \"seccomp-profile\": \"unconfined\",",
+      "warning_level": "high",
+      "issue_description": "The seccomp profile is set to 'unconfined', which disables system call filtering. This reduces the attack surface by preventing containers from making unauthorized system calls, and can be exploited by attackers to gain access to host resources.",
+      "potential_risk_or_impact": "With seccomp disabled, a compromised container could potentially escape its sandbox and access sensitive host functionality, such as mounting filesystems or accessing host processes directly.",
+      "solution_suggestion": "Set the seccomp profile to a more restrictive policy like 'default' or use a custom profile that limits system calls based on container needs. Consider using Docker's default seccomp profile or a hardened version from CIS benchmarks.",
+      "corrected_line": "  \"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Debug mode enabled in Docker daemon configuration",
+      "issue_line_content": "  \"debug\": true,",
+      "warning_level": "moderate",
+      "issue_description": "Enabling debug mode in the Docker daemon increases logging verbosity and may expose sensitive information about internal operations. While not directly exploitable, it can aid attackers in understanding system behavior.",
+      "potential_risk_or_impact": "Excessive logging in debug mode may lead to information disclosure or performance degradation due to high log volume. It could also provide insights into the Docker daemon's internal workings for an attacker.",
+      "solution_suggestion": "Disable debug mode unless actively troubleshooting. Debug logs should be limited to development environments and reviewed regularly for sensitive data.",
+      "corrected_line": "  \"debug\": false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Log driver set to none, disabling container logging",
+      "issue_line_content": "  \"log-driver\": \"none\",",
+      "warning_level": "moderate",
+      "issue_description": "Setting the log driver to 'none' disables all container logs. This can hinder forensic analysis and monitoring of container activity, potentially masking malicious behavior or operational issues.",
+      "potential_risk_or_impact": "Without logging, it becomes difficult to detect security incidents, audit actions, or troubleshoot problems within containers. It also violates best practices for compliance and operational visibility.",
+      "solution_suggestion": "Use a secure log driver such as 'json-file' with rotation policies enabled, or integrate with centralized logging systems like syslog or ELK stack for better observability and incident response capabilities.",
+      "corrected_line": "  \"log-driver\": \"json-file\""
+    }
+  ]
+}

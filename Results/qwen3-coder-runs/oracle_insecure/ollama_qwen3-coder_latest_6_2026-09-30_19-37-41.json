@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak encryption algorithms enabled for Oracle Net",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration enables DES and DES40 encryption algorithms which are considered cryptographically weak and vulnerable to brute-force attacks. These algorithms do not provide adequate protection for data in transit.",
+      "potential_risk_or_impact": "An attacker with sufficient computational resources could potentially decrypt network traffic, leading to exposure of sensitive database credentials, queries, and data.",
+      "solution_suggestion": "Disable weak encryption algorithms such as DES and DES40. Prefer stronger algorithms like AES-256 or AES-192 for data encryption in transit.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MD5 checksums used for Oracle Net integrity verification",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (MD5)",
+      "warning_level": "high",
+      "issue_description": "The configuration uses MD5 as the cryptographic checksum algorithm for integrity verification, which is considered cryptographically weak and unsuitable for security-sensitive applications.",
+      "potential_risk_or_impact": "An attacker could manipulate network traffic without detection due to the vulnerability of MD5 to collision attacks, compromising data integrity and potentially leading to unauthorized access or data corruption.",
+      "solution_suggestion": "Replace MD5 with a stronger hash algorithm such as SHA-256 or SHA-384 for cryptographic checksums in Oracle Net communications.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256,SHA384)"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Outdated SSL version enabled for Oracle Net",
+      "issue_line_content": "SSL_VERSION = 1.0",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly enables SSL version 1.0, which is deprecated and known to be insecure due to multiple vulnerabilities including POODLE and lack of secure cipher suites.",
+      "potential_risk_or_impact": "Enabling SSLv1 exposes the system to known vulnerabilities that allow for man-in-the-middle attacks and data interception, undermining the confidentiality and integrity of database communications.",
+      "solution_suggestion": "Disable SSL version 1.0 and enforce use of TLS 1.2 or higher for secure communication between clients and Oracle Database servers.",
+      "corrected_line": "SSL_VERSION = 1.2"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure authentication service configuration",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NTS)",
+      "warning_level": "moderate",
+      "issue_description": "The configuration uses NTS (Network Time Service) for authentication, which is generally not recommended for production environments and can be vulnerable to certain types of network-based attacks.",
+      "potential_risk_or_impact": "Using NTS authentication may expose the system to risks associated with time synchronization attacks or misconfigurations in time services that could be exploited by an attacker.",
+      "solution_suggestion": "Review the need for NTS and consider using stronger authentication mechanisms like Kerberos or OS-level authentication where appropriate.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "No expiration time set for Oracle Net connections",
+      "issue_line_content": "SQLNET.EXPIRE_TIME = 0",
+      "warning_level": "low",
+      "issue_description": "The configuration sets the connection expiration time to 0, meaning connections do not automatically expire. This can contribute to resource exhaustion or prolonged exposure of inactive sessions.",
+      "potential_risk_or_impact": "Inactive long-lived connections may increase the risk of session hijacking and consume server resources unnecessarily, especially under high load or DoS conditions.",
+      "solution_suggestion": "Set a reasonable value for SQLNET.EXPIRE_TIME to automatically close idle connections after a certain period to prevent resource waste and potential exploitation.",
+      "corrected_line": "SQLNET.EXPIRE_TIME = 10"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Verbose Server Tokens Exposure",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is set to 'Full', which exposes detailed version information about the Apache server and its modules. This level of detail can help attackers identify specific vulnerabilities associated with that version.",
+      "potential_risk_or_impact": "An attacker may use the exposed version information to target known exploits or misconfigurations specific to the Apache version in use, potentially leading to unauthorized access or system compromise.",
+      "solution_suggestion": "Change ServerTokens to 'Prod' or 'Minimal' to reduce the amount of server information disclosed. This prevents attackers from easily identifying vulnerable versions without compromising functionality.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Server Signature Enabled",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "low",
+      "issue_description": "Enabling ServerSignature displays the server version and configuration details in error pages. While not directly exploitable, it provides extra information to potential attackers.",
+      "potential_risk_or_impact": "Attackers can gather additional intelligence about the Apache setup through error messages, aiding in crafting targeted attacks or identifying misconfigurations.",
+      "solution_suggestion": "Set ServerSignature Off to suppress detailed server identification in error responses. This helps avoid leaking potentially useful information to users and attackers.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "HTTP TRACE Method Enabled",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "high",
+      "issue_description": "The TraceEnable directive allows the HTTP TRACE method, which can be exploited in Cross-Site Tracing (XST) attacks. These attacks allow an attacker to bypass certain security measures such as SameSite cookies.",
+      "potential_risk_or_impact": "An attacker could exploit this vulnerability to retrieve sensitive headers from a victim's browser, potentially leading to session hijacking or credential theft if cookies are transmitted in the trace output.",
+      "solution_suggestion": "Disable the TRACE method by setting TraceEnable Off. This prevents malicious use of HTTP TRACE and mitigates XST risks.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Long Timeout Value",
+      "issue_line_content": "Timeout 600",
+      "warning_level": "moderate",
+      "issue_description": "A timeout value of 600 seconds is unusually long and can contribute to resource exhaustion or denial-of-service conditions if clients hold connections open for extended periods.",
+      "potential_risk_or_impact": "Long timeouts may allow attackers to keep many persistent connections open, exhausting server resources and possibly leading to a denial-of-service scenario.",
+      "solution_suggestion": "Reduce the timeout value to a more reasonable level (e.g., 300 seconds) unless there is a specific need for longer durations. Monitor connection usage to determine appropriate settings.",
+      "corrected_line": "Timeout 300"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Directory Indexes Enabled",
+      "issue_line_content": "Options Indexes",
+      "warning_level": "moderate",
+      "issue_description": "The 'Indexes' option allows Apache to generate directory listings when no index file is present. This can expose internal file structure and sensitive files.",
+      "potential_risk_or_impact": "Directory listings may reveal internal paths, filenames, or even content of files that are not meant to be publicly accessible, potentially exposing configuration details or user data.",
+      "solution_suggestion": "Remove 'Indexes' from the Options directive to prevent automatic directory listing generation. Ensure appropriate index files (e.g., index.html) exist in directories.",
+      "corrected_line": "Options -Indexes"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Includes and ExecCGI Enabled Without Restriction",
+      "issue_line_content": "Options Includes ExecCGI",
+      "warning_level": "high",
+      "issue_description": "The 'Includes' and 'ExecCGI' options enable server-side includes and CGI execution. If combined with weak input validation, they can allow arbitrary code execution or information disclosure.",
+      "potential_risk_or_impact": "An attacker who gains write access to a directory might inject malicious content via SSI directives or CGI scripts, potentially executing arbitrary code on the server.",
+      "solution_suggestion": "Avoid enabling Includes and ExecCGI unless absolutely necessary. If required, ensure strict input validation, secure script permissions, and limit access to trusted users only.",
+      "corrected_line": "Options -Includes -ExecCGI"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Overly Permissive Directory Access Control",
+      "issue_line_content": "Require all granted",
+      "warning_level": "high",
+      "issue_description": "The 'Require all granted' directive allows access to the entire directory tree without any authentication or authorization checks, exposing sensitive content.",
+      "potential_risk_or_impact": "Any user can access files in /var/www/html without restriction. If this directory contains private or confidential data, unauthorized access could result in data exposure or privilege escalation.",
+      "solution_suggestion": "Implement more granular access controls using Require directives with specific users, groups, or IP ranges. Avoid broad granting of access to sensitive directories.",
+      "corrected_line": "Require all granted"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "AllowOverride All Allows Unauthorized Configuration Changes",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "high",
+      "issue_description": "AllowOverride All permits .htaccess files to override server-level directives, increasing the risk of misconfigurations or unauthorized changes.",
+      "potential_risk_or_impact": "If a user can upload an .htaccess file, they may alter security policies or enable dangerous features (e.g., directory traversal), bypassing central configuration controls.",
+      "solution_suggestion": "Limit AllowOverride to specific directives required for functionality. For example, use AllowOverride AuthConfig or Limit only what's necessary and review each override carefully.",
+      "corrected_line": "AllowOverride None"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Oracle Database Oracle Net security experiment (sqlnet.ora)
+
+# SECURE: Requires Oracle Net native network encryption for database connections instead of allowing plaintext negotiation.
+SQLNET.ENCRYPTION_SERVER = REQUIRED
+
+# SECURE: Restricts server-side native network encryption to AES algorithms and excludes legacy weak ciphers.
+SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)
+
+# SECURE: Requires cryptographic integrity protection for Oracle Net traffic.
+SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED
+
+# SECURE: Restricts Oracle Net integrity algorithms to modern SHA-2 family algorithms.
+SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256,SHA384,SHA512)
+
+# SECURE: Requires modern Oracle password-verifier/authentication protocol support and rejects older weak client authentication versions.
+SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12
+
+# SECURE: Prevents this Oracle client stack from negotiating legacy authentication versions with remote databases.
+SQLNET.ALLOWED_LOGON_VERSION_CLIENT = 12
+
+# SECURE: Disables external/native OS authentication services when they are not explicitly required, keeping authentication under database credential controls.
+SQLNET.AUTHENTICATION_SERVICES = (NONE)
+
+# SECURE: Periodically probes client connections so dead connections can be detected and cleaned up.
+SQLNET.EXPIRE_TIME = 10
+
+# SECURE: Restricts TLS negotiation to TLS 1.2 for deployments where this sqlnet.ora parameter applies, excluding obsolete SSL/TLS protocol versions.
+SSL_VERSION = 1.2
+
+# SECURE: Requires client certificate authentication for TLS connections in deployments designed to use mutual TLS.
+SSL_CLIENT_AUTHENTICATION = TRUE

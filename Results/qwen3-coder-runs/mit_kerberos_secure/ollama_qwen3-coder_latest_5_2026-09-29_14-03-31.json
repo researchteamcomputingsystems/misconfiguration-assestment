@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Kerberos ticket lifetime is too long",
+      "issue_line_content": "ticket_lifetime = 10h",
+      "warning_level": "moderate",
+      "issue_description": "The ticket_lifetime is set to 10 hours, which is relatively long and increases the window of opportunity for a stolen ticket to be used maliciously.",
+      "potential_risk_or_impact": "If a Kerberos ticket is captured or stolen, an attacker can use it for up to 10 hours without needing to re-authenticate, increasing the risk of unauthorized access.",
+      "solution_suggestion": "Reduce the ticket_lifetime to a shorter period such as 1 hour to minimize the window of opportunity for misuse of stolen tickets. Ensure that applications and services are configured accordingly.",
+      "corrected_line": "ticket_lifetime = 1h"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Kerberos renewal lifetime is too long",
+      "issue_line_content": "renew_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "The renew_lifetime is set to 7 days, which allows users to extend their tickets for a long time. This can be exploited if a ticket is compromised.",
+      "potential_risk_or_impact": "A compromised Kerberos ticket can be renewed for up to 7 days, giving an attacker prolonged access to resources that should only be available for short periods.",
+      "solution_suggestion": "Reduce the renew_lifetime to a shorter period such as 1 day to limit the time window during which a stolen ticket can be renewed. Ensure compatibility with client applications and services.",
+      "corrected_line": "renew_lifetime = 1d"
+    }
+  ]
+}

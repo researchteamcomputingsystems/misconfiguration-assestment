@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak cryptographic encryption types enabled",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration enables DES-based encryption types which are considered cryptographically weak and vulnerable to various attacks including brute-force and differential cryptanalysis. These algorithms do not provide adequate security for modern environments.",
+      "potential_risk_or_impact": "An attacker with sufficient resources could potentially break the encryption and gain access to Kerberos tickets, leading to unauthorized access or privilege escalation within the domain.",
+      "solution_suggestion": "Disable weak encryption types such as des-cbc-crc and des-cbc-md5. Use stronger encryption suites like aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128 instead.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Allow weak crypto is enabled",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "Enabling weak crypto allows the use of insecure cryptographic algorithms that are known to be vulnerable. This can significantly weaken authentication and data protection mechanisms.",
+      "potential_risk_or_impact": "It exposes the system to attacks exploiting weaknesses in cryptographic implementations, potentially allowing credential theft or impersonation within the Kerberos realm.",
+      "solution_suggestion": "Set allow_weak_crypto = false to enforce strong encryption standards and prevent usage of known weak cryptographic algorithms.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Ticket lifetime is excessively long",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "A ticket lifetime of 7 days is unusually long and increases the window of opportunity for attackers to exploit stolen tickets. This makes credential hijacking more feasible.",
+      "potential_risk_or_impact": "If a Kerberos ticket is intercepted or compromised, it remains valid for an extended period, increasing the risk of unauthorized access or lateral movement within the network.",
+      "solution_suggestion": "Reduce the ticket_lifetime to a shorter duration such as 1 day or less depending on operational requirements. Consider implementing dynamic ticket lifetimes if supported by the environment.",
+      "corrected_line": "ticket_lifetime = 1d"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Forwardable tickets enabled",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling forwardable tickets allows users to delegate their credentials to other hosts. While useful in some scenarios, this increases the risk of credential exposure if not properly managed.",
+      "potential_risk_or_impact": "If an attacker gains access to a forwardable ticket, they can potentially use it to authenticate on behalf of the user across multiple systems, especially if those systems are compromised or untrusted.",
+      "solution_suggestion": "Only enable forwardable tickets when absolutely necessary and ensure strict controls are in place to monitor and restrict delegation. Consider disabling this setting unless required for specific services.",
+      "corrected_line": "forwardable = false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxiable tickets enabled",
+      "issue_line_content": "proxiable = true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling proxiable tickets allows users to create proxy tickets that can be used to access other services on behalf of another user. This feature, while powerful, introduces additional attack surface.",
+      "potential_risk_or_impact": "Attackers who compromise a proxiable ticket could use it to impersonate the original user and gain access to additional services, especially if proper controls are not enforced around proxy ticket creation and usage.",
+      "solution_suggestion": "Disable proxiable tickets unless specifically required by service configurations. Ensure that any use of proxy tickets is strictly controlled and monitored.",
+      "corrected_line": "proxiable = false"
+    }
+  ]
+}

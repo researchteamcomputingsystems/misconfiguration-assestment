@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB Binds to Localhost Only",
+      "issue_line_content": "bindIp: 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The MongoDB configuration binds only to the localhost interface, which limits access to the database server to local processes only. While this restricts external exposure, it also means that any application running on the same host must be configured correctly to connect.",
+      "potential_risk_or_impact": "If applications are misconfigured or improperly secured, they may expose MongoDB interfaces to unauthorized users within the local network or compromise the integrity of data stored in MongoDB by allowing local processes to access it without proper authentication or authorization checks.",
+      "solution_suggestion": "Ensure that all local applications connecting to MongoDB have appropriate authentication and authorization mechanisms enabled. If remote access is required, bind to specific interfaces instead of localhost, and implement strong network-level access controls such as firewalls or VPNs.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS Protocol Version Restriction",
+      "issue_line_content": "disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "low",
+      "issue_description": "The configuration disables older TLS versions (TLS 1.0 and 1.1), which is a positive security control. However, the implementation may not be sufficient to prevent legacy client compatibility issues if older clients are still in use.",
+      "potential_risk_or_impact": "Some legacy systems or outdated client software might fail to connect due to disabled TLS protocols. This could lead to service availability concerns but does not introduce a direct security vulnerability.",
+      "solution_suggestion": "Ensure that all connected clients support at least TLS 1.2 or higher. Monitor for any legacy connections that may require additional configuration adjustments.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "MongoDB Authorization Enabled",
+      "issue_line_content": "authorization: enabled",
+      "warning_level": "low",
+      "issue_description": "Authorization is enabled, which is a good security practice. However, it's critical to ensure that the correct user roles and permissions are assigned to prevent unauthorized access.",
+      "potential_risk_or_impact": "If default or weak user accounts exist with excessive privileges, attackers could gain access to sensitive data or perform administrative actions even if authorization is enabled.",
+      "solution_suggestion": "Regularly audit user accounts and their associated roles. Ensure that users are granted only the minimum necessary permissions required for their function.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "JavaScript Execution Disabled",
+      "issue_line_content": "javascriptEnabled: false",
+      "warning_level": "low",
+      "issue_description": "MongoDB JavaScript execution is disabled, which helps reduce the attack surface by preventing potentially malicious code from being executed in database queries.",
+      "potential_risk_or_impact": "This setting reduces risk related to injection attacks or privilege escalation through JavaScript-based exploits. However, it may limit certain advanced functionality that relies on server-side JavaScript.",
+      "solution_suggestion": "Ensure that disabling JavaScript is intentional and aligned with the security posture of the environment. Review applications to confirm that they do not rely on server-side JavaScript execution.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Localhost Auth Bypass Disabled",
+      "issue_line_content": "enableLocalhostAuthBypass: false",
+      "warning_level": "low",
+      "issue_description": "The localhost authentication bypass is disabled, which enhances security by enforcing strict authentication for local connections.",
+      "potential_risk_or_impact": "This prevents unauthorized access from local users who might otherwise be able to bypass authentication when connecting locally. It ensures that all connections, including those from localhost, must authenticate properly.",
+      "solution_suggestion": "Continue to enforce strict authentication for all connections, especially in environments where local users may have elevated privileges.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Fork Process Management Enabled",
+      "issue_line_content": "fork: true",
+      "warning_level": "low",
+      "issue_description": "MongoDB is configured to fork into background processes, which can be beneficial for service management but requires careful consideration of process isolation and logging.",
+      "potential_risk_or_impact": "Improperly managed forked processes may increase the risk of privilege escalation or resource contention. Additionally, if logs are not properly redirected, monitoring and auditing could be compromised.",
+      "solution_suggestion": "Verify that the MongoDB service is running under appropriate privileges and that logging is properly configured to capture relevant audit information from forked processes.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Information Disclosure via ServerTokens Full",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is set to 'Full', which exposes detailed version information about the Apache server and its modules. This level of detail can be exploited by attackers to identify specific vulnerabilities in the server software.",
+      "potential_risk_or_impact": "Attackers may use the disclosed version information to target known exploits or misconfigurations specific to that version of Apache, increasing the attack surface and potential for compromise.",
+      "solution_suggestion": "Set ServerTokens to 'Prod' or 'Minimal' to reduce information disclosure. This limits the version details exposed in HTTP headers while maintaining basic functionality.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Information Disclosure via ServerSignature On",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The ServerSignature directive is enabled, which allows Apache to display additional server information (such as version and modules) in error pages. This can help attackers gather information about the system.",
+      "potential_risk_or_impact": "An attacker could use this information to tailor attacks based on the specific version or configuration of the web server, making exploitation easier.",
+      "solution_suggestion": "Disable ServerSignature by setting it to 'Off'. This removes the extra server details from error responses.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "HTTP TRACE Method Enabled",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "high",
+      "issue_description": "The TraceEnable directive is set to 'On', which allows the HTTP TRACE method. This can be exploited in Cross-Site Tracing (XST) attacks, where malicious scripts can access cookies and other sensitive data through the TRACE method.",
+      "potential_risk_or_impact": "An attacker could exploit this to perform cross-site tracing attacks that may allow them to steal session tokens or other sensitive information transmitted via HTTP headers.",
+      "solution_suggestion": "Disable the TRACE method by setting TraceEnable to 'Off'. This prevents potential XST attacks.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory Indexing Enabled",
+      "issue_line_content": "Options Indexes",
+      "warning_level": "moderate",
+      "issue_description": "The 'Indexes' option is enabled in the directory configuration, which allows Apache to list directory contents if no index file is present. This can expose files and directories that should remain hidden.",
+      "potential_risk_or_impact": "Unintended exposure of sensitive files or directory structures, potentially leading to unauthorized access or information leakage.",
+      "solution_suggestion": "Remove 'Indexes' from the Options directive to disable automatic directory listing. Ensure proper index files are present instead.",
+      "corrected_line": "Options -Indexes"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Directory Includes Enabled",
+      "issue_line_content": "Options Includes",
+      "warning_level": "high",
+      "issue_description": "The 'Includes' option is enabled, allowing server-side includes (SSI). If misconfigured or exploited, SSI can lead to code injection or arbitrary command execution.",
+      "potential_risk_or_impact": "Attackers may be able to inject malicious code through SSI directives, leading to remote code execution or privilege escalation within the web server environment.",
+      "solution_suggestion": "Disable 'Includes' unless explicitly required. Remove 'Includes' from the Options directive and consider alternative methods for dynamic content generation.",
+      "corrected_line": "Options -Includes"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "ExecCGI Enabled Without Restrictions",
+      "issue_line_content": "Options ExecCGI",
+      "warning_level": "high",
+      "issue_description": "The 'ExecCGI' option is enabled, allowing execution of CGI scripts. If not properly secured, this can enable arbitrary code execution via CGI scripts.",
+      "potential_risk_or_impact": "An attacker could upload and execute malicious CGI scripts, leading to full control over the web server or compromise of underlying systems.",
+      "solution_suggestion": "Disable 'ExecCGI' unless absolutely necessary. Alternatively, ensure strict access controls and validation on any directory where CGI scripts are allowed.",
+      "corrected_line": "Options -ExecCGI"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "AllowOverride All",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "high",
+      "issue_description": "The AllowOverride directive is set to 'All', which allows .htaccess files to override server configuration directives. This can lead to unintended behavior or security flaws introduced by untrusted users.",
+      "potential_risk_or_impact": "Untrusted users with write access to web directories could use .htaccess files to bypass server-level security restrictions, potentially compromising the entire system.",
+      "solution_suggestion": "Limit AllowOverride to only necessary directives. Use specific values like 'None', 'AuthConfig', or 'FileInfo' depending on requirements, and avoid 'All'.",
+      "corrected_line": "AllowOverride None"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "FileETag All Enabled",
+      "issue_line_content": "FileETag All",
+      "warning_level": "low",
+      "issue_description": "The FileETag directive is set to 'All', which includes file size, modification time, and inode number in ETags. While not inherently insecure, it increases information leakage.",
+      "potential_risk_or_impact": "Exposing internal metadata about files (e.g., inode numbers) can aid attackers in gathering system-specific details that may be useful for further exploitation.",
+      "solution_suggestion": "Consider reducing the ETag components to 'None' or only include necessary elements like modification time. Avoid including file inode numbers unless strictly needed.",
+      "corrected_line": "FileETag MTime"
+    }
+  ]
+}

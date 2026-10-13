@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak SSL/TLS cipher configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The configured SSL ciphers include 'HIGH' which may still include weak or deprecated cipher suites, and the exclusion of 3DES is good but does not ensure the use of modern, secure cipher suites. The configuration may allow older, less secure algorithms.",
+      "potential_risk_or_impact": "An attacker could potentially exploit weaker cipher suites to perform man-in-the-middle attacks or decrypt traffic if the server supports legacy or weak ciphers.",
+      "solution_suggestion": "Use a more restrictive set of cipher suites that align with current best practices, such as those recommended by Mozilla's SSL Configuration Generator or similar authorities. Avoid using 'HIGH' which is too broad and includes older insecure algorithms.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing HSTS header",
+      "issue_line_content": "add_header X-Content-Type-Options \"nosniff\" always;",
+      "warning_level": "low",
+      "issue_description": "While the configuration includes the X-Content-Type-Options header, it is missing the Strict-Transport-Security (HSTS) header which enforces secure (HTTPS) connections and prevents downgrade attacks.",
+      "potential_risk_or_impact": "Without HSTS, users might be vulnerable to protocol downgrade attacks where an attacker forces a connection to HTTP instead of HTTPS. This can lead to exposure of sensitive data.",
+      "solution_suggestion": "Add the Strict-Transport-Security header with appropriate parameters like max-age and includeSubDomains to enforce secure connections across all subdomains.",
+      "corrected_line": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;"
+    }
+  ]
+}

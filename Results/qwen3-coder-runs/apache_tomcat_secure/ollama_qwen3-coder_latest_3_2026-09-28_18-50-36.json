@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure Server Header Exposure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the Connector configuration exposes the server name 'SecureGateway' in HTTP response headers. This provides unnecessary information disclosure about the underlying software and version.",
+      "potential_risk_or_impact": "An attacker can identify the exact application server type and potentially exploit known vulnerabilities specific to that version.",
+      "solution_suggestion": "Remove or sanitize the 'server' attribute from the Connector directive to prevent exposure of internal server details in HTTP headers.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "X-Powered-By Header Disclosure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The 'xpoweredBy' setting is set to false, which correctly prevents the X-Powered-By header from being sent. However, it's not explicitly configured in all connector definitions, potentially leading to inconsistent behavior.",
+      "potential_risk_or_impact": "If other connectors are not properly configured, the X-Powered-By header might still be exposed, revealing backend technologies used by the application.",
+      "solution_suggestion": "Ensure that all HTTP connectors explicitly define xpoweredBy=\"false\" to maintain consistent security posture across all endpoints.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow Trace Method Enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'allowTrace' setting is correctly disabled, but the configuration does not explicitly define it in all connectors. It's assumed to default to true in some environments, increasing vulnerability to certain attacks.",
+      "potential_risk_or_impact": "If the allowTrace directive is not properly configured, it can enable TRACE method usage, which may lead to Cross-Site Tracing (XST) attacks that could expose session cookies or other sensitive data.",
+      "solution_suggestion": "Explicitly set allowTrace=\"false\" in all HTTP connector configurations to ensure consistent behavior and prevent potential security risks.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Missing HTTP Strict Transport Security (HSTS)",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" connectionTimeout=\"20000\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration lacks explicit HSTS headers or settings, making the application vulnerable to downgrade attacks and man-in-the-middle (MITM) threats.",
+      "potential_risk_or_impact": "Without HSTS enforcement, users might be exposed to MITM attacks where an attacker could force a downgrade to HTTP, potentially stealing session tokens or sensitive data.",
+      "solution_suggestion": "Configure HSTS headers at the application level or use a reverse proxy with HSTS enabled. Alternatively, add appropriate directives in Tomcat's context configuration if supported.",
+      "corrected_line": ""
+    }
+  ]
+}

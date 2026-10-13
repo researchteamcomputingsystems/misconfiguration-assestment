@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak encryption types enabled for Kerberos",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration enables DES encryption types, which are cryptographically weak and vulnerable to brute-force attacks. These algorithms are deprecated and should not be used in secure environments.",
+      "potential_risk_or_impact": "An attacker with sufficient computational resources could potentially crack these weak encryption keys, leading to unauthorized access to Kerberos tickets and possible privilege escalation within the domain.",
+      "solution_suggestion": "Remove DES-based encryption types from permitted_enctypes and default_tkt_enctypes. Use stronger encryption types such as aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Default ticket encryption type uses DES",
+      "issue_line_content": "default_tkt_enctypes = des-cbc-crc",
+      "warning_level": "high",
+      "issue_description": "The default ticket encryption type is set to DES, which is a weak and deprecated encryption algorithm. Using DES for Kerberos tickets compromises the integrity and confidentiality of authentication tokens.",
+      "potential_risk_or_impact": "An attacker who intercepts or modifies Kerberos tickets can exploit the weakness in DES to impersonate users or gain unauthorized access to services protected by Kerberos.",
+      "solution_suggestion": "Change default_tkt_enctypes to a secure encryption type like aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128.",
+      "corrected_line": "default_tkt_enctypes = aes256-cts-hmac-sha384-192"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak ticket lifetime settings",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "The ticket lifetime is set to 7 days, which is relatively long and increases the window of opportunity for attackers to exploit stolen or intercepted tickets.",
+      "potential_risk_or_impact": "If a Kerberos ticket is compromised, an attacker has up to 7 days to use it before renewal. This can lead to prolonged unauthorized access if the ticket is not properly monitored or revoked.",
+      "solution_suggestion": "Reduce the ticket_lifetime to a shorter duration such as 24 hours or less, depending on operational requirements and acceptable risk tolerance.",
+      "corrected_line": "ticket_lifetime = 24h"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Forwardable tickets enabled",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "The forwardable attribute allows tickets to be forwarded to other hosts, increasing the risk of credential exposure if any host in the chain is compromised.",
+      "potential_risk_or_impact": "If an attacker gains access to a system where a forwardable ticket was used, they can potentially forward that ticket to additional systems and escalate privileges across the domain.",
+      "solution_suggestion": "Set forwardable = false unless there's a strong operational requirement for forwarding tickets. This reduces the scope of potential compromise in case of host breaches.",
+      "corrected_line": "forwardable = false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxiable tickets enabled",
+      "issue_line_content": "proxiable = true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling proxiable tickets allows a user to obtain service tickets on behalf of another user, which can be exploited in privilege escalation scenarios.",
+      "potential_risk_or_impact": "If an attacker compromises a service that uses proxyable tickets, they may be able to impersonate other users and perform actions with elevated privileges.",
+      "solution_suggestion": "Set proxiable = false unless explicitly required for specific services or workflows. This limits the potential impact of compromised service tickets.",
+      "corrected_line": "proxiable = false"
+    }
+  ]
+}

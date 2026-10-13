@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure Server Header Exposure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the HTTP connector exposes internal server information. This can aid attackers in identifying the web server type and version, which may be used to exploit known vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could use this information to tailor attacks specific to the identified Tomcat version or related components, increasing the likelihood of successful exploitation.",
+      "solution_suggestion": "Remove or obscure the 'server' attribute in the connector configuration to prevent exposure of internal server identity. Consider using a generic or custom server header that does not reveal sensitive details.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Multiple HTTP Connectors with Redundant Settings",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "low",
+      "issue_description": "There are multiple connector definitions for the same port (8080) with overlapping or redundant settings. This can cause confusion and potential misconfigurations.",
+      "potential_risk_or_impact": "While not directly insecure, this configuration may lead to unexpected behavior or operational errors due to conflicting settings across multiple connectors.",
+      "solution_suggestion": "Consolidate connector definitions into a single entry with all necessary attributes properly configured. Ensure that duplicate connectors are removed unless required for specific functionality.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Missing Secure Cookie Attributes",
+      "issue_line_content": "      <CookieProcessor className=\"org.apache.tomcat.util.http.Rfc6265CookieProcessor\" sameSiteCookies=\"strict\" />",
+      "warning_level": "moderate",
+      "issue_description": "Although SameSite is set to 'strict', the configuration lacks explicit HttpOnly and Secure flags on cookies. This may expose cookies to cross-site scripting (XSS) or man-in-the-middle attacks.",
+      "potential_risk_or_impact": "Cookies without HttpOnly or Secure flags could be accessible via client-side scripts or transmitted over insecure channels, leading to session hijacking or credential theft.",
+      "solution_suggestion": "Ensure that cookie attributes such as 'HttpOnly' and 'Secure' are enabled in the application context or globally within Tomcat settings. These should be set at both the container and application levels for comprehensive protection.",
+      "corrected_line": ""
+    }
+  ]
+}

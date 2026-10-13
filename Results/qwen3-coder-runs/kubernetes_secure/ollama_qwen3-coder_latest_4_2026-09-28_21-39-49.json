@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Host network access enabled for kube-apiserver Pod",
+      "issue_line_content": "  hostNetwork: true",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver Pod is configured to use the host network namespace, which exposes its network interfaces directly to the host machine. This increases the attack surface and allows potential adversaries to access the API server's ports and services running on the host.",
+      "potential_risk_or_impact": "An attacker who compromises a container in the same pod or gains access to the node could potentially exploit the exposed network endpoints of the kube-apiserver, leading to unauthorized access to Kubernetes cluster resources, privilege escalation, or data breaches.",
+      "solution_suggestion": "Avoid using hostNetwork: true unless absolutely necessary. Instead, configure proper networking and service exposure using Kubernetes Services and Ingress controllers. If host-level access is required for performance reasons, ensure strict network policies are applied to limit communication between pods and the host.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing TLS configuration for kube-apiserver",
+      "issue_line_content": "    - kube-apiserver",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver command does not specify any TLS configuration parameters, which is a critical omission in securing the API server. Without explicit TLS settings, it defaults to insecure configurations or may be vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "Without proper TLS configuration, communications with the API server can be intercepted and manipulated, allowing unauthorized parties to read sensitive information, modify requests, or impersonate legitimate clients.",
+      "solution_suggestion": "Explicitly configure TLS parameters such as --tls-cert-file, --tls-private-key-file, and --client-ca-file to enforce secure encrypted communication. Ensure that only trusted certificates are accepted for client authentication and that strong cipher suites are used.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Audit log size limit not enforced with rotation policy",
+      "issue_line_content": "    - --audit-log-maxsize=100",
+      "warning_level": "moderate",
+      "issue_description": "While the audit log maximum size is set to 100 MB, there's no explicit enforcement of log rotation or retention policies. This could lead to disk space exhaustion or loss of audit trail if logs are not managed properly.",
+      "potential_risk_or_impact": "If audit logs grow too large without proper rotation, they may fill up the disk space on the node, causing denial-of-service conditions and potentially masking security incidents by preventing new audit entries from being recorded.",
+      "solution_suggestion": "Implement a comprehensive log management strategy that includes regular log rotations, retention policies, and monitoring for disk usage. Use tools like logrotate or Kubernetes' built-in logging mechanisms to manage audit logs effectively.",
+      "corrected_line": ""
+    }
+  ]
+}

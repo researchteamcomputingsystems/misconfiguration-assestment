@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PostgreSQL server binds to localhost only",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The PostgreSQL server is configured to listen only on the localhost interface. While this restricts external access, it may limit legitimate use cases such as remote monitoring or application connections from other hosts in a secure network environment.",
+      "potential_risk_or_impact": "If applications or services need to connect remotely, they will not be able to do so unless additional configuration is applied to allow external connections. This can affect operational flexibility and deployment models where database access from multiple hosts is required.",
+      "solution_suggestion": "Ensure that the listen_addresses parameter is set appropriately based on network topology. For secure internal networks, consider specifying specific IP addresses or subnets rather than '*' to avoid unintended exposure.",
+      "corrected_line": "listen_addresses = 'localhost,192.168.1.10'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Logging level set to DDL statements only",
+      "issue_line_content": "log_statement = 'ddl'",
+      "warning_level": "low",
+      "issue_description": "The log_statement setting is configured to log only Data Definition Language (DDL) statements. This limits visibility into data manipulation and query execution which can be important for auditing purposes.",
+      "potential_risk_or_impact": "Limited logging reduces the ability to detect malicious or unauthorized data access patterns, potentially masking suspicious activities during database operations.",
+      "solution_suggestion": "Consider increasing the logging level to 'all' or at least 'mod' depending on your security requirements and performance impact tolerance. This will provide more comprehensive audit trail of all database activity.",
+      "corrected_line": "log_statement = 'all'"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Use of outdated shared_preload_libraries directive",
+      "issue_line_content": "shared_preload_libraries = 'pgaudit'",
+      "warning_level": "moderate",
+      "issue_description": "The pgaudit extension is loaded via shared_preload_libraries. While valid, this approach can be problematic if not managed properly due to potential conflicts or performance impacts.",
+      "potential_risk_or_impact": "If pgaudit fails to load correctly or causes compatibility issues, it could lead to PostgreSQL startup failures or degraded performance. Additionally, older versions of pgaudit may contain known vulnerabilities.",
+      "solution_suggestion": "Ensure that the pgaudit extension is up-to-date and compatible with the installed version of PostgreSQL. Monitor its behavior for any unexpected side effects after loading.",
+      "corrected_line": ""
+    }
+  ]
+}

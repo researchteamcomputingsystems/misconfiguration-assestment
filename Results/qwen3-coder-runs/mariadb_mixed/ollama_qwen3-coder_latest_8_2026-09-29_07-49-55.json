@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting bind-address settings",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The bind-address directive is set twice in the configuration file, with conflicting values. The first setting binds to 127.0.0.1 (localhost only), while the second sets it to 0.0.0.0 (all interfaces). This can lead to unpredictable network behavior and potentially expose the MariaDB service to unauthorized access.",
+      "potential_risk_or_impact": "An attacker could potentially connect to the MariaDB instance from external networks if the last-defined bind-address value is used, bypassing intended access restrictions. It may also cause unexpected behavior in how connections are handled.",
+      "solution_suggestion": "Remove or comment out one of the conflicting lines and ensure that only a single, intentional bind-address directive remains. If binding to all interfaces is necessary, make sure appropriate firewall rules are in place to restrict access.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local file import enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "high",
+      "issue_description": "The local-infile directive is enabled, allowing clients to load data from local files on the server using LOAD DATA LOCAL INFILE. This feature can be exploited in SQL injection attacks where an attacker uploads a malicious file and uses it to read sensitive data or execute arbitrary commands.",
+      "potential_risk_or_impact": "An attacker who gains access to a database user with sufficient privileges could use this capability to load local files from the server's filesystem, potentially accessing confidential data such as password hashes or configuration files.",
+      "solution_suggestion": "Disable local file imports by setting local-infile = 0. This setting should be enforced unless explicitly required for specific operations that cannot be achieved otherwise.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Empty secure-file-priv directive",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "moderate",
+      "issue_description": "The secure-file-priv directive is set to an empty value, which allows MariaDB to read and write files anywhere on the filesystem. This setting disables a key security feature that restricts file operations to a specific directory.",
+      "potential_risk_or_impact": "Without this restriction, database users may perform file I/O operations across the entire system, increasing the risk of accidental or malicious data exposure or manipulation. It also violates the principle of least privilege.",
+      "solution_suggestion": "Set secure-file-priv to a dedicated directory path where only necessary files are stored, such as /var/lib/mysql-files/. Ensure proper permissions are set on this directory to prevent unauthorized access.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Weak TLS versions allowed",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "moderate",
+      "issue_description": "The tls-version directive includes deprecated TLS 1.0 and 1.1 protocols, which are vulnerable to known security flaws like POODLE and BEAST attacks. These versions should be disabled to enforce stronger encryption standards.",
+      "potential_risk_or_impact": "Allowing older TLS versions increases the attack surface and makes it possible for adversaries to exploit known vulnerabilities in those protocols. This could lead to man-in-the-middle (MITM) attacks or session hijacking.",
+      "solution_suggestion": "Update the tls-version directive to only allow TLS 1.2 and higher, such as 'TLSv1.2,TLSv1.3'. Consult documentation for compatibility with client applications before making changes.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    }
+  ]
+}

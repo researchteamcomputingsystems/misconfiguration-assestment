@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent SSL protocol configuration",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The ssl_protocols directive is defined twice in the configuration with different values. The first definition specifies TLSv1.2 and TLSv1.3, while the second overrides it to include older and less secure protocols such as TLSv1 and TLSv1.1.",
+      "potential_risk_or_impact": "Including deprecated TLS versions (TLSv1, TLSv1.1) exposes the server to known vulnerabilities like POODLE and BEAST attacks, which can lead to decryption of sensitive data or man-in-the-middle attacks.",
+      "solution_suggestion": "Remove the second occurrence of ssl_protocols and ensure only secure TLS versions are allowed, such as TLSv1.2 and TLSv1.3.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The ssl_ciphers directive is set to 'ALL', which enables weak and deprecated ciphers including those with known vulnerabilities. This severely undermines the security of encrypted connections.",
+      "potential_risk_or_impact": "Enabling all ciphers allows an attacker to negotiate a connection using a weak or broken cipher suite, potentially leading to eavesdropping, data tampering, or impersonation.",
+      "solution_suggestion": "Replace 'ALL' with a strong, secure cipher list that excludes weak algorithms. A recommended configuration is HIGH:!aNULL:!MD5:!3DES.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Server tokens enabled in production environment",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "The server_tokens directive is set to 'on', which reveals Nginx version information in HTTP headers and error pages. This provides attackers with specific details about the web server software being used.",
+      "potential_risk_or_impact": "Exposing the exact Nginx version can help attackers identify known vulnerabilities or exploits specific to that version, increasing the attack surface.",
+      "solution_suggestion": "Set server_tokens off to suppress version information from responses and error messages for improved security hardening.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex enabled on public-facing site",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The autoindex directive is enabled in the server block, which allows directory listings to be generated for publicly accessible directories. This can expose internal file structures and potentially sensitive files.",
+      "potential_risk_or_impact": "Directory listing may reveal internal directory layout, configuration files, or other resources that should not be publicly accessible, increasing the risk of unauthorized access or data leakage.",
+      "solution_suggestion": "Disable autoindex unless explicitly required for a specific use case, and ensure proper access controls are enforced via location blocks if needed.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The proxy_ssl_verify directive is set to 'off', disabling certificate validation when communicating with backend services. This makes the system vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "Without verification, any attacker who can intercept traffic between Nginx and the backend service can impersonate it, potentially compromising data integrity and confidentiality.",
+      "solution_suggestion": "Enable proxy_ssl_verify and specify a trusted CA bundle for validating certificates. Set proxy_ssl_trusted_certificate to point to the appropriate certificate file.",
+      "corrected_line": ""
+    }
+  ]
+}

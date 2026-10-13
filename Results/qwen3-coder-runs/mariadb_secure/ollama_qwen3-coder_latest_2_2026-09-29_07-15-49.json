@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB server audit plugin loaded without proper configuration",
+      "issue_line_content": "plugin-load-add = server_audit",
+      "warning_level": "moderate",
+      "issue_description": "The server_audit plugin is loaded but there are no accompanying settings to control its behavior, such as the audit log file location, filter rules, or logging level. This can lead to uncontrolled logging and potential disk space exhaustion.",
+      "potential_risk_or_impact": "Uncontrolled logging may result in rapid disk space consumption, potentially causing denial of service or system instability. Additionally, without proper filtering, sensitive data might be exposed in audit logs.",
+      "solution_suggestion": "Configure the server_audit plugin with appropriate settings including log file location, filter rules, and logging levels to ensure that only necessary information is collected and stored securely.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MariaDB secure-file-priv directory may not be sufficiently restrictive",
+      "issue_line_content": "secure-file-priv = /var/lib/mysql-files",
+      "warning_level": "low",
+      "issue_description": "The secure-file-priv directive specifies a location for file operations, but the path itself is not explicitly secured against unauthorized access. If the directory permissions are not properly set, it could allow privilege escalation or data leakage.",
+      "potential_risk_or_impact": "If /var/lib/mysql-files has permissive permissions, an attacker with access to the MariaDB process may be able to read/write files in this location, potentially leading to privilege escalation or information disclosure.",
+      "solution_suggestion": "Ensure that the /var/lib/mysql-files directory is owned by the MariaDB user and has restrictive permissions (e.g., 700) to prevent unauthorized access or manipulation.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "MariaDB TLS version configuration may be outdated",
+      "issue_line_content": "tls-version = TLSv1.2,TLSv1.3",
+      "warning_level": "moderate",
+      "issue_description": "While TLSv1.2 and TLSv1.3 are considered secure, older versions of MariaDB may not fully support modern cipher suites or features that enhance security when using these versions. Additionally, if the version is set too broadly, it could allow weaker TLS configurations depending on client capabilities.",
+      "potential_risk_or_impact": "An outdated or misconfigured TLS version setting can lead to vulnerabilities if older clients attempt to connect with weak protocols or ciphers, increasing exposure to man-in-the-middle attacks or downgrade attacks.",
+      "solution_suggestion": "Review the MariaDB version and ensure that TLS configuration aligns with current best practices. Consider specifying more restrictive cipher suites and enforcing strong TLS versions (e.g., TLSv1.3 only) where supported.",
+      "corrected_line": ""
+    }
+  ]
+}

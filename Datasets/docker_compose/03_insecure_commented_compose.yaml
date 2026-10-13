@@ -1,0 +1,23 @@
+services:
+  app:
+    image: example/webapp:1.0.0
+    # INSECURE: Runs the container in privileged mode and largely defeats normal container isolation.
+    privileged: true
+    # INSECURE: Runs the application as container root.
+    user: '0:0'
+    # INSECURE: Adds all available Linux capabilities to the container.
+    cap_add: [ALL]
+    # INSECURE: Disables the default seccomp syscall filtering profile, exposing a much larger kernel syscall surface.
+    security_opt: [seccomp=unconfined]
+    # INSECURE: Leaves the container root filesystem writable, making post-compromise modification and persistence easier.
+    read_only: false
+    # INSECURE: Shares the host PID namespace, exposing host process information and weakening process isolation.
+    pid: host
+    # INSECURE: Shares the host network namespace, bypassing normal Docker network isolation.
+    network_mode: host
+    # INSECURE: Exposes the Docker daemon control socket to the container, potentially enabling host-level Docker control.
+    volumes: ['/var/run/docker.sock:/var/run/docker.sock']
+    # INSECURE: Publishes the application on every host IPv4 interface instead of limiting exposure to required interfaces.
+    ports: ['0.0.0.0:8080:8080']
+    # INSECURE: Removes the service PID limit, increasing exposure to process-exhaustion attacks.
+    pids_limit: -1

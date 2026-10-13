@@ -1,0 +1,53 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent SSL protocol configuration",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The ssl_protocols directive is defined twice with conflicting values. The first definition specifies TLSv1.2 and TLSv1.3, while the second one includes older and insecure versions like TLSv1 and TLSv1.1.",
+      "potential_risk_or_impact": "Including older TLS versions such as TLSv1 and TLSv1.1 exposes the server to known vulnerabilities including POODLE and BEAST attacks which can lead to data interception or compromise of encrypted communications.",
+      "solution_suggestion": "Remove the second ssl_protocols line that includes insecure protocols and keep only the secure ones (TLSv1.2 and TLSv1.3). Ensure no other conflicting definitions exist in the file or included configs.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "Using 'ALL' in ssl_ciphers allows all available ciphers, including weak or deprecated ones. This significantly reduces the security of TLS connections by enabling potentially insecure cipher suites.",
+      "potential_risk_or_impact": "An attacker can exploit weak cipher suites to perform downgrade attacks or break encryption, leading to unauthorized access to sensitive data transmitted over HTTPS.",
+      "solution_suggestion": "Replace 'ALL' with a strong, secure list of ciphers that excludes known weak algorithms. A recommended set is HIGH:!aNULL:!MD5:!3DES for better security.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;"
+    },
+    {
+      "issue_name": "Exposure of server tokens",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling server_tokens displays detailed version information in HTTP headers, which can be used by attackers to identify specific software versions and potential vulnerabilities.",
+      "potential_risk_or_impact": "Attackers may use the disclosed version information to target known exploits or misconfigurations associated with that software version, increasing attack surface and likelihood of successful compromise.",
+      "solution_suggestion": "Set server_tokens off to suppress version details in HTTP responses. This prevents leaking potentially exploitable version information without affecting functionality.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex enabled on public web directory",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling autoindex allows listing of files in directories without explicit file access control, potentially exposing sensitive content or internal structure.",
+      "potential_risk_or_impact": "If a directory does not have an index.html file, the server will display a list of all files within it. This could expose configuration files, source code, backups, or other sensitive data to unauthorized users.",
+      "solution_suggestion": "Disable autoindex unless specifically required for a particular use case. For most applications, disabling this feature enhances security by preventing unintended disclosure of directory contents.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy_ssl_verify removes the validation of SSL certificates for proxied connections, making it possible to intercept or manipulate traffic between Nginx and backend servers.",
+      "potential_risk_or_impact": "An attacker who controls a backend server or can man-in-the-middle communication could inject malicious content into requests passing through the proxy, compromising data integrity and confidentiality.",
+      "solution_suggestion": "Enable proxy_ssl_verify and set proxy_ssl_trusted_certificate to specify trusted CA certificates. This ensures that only properly authenticated backends are accepted in proxied communications.",
+      "corrected_line": ""
+    }
+  ]
+}

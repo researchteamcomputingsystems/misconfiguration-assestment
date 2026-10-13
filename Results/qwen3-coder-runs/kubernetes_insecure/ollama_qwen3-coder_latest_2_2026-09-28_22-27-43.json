@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Anonymous authentication is enabled",
+      "issue_line_content": "    - --anonymous-auth=true",
+      "warning_level": "high",
+      "issue_description": "The --anonymous-auth flag is set to true, which allows anonymous access to the Kubernetes API server. This configuration disables authentication requirements for API requests, enabling any user or process to access the API without credentials.",
+      "potential_risk_or_impact": "An attacker who gains network access to the API server can perform unauthorized actions such as reading cluster resources, modifying configurations, or escalating privileges within the cluster. This significantly undermines confidentiality and integrity of the Kubernetes environment.",
+      "solution_suggestion": "Disable anonymous authentication by setting --anonymous-auth=false to enforce strict authentication for all API requests.",
+      "corrected_line": "    - --anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure authorization mode is used",
+      "issue_line_content": "    - --authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The --authorization-mode flag is set to AlwaysAllow, which grants full access to all authenticated users. This bypasses any role-based access controls (RBAC) and allows any user with valid credentials to perform any action in the cluster.",
+      "potential_risk_or_impact": "Any individual with access to the API server can execute privileged operations like creating pods, modifying namespaces, accessing secrets, or deleting critical components without restriction. This creates a severe privilege escalation risk.",
+      "solution_suggestion": "Configure appropriate authorization modes such as RBAC (Role-Based Access Control) or Node-based authorization to limit user permissions based on defined policies.",
+      "corrected_line": "    - --authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Profiling endpoint is enabled",
+      "issue_line_content": "    - --profiling=true",
+      "warning_level": "moderate",
+      "issue_description": "The profiling endpoint is enabled, exposing internal performance data that could be leveraged for exploitation. Profiling information may include details about memory usage, CPU activity, and system behavior.",
+      "potential_risk_or_impact": "Attackers might use profiling data to understand application internals or identify potential vulnerabilities for further exploitation, especially if sensitive metrics are exposed.",
+      "solution_suggestion": "Disable profiling endpoints in production environments by setting --profiling=false to reduce attack surface.",
+      "corrected_line": "    - --profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit log path is not configured",
+      "issue_line_content": "    - --audit-log-path=",
+      "warning_level": "moderate",
+      "issue_description": "The audit log path is set to an empty string, meaning audit logs are not being written to disk. This prevents tracking of API server activities and limits incident response capabilities.",
+      "potential_risk_or_impact": "Without proper auditing, it becomes difficult to detect unauthorized access attempts or malicious behavior within the cluster. This also hampers compliance efforts requiring activity logging.",
+      "solution_suggestion": "Specify a valid audit log path using --audit-log-path=/var/log/kube-apiserver/audit.log to enable comprehensive audit logging of API server events.",
+      "corrected_line": "    - --audit-log-path=/var/log/kube-apiserver/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service account lookup is disabled",
+      "issue_line_content": "    - --service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "Disabling service account lookup (--service-account-lookup=false) reduces security by preventing verification of service accounts during authentication. This can lead to unauthorized access if improperly configured.",
+      "potential_risk_or_impact": "When disabled, the API server cannot validate service account tokens properly, potentially allowing invalid or compromised tokens to gain access to cluster resources.",
+      "solution_suggestion": "Enable service account lookup by setting --service-account-lookup=true to ensure that only valid service accounts are recognized during authentication.",
+      "corrected_line": "    - --service-account-lookup=true"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Request timeout is not set",
+      "issue_line_content": "    - --request-timeout=0",
+      "warning_level": "low",
+      "issue_description": "The request timeout is set to 0, which disables the timeout mechanism for API requests. This can lead to hanging connections and resource exhaustion under high load or DoS attacks.",
+      "potential_risk_or_impact": "A lack of request timeouts can result in denial-of-service conditions where resources are consumed indefinitely by long-running or malicious requests.",
+      "solution_suggestion": "Set a reasonable timeout value for API requests, e.g., --request-timeout=30s, to prevent indefinite hanging and improve system stability.",
+      "corrected_line": "    - --request-timeout=30s"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Unsafe admission plugins are enabled",
+      "issue_line_content": "    - --enable-admission-plugins=AlwaysAdmit",
+      "warning_level": "high",
+      "issue_description": "The AlwaysAdmit plugin is enabled, which allows all requests to pass through without enforcement of admission control policies. This bypasses any security mechanisms intended to restrict or validate incoming API calls.",
+      "potential_risk_or_impact": "With AlwaysAdmit active, malicious actors could submit unauthorized or potentially harmful requests without being filtered out by admission controllers, leading to potential compromise of cluster resources.",
+      "solution_suggestion": "Use a secure set of admission plugins that enforce required policies. For example, enable ResourceQuota, LimitRanger, and other recommended admission controllers.",
+      "corrected_line": "    - --enable-admission-plugins=NamespaceLifecycle,LimitRanger,ServiceAccount,PersistentVolumeLabel,DefaultStorageClass,DefaultTolerationSeconds,NodeRestriction,MutatingAdmissionWebhook,ValidatingAdmissionWebhook,ResourceQuota"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "Insecure port is exposed",
+      "issue_line_content": "    - --insecure-port=8080",
+      "warning_level": "high",
+      "issue_description": "The API server exposes an insecure HTTP port (8080), which allows unencrypted communication. This port should not be accessible from external networks due to lack of encryption and authentication.",
+      "potential_risk_or_impact": "Unencrypted traffic over the insecure port can expose sensitive information such as API tokens, credentials, or cluster data to eavesdroppers on the network. It also provides an easy vector for man-in-the-middle attacks.",
+      "solution_suggestion": "Ensure that --insecure-port is either disabled entirely or restricted to localhost only, and all communication is routed through secure HTTPS ports.",
+      "corrected_line": "    - --insecure-port=0"
+    }
+  ]
+}

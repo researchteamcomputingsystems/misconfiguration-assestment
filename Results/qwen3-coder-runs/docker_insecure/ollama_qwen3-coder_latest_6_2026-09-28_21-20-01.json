@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure registries are configured without verification",
+      "issue_line_content": "\"insecure-registries\": [\n    \"registry.example.com:5000\"\n  ]",
+      "warning_level": "high",
+      "issue_description": "The configuration enables access to an insecure registry by allowing unencrypted HTTP communication. This exposes the system to man-in-the-middle attacks, credential theft, and potential image tampering.",
+      "potential_risk_or_impact": "An attacker could intercept or modify container images during transfer, potentially leading to privilege escalation, data compromise, or execution of malicious code within containers.",
+      "solution_suggestion": "Remove insecure registries from the list unless absolutely necessary. If required, ensure that registry traffic is secured using TLS with valid certificates and that access is restricted via firewall rules.",
+      "corrected_line": "\"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Seccomp profile is set to unconfined",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "Setting seccomp to 'unconfined' disables system call filtering, which can allow containers to perform unauthorized operations and bypass security controls.",
+      "potential_risk_or_impact": "Containers may execute privileged system calls that could lead to privilege escalation or container breakout attacks.",
+      "solution_suggestion": "Use a restricted seccomp profile such as 'default' or a custom profile tailored for the application's needs. Ensure that only necessary system calls are allowed.",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Debug mode is enabled",
+      "issue_line_content": "\"debug\": true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling debug mode can expose sensitive information in logs and increase the risk of denial-of-service attacks due to verbose output.",
+      "potential_risk_or_impact": "Verbose logging may leak internal system details or configuration that could aid attackers in understanding the environment. Additionally, excessive log generation might overwhelm disk space or affect performance.",
+      "solution_suggestion": "Disable debug mode in production environments to reduce information disclosure and minimize potential performance impacts.",
+      "corrected_line": "\"debug\": false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Logging driver is set to none",
+      "issue_line_content": "\"log-driver\": \"none\"",
+      "warning_level": "moderate",
+      "issue_description": "Disabling logging via 'none' prevents audit trails and troubleshooting capabilities for containerized applications.",
+      "potential_risk_or_impact": "Without logs, it becomes difficult to monitor application behavior, detect anomalies, or investigate security incidents involving containers.",
+      "solution_suggestion": "Use an appropriate log driver like 'json-file', 'syslog', or 'journald' instead of disabling logging entirely. Ensure that logs are centrally collected and stored securely.",
+      "corrected_line": "\"log-driver\": \"json-file\""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "TLS is disabled for container daemon",
+      "issue_line_content": "\"tls\": false",
+      "warning_level": "high",
+      "issue_description": "Disabling TLS makes communication between the Docker client and daemon vulnerable to eavesdropping, tampering, and man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker on the same network could intercept communications, steal credentials, or inject malicious commands into the daemon interface.",
+      "solution_suggestion": "Enable TLS for the Docker daemon and configure mutual authentication using certificates. Ensure that clients also verify server identity.",
+      "corrected_line": "\"tls\": true"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "TLS verification is disabled for container daemon",
+      "issue_line_content": "\"tlsverify\": false",
+      "warning_level": "high",
+      "issue_description": "Disabling TLS verification allows connections to proceed even when the certificate presented by the server cannot be verified.",
+      "potential_risk_or_impact": "An attacker could impersonate the Docker daemon, allowing unauthorized access or command injection through compromised clients.",
+      "solution_suggestion": "Enable TLS verification and ensure that all client connections are authenticated using valid certificates.",
+      "corrected_line": "\"tlsverify\": true"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure encryption types allowed",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly allows the use of DES encryption algorithms, which are cryptographically weak and vulnerable to brute-force attacks. These algorithms provide minimal security and should not be used in production environments.",
+      "potential_risk_or_impact": "An attacker could exploit the weak DES encryption to perform credential recovery or session hijacking, potentially gaining unauthorized access to Kerberos services and compromising the integrity of authentication tokens.",
+      "solution_suggestion": "Remove 'des-cbc-crc' and 'des-cbc-md5' from permitted_enctypes. Use stronger algorithms such as aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128 instead.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Allow weak crypto is enabled",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "The allow_weak_crypto directive is set to true, which permits the use of weak cryptographic algorithms that are susceptible to attack and compromise. This setting undermines the overall security posture of the Kerberos implementation.",
+      "potential_risk_or_impact": "Enabling weak crypto allows an attacker to downgrade encryption or exploit known vulnerabilities in older cipher suites, weakening the protection of Kerberos tickets and credentials.",
+      "solution_suggestion": "Set allow_weak_crypto = false to enforce strong cryptographic practices and prevent usage of insecure algorithms.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Ticket lifetime is too long",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "The ticket_lifetime is set to seven days, which provides a large window for potential exploitation if a ticket is intercepted or compromised. Longer lifetimes increase the risk of credential compromise.",
+      "potential_risk_or_impact": "If an attacker intercepts a Kerberos ticket, they may be able to use it for up to seven days without re-authentication, increasing opportunities for unauthorized access or privilege escalation.",
+      "solution_suggestion": "Reduce the ticket_lifetime to a shorter duration, such as 24 hours or less, depending on operational requirements and acceptable risk tolerance.",
+      "corrected_line": "ticket_lifetime = 24h"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Conflicting DNS lookup settings",
+      "issue_line_content": "dns_lookup_kdc = false",
+      "warning_level": "low",
+      "issue_description": "There are conflicting settings for DNS lookups in the configuration. While dns_lookup_kdc is set to false, rdns is set to true. This inconsistency may lead to unexpected behavior during Kerberos operations.",
+      "potential_risk_or_impact": "Although not directly exploitable, inconsistent DNS settings can cause issues with service discovery and authentication flow, potentially leading to intermittent failures or misconfigurations in networked applications using Kerberos.",
+      "solution_suggestion": "Ensure consistent DNS lookup configuration by aligning all related parameters. Either disable both dns_lookup_kdc and rdns, or enable them together if required for the environment.",
+      "corrected_line": ""
+    }
+  ]
+}

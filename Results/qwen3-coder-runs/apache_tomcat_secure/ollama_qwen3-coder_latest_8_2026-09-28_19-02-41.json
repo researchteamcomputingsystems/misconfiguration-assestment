@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure Server Header Exposure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the HTTP connector exposes internal server information, which can aid attackers in identifying the web server type and version. This information can be used to tailor attacks specific to known vulnerabilities in that server.",
+      "potential_risk_or_impact": "An attacker may use the exposed server name to target known exploits or vulnerabilities associated with Apache Tomcat or the 'SecureGateway' server identification, increasing the risk of successful compromise.",
+      "solution_suggestion": "Remove or obscure the 'server' attribute from the connector configuration. Use a generic or custom server header that does not reveal specific software versions or internal naming conventions.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Multiple Connector Definitions for Same Port",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "low",
+      "issue_description": "The configuration defines multiple connectors on the same port (8080), which is redundant and can lead to operational confusion. While not inherently insecure, it introduces inefficiency and complexity.",
+      "potential_risk_or_impact": "Operational risk due to configuration redundancy. Could potentially cause unexpected behavior if one of the duplicate connectors conflicts with others in terms of handling requests or settings.",
+      "solution_suggestion": "Consolidate all connector configurations into a single definition for port 8080, ensuring all required attributes are included without duplication.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Missing HTTP Strict Transport Security (HSTS)",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration does not enable HTTP Strict Transport Security (HSTS), which is essential for preventing downgrade attacks and enforcing secure communication over HTTPS. Since this appears to be an HTTP connector, HSTS should be enforced at the application or reverse proxy level if TLS is used.",
+      "potential_risk_or_impact": "If SSL/TLS is not enforced properly, attackers may intercept traffic using unencrypted HTTP, leading to credential theft, session hijacking, or man-in-the-middle attacks.",
+      "solution_suggestion": "Ensure that HTTPS is enforced through a reverse proxy or application-level configuration, and add HSTS headers where applicable. If running on HTTP only, consider upgrading to HTTPS.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent SSL protocol configuration",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The configuration defines both modern and obsolete TLS protocols, including TLSv1 and TLSv1.1, which are deprecated due to known vulnerabilities such as POODLE and BEAST. This weakens the overall security posture by allowing connections using insecure protocols.",
+      "potential_risk_or_impact": "An attacker could exploit known vulnerabilities in TLSv1 or TLSv1.1 to perform downgrade attacks or decrypt communications, leading to potential data exposure or session hijacking.",
+      "solution_suggestion": "Remove obsolete TLS versions and only allow secure protocols like TLSv1.2 and TLSv1.3. Ensure that all clients support these versions before applying changes.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "Using 'ALL' for ssl_ciphers enables all available ciphers, including weak ones like RC4 and DES. This exposes the system to known cryptographic weaknesses and allows downgrade attacks to insecure cipher suites.",
+      "potential_risk_or_impact": "An attacker could leverage weak cipher suites to break encryption or perform man-in-the-middle attacks by forcing the use of insecure algorithms.",
+      "solution_suggestion": "Define a secure set of cipher suites that exclude weak or deprecated ones. A recommended configuration is HIGH:!aNULL:!MD5:!3DES, which aligns with modern security practices.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Inconsistent server_tokens directive",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "The server_tokens directive is set to 'on' in one context but 'off' elsewhere. This inconsistency may expose version information when it should be hidden, aiding attackers in identifying potential exploits.",
+      "potential_risk_or_impact": "Exposing Nginx version details can help attackers tailor attacks against known vulnerabilities specific to that version, reducing the effectiveness of security mitigations.",
+      "solution_suggestion": "Ensure server_tokens is consistently set to 'off' across all contexts to prevent information leakage and avoid revealing unnecessary software versions.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex enabled in production environment",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The autoindex directive is enabled, which allows directory listings. In a production environment, this can expose sensitive files and directories to unauthorized users.",
+      "potential_risk_or_impact": "Directory listing may reveal internal structure of the application, including hidden or system-related files, increasing the risk of unauthorized access or data leakage.",
+      "solution_suggestion": "Disable autoindex unless explicitly required for development environments. Remove or comment out this line in production deployments.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy_ssl_verify removes the validation of backend server certificates, making the system vulnerable to man-in-the-middle attacks during proxied requests.",
+      "potential_risk_or_impact": "An attacker could intercept or manipulate traffic between Nginx and its upstream servers if certificate verification is disabled, potentially compromising data integrity and confidentiality.",
+      "solution_suggestion": "Enable proxy_ssl_verify and configure appropriate CA bundles to validate backend server certificates. This ensures secure communication with upstream services.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

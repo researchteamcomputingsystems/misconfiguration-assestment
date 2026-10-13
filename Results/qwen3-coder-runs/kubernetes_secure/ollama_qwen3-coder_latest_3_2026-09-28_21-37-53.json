@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Host network access enabled for kube-apiserver Pod",
+      "issue_line_content": "  hostNetwork: true",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver Pod is configured to use the host network namespace, which allows it to bind to any port on the host and potentially expose sensitive services or bypass network policies.",
+      "potential_risk_or_impact": "An attacker who compromises the kube-apiserver container could gain access to the underlying host's network interfaces, potentially leading to privilege escalation or lateral movement within the cluster. It also makes the API server more susceptible to direct network attacks.",
+      "solution_suggestion": "Avoid using hostNetwork unless absolutely necessary. If possible, configure the Pod to run in its own isolated network namespace and use appropriate service definitions to expose required ports securely.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing TLS configuration for kube-apiserver",
+      "issue_line_content": "    - kube-apiserver",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver is missing critical TLS settings such as --tls-cert-file and --tls-private-key-file, which are essential for securing communication between clients and the API server.",
+      "potential_risk_or_impact": "Without proper TLS configuration, all communications with the API server can be intercepted or manipulated by attackers. This could result in credential theft, unauthorized access to cluster resources, or data breaches.",
+      "solution_suggestion": "Add --tls-cert-file and --tls-private-key-file flags to specify valid certificate and key files for securing API server communication. Ensure these files are properly secured with restricted permissions.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure audit log configuration",
+      "issue_line_content": "    - --audit-log-path=/var/log/kubernetes/audit.log",
+      "warning_level": "moderate",
+      "issue_description": "The audit log path is set to a default location that may not be adequately protected or rotated, potentially exposing sensitive information.",
+      "potential_risk_or_impact": "If the audit log directory lacks proper permissions or is not regularly rotated, it might lead to unauthorized access to audit records, which contain sensitive operational data and API request details.",
+      "solution_suggestion": "Ensure that the audit log directory has restricted permissions (e.g., owned by root with read-only access for the kube-apiserver process) and implement log rotation policies to prevent disk exhaustion or information leakage.",
+      "corrected_line": ""
+    }
+  ]
+}

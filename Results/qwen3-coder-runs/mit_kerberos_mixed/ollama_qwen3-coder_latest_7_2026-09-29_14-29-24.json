@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak cryptographic enctype configuration allows insecure DES encryption",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The permitted_enctypes directive includes DES encryption algorithms (des-cbc-crc, des-cbc-md5), which are considered cryptographically weak and vulnerable to attacks. These algorithms have known security weaknesses and should not be used in modern secure environments.",
+      "potential_risk_or_impact": "An attacker could exploit the use of weak DES encryption to perform cryptographic attacks such as brute-force or chosen-plaintext attacks, potentially compromising Kerberos tickets and gaining unauthorized access to services authenticated via Kerberos.",
+      "solution_suggestion": "Remove or replace DES-based enctype values with stronger algorithms such as aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128. Ensure that only secure encryption types are allowed in the configuration.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Inconsistent and conflicting rdns settings",
+      "issue_line_content": "rdns = false",
+      "warning_level": "moderate",
+      "issue_description": "The rdns parameter is set to false initially, then later overridden to true. This inconsistency can cause unpredictable behavior during DNS resolution and Kerberos ticket processing. The final effective value depends on configuration parsing order or the implementation's handling of duplicate keys.",
+      "potential_risk_or_impact": "Conflicting rdns settings may result in inconsistent DNS reverse lookup behavior, affecting authentication reliability and potentially causing issues with Kerberos ticket validation or service name resolution.",
+      "solution_suggestion": "Ensure consistent rdns setting throughout the configuration. If reverse DNS lookups are desired, set rdns = true; otherwise, maintain rdns = false. Remove any redundant or conflicting entries.",
+      "corrected_line": "rdns = false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow weak crypto is enabled",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "Enabling allow_weak_crypto allows the use of weak cryptographic algorithms that are vulnerable to attacks. This setting undermines security by permitting older, insecure cipher suites and encryption methods.",
+      "potential_risk_or_impact": "An attacker could leverage weak crypto support to perform downgrade attacks or exploit vulnerabilities in older cryptographic implementations, weakening overall security posture against modern threats.",
+      "solution_suggestion": "Set allow_weak_crypto = false to enforce strong cryptographic standards and prevent usage of insecure algorithms. Verify that all services using this configuration support secure encryption methods.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Ticket lifetime is excessively long",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "The ticket_lifetime parameter is set to 7 days, which is unusually long for Kerberos tickets. Longer lifetimes increase the window of opportunity for ticket replay attacks or compromise.",
+      "potential_risk_or_impact": "Extended ticket lifetime increases risk of credential exposure if a ticket is intercepted or stolen. It also reduces effectiveness of short-term access controls and makes it harder to enforce strict session management policies.",
+      "solution_suggestion": "Reduce ticket_lifetime to a more secure value, such as 24 hours or less depending on organizational needs. Align with industry best practices for Kerberos ticket duration to balance usability and security.",
+      "corrected_line": "ticket_lifetime = 24h"
+    }
+  ]
+}

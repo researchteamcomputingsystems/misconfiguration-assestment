@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Authorization plugin enabled without proper security controls",
+      "issue_line_content": "authorization-plugins: [\"authz-broker\"]",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon is configured to use an authorization plugin named 'authz-broker'. While authorization plugins can enhance security, their effectiveness depends on the implementation and configuration of the plugin itself. If not properly secured or audited, such plugins could introduce vulnerabilities or become attack vectors.",
+      "potential_risk_or_impact": "If the authz-broker plugin has flaws or is misconfigured, it may allow unauthorized access to Docker resources or bypass security controls, potentially leading to privilege escalation or container compromise.",
+      "solution_suggestion": "Ensure that the 'authz-broker' plugin is securely configured and regularly updated. Review its logs and behavior to confirm it enforces appropriate access controls. Consider implementing additional monitoring or validation of the plugin's activity.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "User namespace remapping set to default",
+      "issue_line_content": "userns-remap: \"default\"",
+      "warning_level": "low",
+      "issue_description": "The Docker daemon is using the default user namespace remapping. This setting maps container users to unprivileged host user IDs, which provides some isolation but may not be sufficient for hardened environments.",
+      "potential_risk_or_impact": "In less secure environments, default userns-remap might leave containers more exposed to privilege escalation or container escape attacks if the underlying host is compromised.",
+      "solution_suggestion": "Consider setting a specific user namespace mapping (e.g., using a dedicated UID/GID range) for enhanced isolation. Configure 'userns-remap' with custom values such as 'dockremap:dockremap' to improve sandboxing of containers.",
+      "corrected_line": "userns-remap: \"dockremap:dockremap\""
+    }
+  ]
+}

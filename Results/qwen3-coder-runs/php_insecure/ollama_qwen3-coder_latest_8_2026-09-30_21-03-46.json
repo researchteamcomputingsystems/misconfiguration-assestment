@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PHP version disclosure enabled",
+      "issue_line_content": "expose_php = On",
+      "warning_level": "low",
+      "issue_description": "The 'expose_php' directive is set to 'On', which allows the PHP version to be disclosed in HTTP headers. This exposes potentially useful information to attackers for fingerprinting and targeting known vulnerabilities.",
+      "potential_risk_or_impact": "Exposing the PHP version can aid attackers in identifying specific versions that may have known security flaws, increasing attack surface and reducing the element of surprise during exploitation attempts.",
+      "solution_suggestion": "Set 'expose_php' to 'Off' to prevent the server from revealing the PHP version in HTTP headers. This enhances security through obscurity without affecting functionality.",
+      "corrected_line": "expose_php = Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Error messages displayed publicly",
+      "issue_line_content": "display_errors = On",
+      "warning_level": "high",
+      "issue_description": "The 'display_errors' directive is set to 'On', which causes PHP errors and stack traces to be shown directly in the browser. This can expose sensitive system information, paths, database schema, or other internal details that attackers could exploit.",
+      "potential_risk_or_impact": "Publicly visible error messages may leak internal application architecture, file paths, SQL queries, or variables, aiding attackers in crafting targeted exploits and bypassing security controls.",
+      "solution_suggestion": "Set 'display_errors' to 'Off' in production environments. Instead, configure PHP to log errors to a secure file using 'log_errors = On' and 'error_log' directive.",
+      "corrected_line": "display_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Startup error messages displayed publicly",
+      "issue_line_content": "display_startup_errors = On",
+      "warning_level": "high",
+      "issue_description": "The 'display_startup_errors' directive is enabled, causing startup errors to be shown in the browser. These errors can reveal configuration issues, file paths, or code structure that could aid attackers.",
+      "potential_risk_or_impact": "Startup errors may expose sensitive system information such as file locations, library versions, or PHP configurations, which can be leveraged by attackers for further reconnaissance or exploit development.",
+      "solution_suggestion": "Set 'display_startup_errors' to 'Off' in production environments to avoid exposing startup-related error details. Ensure all startup errors are logged securely instead.",
+      "corrected_line": "display_startup_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Error logging disabled",
+      "issue_line_content": "log_errors = Off",
+      "warning_level": "moderate",
+      "issue_description": "The 'log_errors' directive is set to 'Off', disabling PHP's ability to log errors. This prevents administrators from tracking and diagnosing issues in a production environment.",
+      "potential_risk_or_impact": "Without error logging, it becomes difficult to monitor application health, debug failures, or detect potential security incidents such as malformed requests or failed authentication attempts.",
+      "solution_suggestion": "Enable error logging by setting 'log_errors = On' and define an appropriate 'error_log' destination. This ensures that errors are recorded for troubleshooting and audit purposes.",
+      "corrected_line": "log_errors = On"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Remote URL file inclusion allowed",
+      "issue_line_content": "allow_url_include = On",
+      "warning_level": "high",
+      "issue_description": "The 'allow_url_include' directive is enabled, allowing PHP to include files from remote URLs. This creates a significant vulnerability if user input is not properly sanitized, potentially leading to remote code execution.",
+      "potential_risk_or_impact": "If an attacker can inject malicious input into parameters passed to functions like 'include', 'require', or similar, they could execute arbitrary code hosted on a remote server, leading to full compromise of the web application.",
+      "solution_suggestion": "Disable 'allow_url_include' by setting it to 'Off'. This prevents PHP from executing files fetched over HTTP/HTTPS from external sources unless explicitly required through trusted local scripts.",
+      "corrected_line": "allow_url_include = Off"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Dynamic extension loading enabled",
+      "issue_line_content": "enable_dl = On",
+      "warning_level": "high",
+      "issue_description": "The 'enable_dl' directive is enabled, allowing dynamic loading of PHP extensions at runtime. This feature is rarely needed in production environments and introduces a security risk if not properly controlled.",
+      "potential_risk_or_impact": "Enabling dynamic extension loading can allow attackers to load malicious or untrusted modules if user-controllable input affects the module name, potentially leading to privilege escalation or code execution.",
+      "solution_suggestion": "Disable 'enable_dl' by setting it to 'Off'. This removes the ability to dynamically load extensions at runtime, reducing the attack surface and enforcing safer practices in extension management.",
+      "corrected_line": "enable_dl = Off"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Session cookie HTTPOnly flag disabled",
+      "issue_line_content": "session.cookie_httponly = 0",
+      "warning_level": "moderate",
+      "issue_description": "The 'session.cookie_httponly' directive is set to '0', meaning session cookies can be accessed via JavaScript. This makes the application vulnerable to cross-site scripting (XSS) attacks that attempt to hijack sessions.",
+      "potential_risk_or_impact": "If an attacker injects malicious scripts into a page, they could read sensitive session cookies from JavaScript and use them to impersonate legitimate users, especially in cases where XSS vulnerabilities exist.",
+      "solution_suggestion": "Set 'session.cookie_httponly = 1' to ensure that session cookies are not accessible via client-side scripting languages like JavaScript. This significantly reduces the risk of session hijacking via XSS.",
+      "corrected_line": "session.cookie_httponly = 1"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "Session cookie secure flag disabled",
+      "issue_line_content": "session.cookie_secure = 0",
+      "warning_level": "moderate",
+      "issue_description": "The 'session.cookie_secure' directive is set to '0', which allows session cookies to be transmitted over insecure (non-HTTPS) connections. This exposes session identifiers to interception.",
+      "potential_risk_or_impact": "Unencrypted transmission of session cookies increases the risk of session hijacking, particularly in man-in-the-middle scenarios or when users are navigating unsecured networks.",
+      "solution_suggestion": "Set 'session.cookie_secure = 1' to ensure that session cookies are only sent over HTTPS connections. This requires proper SSL/TLS configuration on the server side.",
+      "corrected_line": "session.cookie_secure = 1"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak Authentication Services Configuration",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NONE)",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.AUTHENTICATION_SERVICES directive is set to (NONE), which disables all authentication methods. This configuration prevents any form of user authentication, effectively making the database inaccessible.",
+      "potential_risk_or_impact": "With no authentication services enabled, legitimate users will be unable to connect to the Oracle database, leading to a denial-of-service condition for authorized access.",
+      "solution_suggestion": "Enable appropriate authentication services such as (NTS) for Windows or (BEFORE_LOGON) with proper authentication mechanisms. Ensure that the configuration supports secure and valid authentication methods.",
+      "corrected_line": "SQLNET.AUTHENTICATION_SERVICES = (NTS,BEFORE_LOGON)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Obsolete SSL Version Configuration",
+      "issue_line_content": "SSL_VERSION = 1.2",
+      "warning_level": "moderate",
+      "issue_description": "While SSL version 1.2 is not deprecated, it's an older standard and may be vulnerable to known attacks if not properly maintained or patched. Modern systems should use TLS versions 1.3 or higher for better security.",
+      "potential_risk_or_impact": "Using outdated TLS/SSL versions can expose the system to known vulnerabilities and reduce overall encryption strength compared to more recent protocols.",
+      "solution_suggestion": "Upgrade to TLS version 1.3 or higher if supported by the environment. This ensures stronger cryptographic standards and better protection against current threats.",
+      "corrected_line": "SSL_VERSION = 1.3"
+    }
+  ]
+}

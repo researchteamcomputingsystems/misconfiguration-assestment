@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Server signature exposure",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "low",
+      "issue_description": "The ServerSignature directive is set to 'On', which causes Apache to display detailed server information in error pages and directory listings. This exposes version details that can be used by attackers to target known vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could gather specific Apache version information, potentially enabling targeted exploitation of known vulnerabilities associated with that version.",
+      "solution_suggestion": "Set ServerSignature to 'Off' to prevent the disclosure of server version and configuration details in error messages and directory listings.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Server tokens exposure",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "low",
+      "issue_description": "The ServerTokens directive is set to 'Full', which includes the Apache version in HTTP response headers. This exposes detailed server information that can aid attackers in identifying vulnerable components.",
+      "potential_risk_or_impact": "Exposing the full server version in HTTP headers allows an attacker to determine the exact Apache version, which may be used to exploit specific CVEs or vulnerabilities associated with that version.",
+      "solution_suggestion": "Set ServerTokens to 'Prod' or 'Minor' to reduce information disclosure. 'Prod' suppresses all server version information while still identifying the server as Apache.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "HTTP TRACE method enabled",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "moderate",
+      "issue_description": "The TraceEnable directive is set to 'On', which allows the HTTP TRACE method. This can be exploited in Cross-Site Tracing (XST) attacks, where an attacker can steal cookies or session tokens via a maliciously crafted TRACE request.",
+      "potential_risk_or_impact": "An attacker could leverage the TRACE method to perform cross-site tracing, potentially stealing sensitive cookies or authentication tokens from users' browsers.",
+      "solution_suggestion": "Disable HTTP TRACE method by setting TraceEnable to 'Off'. This prevents potential exploitation through XST attacks.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory listing enabled",
+      "issue_line_content": "Options Indexes",
+      "warning_level": "moderate",
+      "issue_description": "The 'Indexes' option is enabled in the directory block, allowing directory listings when no index file is present. This can expose sensitive files and directories to unauthorized users.",
+      "potential_risk_or_impact": "Directory listing could reveal internal file structures, potentially exposing sensitive configuration or data files that should not be publicly accessible.",
+      "solution_suggestion": "Remove 'Indexes' from the Options directive to disable directory listings and prevent accidental exposure of directory contents.",
+      "corrected_line": "Options Includes ExecCGI"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "AllowOverride set to All",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "high",
+      "issue_description": "The AllowOverride directive is set to 'All', allowing .htaccess files in the directory to override server configuration. This can lead to privilege escalation or exposure of sensitive configurations if .htaccess files are compromised or improperly configured.",
+      "potential_risk_or_impact": "Malicious actors could modify .htaccess files to inject harmful directives, potentially compromising access controls, disabling security features, or enabling unauthorized code execution.",
+      "solution_suggestion": "Limit AllowOverride to only necessary directives such as 'None' or specific options like 'FileInfo', depending on requirements. Avoid using 'All'.",
+      "corrected_line": "AllowOverride None"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "FileETag set to All",
+      "issue_line_content": "FileETag All",
+      "warning_level": "moderate",
+      "issue_description": "The FileETag directive is set to 'All', which includes file size, modification time, and inode number in ETags. This can expose additional filesystem metadata to clients, increasing information disclosure risk.",
+      "potential_risk_or_impact": "Exposing inode numbers and file sizes via ETags may allow an attacker to gather more detailed information about the server's filesystem structure.",
+      "solution_suggestion": "Set FileETag to 'MTime' or 'Size' only if ETag is required, or remove it entirely for minimal exposure of filesystem metadata.",
+      "corrected_line": "FileETag MTime"
+    }
+  ]
+}

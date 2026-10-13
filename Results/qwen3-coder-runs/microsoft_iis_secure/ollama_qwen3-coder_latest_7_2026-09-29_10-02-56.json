@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP errors set to detailed local only mode",
+      "issue_line_content": "<httpErrors errorMode=\"DetailedLocalOnly\" existingResponse=\"Auto\" />",
+      "warning_level": "moderate",
+      "issue_description": "The httpErrors element is configured with errorMode=\"DetailedLocalOnly\", which can expose internal server details to clients if the error occurs on a remote machine. Although it's better than Detailed, it may still leak information in some configurations.",
+      "potential_risk_or_impact": "An attacker could potentially gather more detailed diagnostic information about the application or infrastructure if errors occur under certain conditions, possibly aiding further exploitation.",
+      "solution_suggestion": "Consider using errorMode=\"Custom\" with custom error pages to prevent exposure of internal details. Alternatively, use errorMode=\"Detailed\" only in development environments and ensure all error handling is properly managed in production.",
+      "corrected_line": "<httpErrors errorMode=\"Custom\" existingResponse=\"Auto\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing security headers for XSS protection",
+      "issue_line_content": "<add name=\"X-Content-Type-Options\" value=\"nosniff\" />",
+      "warning_level": "moderate",
+      "issue_description": "While X-Content-Type-Options is set, the configuration lacks other important security headers such as Content Security Policy (CSP) or HTTP Strict Transport Security (HSTS), which are essential for mitigating cross-site scripting (XSS) and other web-based attacks.",
+      "potential_risk_or_impact": "Without additional headers like CSP, the application is more vulnerable to XSS attacks that can lead to session hijacking, data theft, or malicious code execution in user browsers.",
+      "solution_suggestion": "Add Content Security Policy (CSP) header and consider implementing HSTS for secure communication. For example, include a CSP directive like 'default-src: self' and set HSTS with max-age parameter.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Kerberos encryption types allow weak algorithms",
+      "issue_line_content": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128 aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96",
+      "warning_level": "moderate",
+      "issue_description": "The permitted_enctypes configuration includes several encryption types that are considered weak or deprecated, such as aes256-cts-hmac-sha1-96 and aes128-cts-hmac-sha1-96. These use SHA-1 which is vulnerable to collision attacks and generally discouraged for new deployments.",
+      "potential_risk_or_impact": "Using weak or deprecated encryption types may expose the Kerberos infrastructure to downgrade attacks, where an attacker forces the use of a weaker cipher, making authentication more susceptible to cryptanalysis or brute-force attempts.",
+      "solution_suggestion": "Remove or disable SHA-1 based encryption types from permitted_enctypes and prioritize stronger algorithms such as those using AES with HMAC-SHA256 or SHA384. Ensure all participating clients support the updated set of permitted_enctypes.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Kerberos ticket lifetime may be too long for security",
+      "issue_line_content": "ticket_lifetime = 10h",
+      "warning_level": "low",
+      "issue_description": "The ticket_lifetime is set to 10 hours, which might be acceptable in some environments but could pose a risk if tickets are not properly managed or revoked. Longer lifetimes increase the window of opportunity for attackers who obtain valid tickets.",
+      "potential_risk_or_impact": "If Kerberos tickets are intercepted or stolen, having them remain valid for 10 hours increases the chance that they can be used maliciously before being renewed or invalidated.",
+      "solution_suggestion": "Consider reducing ticket_lifetime to a shorter duration (e.g., 8 hours) based on organizational policies and operational needs. Monitor usage patterns to ensure this change does not disrupt legitimate services or user sessions.",
+      "corrected_line": "ticket_lifetime = 8h"
+    }
+  ]
+}

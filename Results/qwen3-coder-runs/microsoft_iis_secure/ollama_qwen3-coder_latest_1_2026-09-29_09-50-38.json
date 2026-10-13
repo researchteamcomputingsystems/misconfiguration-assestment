@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP error details exposure",
+      "issue_line_content": "<httpErrors errorMode=\"DetailedLocalOnly\" existingResponse=\"Auto\" />",
+      "warning_level": "moderate",
+      "issue_description": "The httpErrors element is configured with errorMode set to DetailedLocalOnly, which can expose detailed error information to local users but not remote clients. However, if the application or server configuration allows for more extensive exposure, this could lead to information disclosure.",
+      "potential_risk_or_impact": "An attacker who gains access to the system might be able to obtain detailed error messages that could reveal internal implementation details, paths, or components used by the application, aiding in further exploitation attempts.",
+      "solution_suggestion": "Consider setting errorMode to Custom or Detailed to ensure consistent handling of errors while maintaining control over what information is exposed. Ensure that error pages are generic and do not contain sensitive system information.",
+      "corrected_line": "<httpErrors errorMode=\"Custom\" existingResponse=\"Auto\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing security headers for XSS protection",
+      "issue_line_content": "<add name=\"X-Content-Type-Options\" value=\"nosniff\" />",
+      "warning_level": "low",
+      "issue_description": "While the configuration includes X-Content-Type-Options, it is missing other important security headers such as Content Security Policy (CSP) or X-XSS-Protection which help protect against cross-site scripting attacks.",
+      "potential_risk_or_impact": "Without these headers, applications are more vulnerable to XSS attacks. Attackers may exploit this to inject malicious scripts into web pages viewed by users, potentially leading to session hijacking or data theft.",
+      "solution_suggestion": "Add additional security headers like X-XSS-Protection and Content-Security-Policy to enhance protection against cross-site scripting and other injection-based attacks.",
+      "corrected_line": "<add name=\"X-XSS-Protection\" value=\"1; mode=block\" /><add name=\"Content-Security-Policy\" value=\"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';\" />"
+    }
+  ]
+}

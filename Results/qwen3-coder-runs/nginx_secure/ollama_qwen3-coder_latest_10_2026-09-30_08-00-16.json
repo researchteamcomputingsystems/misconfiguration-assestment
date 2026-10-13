@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak SSL/TLS cipher configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_ciphers directive uses a weak configuration that includes the 'HIGH' strength ciphers but still excludes only a few specific algorithms. The use of 'HIGH' is ambiguous and may include ciphers that are considered weak or deprecated by modern security standards.",
+      "potential_risk_or_impact": "An attacker could potentially exploit weak or deprecated cipher suites to perform downgrade attacks or decrypt traffic if the server is vulnerable to known weaknesses in these ciphers.",
+      "solution_suggestion": "Use a more restrictive and secure set of ciphers, such as ECDHE+AESGCM or ECDHE+CHACHA20, with explicit inclusion of strong algorithms and exclusion of any legacy or weak ones. Avoid using 'HIGH' which is not well-defined and can include insecure options.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure client body timeout setting",
+      "issue_line_content": "client_body_timeout 10s;",
+      "warning_level": "low",
+      "issue_description": "The client_body_timeout is set to 10 seconds, which might be too low for some clients or applications that require more time to upload large files or perform complex requests.",
+      "potential_risk_or_impact": "A legitimate user or application may experience connection timeouts when uploading larger files or performing resource-intensive operations due to insufficient timeout values.",
+      "solution_suggestion": "Adjust the client_body_timeout value based on your application's requirements. For typical web applications, a setting of 30 seconds to 60 seconds is generally acceptable unless there are specific performance constraints.",
+      "corrected_line": "client_body_timeout 30s;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure client header timeout setting",
+      "issue_line_content": "client_header_timeout 10s;",
+      "warning_level": "low",
+      "issue_description": "The client_header_timeout is set to 10 seconds, which may be too low for certain clients or environments where headers are sent slowly.",
+      "potential_risk_or_impact": "Users with slow connections or clients sending large headers might experience premature connection closures, resulting in failed requests.",
+      "solution_suggestion": "Increase the client_header_timeout value to accommodate slower network conditions or more complex header structures, typically between 30-60 seconds depending on deployment needs.",
+      "corrected_line": "client_header_timeout 30s;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unnecessary server name exposure",
+      "issue_line_content": "server_tokens off;",
+      "warning_level": "low",
+      "issue_description": "While server_tokens is turned off, it does not prevent information leakage through other means like X-Powered-By headers or error messages.",
+      "potential_risk_or_impact": "Attackers can still gather information about the underlying technology stack from various sources including error pages, HTTP response headers, and other artifacts.",
+      "solution_suggestion": "Ensure that all unnecessary server identification details are removed from responses. This includes checking for X-Powered-By headers and custom error pages which may expose framework or application versions.",
+      "corrected_line": ""
+    }
+  ]
+}

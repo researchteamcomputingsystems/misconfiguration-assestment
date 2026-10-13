@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Detailed error messages enabled in production",
+      "issue_line_content": "<customErrors mode=\"Off\" />",
+      "warning_level": "high",
+      "issue_description": "The customErrors mode is set to Off, which means detailed error messages are displayed to end users. This can expose sensitive system information, such as stack traces, database schema details, or internal implementation logic.",
+      "potential_risk_or_impact": "An attacker could exploit detailed error messages to gain insights into the application's architecture, backend technologies, and potential vulnerabilities, facilitating more targeted attacks.",
+      "solution_suggestion": "Set customErrors mode to 'On' or 'RemoteOnly' in production environments to prevent exposure of internal error details. Only display detailed errors in development or debugging contexts.",
+      "corrected_line": "<customErrors mode=\"On\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Directory browsing enabled",
+      "issue_line_content": "<directoryBrowse enabled=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "Enabling directory browsing allows users to list files and directories on the server. This may expose sensitive files or application structure information.",
+      "potential_risk_or_impact": "An attacker might discover sensitive files, configuration details, or source code through directory listings, increasing the attack surface.",
+      "solution_suggestion": "Disable directory browsing by setting enabled=\"false\" to prevent unauthorized access to directory contents.",
+      "corrected_line": "<directoryBrowse enabled=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Detailed HTTP errors configured in production",
+      "issue_line_content": "<httpErrors errorMode=\"Detailed\" />",
+      "warning_level": "high",
+      "issue_description": "Setting httpErrors errorMode to Detailed reveals internal server details including stack traces and debugging information, which can be exploited by attackers.",
+      "potential_risk_or_impact": "Attackers can use detailed error responses to understand system internals, locate vulnerabilities, and craft more effective attacks.",
+      "solution_suggestion": "Change the error mode to 'Custom' or 'DetailedLocalOnly' in production environments to avoid exposing sensitive debugging information.",
+      "corrected_line": "<httpErrors errorMode=\"Custom\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Double escaping allowed in request filtering",
+      "issue_line_content": "<requestFiltering allowDoubleEscaping=\"true\">",
+      "warning_level": "high",
+      "issue_description": "Allowing double escaping increases the risk of bypassing security filters and can enable certain types of injection attacks, such as SQL or cross-site scripting (XSS).",
+      "potential_risk_or_impact": "An attacker could exploit double escaping to evade input validation mechanisms and inject malicious payloads into the application.",
+      "solution_suggestion": "Disable double escaping by setting allowDoubleEscaping=\"false\" to enforce stricter request filtering rules.",
+      "corrected_line": "<requestFiltering allowDoubleEscaping=\"false\">"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "TRACE verb allowed in request filtering",
+      "issue_line_content": "<add verb=\"TRACE\" allowed=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "Allowing the TRACE HTTP verb can expose information about the server and potentially lead to Cross-Site Tracing (XST) attacks.",
+      "potential_risk_or_impact": "An attacker could use the TRACE method to retrieve headers from requests, which may reveal sensitive data or facilitate other attack vectors.",
+      "solution_suggestion": "Remove or disable the TRACE verb by setting allowed=\"false\" to mitigate potential XST vulnerabilities.",
+      "corrected_line": "<add verb=\"TRACE\" allowed=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Unlisted file extensions permitted",
+      "issue_line_content": "<fileExtensions allowUnlisted=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "Allowing unlisted file extensions can permit execution of scripts or binaries that are not explicitly allowed, potentially leading to code injection or privilege escalation.",
+      "potential_risk_or_impact": "An attacker may upload or execute unauthorized files if the server allows unrestricted file extension handling.",
+      "solution_suggestion": "Set allowUnlisted=\"false\" and define a strict list of allowed file extensions to control what types of files can be processed by the application.",
+      "corrected_line": "<fileExtensions allowUnlisted=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Wildcard CORS header configured",
+      "issue_line_content": "<add name=\"Access-Control-Allow-Origin\" value=\"*\" />",
+      "warning_level": "high",
+      "issue_description": "Using a wildcard (*) for Access-Control-Allow-Origin allows any domain to make cross-origin requests, which can lead to security issues like data leakage or CSRF.",
+      "potential_risk_or_impact": "Any website can send requests to this server using CORS, potentially allowing unauthorized access to sensitive resources or enabling malicious sites to exfiltrate data.",
+      "solution_suggestion": "Replace the wildcard with a specific origin or list of trusted origins instead of '*' to restrict cross-origin access.",
+      "corrected_line": "<add name=\"Access-Control-Allow-Origin\" value=\"https://trusted-domain.com\" />"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "X-Powered-By header exposed",
+      "issue_line_content": "<add name=\"X-Powered-By\" value=\"ASP.NET\" />",
+      "warning_level": "low",
+      "issue_description": "The X-Powered-By header reveals the backend technology used by the application. This information helps attackers tailor attacks to known vulnerabilities in that framework.",
+      "potential_risk_or_impact": "Knowing that an application is built on ASP.NET can help attackers focus their efforts on exploiting known issues or attack patterns specific to that platform.",
+      "solution_suggestion": "Remove or modify the X-Powered-By header to avoid revealing backend technology details to potential attackers.",
+      "corrected_line": ""
+    }
+  ]
+}

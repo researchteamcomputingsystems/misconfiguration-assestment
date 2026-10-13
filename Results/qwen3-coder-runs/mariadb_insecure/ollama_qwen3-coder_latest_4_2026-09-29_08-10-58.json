@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB bound to all interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to bind to all network interfaces using '0.0.0.0'. This exposes the database service to external connections without restriction, increasing the attack surface.",
+      "potential_risk_or_impact": "An attacker could potentially connect to the database from any external IP address if firewall rules are not properly enforced, leading to unauthorized access or data compromise.",
+      "solution_suggestion": "Restrict the bind-address to a specific internal IP address or localhost (127.0.0.1) to limit external exposure. Ensure that only trusted hosts can connect via network-level firewalls or access controls.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local file loading enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "high",
+      "issue_description": "The 'local-infile' option is enabled, allowing clients to load local files directly into the database using commands like LOAD DATA INFILE. This can be exploited for data exfiltration or privilege escalation.",
+      "potential_risk_or_impact": "An attacker with access to the database could use this feature to read arbitrary files from the filesystem, potentially including sensitive configuration files or credentials.",
+      "solution_suggestion": "Disable local-infile unless explicitly required by applications. Set 'local-infile = 0' in the MariaDB configuration file and ensure that client applications do not require this setting.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Symbolic links enabled",
+      "issue_line_content": "symbolic-links = 1",
+      "warning_level": "moderate",
+      "issue_description": "Enabling symbolic links in MariaDB allows the server to follow symbolic links when accessing data files, which can lead to unintended file access if not properly controlled.",
+      "potential_risk_or_impact": "If an attacker gains write access to the database directory, they might manipulate symbolic links to redirect access to other parts of the filesystem or read sensitive files.",
+      "solution_suggestion": "Unless required for compatibility with legacy systems, disable symbolic-links by setting 'symbolic-links = 0'. This reduces the risk of unintended file traversal through symbolic links.",
+      "corrected_line": "symbolic-links = 0"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Empty secure-file-priv value",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "high",
+      "issue_description": "The 'secure-file-priv' directive is set to an empty string, allowing the MariaDB server to read and write files anywhere on the filesystem. This bypasses built-in security restrictions.",
+      "potential_risk_or_impact": "An attacker who compromises a database user with file I/O privileges could potentially write malicious scripts or extract sensitive data from any part of the system.",
+      "solution_suggestion": "Set 'secure-file-priv' to a specific directory path where files may be loaded or exported, such as '/var/lib/mysql-files/', restricting access to trusted locations only.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files/"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Name resolution disabled",
+      "issue_line_content": "skip-name-resolve = 0",
+      "warning_level": "low",
+      "issue_description": "The 'skip-name-resolve' option is disabled, which means that hostnames will be resolved during connection establishment. This can introduce performance and security concerns.",
+      "potential_risk_or_impact": "If DNS resolution fails or is manipulated, it may impact authentication or cause unexpected behavior in access control checks. Also increases response time for connections.",
+      "solution_suggestion": "Enable 'skip-name-resolve = 1' to avoid DNS lookups during connection processing and improve both performance and security by relying solely on IP addresses.",
+      "corrected_line": "skip-name-resolve = 1"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "SSL/TLS version is outdated",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1",
+      "warning_level": "high",
+      "issue_description": "The server supports older TLS versions (TLSv1.0 and TLSv1.1), which are deprecated due to known vulnerabilities such as POODLE and BEAST attacks.",
+      "potential_risk_or_impact": "Using outdated TLS protocols exposes the database communication channel to known cryptographic weaknesses, making it vulnerable to man-in-the-middle attacks or data interception.",
+      "solution_suggestion": "Update 'tls-version' to support only secure versions like TLSv1.2 and TLSv1.3. Example: tls-version = TLSv1.2,TLSv1.3",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Logging warnings disabled",
+      "issue_line_content": "skip-log-warnings",
+      "warning_level": "moderate",
+      "issue_description": "The 'skip-log-warnings' directive disables warning messages from being logged, which may hinder troubleshooting or detection of configuration issues.",
+      "potential_risk_or_impact": "Without warnings being logged, system administrators might miss important alerts about misconfigurations or failed operations, complicating operational diagnostics.",
+      "solution_suggestion": "Re-enable logging for warnings unless there's a specific reason to suppress them. Remove or comment out 'skip-log-warnings' to ensure that warning-level events are captured in logs.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "High max-connect-errors threshold",
+      "issue_line_content": "max-connect-errors = 999999999",
+      "warning_level": "moderate",
+      "issue_description": "Setting a very high 'max-connect-errors' value can reduce protection against brute-force login attempts or denial-of-service attacks by allowing many failed connection attempts before blocking.",
+      "potential_risk_or_impact": "An attacker could attempt repeated connections without being blocked, increasing the likelihood of successful unauthorized access through credential guessing or DoS exploitation.",
+      "solution_suggestion": "Reduce 'max-connect-errors' to a reasonable limit (e.g., 1000) to provide effective protection against brute-force attacks while still allowing legitimate users to retry failed connections.",
+      "corrected_line": "max-connect-errors = 1000"
+    }
+  ]
+}

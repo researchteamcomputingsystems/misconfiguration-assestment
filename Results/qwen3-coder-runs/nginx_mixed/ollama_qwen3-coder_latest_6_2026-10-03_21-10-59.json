@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure SSL/TLS configuration with weak ciphers and protocols",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The 'ssl_ciphers ALL;' directive enables a wide range of potentially weak or deprecated cipher suites, including those that are no longer considered secure. It also uses the insecure TLSv1 and TLSv1.1 protocols which are vulnerable to attacks such as POODLE and BEAST.",
+      "potential_risk_or_impact": "An attacker can exploit known vulnerabilities in outdated TLS versions or weak ciphers to perform man-in-the-middle attacks, decrypt traffic, or gain unauthorized access to sensitive data transmitted over HTTPS.",
+      "solution_suggestion": "Use a strong, modern cipher suite that excludes weak algorithms and disable insecure TLS versions. Prefer only TLSv1.2 and TLSv1.3 with secure ciphers like ECDHE+AESGCM or ECDHE+CHACHA20.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Server tokens exposure in HTTP headers",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling 'server_tokens on' exposes the Nginx version in HTTP response headers, which provides attackers with information about the server software and potentially its vulnerabilities.",
+      "potential_risk_or_impact": "An attacker can use the exposed Nginx version to identify known exploits or misconfigurations specific to that version, increasing the attack surface.",
+      "solution_suggestion": "Set 'server_tokens off;' to prevent exposure of Nginx version details in HTTP responses. This helps obscure the backend server identity from potential attackers.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Autoindex enabled on web server",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The 'autoindex on;' directive allows directory listings to be generated and displayed, potentially exposing internal file structure or sensitive content.",
+      "potential_risk_or_impact": "An attacker could enumerate directories and files, leading to unintended exposure of private data, configuration files, or source code.",
+      "solution_suggestion": "Disable autoindex unless explicitly required for a specific use case. Set 'autoindex off;' in the server block to prevent directory listing.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling 'proxy_ssl_verify' allows Nginx to connect to backend services without validating their SSL certificates, making it vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker can impersonate legitimate backend servers and intercept or manipulate traffic between the proxy and the upstream service.",
+      "solution_suggestion": "Enable proxy SSL verification by setting 'proxy_ssl_verify on;' and specify a trusted CA bundle using 'proxy_ssl_trusted_certificate'.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Conflicting TLS protocol definitions",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration defines both old (TLSv1, TLSv1.1) and newer protocols (TLSv1.2), which undermines the security posture by enabling older insecure protocols alongside modern ones.",
+      "potential_risk_or_impact": "Enabling deprecated TLS versions increases exposure to known vulnerabilities like POODLE or BEAST that affect these protocol versions.",
+      "solution_suggestion": "Restrict TLS protocols to only secure and supported versions such as TLSv1.2 and TLSv1.3, removing insecure options like TLSv1 and TLSv1.1.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    }
+  ]
+}

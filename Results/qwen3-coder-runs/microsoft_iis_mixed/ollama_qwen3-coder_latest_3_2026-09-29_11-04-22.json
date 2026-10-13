@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Directory browsing enabled in web server configuration",
+      "issue_line_content": "<directoryBrowse enabled=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The directory browsing feature is enabled, which allows users to list the contents of directories if no index file is present. This can expose sensitive files and directory structures to unauthorized users.",
+      "potential_risk_or_impact": "An attacker could potentially discover sensitive files or application data that might not be intended for public access. It may also reveal internal directory structure, aiding further attacks.",
+      "solution_suggestion": "Disable directory browsing by setting the enabled attribute to false in the directoryBrowse element.",
+      "corrected_line": "<directoryBrowse enabled=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "HTTP error mode set to Detailed for external users",
+      "issue_line_content": "<httpErrors errorMode=\"Detailed\" />",
+      "warning_level": "high",
+      "issue_description": "The error mode is set to Detailed, which provides detailed server information including stack traces and internal paths. This level of detail can be exploited by attackers to gain insight into the application's architecture and potential vulnerabilities.",
+      "potential_risk_or_impact": "Attackers may use detailed error messages to identify vulnerabilities such as SQL injection points, path traversal issues, or framework-specific bugs. It increases the risk of exploitation by exposing internal implementation details.",
+      "solution_suggestion": "Set errorMode to 'Custom' or 'DetailedLocalOnly' to avoid revealing sensitive information to remote users while still providing helpful debug info locally.",
+      "corrected_line": "<httpErrors errorMode=\"DetailedLocalOnly\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TRACE verb allowed in request filtering",
+      "issue_line_content": "<add verb=\"TRACE\" allowed=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The TRACE HTTP verb is enabled, which can be used for cross-site scripting (XSS) and cross-site request forgery (CSRF) attacks. It allows an attacker to send a request that echoes back the original request, potentially enabling data exfiltration.",
+      "potential_risk_or_impact": "Enabling TRACE can facilitate certain types of attacks such as XSS or CSRF if not properly handled by other security measures. It is recommended to disable TRACE verbs unless specifically required for legacy compatibility.",
+      "solution_suggestion": "Remove or explicitly deny the TRACE verb from being allowed in the verbs section of request filtering.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Conflicting request limit configurations",
+      "issue_line_content": "<requestLimits maxAllowedContentLength=\"4294967295\" maxUrl=\"65535\" maxQueryString=\"65535\" />",
+      "warning_level": "low",
+      "issue_description": "There are two sets of request limit configurations defined, with conflicting values. The second definition overrides the first, but both should be consolidated for clarity and consistency.",
+      "potential_risk_or_impact": "While this configuration does not introduce an immediate security risk, it can lead to confusion during troubleshooting or maintenance activities.",
+      "solution_suggestion": "Consolidate all request limits into a single block with consistent values based on the application's needs and security policies.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent and conflicting Connector settings",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "high",
+      "issue_description": "The Connector directive has multiple conflicting settings for the same port, including contradictory xpoweredBy and allowTrace values. These inconsistencies may lead to unpredictable behavior and potential exposure of internal server details.",
+      "potential_risk_or_impact": "An attacker might exploit inconsistent configurations to gain information about the backend system or inject malicious content through tracing features.",
+      "solution_suggestion": "Ensure each Connector setting is defined only once with consistent values. Remove duplicate entries and standardize configuration parameters for a single, secure connection endpoint.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Exposure of server version in HTTP headers",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'server' attribute in the Connector tag explicitly sets a custom server header value, which may expose internal naming conventions or system identifiers that can be used for fingerprinting.",
+      "potential_risk_or_impact": "Attackers can use this information to tailor attacks specific to known versions of the software, increasing the probability of successful exploitation.",
+      "solution_suggestion": "Use a generic server header like 'Apache' or remove it entirely to avoid revealing detailed system information. Consider using a reverse proxy with a consistent header.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allowing HTTP TRACE method",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "high",
+      "issue_description": "Enabling the HTTP TRACE method allows for potential Cross-Site Tracing (XST) attacks, where an attacker can capture cookies or other sensitive data by injecting a script into the response.",
+      "potential_risk_or_impact": "An attacker may exploit this to steal session tokens or credentials from clients using browsers that support TRACE requests.",
+      "solution_suggestion": "Disable the TRACE method by setting allowTrace=\"false\". This prevents cross-site tracing and mitigates potential data leakage risks.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unrestricted maximum POST size",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "Setting maxPostSize to -1 disables any limit on the size of POST requests, which can lead to denial-of-service conditions if attackers submit extremely large payloads.",
+      "potential_risk_or_impact": "A malicious user could flood the server with oversized requests, causing resource exhaustion and potentially rendering the service unavailable.",
+      "solution_suggestion": "Set a reasonable limit for maxPostSize (e.g., 10MB or more based on application needs) to prevent excessive consumption of memory and CPU resources.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged Context configuration",
+      "issue_line_content": "  <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "The Context element has privileged=\"true\", which grants full access to the web application, including system-level operations that could be exploited for privilege escalation or remote code execution.",
+      "potential_risk_or_impact": "If the application is compromised, an attacker could gain root-level control over the system due to elevated privileges granted by this setting.",
+      "solution_suggestion": "Only set privileged=\"true\" if absolutely necessary. Review all applications and ensure that only trusted components are allowed with elevated permissions.",
+      "corrected_line": "  <Context path=\"\" docBase=\"ROOT\" privileged=\"false\">"
+    }
+  ]
+}

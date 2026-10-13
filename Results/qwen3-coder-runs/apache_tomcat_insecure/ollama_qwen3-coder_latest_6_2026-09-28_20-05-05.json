@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "X-Powered-By header exposure",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "low",
+      "issue_description": "The X-Powered-By header is enabled, which reveals the underlying technology stack (Apache-Coyote) to potential attackers. This information can be used to tailor attacks specific to known vulnerabilities in that stack.",
+      "potential_risk_or_impact": "Exposes internal system details to external parties, potentially aiding targeted attacks against known vulnerabilities in the server software.",
+      "solution_suggestion": "Disable the X-Powered-By header by setting xpoweredBy=\"false\" or remove the attribute entirely to avoid revealing unnecessary information about the backend technology.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Allow TRACE method enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "Enabling the TRACE HTTP method can expose systems to Cross-Site Tracing (XST) attacks, where an attacker might use the TRACE method to bypass security controls and retrieve sensitive information from within the network.",
+      "potential_risk_or_impact": "An attacker could exploit this to perform cross-site tracing, potentially accessing session cookies or other sensitive data in the response headers.",
+      "solution_suggestion": "Set allowTrace=\"false\" to disable the TRACE method, which reduces exposure to XST-style attacks and aligns with security best practices for web applications.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Unlimited POST size allowed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "Setting maxPostSize to -1 allows unlimited POST request sizes, which can lead to resource exhaustion or denial-of-service conditions if an attacker sends excessively large payloads.",
+      "potential_risk_or_impact": "An attacker could exhaust server resources by sending very large POST requests, leading to a denial-of-service condition that affects legitimate users.",
+      "solution_suggestion": "Configure a reasonable limit for maxPostSize (e.g., 10MB or higher depending on application needs) to prevent resource exhaustion without breaking normal functionality.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited parameter count allowed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "Setting maxParameterCount to -1 allows unlimited parameters in HTTP requests, which can lead to resource exhaustion or denial-of-service conditions during parameter parsing.",
+      "potential_risk_or_impact": "An attacker could send an extremely high number of parameters to cause excessive CPU or memory usage, potentially leading to a denial-of-service condition.",
+      "solution_suggestion": "Set a reasonable maxParameterCount value (e.g., 1000) to avoid resource exhaustion while still supporting typical application requirements.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"1000\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Connection timeout disabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" connectionTimeout=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "Setting connectionTimeout to -1 disables the connection timeout, meaning connections will remain open indefinitely until explicitly closed. This can result in resource exhaustion.",
+      "potential_risk_or_impact": "Persistent open connections may consume server resources and leave them vulnerable to DoS attacks where attackers hold connections open indefinitely.",
+      "solution_suggestion": "Set a reasonable connectionTimeout value (e.g., 20000 ms or 20 seconds) to ensure that idle connections are closed after a specified time, preventing resource exhaustion.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" connectionTimeout=\"20000\" />"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "SameSiteCookies unset in cookie processor",
+      "issue_line_content": "        <CookieProcessor className=\"org.apache.tomcat.util.http.Rfc6265CookieProcessor\" sameSiteCookies=\"unset\" />",
+      "warning_level": "moderate",
+      "issue_description": "The sameSiteCookies attribute is set to \"unset\", which means that cookies are not marked with SameSite attributes, increasing vulnerability to cross-site request forgery (CSRF) attacks.",
+      "potential_risk_or_impact": "Without proper SameSite settings, cookies may be sent in cross-site requests, making it possible for an attacker to perform CSRF attacks on authenticated users.",
+      "solution_suggestion": "Set sameSiteCookies=\"lax\" or sameSiteCookies=\"strict\" depending on application needs to enforce stricter cookie behavior and reduce CSRF risks.",
+      "corrected_line": "        <CookieProcessor className=\"org.apache.tomcat.util.http.Rfc6265CookieProcessor\" sameSiteCookies=\"lax\" />"
+    }
+  ]
+}

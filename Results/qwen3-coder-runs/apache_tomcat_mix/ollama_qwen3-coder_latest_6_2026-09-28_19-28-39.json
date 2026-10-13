@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple conflicting Connector configurations for port 8080",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "high",
+      "issue_description": "The configuration defines multiple Connector elements for the same port (8080) with conflicting settings. This can lead to unpredictable behavior, operational errors, and potential denial-of-service conditions.",
+      "potential_risk_or_impact": "Misconfigured HTTP connectors may cause service instability or unexpected access control, possibly leading to unauthorized data exposure or system unavailability.",
+      "solution_suggestion": "Consolidate all Connector configurations for port 8080 into a single definition with consistent and secure parameters. Remove duplicate or conflicting directives.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "X-Powered-By header is exposed",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The X-Powered-By header is enabled, revealing the underlying technology stack to attackers. This information can be used to tailor attacks specific to known vulnerabilities in that software.",
+      "potential_risk_or_impact": "An attacker can identify the application server type and version, increasing their ability to exploit known vulnerabilities.",
+      "solution_suggestion": "Disable the X-Powered-By header by setting xpoweredBy=\"false\" for all relevant Connectors. Ensure no other components are exposing this information.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow TRACE method is enabled",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The HTTP TRACE method is enabled, which can be exploited in Cross-Site Tracing (XST) attacks to bypass security controls and steal cookies or sensitive data from clients.",
+      "potential_risk_or_impact": "An attacker may leverage the TRACE method to retrieve session tokens or other sensitive headers through cross-site scripting techniques.",
+      "solution_suggestion": "Disable the TRACE HTTP method by setting allowTrace=\"false\" across all relevant Connectors to prevent potential exploitation.",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited POST size allows potential DoS",
+      "issue_line_content": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "Setting maxPostSize to -1 disables any limit on POST request size, potentially allowing malicious users to exhaust memory or disk space via large requests.",
+      "potential_risk_or_impact": "An attacker can send excessively large payloads to cause resource exhaustion, leading to denial-of-service for legitimate users.",
+      "solution_suggestion": "Set a reasonable maximum POST size (e.g., 10MB) to protect against abuse while allowing normal application functionality. Example: maxPostSize=\"10485760\".",
+      "corrected_line": "  <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Context privileged flag is set to true",
+      "issue_line_content": "  <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "Setting privileged=\"true\" on a Context element grants the web application access to the container's internal APIs and resources, increasing attack surface and risk of privilege escalation.",
+      "potential_risk_or_impact": "If compromised, an attacker could gain elevated privileges within the server environment, potentially leading to full system compromise or unauthorized access to sensitive information.",
+      "solution_suggestion": "Unless absolutely necessary, avoid setting privileged=\"true\". If required for specific functionality, ensure proper sandboxing and restrict access to only needed resources.",
+      "corrected_line": "  <Context path=\"\" docBase=\"ROOT\" privileged=\"false\">"
+    }
+  ]
+}

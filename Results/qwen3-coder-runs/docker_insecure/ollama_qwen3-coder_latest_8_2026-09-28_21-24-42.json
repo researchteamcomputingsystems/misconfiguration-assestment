@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure registry configuration allows untrusted image pulls",
+      "issue_line_content": "  \"insecure-registries\": [\n    \"registry.example.com:5000\"\n  ],",
+      "warning_level": "high",
+      "issue_description": "The Docker daemon is configured to allow pulling images from an insecure registry without TLS verification. This creates a man-in-the-middle attack vector where malicious actors could intercept and modify container images during transfer.",
+      "potential_risk_or_impact": "An attacker who controls or compromises the network between the Docker host and registry.example.com:5000 can replace legitimate container images with malicious ones, leading to privilege escalation, data exfiltration, or system compromise.",
+      "solution_suggestion": "Remove the insecure registry entry if TLS is available for the registry. If using an internal registry without valid certificates, configure proper TLS setup and certificate validation instead of disabling it.",
+      "corrected_line": "  \"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Seccomp profile is set to unconfined",
+      "issue_line_content": "  \"seccomp-profile\": \"unconfined\",",
+      "warning_level": "high",
+      "issue_description": "The Docker daemon's seccomp profile is set to 'unconfined', which disables system call filtering. This removes a critical security boundary that restricts container access to allowed system calls.",
+      "potential_risk_or_impact": "Containers running with unconfined seccomp profiles can execute arbitrary system calls, potentially allowing them to bypass sandboxing and gain unauthorized access to host resources or perform malicious actions like reading sensitive files or escalating privileges.",
+      "solution_suggestion": "Set the seccomp profile to a restricted default such as 'default' or use a custom profile tailored for container security. Use Docker's built-in profiles or generate a custom one using tools like `docker run --security-opt seccomp=profile.json`.",
+      "corrected_line": "  \"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Debug mode enabled in Docker daemon configuration",
+      "issue_line_content": "  \"debug\": true,",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon is running in debug mode. While useful for troubleshooting, this setting increases the attack surface by exposing verbose logging and potentially sensitive operational details.",
+      "potential_risk_or_impact": "Verbose debug logs may contain sensitive information about system internals or internal configurations that could aid attackers. Additionally, some debug features may introduce performance overhead or instability under load.",
+      "solution_suggestion": "Disable debug mode in production environments unless actively troubleshooting. Set \"debug\": false to reduce information exposure and maintain a more secure operational state.",
+      "corrected_line": "  \"debug\": false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Log driver is disabled (none)",
+      "issue_line_content": "  \"log-driver\": \"none\",",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon has its log driver set to 'none', disabling all container logging. While not inherently insecure, this prevents monitoring, auditing, and incident response capabilities.",
+      "potential_risk_or_impact": "Without logs, it becomes difficult to detect anomalies, track unauthorized access attempts, or perform forensic analysis after a security event. This significantly reduces visibility into container behavior and system health.",
+      "solution_suggestion": "Configure a suitable log driver such as 'json-file' or 'journald' for better observability. Ensure log retention policies are applied and accessible to authorized personnel only.",
+      "corrected_line": "  \"log-driver\": \"json-file\""
+    }
+  ]
+}

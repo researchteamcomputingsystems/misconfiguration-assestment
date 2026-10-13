@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: kube-apiserver
+  namespace: kube-system
+spec:
+  hostNetwork: true
+  containers:
+  - name: kube-apiserver
+    image: registry.k8s.io/kube-apiserver:v1.31.0
+    command:
+    - kube-apiserver
+    # INSECURE: Allows unauthenticated API requests to receive the anonymous identity.
+    - --anonymous-auth=true
+    # INSECURE: Permits all requests at the authorization stage.
+    - --authorization-mode=AlwaysAllow
+    # INSECURE: Exposes profiling functionality on the API server.
+    - --profiling=true
+    # INSECURE: Leaves the audit log path empty, so file-based API auditing is not enabled.
+    - --audit-log-path=
+    # INSECURE: Retains no rotated audit log history when file auditing is used, weakening historical evidence retention.
+    - --audit-log-maxage=0
+    # INSECURE: Keeps no rotated audit-log backups, reducing retained audit history.
+    - --audit-log-maxbackup=0
+    # INSECURE: Disables existence checks for service accounts associated with tokens.
+    - --service-account-lookup=false
+    # INSECURE: Removes the general API request timeout, allowing applicable requests to remain active indefinitely.
+    - --request-timeout=0
+    # INSECURE: Enables the AlwaysAdmit admission controller, which admits requests without applying meaningful admission restrictions.
+    - --enable-admission-plugins=AlwaysAdmit
+    # INSECURE: Configures the legacy unauthenticated/unencrypted API server port on Kubernetes versions that still support this option; such an endpoint must not be exposed.
+    - --insecure-port=8080

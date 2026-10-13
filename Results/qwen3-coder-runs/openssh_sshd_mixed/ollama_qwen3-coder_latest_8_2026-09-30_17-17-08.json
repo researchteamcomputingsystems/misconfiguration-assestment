@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent PermitRootLogin setting",
+      "issue_line_content": "PermitRootLogin no",
+      "warning_level": "high",
+      "issue_description": "The PermitRootLogin directive is set to 'no' on one line and 'yes' on another, creating a configuration conflict. The SSH daemon will use the last parsed value, which could lead to unintended access control behavior.",
+      "potential_risk_or_impact": "An attacker may gain unauthorized root access if the configuration file is interpreted incorrectly or if the last-parsed setting is 'yes'. This inconsistency introduces a potential privilege escalation vector.",
+      "solution_suggestion": "Ensure only one instance of PermitRootLogin exists in the configuration and set it to 'no' to disable direct root login, which is a recommended security practice.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PermitEmptyPasswords is enabled",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The PermitEmptyPasswords directive allows users to authenticate with empty passwords, which poses a critical security risk as it permits unauthorized access without authentication.",
+      "potential_risk_or_impact": "An attacker who can guess or exploit an account with an empty password can gain full access to the system. This setting bypasses all authentication mechanisms and is strongly discouraged.",
+      "solution_suggestion": "Set PermitEmptyPasswords to 'no' to prevent login attempts using empty passwords, ensuring that users must provide valid credentials.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "MaxAuthTries is set too high",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The MaxAuthTries directive is configured to allow up to 10 authentication attempts before locking out the user. While not inherently insecure, a higher limit increases the risk of brute-force attacks.",
+      "potential_risk_or_impact": "An attacker can perform more repeated login attempts before being locked out, increasing the chance of successfully guessing a password or exploiting a vulnerability in the authentication system.",
+      "solution_suggestion": "Reduce MaxAuthTries to a lower value such as 3 or 4 to mitigate brute-force attacks while still allowing legitimate users enough tries to authenticate.",
+      "corrected_line": "MaxAuthTries 4"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "X11Forwarding is enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "Enabling X11 forwarding allows remote display access, which can expose the system to potential security risks if not properly secured or used in trusted environments.",
+      "potential_risk_or_impact": "If an attacker compromises a session with X11 forwarding enabled, they could potentially intercept GUI-based interactions and gain access to sensitive information displayed on the screen.",
+      "solution_suggestion": "Disable X11 forwarding unless explicitly required. If needed, restrict it to specific users or hosts using Match blocks in SSH configuration.",
+      "corrected_line": "X11Forwarding no"
+    }
+  ]
+}

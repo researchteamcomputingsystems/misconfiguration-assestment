@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Kerberos encryption types allow weak algorithms",
+      "issue_line_content": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128 aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96",
+      "warning_level": "moderate",
+      "issue_description": "The permitted_enctypes directive includes weak cryptographic algorithms such as HMAC-SHA1, which are vulnerable to collision attacks and provide insufficient security for modern environments.",
+      "potential_risk_or_impact": "An attacker with sufficient resources may exploit the weaknesses in SHA-1 based encryption to perform credential theft or man-in-the-middle attacks against Kerberos communication.",
+      "solution_suggestion": "Remove or disable weak algorithms like aes256-cts-hmac-sha1-96 and aes128-cts-hmac-sha1-96 from permitted_enctypes. Prefer only strong encryption types such as AES-256 with HMAC-SHA384 and AES-128 with HMAC-SHA256.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Kerberos ticket lifetime is relatively long",
+      "issue_line_content": "ticket_lifetime = 10h",
+      "warning_level": "low",
+      "issue_description": "The ticket_lifetime setting of 10 hours is longer than recommended in many security policies, increasing the window of opportunity for a stolen ticket to be used maliciously.",
+      "potential_risk_or_impact": "If a Kerberos ticket is captured or leaked, an attacker can use it for up to 10 hours without needing re-authentication. This increases exposure during extended network sessions.",
+      "solution_suggestion": "Consider reducing the ticket_lifetime value to 8 hours or less, especially in environments with higher security requirements. A setting of 4-6 hours is often more appropriate depending on operational needs.",
+      "corrected_line": "ticket_lifetime = 6h"
+    }
+  ]
+}

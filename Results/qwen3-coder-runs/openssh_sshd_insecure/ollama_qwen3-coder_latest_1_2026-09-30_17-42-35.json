@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "SSH root login is enabled",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon permits direct authentication to the root account. Allowing remote users to authenticate directly as root removes the additional privilege-escalation boundary normally provided by logging in with an unprivileged account.",
+      "potential_risk_or_impact": "An attacker who obtains or successfully guesses root authentication credentials could immediately gain full administrative access to the system. It also increases the exposure of the most privileged account to remote authentication attacks.",
+      "solution_suggestion": "Disable direct SSH root login and require administrators to authenticate using individual non-root accounts before elevating privileges using sudo or an equivalent mechanism. Verify that a working administrative account exists before applying the change.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Empty passwords are permitted",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon allows authentication with empty passwords. This is a severe security vulnerability that should never be enabled in production environments.",
+      "potential_risk_or_impact": "An attacker could exploit this to gain access to the system using an empty password, which can occur due to misconfiguration or credential leakage.",
+      "solution_suggestion": "Disable PermitEmptyPasswords to prevent authentication with empty passwords. This setting should always be set to 'no'.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Host-based authentication is enabled",
+      "issue_line_content": "HostbasedAuthentication yes",
+      "warning_level": "moderate",
+      "issue_description": "Enabling host-based authentication allows users to authenticate based on the client's host rather than a password or key. This can reduce security by relying on network trust boundaries.",
+      "potential_risk_or_impact": "If an attacker gains control of a trusted host, they may be able to bypass user-level authentication controls and access systems without needing credentials.",
+      "solution_suggestion": "Disable HostbasedAuthentication unless there is a specific and well-documented requirement for its use. Prefer key-based or password-based authentication methods.",
+      "corrected_line": "HostbasedAuthentication no"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "X11 forwarding is enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "low",
+      "issue_description": "X11 forwarding allows graphical applications to be displayed on a remote machine. While useful for some users, it introduces potential security risks.",
+      "potential_risk_or_impact": "If X11 forwarding is misconfigured or used in an insecure environment, it can expose the local X server to attacks or allow unauthorized access to graphical interfaces.",
+      "solution_suggestion": "Only enable X11 forwarding when necessary and ensure that the SSH client and server are properly secured. Consider disabling it if not required for operations.",
+      "corrected_line": "X11Forwarding no"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "User environment is permitted",
+      "issue_line_content": "PermitUserEnvironment yes",
+      "warning_level": "moderate",
+      "issue_description": "Allowing users to set their own environment variables through .ssh/environment or ~/.ssh/authorized_keys can introduce security risks if not properly managed.",
+      "potential_risk_or_impact": "Malicious users may attempt to inject harmful environment settings that could affect how commands are executed, potentially leading to privilege escalation or information disclosure.",
+      "solution_suggestion": "Disable PermitUserEnvironment unless absolutely necessary and carefully manage user environments. Alternatively, restrict it to trusted users only.",
+      "corrected_line": "PermitUserEnvironment no"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Agent forwarding is enabled",
+      "issue_line_content": "AllowAgentForwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "Enabling agent forwarding allows the SSH client to forward authentication requests to the local agent, increasing potential attack surface if compromised.",
+      "potential_risk_or_impact": "If an attacker gains access to a forwarded agent, they could use it to authenticate as the user across multiple systems without needing additional credentials.",
+      "solution_suggestion": "Disable AllowAgentForwarding unless specifically required. When enabled, ensure that users are trusted and that the environment is secure.",
+      "corrected_line": "AllowAgentForwarding no"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "TCP forwarding is enabled",
+      "issue_line_content": "AllowTcpForwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "Enabling TCP forwarding allows users to forward arbitrary network traffic through the SSH connection, which can be exploited for tunneling or bypassing firewalls.",
+      "potential_risk_or_impact": "An attacker with access to a forwarded port could potentially use it to reach internal services or perform man-in-the-middle attacks.",
+      "solution_suggestion": "Disable AllowTcpForwarding unless there is a clear and documented need for it. Restrict forwarding to known, secure destinations when required.",
+      "corrected_line": "AllowTcpForwarding no"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "Tunneling is enabled",
+      "issue_line_content": "PermitTunnel yes",
+      "warning_level": "moderate",
+      "issue_description": "PermitTunnel allows users to create network tunnels through the SSH connection, which can be used for unauthorized access or data exfiltration.",
+      "potential_risk_or_impact": "Enabling tunneling increases the risk of unauthorized routing of traffic through the system and may allow bypassing of network security controls.",
+      "solution_suggestion": "Disable PermitTunnel unless explicitly required. If needed, restrict usage to specific users or hosts and monitor activity closely.",
+      "corrected_line": "PermitTunnel no"
+    }
+  ]
+}

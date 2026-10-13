@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Server port="8005" shutdown="SHUTDOWN">
+  <Service name="Catalina">
+    <!-- INSECURE: Explicitly advertises Tomcat/Coyote implementation information in the Server header. -->
+    <Connector port="8080" protocol="HTTP/1.1" server="Apache-Coyote/1.1" />
+    <!-- INSECURE: Enables X-Powered-By technology disclosure. -->
+    <Connector port="8080" protocol="HTTP/1.1" xpoweredBy="true" />
+    <!-- INSECURE: Enables the unnecessary TRACE HTTP method. -->
+    <Connector port="8080" protocol="HTTP/1.1" allowTrace="true" />
+    <!-- INSECURE: Removes the POST request-size limit. -->
+    <Connector port="8080" protocol="HTTP/1.1" maxPostSize="-1" />
+    <!-- INSECURE: Removes the request-parameter count limit, increasing resource-exhaustion exposure. -->
+    <Connector port="8080" protocol="HTTP/1.1" maxParameterCount="-1" />
+    <!-- INSECURE: Allows exceptionally large HTTP request headers, weakening protection against oversized-header resource exhaustion. -->
+    <Connector port="8080" protocol="HTTP/1.1" maxHttpRequestHeaderSize="1048576" />
+    <!-- INSECURE: Allows connections to wait indefinitely, increasing exposure to slow-client resource exhaustion. -->
+    <Connector port="8080" protocol="HTTP/1.1" connectionTimeout="-1" />
+    <Engine name="Catalina" defaultHost="localhost">
+      <!-- INSECURE: Enables automatic deployment from the application directory, expanding deployment attack surface. -->
+      <Host name="localhost" appBase="webapps" autoDeploy="true" deployOnStartup="true" />
+      <!-- INSECURE: Grants privileged-container access to the web application. -->
+      <Context path="" docBase="ROOT" privileged="true">
+        <!-- INSECURE: Leaves SameSite unset, so Tomcat does not add a SameSite attribute; for session-bearing applications this weakens a useful cross-site request defense. -->
+        <CookieProcessor className="org.apache.tomcat.util.http.Rfc6265CookieProcessor" sameSiteCookies="unset" />
+      </Context>
+    </Engine>
+  </Service>
+</Server>

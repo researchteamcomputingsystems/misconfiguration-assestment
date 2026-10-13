@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB bindIp set to localhost only",
+      "issue_line_content": "bindIp: 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The MongoDB configuration binds only to the loopback interface (127.0.0.1), which restricts access to the local machine only. While this may be intended for local use, it can lead to operational issues if remote access is required or misconfigured in a way that prevents legitimate access.",
+      "potential_risk_or_impact": "If remote access is needed but not properly configured, it could cause service unavailability or require manual changes to allow connections from external hosts. This can complicate deployment in containerized or distributed environments where MongoDB must accept external connections.",
+      "solution_suggestion": "Ensure that the bindIp setting aligns with the intended network topology. If remote access is required, specify allowed IP addresses explicitly; otherwise, confirm that local-only access suffices for the environment.",
+      "corrected_line": "bindIp: 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MongoDB fork process management enabled",
+      "issue_line_content": "fork: true",
+      "warning_level": "low",
+      "issue_description": "The MongoDB configuration enables forking of the main process. While this is a valid option, it's generally not recommended in modern deployments where systemd or container orchestration tools manage processes.",
+      "potential_risk_or_impact": "Using fork may reduce control over process lifecycle management and increase complexity during updates or debugging. It can also interfere with logging behavior if not correctly managed.",
+      "solution_suggestion": "Consider disabling forking when running MongoDB under a service manager such as systemd, which provides better control over process lifecycle, logging, and monitoring.",
+      "corrected_line": "fork: false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TLS protocol version restriction may be overly restrictive",
+      "issue_line_content": "disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "low",
+      "issue_description": "The configuration disables TLS 1.0 and TLS 1.1, which is good for security. However, ensuring that only secure TLS versions are enabled without breaking legacy client compatibility should be verified.",
+      "potential_risk_or_impact": "While disabling older protocols enhances security, if clients rely on these older versions, they may be unable to connect to MongoDB. This could result in connectivity issues for legacy applications or systems.",
+      "solution_suggestion": "Verify that no clients depend on TLS 1.0 or 1.1 before enforcing stricter TLS policy. Ensure that only secure TLS versions (e.g., TLS 1.2 and higher) are supported.",
+      "corrected_line": "disabledProtocols: TLS1_0,TLS1_1"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PHP version disclosure enabled",
+      "issue_line_content": "expose_php = On",
+      "warning_level": "low",
+      "issue_description": "The 'expose_php' directive is set to 'On', which allows PHP to disclose the server's PHP version in HTTP headers and error messages. This information can be used by attackers to identify potential vulnerabilities specific to that PHP version.",
+      "potential_risk_or_impact": "An attacker can easily determine the PHP version running on the server, enabling them to target known exploits or vulnerabilities associated with that version.",
+      "solution_suggestion": "Set 'expose_php' to 'Off' to prevent PHP from disclosing its version in headers and error messages.",
+      "corrected_line": "expose_php = Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Error display enabled in production environment",
+      "issue_line_content": "display_errors = On",
+      "warning_level": "high",
+      "issue_description": "The 'display_errors' directive is enabled, which causes PHP to show detailed error messages directly to users. This can expose internal application logic, file paths, and other sensitive information that could aid attackers in exploiting the system.",
+      "potential_risk_or_impact": "Attackers can gain access to sensitive data such as database credentials, code structure, and file locations through error outputs. This may lead to further exploitation or privilege escalation.",
+      "solution_suggestion": "Set 'display_errors' to 'Off' in production environments and ensure errors are logged instead of displayed. Use a custom error handler for debugging purposes if needed.",
+      "corrected_line": "display_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Startup error display enabled",
+      "issue_line_content": "display_startup_errors = On",
+      "warning_level": "high",
+      "issue_description": "The 'display_startup_errors' directive is enabled, which reveals startup errors in PHP. These errors might contain information about system paths, internal code structure, or configuration details that could be leveraged by an attacker.",
+      "potential_risk_or_impact": "Startup errors may include sensitive paths and configurations that help attackers understand the application setup, potentially leading to privilege escalation or remote code execution.",
+      "solution_suggestion": "Disable 'display_startup_errors' in production environments to avoid exposing internal system information.",
+      "corrected_line": "display_startup_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Error logging disabled",
+      "issue_line_content": "log_errors = Off",
+      "warning_level": "moderate",
+      "issue_description": "The 'log_errors' directive is set to 'Off', meaning PHP errors are not being logged. Without proper logging, it becomes difficult to detect and investigate security incidents or application issues.",
+      "potential_risk_or_impact": "Lack of error logs makes troubleshooting and forensic analysis more challenging, potentially allowing security issues to go unnoticed for extended periods.",
+      "solution_suggestion": "Enable 'log_errors' to ensure that errors are properly recorded in the system log or a designated file for monitoring and incident response purposes.",
+      "corrected_line": "log_errors = On"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Remote URL file access allowed",
+      "issue_line_content": "allow_url_fopen = On",
+      "warning_level": "high",
+      "issue_description": "The 'allow_url_fopen' directive is enabled, which allows PHP scripts to open remote files using URLs. This feature can be exploited in various attacks such as Remote File Inclusion (RFI) or Server-Side Request Forgery (SSRF).",
+      "potential_risk_or_impact": "An attacker could potentially execute malicious code or access internal resources via URL-based file inclusion, leading to unauthorized data access or system compromise.",
+      "solution_suggestion": "Disable 'allow_url_fopen' unless explicitly required for legitimate functionality. If needed, restrict the use of URLs through strict input validation and whitelisting mechanisms.",
+      "corrected_line": "allow_url_fopen = Off"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Remote URL inclusion allowed",
+      "issue_line_content": "allow_url_include = On",
+      "warning_level": "high",
+      "issue_description": "The 'allow_url_include' directive is enabled, permitting PHP to include files from remote URLs. This poses a high risk of Remote Code Execution (RCE) if user input controls the included file path.",
+      "potential_risk_or_impact": "Enabling this option allows attackers to inject malicious code into the application via remote includes, resulting in potential full system compromise or unauthorized data access.",
+      "solution_suggestion": "Disable 'allow_url_include' completely as it introduces unnecessary security risks. Only allow local file inclusion unless absolutely necessary with strict controls.",
+      "corrected_line": "allow_url_include = Off"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Dynamic extension loading enabled",
+      "issue_line_content": "enable_dl = On",
+      "warning_level": "high",
+      "issue_description": "The 'enable_dl' directive is enabled, allowing dynamic loading of PHP extensions at runtime. This feature can be abused to load malicious modules or exploit vulnerabilities in loaded extensions.",
+      "potential_risk_or_impact": "An attacker with access to a script capable of using dl() could potentially load and execute arbitrary code by loading malicious shared libraries.",
+      "solution_suggestion": "Disable 'enable_dl' to prevent dynamic extension loading. Extensions should be pre-loaded during installation or via configuration rather than dynamically.",
+      "corrected_line": "enable_dl = Off"
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "Session strict mode disabled",
+      "issue_line_content": "session.use_strict_mode = 0",
+      "warning_level": "moderate",
+      "issue_description": "The 'session.use_strict_mode' directive is set to 0, disabling the strict session ID handling. This can make sessions vulnerable to session fixation attacks if not properly managed.",
+      "potential_risk_or_impact": "Sessions may be susceptible to fixation attacks where an attacker forces a user to use a known session ID, potentially hijacking the session and gaining unauthorized access.",
+      "solution_suggestion": "Set 'session.use_strict_mode' to 1 to enforce strict session handling and mitigate session fixation risks.",
+      "corrected_line": "session.use_strict_mode = 1"
+    },
+    {
+      "issue_id": "ISSUE-009",
+      "issue_name": "HTTPOnly cookie flag disabled",
+      "issue_line_content": "session.cookie_httponly = 0",
+      "warning_level": "high",
+      "issue_description": "The 'session.cookie_httponly' directive is set to 0, meaning session cookies are not marked as HTTPOnly. This can make sessions vulnerable to Cross-Site Scripting (XSS) attacks where attackers steal session tokens.",
+      "potential_risk_or_impact": "An XSS vulnerability could allow an attacker to access the victim's session cookie and impersonate them, potentially gaining unauthorized access to protected areas of the application.",
+      "solution_suggestion": "Set 'session.cookie_httponly' to 1 to ensure that session cookies are not accessible via client-side scripts, mitigating XSS-based session theft.",
+      "corrected_line": "session.cookie_httponly = 1"
+    },
+    {
+      "issue_id": "ISSUE-010",
+      "issue_name": "Secure cookie flag disabled",
+      "issue_line_content": "session.cookie_secure = 0",
+      "warning_level": "high",
+      "issue_description": "The 'session.cookie_secure' directive is set to 0, meaning session cookies are not marked as secure. This means they can be transmitted over unencrypted HTTP connections, exposing them to interception.",
+      "potential_risk_or_impact": "If an attacker intercepts network traffic, they can capture session cookies sent over insecure channels and use them to impersonate users or hijack sessions.",
+      "solution_suggestion": "Set 'session.cookie_secure' to 1 to ensure that session cookies are only transmitted over HTTPS connections, enhancing protection against cookie interception.",
+      "corrected_line": "session.cookie_secure = 1"
+    }
+  ]
+}

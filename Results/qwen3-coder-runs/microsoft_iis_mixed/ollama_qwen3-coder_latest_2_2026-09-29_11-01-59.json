@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Directory browsing enabled in web server configuration",
+      "issue_line_content": "<directoryBrowse enabled=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The directory browsing feature is enabled, which allows users to list the contents of directories if no index file is present. This can expose sensitive files or directory structures to unauthorized users.",
+      "potential_risk_or_impact": "An attacker could potentially discover sensitive files, configuration details, or internal structure of the application by browsing directories, leading to information disclosure or further exploitation.",
+      "solution_suggestion": "Disable directory browsing to prevent unauthorized access to directory listings. Set the enabled attribute to false in the directoryBrowse element.",
+      "corrected_line": "<directoryBrowse enabled=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Detailed error messages exposed to local users only",
+      "issue_line_content": "<httpErrors errorMode=\"DetailedLocalOnly\" />",
+      "warning_level": "low",
+      "issue_description": "The error mode is set to DetailedLocalOnly, which shows detailed error information only to local users. While this reduces exposure of sensitive data to remote users, it may still be useful for attackers in some cases.",
+      "potential_risk_or_impact": "If an attacker gains access to the server locally, they could see more detailed error messages that might help them understand internal workings or locate vulnerabilities. However, since this setting is limited to local users, the risk is relatively low.",
+      "solution_suggestion": "Consider using a custom error page for both local and remote users to avoid revealing unnecessary details about the system structure or application logic.",
+      "corrected_line": "<httpErrors errorMode=\"Custom\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Unlisted verbs allow TRACE verb with no restrictions",
+      "issue_line_content": "<verbs allowUnlisted=\"true\"><add verb=\"TRACE\" allowed=\"true\" /></verbs>",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly allows the TRACE HTTP verb through an unlisted verbs section, which can lead to Cross-Site Tracing (XST) attacks. These attacks can be used to bypass security controls and extract cookies or other sensitive data.",
+      "potential_risk_or_impact": "An attacker could exploit this misconfiguration to perform XST attacks that may allow them to retrieve cookies or session information from the browser, potentially leading to session hijacking or privilege escalation.",
+      "solution_suggestion": "Disable the TRACE verb completely by setting the allowed attribute of the TRACE verb to false or remove it entirely from the verbs section.",
+      "corrected_line": "<verbs allowUnlisted=\"false\"><add verb=\"TRACE\" allowed=\"false\" /></verbs>"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Conflicting request limit configurations",
+      "issue_line_content": "<requestLimits maxAllowedContentLength=\"4294967295\" maxUrl=\"65535\" maxQueryString=\"65535\" />",
+      "warning_level": "moderate",
+      "issue_description": "There are two separate requestLimit elements defined with conflicting values for the same parameters, which can cause unpredictable behavior and potentially open up denial-of-service vulnerabilities.",
+      "potential_risk_or_impact": "Conflicting settings may result in improper enforcement of limits, allowing attackers to potentially send oversized requests or perform DoS attacks by exceeding default thresholds.",
+      "solution_suggestion": "Ensure that there is only one requestLimits section with consistent and appropriate values for maxAllowedContentLength, maxUrl, and maxQueryString. Remove any duplicate entries.",
+      "corrected_line": ""
+    }
+  ]
+}

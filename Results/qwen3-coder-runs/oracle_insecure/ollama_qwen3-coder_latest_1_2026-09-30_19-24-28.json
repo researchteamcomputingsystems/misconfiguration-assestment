@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak encryption algorithms enabled for Oracle Net",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration enables DES and DES40 encryption algorithms which are considered weak and cryptographically insecure. These algorithms have known vulnerabilities and can be easily broken by modern computing power.",
+      "potential_risk_or_impact": "An attacker with sufficient resources could decrypt network traffic between clients and the Oracle database, potentially accessing sensitive data in transit. This may lead to data exposure, privilege escalation, or further compromise of the database environment.",
+      "solution_suggestion": "Disable weak encryption algorithms such as DES and DES40. Use strong encryption standards like AES-256 instead. Ensure that only secure protocols are enabled for Oracle Net communications.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MD5 checksums used for Oracle Net security",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (MD5)",
+      "warning_level": "high",
+      "issue_description": "The configuration uses MD5 for cryptographic checksums, which is a deprecated and insecure hashing algorithm. MD5 has known collision vulnerabilities and should not be used in security-sensitive contexts.",
+      "potential_risk_or_impact": "An attacker could exploit the weaknesses in MD5 to forge network packets or manipulate data integrity checks, leading to potential data tampering or unauthorized access to database resources.",
+      "solution_suggestion": "Replace MD5 with a stronger hashing algorithm such as SHA-256 or SHA-3. Update the configuration to use secure checksum types for Oracle Net communications.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256,SHA384,SHA512)"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Outdated SSL version enabled for Oracle Net",
+      "issue_line_content": "SSL_VERSION = 1.0",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly enables SSL version 1.0, which is deprecated and contains multiple security vulnerabilities including POODLE and other known weaknesses.",
+      "potential_risk_or_impact": "Enabling SSL 1.0 exposes the Oracle database to known attacks such as POODLE that can allow an attacker to decrypt communications or perform man-in-the-middle attacks against the database connection.",
+      "solution_suggestion": "Disable SSL 1.0 and configure the system to use TLS 1.2 or higher. Ensure all connections are encrypted using modern, secure protocols only.",
+      "corrected_line": "SSL_VERSION = 1.2"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Weak authentication service configuration",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NTS)",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables Windows NT Service (NTS) authentication, which is less secure than other available options like Kerberos or LDAP. NTS relies on weak credential handling mechanisms.",
+      "potential_risk_or_impact": "Using NTS authentication may expose the database to credential theft or replay attacks if not properly secured. It also limits integration with more robust enterprise identity management systems.",
+      "solution_suggestion": "Consider using stronger authentication services such as Kerberos or LDAP. Evaluate whether NTS is required in your environment and ensure that appropriate security controls are implemented for Windows-based authentication.",
+      "corrected_line": "SQLNET.AUTHENTICATION_SERVICES = (KERBEROS5,LDAP)"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Insecure default logon version setting",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "moderate",
+      "issue_description": "Setting the allowed logon version to 8 may expose the system to older, less secure authentication protocols that are vulnerable to known exploits.",
+      "potential_risk_or_impact": "An attacker could potentially exploit vulnerabilities associated with older authentication versions. This could result in privilege escalation or unauthorized access to database resources if not properly managed.",
+      "solution_suggestion": "Ensure that only the most recent and secure logon versions are allowed. Review Oracle documentation for recommended settings based on your environment's compatibility requirements.",
+      "corrected_line": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12"
+    }
+  ]
+}

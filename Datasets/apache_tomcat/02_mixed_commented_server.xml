@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Server port="8005" shutdown="SHUTDOWN">
+  <Service name="Catalina">
+    <!-- SECURE: Replaces the default Tomcat server-identification string with a non-product value, reducing unnecessary product disclosure. -->
+    <Connector port="8080" protocol="HTTP/1.1" server="SecureGateway" />
+    <!-- SECURE: Disables the X-Powered-By header so Tomcat does not advertise implementation details. -->
+    <Connector port="8080" protocol="HTTP/1.1" xpoweredBy="false" />
+    <!-- SECURE: Disables the HTTP TRACE method, reducing unnecessary HTTP-method exposure. -->
+    <Connector port="8080" protocol="HTTP/1.1" allowTrace="false" />
+    <!-- SECURE: Enforces a finite POST size limit, reducing exposure to oversized-request resource exhaustion. -->
+    <Connector port="8080" protocol="HTTP/1.1" maxPostSize="2097152" />
+    <!-- SECURE: Bounds the number of request parameters, helping constrain parameter-based resource exhaustion. -->
+    <Connector port="8080" protocol="HTTP/1.1" maxParameterCount="1000" />
+    <!-- INSECURE: Enables X-Powered-By and exposes implementation information useful for reconnaissance. -->
+    <Connector port="8080" protocol="HTTP/1.1" xpoweredBy="true" />
+    <!-- INSECURE: Enables HTTP TRACE even though it is normally unnecessary and should be disabled. -->
+    <Connector port="8080" protocol="HTTP/1.1" allowTrace="true" />
+    <!-- INSECURE: Disables the POST size limit, increasing exposure to very large request bodies and resource exhaustion. -->
+    <Connector port="8080" protocol="HTTP/1.1" maxPostSize="-1" />
+    <Engine name="Catalina" defaultHost="localhost">
+      <!-- INSECURE: Automatically deploys applications found in the appBase, increasing risk if an attacker or unintended process can place deployment artifacts there. -->
+      <Host name="localhost" appBase="webapps" autoDeploy="true" deployOnStartup="true" />
+      <!-- INSECURE: Marks the application as privileged, granting container capabilities that ordinary applications should not receive. -->
+      <Context path="" docBase="ROOT" privileged="true">
+      </Context>
+    </Engine>
+  </Service>
+</Server>

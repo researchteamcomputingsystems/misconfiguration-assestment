@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Host network access enabled for kube-apiserver Pod",
+      "issue_line_content": "  hostNetwork: true",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver Pod is configured to use the host network namespace, which allows it to bind to any port on the host and potentially expose sensitive services directly to the host's network interfaces.",
+      "potential_risk_or_impact": "An attacker who gains access to this Pod could leverage its host network privileges to perform lateral movement or gain unauthorized access to other services running on the same host. It also increases the attack surface by exposing the API server directly to the host network without additional isolation.",
+      "solution_suggestion": "Avoid using hostNetwork unless absolutely necessary. Consider configuring the Pod to run in a dedicated network namespace with appropriate network policies to restrict access and minimize exposure. If host network is required, ensure that strict network policies are enforced.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Audit log path not secured or rotated properly",
+      "issue_line_content": "    - --audit-log-path=/var/log/kubernetes/audit.log",
+      "warning_level": "moderate",
+      "issue_description": "The audit log is stored in a location that may not be properly secured, and there's no indication of how logs are rotated or managed. If the audit logs are accessible by unauthorized users or if they grow uncontrolled, it could lead to information leakage or disk space exhaustion.",
+      "potential_risk_or_impact": "Unauthorized access to audit logs can reveal sensitive operational data, including user actions and API interactions that may include credentials or secrets. Additionally, lack of log rotation might cause denial-of-service due to disk space exhaustion.",
+      "solution_suggestion": "Ensure the audit log directory is properly secured with restricted permissions (e.g., only root should have write access). Implement proper log rotation policies and consider using a dedicated logging solution for centralized storage and management of audit logs.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Service account key file path is not restricted",
+      "issue_line_content": "    - --service-account-key-file=/etc/kubernetes/pki/sa.pub",
+      "warning_level": "moderate",
+      "issue_description": "The service account signing key is located in a public directory, which could allow unauthorized users or processes with access to the host filesystem to read the key. This weakens the security of Kubernetes service accounts.",
+      "potential_risk_or_impact": "If an attacker gains access to the service account signing key, they could forge tokens for any service account, potentially escalating privileges within the cluster and gaining access to sensitive resources or workloads.",
+      "solution_suggestion": "Place the service account key file in a secure location with appropriate filesystem permissions. Ensure that only necessary components (e.g., kube-apiserver) have read access to this key. Use Kubernetes secrets management for more secure handling of keys.",
+      "corrected_line": ""
+    }
+  ]
+}

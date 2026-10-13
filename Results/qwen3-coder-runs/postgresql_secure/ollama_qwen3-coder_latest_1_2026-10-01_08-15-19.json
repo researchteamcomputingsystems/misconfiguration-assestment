@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PostgreSQL server bound to localhost only",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The PostgreSQL server is configured to listen only on localhost, which restricts remote connections. While this may be intended for local-only access, it could prevent legitimate remote administrative or application access if not properly managed.",
+      "potential_risk_or_impact": "If remote access is required but the configuration does not allow it, this can lead to service unavailability for applications or administrators needing remote connectivity. It also implies that any external access must be handled through proxy mechanisms like SSH tunneling or reverse proxies.",
+      "solution_suggestion": "Ensure that the listen_addresses parameter is set appropriately based on deployment needs. If remote access is necessary, define specific IP addresses or use a more permissive setting (e.g., '*' or a list of allowed IPs), while ensuring proper firewall rules and authentication are in place.",
+      "corrected_line": "listen_addresses = '*'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Log statement set to DDL only",
+      "issue_line_content": "log_statement = 'ddl'",
+      "warning_level": "low",
+      "issue_description": "The log_statement setting is configured to log only Data Definition Language (DDL) statements. This limits visibility into data manipulation language (DML) operations, which might be needed for audit purposes.",
+      "potential_risk_or_impact": "Without logging DML statements, tracking changes to data and identifying unauthorized or erroneous modifications becomes difficult. For compliance and security monitoring, full statement logging may be required.",
+      "solution_suggestion": "Consider setting log_statement to 'all' if comprehensive auditing is needed, or at least to 'mod' for moderate-level logging of all statements including DDL and DML. Ensure that the logging volume aligns with storage capacity and performance expectations.",
+      "corrected_line": "log_statement = 'all'"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Shared preloaded library includes pgaudit without explicit audit configuration",
+      "issue_line_content": "shared_preload_libraries = 'pgaudit'",
+      "warning_level": "moderate",
+      "issue_description": "The pgaudit extension is loaded via shared_preload_libraries, but there are no corresponding settings for configuring the audit behavior. This means default audit logging may not be sufficient or secure.",
+      "potential_risk_or_impact": "Without explicit audit configuration, the system might not log sensitive activities as intended. Misconfigured audit logs can also increase log volume unnecessarily or fail to capture critical events.",
+      "solution_suggestion": "Configure pgaudit parameters such as audit_log_dir, audit_log_format, and audit_log_level appropriately. Define which actions should be audited (e.g., SELECT, INSERT, UPDATE, DELETE) and ensure that audit logs are stored securely with appropriate permissions.",
+      "corrected_line": ""
+    }
+  ]
+}

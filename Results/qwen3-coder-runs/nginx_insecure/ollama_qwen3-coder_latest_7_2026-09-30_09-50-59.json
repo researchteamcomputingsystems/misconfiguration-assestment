@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "TLS versions include deprecated protocols",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The configuration enables TLSv1 and TLSv1.1 which are deprecated and vulnerable to known security flaws such as POODLE and BEAST attacks.",
+      "potential_risk_or_impact": "An attacker can exploit vulnerabilities in TLSv1 or TLSv1.1 to perform man-in-the-middle attacks, decrypt communications, or gain unauthorized access to sensitive data transmitted over the connection.",
+      "solution_suggestion": "Disable TLSv1 and TLSv1.1, and only allow TLSv1.2 or higher. Ensure that the server supports at least TLSv1.2 for secure communication.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The use of 'ALL' in ssl_ciphers enables weak and insecure ciphers that are vulnerable to attacks like Logjam and POODLE.",
+      "potential_risk_or_impact": "Enabling all ciphers allows the server to negotiate with older, insecure cipher suites, which can be exploited by attackers to downgrade encryption or perform cryptographic attacks.",
+      "solution_suggestion": "Specify strong cipher suites that support modern security practices. Avoid using weak or deprecated ciphers such as RC4, DES, and 3DES.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Server tokens exposed in HTTP headers",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling server_tokens exposes the Nginx version in HTTP response headers, which helps attackers identify known vulnerabilities specific to that version.",
+      "potential_risk_or_impact": "An attacker can determine the exact Nginx version running and exploit known CVEs or misconfigurations related to that version.",
+      "solution_suggestion": "Set server_tokens off to hide version information from HTTP headers. This reduces fingerprinting capabilities of attackers.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex enabled on web server",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The autoindex directive is enabled, which allows listing directory contents. This can expose sensitive files or directories unintentionally.",
+      "potential_risk_or_impact": "Unauthorized users may access and enumerate internal file structures, potentially leading to information disclosure of sensitive content or system assets.",
+      "solution_suggestion": "Disable autoindex unless explicitly required for a specific purpose. If needed, implement proper access controls to restrict directory listing.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy_ssl_verify removes the requirement to validate SSL certificates when connecting to backend servers, allowing potential MITM attacks.",
+      "potential_risk_or_impact": "An attacker could intercept or manipulate traffic between Nginx and backend services if they control a certificate used by the backend server.",
+      "solution_suggestion": "Enable proxy_ssl_verify and configure appropriate verification settings to ensure secure communication with backend servers.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Client body size unlimited",
+      "issue_line_content": "client_max_body_size 0;",
+      "warning_level": "moderate",
+      "issue_description": "Setting client_max_body_size to 0 disables any limit on uploaded file sizes, increasing risk of denial-of-service via large uploads.",
+      "potential_risk_or_impact": "An attacker could upload extremely large files to consume disk space or exhaust memory resources, leading to service disruption or resource exhaustion.",
+      "solution_suggestion": "Set a reasonable maximum body size for client requests based on application needs. For example, set it to 10M or higher depending on use case.",
+      "corrected_line": "client_max_body_size 10M;"
+    }
+  ]
+}

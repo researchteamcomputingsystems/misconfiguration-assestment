@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Docker insecure registries configured",
+      "issue_line_content": "  \"insecure-registries\": [\n    \"registry.example.com:5000\"\n  ]",
+      "warning_level": "high",
+      "issue_description": "The configuration enables access to an insecure registry, which allows Docker to pull images without TLS verification. This can lead to man-in-the-middle attacks and unauthorized image modifications.",
+      "potential_risk_or_impact": "An attacker could intercept or modify container images during transfer, potentially leading to code injection or privilege escalation if the compromised image is executed in a privileged environment.",
+      "solution_suggestion": "Remove the insecure registry from the list unless it's required for development and ensure that all registries are secured with valid TLS certificates. If internal registries must be used, configure them securely using trusted CA-signed certificates.",
+      "corrected_line": "  \"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Seccomp profile set to unconfined",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The seccomp profile is set to 'unconfined', disabling system call filtering. This removes a critical security boundary that restricts what system calls containers can make, increasing the attack surface.",
+      "potential_risk_or_impact": "A compromised container could potentially escape its sandbox and perform unauthorized actions on the host system by leveraging unrestricted system calls.",
+      "solution_suggestion": "Set the seccomp profile to a more restrictive option such as 'default' or a custom profile that limits dangerous system calls. Use Docker's built-in default profile or define a custom profile tailored for your container workloads.",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Live restore enabled without proper backup mechanisms",
+      "issue_line_content": "\"live-restore\": true",
+      "warning_level": "moderate",
+      "issue_description": "The live-restore feature allows containers to continue running when the Docker daemon is restarted. While useful, it increases complexity and risk if not properly backed up or managed during updates.",
+      "potential_risk_or_impact": "If the Docker daemon fails or needs to be updated, improperly managed live restore behavior can lead to inconsistent container states or data loss in failure scenarios.",
+      "solution_suggestion": "Ensure that you have appropriate backup strategies and test procedures in place for containers using live-restore. Consider whether this feature is necessary in production environments where strict control over container lifecycle is required.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "User namespace remapping not enabled",
+      "issue_line_content": "\"userns-remap\": \"\"",
+      "warning_level": "moderate",
+      "issue_description": "The userns-remap setting is empty, indicating that user namespace remapping is disabled. This reduces the isolation between container users and the host system.",
+      "potential_risk_or_impact": "Containers may run with elevated privileges on the host if not properly isolated through user namespaces, increasing the risk of privilege escalation or unintended access to host resources.",
+      "solution_suggestion": "Enable user namespace remapping by setting this value to a valid user mapping (e.g., 'dockremap'). This provides better isolation between container and host users.",
+      "corrected_line": "\"userns-remap\": \"dockremap\""
+    }
+  ]
+}

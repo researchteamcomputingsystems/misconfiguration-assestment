@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Directory access control allows all",
+      "issue_line_content": "Require all granted",
+      "warning_level": "moderate",
+      "issue_description": "The <Directory> block uses 'Require all granted', which permits access to all users, including unauthenticated ones. This can lead to unauthorized access to sensitive files or directories if not properly secured.",
+      "potential_risk_or_impact": "An attacker could gain access to files in /var/www/html that are not intended for public viewing, especially if the web server is misconfigured or vulnerable to path traversal attacks.",
+      "solution_suggestion": "Restrict directory access using more granular permissions such as 'Require ip 192.168.0.0/24' or 'Require user specific_user', depending on your security requirements and network topology.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "HTTP TRACE method enabled",
+      "issue_line_content": "TraceEnable Off",
+      "warning_level": "low",
+      "issue_description": "While TraceEnable is set to 'Off', it's important to note that this directive only affects the TRACE HTTP method. It should be explicitly disabled to prevent potential security issues like cross-site scripting (XSS) attacks and other related vulnerabilities.",
+      "potential_risk_or_impact": "Although disabled, enabling TRACE can expose the server to potential abuse, such as XSS through the TRACE method or information leakage via cross-origin requests.",
+      "solution_suggestion": "Ensure that TRACE is not enabled anywhere in the configuration, particularly by checking for any explicit TraceEnable On directives elsewhere in the Apache config files.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure server tokens exposure",
+      "issue_line_content": "ServerTokens Prod",
+      "warning_level": "low",
+      "issue_description": "Using ServerTokens Prod exposes minimal version information, but still reveals that the server is running Apache. This level of disclosure can aid attackers in targeting known vulnerabilities specific to Apache versions.",
+      "potential_risk_or_impact": "Attackers can use the disclosed Apache version to look up known exploits and vulnerabilities, potentially facilitating targeted attacks against outdated or patched versions.",
+      "solution_suggestion": "Consider using ServerTokens Minimal or Full to reduce information disclosure while maintaining compatibility. Alternatively, disable server tokens entirely with ServerTokens Off.",
+      "corrected_line": "ServerTokens Minimal"
+    }
+  ]
+}

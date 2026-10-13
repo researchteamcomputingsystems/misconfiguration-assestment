@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure SSL/TLS protocol versions enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables TLSv1 and TLSv1.1, which are deprecated and vulnerable to known security flaws such as POODLE and BEAST attacks. These versions should not be used in modern deployments.",
+      "potential_risk_or_impact": "Enabling outdated TLS versions exposes the service to known cryptographic vulnerabilities that can lead to man-in-the-middle (MITM) attacks, data interception, or session hijacking.",
+      "solution_suggestion": "Disable TLSv1 and TLSv1.1 and only allow TLSv1.2 or higher. Update the ssl_protocols directive to reflect secure protocol versions.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak and insecure SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The 'ALL' value in ssl_ciphers enables all available ciphers, including those considered weak or deprecated. This significantly undermines the security of the TLS connection by allowing insecure algorithms.",
+      "potential_risk_or_impact": "Allowing weak or deprecated cipher suites can result in downgrade attacks, session hijacking, and exposure of sensitive data due to use of insecure encryption mechanisms.",
+      "solution_suggestion": "Use a secure set of cipher suites that prioritize forward secrecy and strong encryption. Consider using a configuration such as ECDHE+AESGCM or ECDHE+CHACHA20 with strong key exchange algorithms.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Autoindex enabled on web server",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling autoindex allows directory listing of files in the root path. This can expose sensitive file structures and potentially reveal internal application paths, configuration files, or user data.",
+      "potential_risk_or_impact": "Directory listings may expose internal architecture details, including filenames, paths, and even potentially sensitive information about deployed applications or system components.",
+      "solution_suggestion": "Disable autoindex unless specifically required for a legitimate purpose. Set autoindex off to prevent directory browsing.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy_ssl_verify removes the verification of SSL certificates for upstream connections. This makes the system vulnerable to man-in-the-middle (MITM) attacks when communicating with backend services.",
+      "potential_risk_or_impact": "An attacker who gains control of an upstream server or intercepts network traffic can impersonate that service and potentially access sensitive data or manipulate requests passed through the proxy.",
+      "solution_suggestion": "Enable proxy_ssl_verify and set proxy_ssl_verify_depth to a reasonable value (e.g., 2) to ensure upstream certificates are validated. Also specify proxy_ssl_trusted_certificate if needed.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Server tokens exposed in HTTP headers",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "Enabling server_tokens reveals the Nginx version in HTTP response headers, which provides attackers with detailed information about the web server software and its version for targeted exploitation.",
+      "potential_risk_or_impact": "Exposing server version can help attackers identify known vulnerabilities specific to that version of Nginx, facilitating more precise attacks.",
+      "solution_suggestion": "Set server_tokens off to hide the Nginx version from HTTP headers. This reduces information leakage without affecting functionality.",
+      "corrected_line": "server_tokens off;"
+    }
+  ]
+}

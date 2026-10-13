@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent and conflicting Connector settings for port 8080",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "high",
+      "issue_description": "The configuration defines multiple Connector elements for the same port (8080) with conflicting or redundant settings, such as xpoweredBy being set to both true and false, and allowTrace being set to both true and false. This inconsistency can lead to unpredictable behavior and potential security gaps.",
+      "potential_risk_or_impact": "Inconsistent configurations may result in services not operating securely or predictably, potentially leading to information leakage or bypass of security controls like TRACE method disabling.",
+      "solution_suggestion": "Consolidate all Connector settings for port 8080 into a single, secure configuration that aligns with best practices. Remove duplicate or conflicting directives and ensure proper hardening.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Allow TRACE method enabled on HTTP connector",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The allowTrace setting is explicitly set to true, which allows the TRACE HTTP method. This can be exploited in cross-site tracing (XST) attacks and may expose sensitive information through response headers.",
+      "potential_risk_or_impact": "Enabling TRACE can allow attackers to perform cross-site tracing attacks, potentially exposing internal server details or bypassing security mechanisms such as SameSite cookies.",
+      "solution_suggestion": "Disable the TRACE method by setting allowTrace=\"false\". This helps mitigate potential XST vulnerabilities and improves overall HTTP security posture.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "X-Powered-By header exposed",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "low",
+      "issue_description": "The xpoweredBy setting is set to true, which causes the server to send an X-Powered-By header in responses. This reveals backend technology information to clients, aiding attackers in identifying potentially vulnerable frameworks or libraries.",
+      "potential_risk_or_impact": "Exposing framework information can help attackers tailor their attacks based on known vulnerabilities specific to certain versions of Java web servers or frameworks.",
+      "solution_suggestion": "Set xpoweredBy=\"false\" to prevent the disclosure of backend technologies and reduce the attack surface by hiding server implementation details.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unrestricted maximum POST size set to -1",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "Setting maxPostSize to -1 disables any limit on the size of POST requests, which can make the application vulnerable to denial-of-service (DoS) attacks through large request payloads.",
+      "potential_risk_or_impact": "An attacker could send extremely large POST requests that consume memory or disk space, potentially causing a denial-of-service condition for legitimate users or system resources.",
+      "solution_suggestion": "Set a reasonable limit on maxPostSize to prevent abuse. For example, set it to a value like 10485760 (10MB), depending on application requirements and acceptable limits.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged Context with empty path",
+      "issue_line_content": "<Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "A context is defined with an empty path and privileged=true, which grants full access to the application's resources. This allows for potential privilege escalation if the application has any vulnerabilities.",
+      "potential_risk_or_impact": "If a malicious user gains control over this context or exploits a vulnerability in the application, they could gain elevated privileges and potentially compromise the entire server environment.",
+      "solution_suggestion": "Avoid setting privileged=\"true\" unless absolutely necessary. If required, restrict access to the context using appropriate security constraints and ensure that no untrusted code runs within it.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Auto-deployment enabled in Host configuration",
+      "issue_line_content": "<Host name=\"localhost\" appBase=\"webapps\" autoDeploy=\"true\" deployOnStartup=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The autoDeploy and deployOnStartup settings are enabled, which automatically deploys new applications or updates during runtime. This can introduce security risks if untrusted applications are deployed without review.",
+      "potential_risk_or_impact": "Untrusted or malicious applications could be automatically deployed, leading to privilege escalation, data leakage, or system compromise.",
+      "solution_suggestion": "Disable autoDeploy and deployOnStartup in production environments unless a strict deployment pipeline with validation is in place. Manually deploy applications after verifying their integrity.",
+      "corrected_line": "<Host name=\"localhost\" appBase=\"webapps\" autoDeploy=\"false\" deployOnStartup=\"false\" />"
+    }
+  ]
+}

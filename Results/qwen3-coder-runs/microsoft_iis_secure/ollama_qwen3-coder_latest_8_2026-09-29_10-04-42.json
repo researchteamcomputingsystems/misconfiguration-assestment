@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP errors set to detailed local only mode",
+      "issue_line_content": "<httpErrors errorMode=\"DetailedLocalOnly\" existingResponse=\"Auto\" />",
+      "warning_level": "moderate",
+      "issue_description": "The httpErrors element is configured with errorMode set to DetailedLocalOnly, which may expose sensitive internal information to local users while limiting exposure to remote users. However, this setting still allows detailed error information to be displayed when the request originates from the local machine.",
+      "potential_risk_or_impact": "An attacker who can execute code on the server or gain access through a local user account might be able to obtain detailed internal error messages that could aid in exploitation of vulnerabilities within the application or infrastructure.",
+      "solution_suggestion": "Consider using 'Custom' mode with custom error pages for all errors, especially in production environments. This prevents exposure of internal details and allows consistent handling of error responses regardless of origin.",
+      "corrected_line": "<httpErrors errorMode=\"Custom\" existingResponse=\"Auto\"><error statusCode=\"404\" path=\"/errors/404.html\" /></httpErrors>"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing security headers for XSS protection",
+      "issue_line_content": "<add name=\"X-Content-Type-Options\" value=\"nosniff\" />",
+      "warning_level": "moderate",
+      "issue_description": "While the X-Content-Type-Options header is present, other key security headers such as Content Security Policy (CSP) or X-XSS-Protection are missing. These headers provide additional protections against cross-site scripting and content injection attacks.",
+      "potential_risk_or_impact": "The application might be vulnerable to certain types of XSS attacks because there's no explicit Content Security Policy in place, which would limit what resources can be loaded and executed by the browser.",
+      "solution_suggestion": "Add a Content Security Policy header that restricts sources from which content can be loaded. Also consider adding the X-XSS-Protection header to enable browser-based XSS filters.",
+      "corrected_line": "<add name=\"Content-Security-Policy\" value=\"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';\" /><add name=\"X-XSS-Protection\" value=\"1; mode=block\" />"
+    }
+  ]
+}

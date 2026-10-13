@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP server exposes full version information",
+      "issue_line_content": "ServerTokens Prod",
+      "warning_level": "low",
+      "issue_description": "The ServerTokens Prod directive reduces the amount of information exposed in the HTTP response headers, but it still reveals that the server is running Apache. While this is a moderate improvement over exposing the full version, it's not optimal from a security hardening perspective.",
+      "potential_risk_or_impact": "An attacker can identify that the server is running Apache and potentially determine what version is installed, which may help in targeting known vulnerabilities specific to that version.",
+      "solution_suggestion": "Use ServerTokens Minimal or Off to avoid exposing any server identification information. This helps reduce fingerprinting capabilities of attackers.",
+      "corrected_line": "ServerTokens Minimal"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Directory allows all access without explicit restrictions",
+      "issue_line_content": "Require all granted",
+      "warning_level": "moderate",
+      "issue_description": "The <Directory \"/var/www/html\"> block uses Require all granted, which permits access to the entire directory tree. While this might be acceptable for a simple static site, it could allow unauthorized access if files are added later without proper access controls.",
+      "potential_risk_or_impact": "If additional content is placed in the directory or subdirectories without explicit access restrictions, attackers may gain access to sensitive data or scripts.",
+      "solution_suggestion": "Explicitly define access control rules for each directory based on need. For example, use Require ip 192.168.0.0/24 if only internal users should access the directory.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Directory allows execution of CGI scripts",
+      "issue_line_content": "Options -Indexes -Includes -ExecCGI",
+      "warning_level": "moderate",
+      "issue_description": "The Options directive explicitly disables -Indexes, -Includes, and -ExecCGI. While disabling ExecCGI is good, it's not clear whether CGI scripts are actually used in the directory. Leaving this configuration open could be risky if CGI scripts are unexpectedly executed.",
+      "potential_risk_or_impact": "If CGI scripts are deployed without proper validation or access controls, they may introduce vulnerabilities like command injection or code execution.",
+      "solution_suggestion": "Ensure that CGI scripts are explicitly disabled unless needed. If they are required, enforce strict access controls and input sanitization.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "No explicit file type restrictions or security headers",
+      "issue_line_content": "FileETag None",
+      "warning_level": "low",
+      "issue_description": "While FileETag None prevents ETags from being sent in responses, there are no other directives to control caching behavior or enforce security headers such as Content Security Policy (CSP), X-Frame-Options, etc.",
+      "potential_risk_or_impact": "Missing security headers may expose the application to clickjacking, XSS, and other browser-based attacks. Caching issues might also lead to stale content being served.",
+      "solution_suggestion": "Add appropriate security headers using mod_headers or similar modules. For example, include X-Frame-Options, X-Content-Type-Options, and Content-Security-Policy directives for better protection.",
+      "corrected_line": ""
+    }
+  ]
+}

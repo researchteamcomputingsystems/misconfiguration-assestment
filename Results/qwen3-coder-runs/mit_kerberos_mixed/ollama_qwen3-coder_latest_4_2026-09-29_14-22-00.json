@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure encryption types allowed",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly allows the use of DES encryption algorithms, which are considered cryptographically weak and vulnerable to various attacks including brute-force and differential cryptanalysis.",
+      "potential_risk_or_impact": "An attacker could exploit these weak encryption types to perform credential interception or decryption of Kerberos tickets, potentially leading to unauthorized access to the realm.",
+      "solution_suggestion": "Remove DES-based encryption types from permitted_enctypes. Use stronger algorithms such as aes128-cts-hmac-sha1-96 or aes256-cts-hmac-sha384-192.",
+      "corrected_line": "permitted_enctypes = aes128-cts-hmac-sha1-96 aes256-cts-hmac-sha384-192"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak crypto explicitly enabled",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "The configuration enables weak cryptographic settings, which may allow the use of insecure or deprecated encryption mechanisms that are vulnerable to attacks.",
+      "potential_risk_or_impact": "Enabling weak crypto can expose the system to downgrade attacks or allow attackers to exploit known weaknesses in older algorithms, compromising authentication and confidentiality.",
+      "solution_suggestion": "Set allow_weak_crypto = false to enforce strong cryptographic standards and prevent use of insecure algorithms.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Redundant DNS resolution settings",
+      "issue_line_content": "rdns = true",
+      "warning_level": "moderate",
+      "issue_description": "The rdns setting is defined twice with conflicting values (false followed by true), which may result in unpredictable behavior or overwriting of previous configurations.",
+      "potential_risk_or_impact": "This configuration inconsistency could cause issues with reverse DNS resolution and potentially affect authentication or logging processes depending on how the system interprets these conflicting settings.",
+      "solution_suggestion": "Remove one of the duplicate rdns = false or rdns = true lines, ensuring consistency in DNS resolution behavior.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unrestricted ticket lifetime",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "The ticket lifetime is set to seven days, which increases the window of opportunity for attackers who manage to obtain valid tickets.",
+      "potential_risk_or_impact": "A long-lived ticket increases the risk of ticket compromise and allows more time for an attacker to exploit a stolen ticket before it expires.",
+      "solution_suggestion": "Reduce the ticket_lifetime to a shorter duration (e.g., 1 day) unless there's a specific operational requirement for extended validity.",
+      "corrected_line": "ticket_lifetime = 1d"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Forwardable tickets enabled",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration allows tickets to be forwarded, increasing the risk of ticket theft and abuse in environments where delegation is not strictly controlled.",
+      "potential_risk_or_impact": "If an attacker gains access to a forwardable ticket, they can use it to impersonate users on other systems within the realm without needing local credentials.",
+      "solution_suggestion": "Disable forwardable tickets unless specifically required for delegation purposes. Set forwardable = false.",
+      "corrected_line": "forwardable = false"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Directory browsing enabled in web server configuration",
+      "issue_line_content": "<directoryBrowse enabled=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The directory browsing feature is enabled, which allows users to list the contents of directories if no index file is present. This can expose sensitive files and directory structures to unauthorized users.",
+      "potential_risk_or_impact": "An attacker could potentially discover sensitive files or internal directory layouts, increasing the attack surface and possibly leading to information disclosure or further exploitation through exposed configuration or source code files.",
+      "solution_suggestion": "Disable directory browsing by setting 'enabled' to false in the directoryBrowse element. This prevents unauthorized access to directory listings.",
+      "corrected_line": "<directoryBrowse enabled=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "HTTP error mode set to Detailed, exposing system information",
+      "issue_line_content": "<httpErrors errorMode=\"Detailed\" />",
+      "warning_level": "high",
+      "issue_description": "The HTTP error mode is set to 'Detailed', which exposes detailed internal server information when an error occurs. This can reveal version numbers, paths, and other sensitive details that help attackers understand the system architecture.",
+      "potential_risk_or_impact": "An attacker could exploit this to gather more information about the underlying technology stack, potentially identifying vulnerabilities specific to those components or versions. This increases the risk of targeted attacks.",
+      "solution_suggestion": "Change the error mode from 'Detailed' to 'Custom' or 'DetailedLocalOnly' for remote clients, so that only local errors show detailed information while remote users see generic error messages.",
+      "corrected_line": "<httpErrors errorMode=\"DetailedLocalOnly\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TRACE verb allowed in request filtering",
+      "issue_line_content": "<add verb=\"TRACE\" allowed=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The TRACE HTTP verb is explicitly allowed, which can be exploited in Cross-Site Tracing (XST) attacks. These attacks allow an attacker to potentially retrieve information sent by the server in response headers.",
+      "potential_risk_or_impact": "An attacker could use the TRACE method to bypass certain security restrictions or extract sensitive header data from responses, especially if the server is configured to echo back request headers in the response.",
+      "solution_suggestion": "Remove the TRACE verb from the list of allowed verbs or explicitly disallow it by setting 'allowed' to false for the TRACE verb. Preferably, disable TRACE entirely unless specifically required for functionality.",
+      "corrected_line": "<add verb=\"TRACE\" allowed=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Inconsistent request limits configuration",
+      "issue_line_content": "<requestLimits maxAllowedContentLength=\"4294967295\" maxUrl=\"65535\" maxQueryString=\"65535\" />",
+      "warning_level": "moderate",
+      "issue_description": "There are two sets of request limits defined with different values. The second definition overrides the first, but it uses very high limits that may be vulnerable to denial-of-service or resource exhaustion attacks.",
+      "potential_risk_or_impact": "High limits for content length, URL, and query string can allow attackers to consume excessive server resources through large requests, potentially leading to denial of service or performance degradation.",
+      "solution_suggestion": "Set reasonable limits for maxAllowedContentLength, maxUrl, and maxQueryString based on actual application needs. Avoid using excessively large values unless strictly necessary and validated.",
+      "corrected_line": ""
+    }
+  ]
+}

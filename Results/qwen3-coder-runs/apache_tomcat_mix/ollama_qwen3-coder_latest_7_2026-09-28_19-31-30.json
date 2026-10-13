@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent and conflicting Connector settings for port 8080",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "high",
+      "issue_description": "Multiple Connector directives are defined for the same port (8080), which can cause configuration conflicts and unpredictable behavior. Some settings like xpoweredBy, allowTrace, and maxPostSize are duplicated with conflicting values.",
+      "potential_risk_or_impact": "Configuration inconsistencies may lead to unexpected service behavior, including misconfigured security headers or request handling that could be exploited by attackers.",
+      "solution_suggestion": "Consolidate all Connector settings into a single definition for port 8080. Ensure consistent and secure configurations for each parameter, such as disabling TRACE method and setting appropriate post size limits.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" xpoweredBy=\"false\" allowTrace=\"false\" maxPostSize=\"2097152\" maxParameterCount=\"1000\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "X-Powered-By header exposed in HTTP responses",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The X-Powered-By header is enabled, which reveals information about the underlying technology stack to potential attackers. This makes it easier for adversaries to target known vulnerabilities in specific versions of the server software.",
+      "potential_risk_or_impact": "An attacker who knows that the application is running on a particular version of Tomcat can exploit known vulnerabilities without having to enumerate or guess what system they're dealing with.",
+      "solution_suggestion": "Disable the X-Powered-By header by setting xpoweredBy=\"false\". This helps reduce information leakage and makes it harder for attackers to identify backend technologies.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TRACE method allowed on HTTP connector",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The TRACE method is enabled, which can be used in cross-site scripting (XSS) attacks or to bypass authentication mechanisms depending on how the server handles the request.",
+      "potential_risk_or_impact": "Enabling TRACE allows potential exploitation of certain security vulnerabilities related to HTTP methods that could allow an attacker to access sensitive information or manipulate sessions.",
+      "solution_suggestion": "Disable the TRACE method by setting allowTrace=\"false\". This prevents attackers from using this method for exploitation purposes.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited POST size allows potential DoS attacks",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "The maxPostSize is set to -1, which disables any limit on the size of HTTP POST requests. This makes the server vulnerable to denial-of-service (DoS) attacks where large payloads are sent to exhaust system resources.",
+      "potential_risk_or_impact": "An attacker could flood the server with extremely large POST requests, causing memory exhaustion and potentially leading to a crash or denial of service for legitimate users.",
+      "solution_suggestion": "Set a reasonable limit on maxPostSize to prevent abuse while still allowing normal operation. For example, set maxPostSize=\"10485760\" (10MB) to allow reasonably large uploads without opening up the system to resource exhaustion attacks.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged context with root path",
+      "issue_line_content": "<Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "The Context element has privileged=\"true\", which grants elevated access rights to the application deployed at the root path. This is dangerous because it allows the application to perform administrative actions within the server.",
+      "potential_risk_or_impact": "If an attacker gains control of this application, they could potentially execute arbitrary code with full server privileges, leading to complete compromise of the system.",
+      "solution_suggestion": "Avoid setting privileged=\"true\" unless absolutely necessary. If required for a specific application, ensure strict access controls and isolation from other applications on the server.",
+      "corrected_line": "<Context path=\"\" docBase=\"ROOT\" privileged=\"false\">"
+    }
+  ]
+}

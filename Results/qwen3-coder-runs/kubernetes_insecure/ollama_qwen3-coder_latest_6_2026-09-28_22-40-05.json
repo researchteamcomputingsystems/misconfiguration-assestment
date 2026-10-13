@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Anonymous authentication is enabled",
+      "issue_line_content": "    - --anonymous-auth=true",
+      "warning_level": "high",
+      "issue_description": "The --anonymous-auth flag is set to true, which allows anonymous access to the Kubernetes API server. This means that unauthenticated requests can be processed without requiring any form of authentication.",
+      "potential_risk_or_impact": "An attacker who gains access to the API server could potentially perform actions such as reading cluster information, listing pods, or even modifying resources if no proper authorization controls are in place.",
+      "solution_suggestion": "Disable anonymous authentication by setting --anonymous-auth=false. Ensure that all clients must authenticate using valid credentials before accessing the API server.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Authorization mode is set to AlwaysAllow",
+      "issue_line_content": "    - --authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The --authorization-mode flag is set to AlwaysAllow, which grants all authenticated users full access to the cluster resources without enforcing any additional authorization checks.",
+      "potential_risk_or_impact": "Any user with valid credentials can perform any action on the cluster, leading to potential privilege escalation and unauthorized access to sensitive data or services.",
+      "solution_suggestion": "Use a more restrictive authorization mode such as RBAC (Role-Based Access Control) or ABAC (Attribute-Based Access Control). Configure appropriate roles and policies for users and groups.",
+      "corrected_line": "--authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Profiling is enabled",
+      "issue_line_content": "    - --profiling=true",
+      "warning_level": "moderate",
+      "issue_description": "The profiling endpoint is enabled, which can expose sensitive internal information about the application's performance and structure. While useful for debugging, it should not be exposed in production environments.",
+      "potential_risk_or_impact": "Attackers may exploit profiling endpoints to gather detailed insights into the system's internals, aiding in crafting targeted attacks or identifying vulnerabilities.",
+      "solution_suggestion": "Disable profiling by setting --profiling=false. Profiling should only be enabled temporarily for debugging purposes and removed from production configurations.",
+      "corrected_line": "--profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit log path is not configured",
+      "issue_line_content": "    - --audit-log-path=",
+      "warning_level": "moderate",
+      "issue_description": "The audit log path is set to an empty string, indicating that audit logs are not being written to disk. This prevents tracking of API server activities and makes it difficult to detect suspicious behavior.",
+      "potential_risk_or_impact": "Without audit logging, there is no record of API calls made against the cluster, making incident response and compliance audits more challenging.",
+      "solution_suggestion": "Set --audit-log-path to a valid file path where audit logs should be stored. Ensure that the log directory has appropriate permissions and sufficient disk space.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service account lookup is disabled",
+      "issue_line_content": "    - --service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "The service-account-lookup flag is set to false, which disables verification of service accounts during authentication. This can lead to unauthorized access if service accounts are not properly managed.",
+      "potential_risk_or_impact": "If service account tokens are compromised or misused, disabling lookup allows unauthorized users to impersonate legitimate service accounts, potentially leading to privilege escalation.",
+      "solution_suggestion": "Enable service account lookup by setting --service-account-lookup=true. This ensures that only valid service accounts can be used for authentication and authorization.",
+      "corrected_line": "--service-account-lookup=true"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Insecure port is enabled",
+      "issue_line_content": "    - --insecure-port=8080",
+      "warning_level": "high",
+      "issue_description": "The insecure port is set to 8080, which allows unencrypted communication with the API server. This exposes traffic to eavesdropping and man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker on the network can intercept and read sensitive information exchanged between clients and the API server, including authentication tokens and resource data.",
+      "solution_suggestion": "Disable the insecure port by setting --insecure-port=0. All communication with the API server should be secured using TLS encryption.",
+      "corrected_line": "--insecure-port=0"
+    }
+  ]
+}

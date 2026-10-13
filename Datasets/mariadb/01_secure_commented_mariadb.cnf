@@ -1,0 +1,32 @@
+# MariaDB server configuration experimental dataset
+[mariadb]
+
+# SECURE: Restricts MariaDB TCP listening to localhost when remote database access is not required, minimizing network exposure.
+bind-address = 127.0.0.1
+
+# SECURE: Disables LOAD DATA LOCAL INFILE, reducing client-side file-read and data-import abuse risk.
+local-infile = 0
+
+# SECURE: Disables symbolic-link support for tables, reducing filesystem redirection and unintended file-access risk.
+skip-symbolic-links
+
+# SECURE: Restricts server-side import/export file operations to a dedicated directory instead of arbitrary filesystem paths.
+secure-file-priv = /var/lib/mysql-files
+
+# SECURE: Prevents hostname resolution for client authentication, reducing DNS dependency and encouraging explicit IP-based host grants.
+skip-name-resolve
+
+# SECURE: Enables TLS support for MariaDB network connections; secure deployments should pair this with valid certificates and TLS-required user/account policies.
+ssl
+
+# SECURE: Restricts TLS negotiation to modern protocol versions and excludes obsolete SSL/TLS versions.
+tls-version = TLSv1.2,TLSv1.3
+
+# SECURE: Enables useful warning/error logging detail for operational and security monitoring.
+log-warnings = 2
+
+# SECURE: Uses a bounded host connection-error threshold rather than an effectively unlimited value, limiting repeated failed connection abuse.
+max-connect-errors = 100
+
+# SECURE: Loads the MariaDB Audit Plugin so database activity can be captured when the plugin is appropriately configured.
+plugin-load-add = server_audit

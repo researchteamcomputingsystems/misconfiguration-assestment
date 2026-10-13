@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Docker daemon insecure registries configuration allows untrusted registry access",
+      "issue_line_content": "  \"insecure-registries\": [\n    \"registry.example.com:5000\"\n  ]",
+      "warning_level": "high",
+      "issue_description": "The Docker daemon is configured to allow connections to an insecure registry. This setting disables TLS verification for that registry, making it possible for attackers to perform man-in-the-middle attacks and potentially inject malicious images.",
+      "potential_risk_or_impact": "An attacker who gains access to the network or controls a DNS entry for the insecure registry can replace legitimate images with malicious ones. If the system pulls from this registry without TLS verification, it will execute untrusted code as part of container deployments.",
+      "solution_suggestion": "Remove the insecure registry from the list unless absolutely necessary, and ensure all registries are accessed over HTTPS with valid certificates. If an internal registry must be used insecurely, consider isolating it in a secure network segment and enforcing strict access controls.",
+      "corrected_line": "  \"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Docker daemon seccomp profile is set to unconfined",
+      "issue_line_content": "  \"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The Docker daemon has its seccomp profile set to 'unconfined', which disables system call filtering. This allows containers to perform potentially dangerous operations that are normally restricted, reducing the attack surface protection of container isolation.",
+      "potential_risk_or_impact": "With seccomp disabled, malicious code inside a container can exploit more system calls and potentially break out of container boundaries or escalate privileges on the host. It also increases exposure to kernel-level vulnerabilities.",
+      "solution_suggestion": "Set the seccomp profile to a hardened default such as 'default' or use a custom profile that restricts unnecessary system calls for containers based on their required functionality.",
+      "corrected_line": "  \"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Docker daemon live-restore is enabled without proper recovery planning",
+      "issue_line_content": "  \"live-restore\": true",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon's live-restore option is enabled, which allows containers to persist during daemon restarts. While convenient for uptime, this feature can complicate debugging and recovery processes if not managed carefully.",
+      "potential_risk_or_impact": "If the Docker daemon crashes or is restarted unexpectedly, running containers may continue without proper cleanup of resources or network connections, leading to inconsistent states that could be exploited or cause service disruption.",
+      "solution_suggestion": "Ensure a robust monitoring and recovery strategy is in place if live-restore is used. Consider disabling this setting in environments where immediate container lifecycle management is preferred over persistence during daemon restarts.",
+      "corrected_line": "  \"live-restore\": false"
+    }
+  ]
+}

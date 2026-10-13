@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB server audit plugin loaded without proper configuration",
+      "issue_line_content": "plugin-load-add = server_audit",
+      "warning_level": "moderate",
+      "issue_description": "The server_audit plugin is loaded but not configured with specific audit options, which may lead to insufficient or uncontrolled auditing of database activities. This can result in missed security events and lack of visibility into potentially malicious actions.",
+      "potential_risk_or_impact": "Without proper configuration, the audit logs might not capture critical security-relevant events such as failed logins or unauthorized data access attempts, leaving potential threats undetected.",
+      "solution_suggestion": "Configure the server_audit plugin with appropriate parameters to define what activities should be audited (e.g., connections, queries), and ensure that audit logs are stored securely and monitored regularly.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS version configuration may allow outdated protocols",
+      "issue_line_content": "tls-version = TLSv1.2,TLSv1.3",
+      "warning_level": "low",
+      "issue_description": "While TLSv1.2 and TLSv1.3 are acceptable versions, specifying both explicitly could imply support for TLSv1.2, which is approaching end-of-life and has known vulnerabilities. It's better to enforce only the latest secure version.",
+      "potential_risk_or_impact": "Supporting older TLS versions increases the risk of exploitation via known vulnerabilities in those protocols, especially if clients negotiate down to weaker versions.",
+      "solution_suggestion": "Explicitly set the minimum TLS version supported to TLSv1.3 to ensure strong encryption and prevent downgrade attacks. Remove support for TLSv1.2 unless strictly required by legacy applications.",
+      "corrected_line": "tls-version = TLSv1.3"
+    }
+  ]
+}

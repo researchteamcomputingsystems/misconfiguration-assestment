@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent SSL protocol configuration",
+      "issue_line_content": "ssl_protocols TLSv1.2 TLSv1.3;",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_protocols directive is defined twice in the configuration with conflicting values. The first definition specifies TLSv1.2 and TLSv1.3, while the second one includes older protocols like TLSv1 and TLSv1.1 which are deprecated and vulnerable to attacks.",
+      "potential_risk_or_impact": "Using outdated TLS versions increases exposure to known vulnerabilities such as POODLE and BEAST, potentially allowing attackers to intercept or manipulate encrypted communications.",
+      "solution_suggestion": "Remove the redundant ssl_protocols directive and ensure only secure TLS versions (TLSv1.2 and TLSv1.3) are enabled for all SSL connections.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "Although the ssl_ciphers directive is set to HIGH with exclusions for weak algorithms, it still allows certain ciphers that may not be sufficiently strong or are considered deprecated in modern security standards.",
+      "potential_risk_or_impact": "Using weak cipher suites can lead to decryption of intercepted traffic or exploitation through known vulnerabilities in older cryptographic methods.",
+      "solution_suggestion": "Use a more restrictive set of cipher suites focused on forward secrecy and strong encryption. Consider using a curated list such as 'ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS' for enhanced security.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Server tokens exposure",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "The server_tokens directive is set to 'on', which exposes detailed version information about the Nginx server in HTTP headers. This level of detail helps attackers identify potential vulnerabilities specific to that Nginx version.",
+      "potential_risk_or_impact": "Exposing server version details provides an attacker with information needed to exploit known vulnerabilities associated with that specific Nginx version.",
+      "solution_suggestion": "Set server_tokens to 'off' to suppress version information in HTTP headers. This reduces the attack surface by preventing exposure of internal software versions.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure SSL cipher suite configuration",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The ssl_ciphers directive is configured to 'ALL', which enables all available ciphers including those considered weak or insecure. This poses a significant risk as it allows the use of outdated or compromised encryption methods.",
+      "potential_risk_or_impact": "Enabling ALL ciphers can result in downgrade attacks where an attacker forces the connection to use a weak cipher, compromising confidentiality and integrity of data transmitted over HTTPS.",
+      "solution_suggestion": "Replace 'ALL' with a curated list of secure ciphers that support forward secrecy. For example: 'ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS'.",
+      "corrected_line": "ssl_ciphers ECDHE+AESGCM:ECDHE+CHACHA20:DHE+AESGCM:DHE+CHACHA20:!aNULL:!MD5:!DSS;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Autoindex enabled in production",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The autoindex directive is enabled, which allows listing of directory contents. In a production environment, this can expose sensitive files or directories unintentionally.",
+      "potential_risk_or_impact": "Directory traversal and information disclosure risks increase when autoindex is enabled, potentially revealing internal file structures and sensitive assets to unauthorized users.",
+      "solution_suggestion": "Disable autoindex unless specifically required for development environments. Set autoindex off to prevent unintended exposure of directory listings.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The proxy_ssl_verify directive is set to 'off', disabling validation of the backend server's SSL certificate. This leaves the system vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "Disabling proxy SSL verification allows an attacker to impersonate a trusted backend service, leading to data interception or injection attacks.",
+      "solution_suggestion": "Enable proxy_ssl_verify and configure proxy_ssl_trusted_certificate to ensure that only valid certificates are accepted from the upstream server.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

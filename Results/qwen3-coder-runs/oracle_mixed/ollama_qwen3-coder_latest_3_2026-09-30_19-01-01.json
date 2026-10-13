@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting encryption server settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The configuration contains conflicting settings for SQLNET.ENCRYPTION_SERVER where it is first set to REQUIRED and then REJECTED. This creates an ambiguous and potentially insecure policy that may allow unencrypted connections or fail to enforce encryption depending on how the Oracle Net services interpret these conflicting directives.",
+      "potential_risk_or_impact": "An attacker could exploit the ambiguity in encryption policies to establish unencrypted connections, leading to potential data exposure or interception of sensitive information during transmission.",
+      "solution_suggestion": "Remove one of the conflicting lines and clearly define a consistent encryption policy. If encryption is required, ensure all connection attempts must be encrypted by setting SQLNET.ENCRYPTION_SERVER = REQUIRED with appropriate cipher suites.",
+      "corrected_line": "SQLNET.ENCRYPTION_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Use of deprecated encryption types",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)",
+      "warning_level": "moderate",
+      "issue_description": "While AES encryption is strong, the configuration includes multiple versions including AES256, AES192, and AES128. Although these are all secure, using older or less preferred cipher suites such as AES128 may not align with current best practices for cryptographic strength, particularly in high-security environments.",
+      "potential_risk_or_impact": "In some high-security contexts, using lower-strength ciphers like AES128 might make systems more vulnerable to advanced attacks, especially if they are part of a broader set that includes weaker options.",
+      "solution_suggestion": "Prioritize stronger cipher suites like AES256 and explicitly disable older or weaker variants. Align with current security standards for cryptographic configuration by using only the highest available levels of encryption.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192)"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Inconsistent checksum server settings",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "Similar to encryption, the configuration contains conflicting values for SQLNET.CRYPTO_CHECKSUM_SERVER. It is initially set to REQUIRED and then overridden to REJECTED, which creates inconsistent integrity controls that may prevent proper data validation or allow forged messages to pass through without detection.",
+      "potential_risk_or_impact": "If checksums are not properly enforced due to conflicting settings, an attacker might be able to manipulate transmitted data without detection, compromising the integrity of database communications.",
+      "solution_suggestion": "Ensure that SQLNET.CRYPTO_CHECKSUM_SERVER is consistently set to REQUIRED if cryptographic checksums are desired for data integrity. Remove or comment out the conflicting REJECTED setting.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Allowing weak logon version",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12",
+      "warning_level": "moderate",
+      "issue_description": "Although version 12 is a relatively modern protocol, allowing older versions through SQLNET.ALLOWED_LOGON_VERSION_SERVER could expose the system to legacy vulnerabilities or weaken authentication strength if lower versions are supported.",
+      "potential_risk_or_impact": "Supporting older logon versions may open up avenues for exploitation via known weaknesses in those protocols, especially if they are not actively maintained or patched.",
+      "solution_suggestion": "Explicitly configure SQLNET.ALLOWED_LOGON_VERSION_SERVER to only support the most recent and secure protocol versions. For example, use 12 or higher, but avoid including older unsupported versions.",
+      "corrected_line": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Use of weak encryption types in fallback settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration includes DES and DES40 as fallback encryption types. These algorithms are considered cryptographically weak and susceptible to brute-force attacks, posing a significant risk when used for database communication encryption.",
+      "potential_risk_or_impact": "An attacker with sufficient resources could potentially break DES-based encryption and gain access to sensitive data in transit, undermining confidentiality of database connections.",
+      "solution_suggestion": "Remove DES and DES40 from the list of supported encryption types. Use only strong algorithms such as AES256 or higher to ensure robust protection against modern cryptographic attacks.",
+      "corrected_line": ""
+    }
+  ]
+}

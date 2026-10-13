@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Directory browsing enabled in web server configuration",
+      "issue_line_content": "<directoryBrowse enabled=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The directory browsing feature is enabled, which allows users to list the contents of directories on the web server. This can expose sensitive files and directories that were not intended for public viewing.",
+      "potential_risk_or_impact": "An attacker could potentially discover sensitive files, configuration data, or other assets that are stored in directories accessible via the web server, leading to information disclosure and possibly further exploitation.",
+      "solution_suggestion": "Disable directory browsing by setting enabled=\"false\" for directoryBrowse in the system.webServer section of the configuration file.",
+      "corrected_line": "<directoryBrowse enabled=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "HTTP error mode set to Detailed, exposing internal information",
+      "issue_line_content": "<httpErrors errorMode=\"Detailed\" />",
+      "warning_level": "high",
+      "issue_description": "The httpErrors errorMode is set to Detailed, which exposes detailed error messages including stack traces and internal server details. This level of detail can be exploited by attackers to gather information about the application or underlying infrastructure.",
+      "potential_risk_or_impact": "Attackers may use the detailed error information to identify vulnerabilities in the application or infrastructure, potentially leading to exploitation of security flaws such as SQL injection, path traversal, or other weaknesses.",
+      "solution_suggestion": "Change the httpErrors errorMode to either 'Custom' or 'DetailedLocalOnly', depending on whether you want to show detailed errors only locally or use custom error pages for all users.",
+      "corrected_line": "<httpErrors errorMode=\"DetailedLocalOnly\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TRACE verb allowed in request filtering configuration",
+      "issue_line_content": "<add verb=\"TRACE\" allowed=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The TRACE HTTP verb is explicitly allowed in the request filtering settings. The TRACE method can be used for cross-site scripting (XSS) attacks and can expose internal server information through response headers.",
+      "potential_risk_or_impact": "Allowing the TRACE verb may enable attackers to perform cross-site scripting or information disclosure attacks, particularly when combined with certain browser features or misconfigured security headers.",
+      "solution_suggestion": "Remove the TRACE verb from the allowed verbs list or explicitly disallow it by setting allowed=\"false\" for the TRACE verb.",
+      "corrected_line": "<add verb=\"TRACE\" allowed=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Conflicting request limits defined in configuration",
+      "issue_line_content": "<requestLimits maxAllowedContentLength=\"30000000\" maxUrl=\"4096\" maxQueryString=\"2048\" />",
+      "warning_level": "low",
+      "issue_description": "There are two separate requestLimit sections defined with conflicting values for the same parameters, which can lead to unpredictable behavior and inconsistencies in how requests are handled.",
+      "potential_risk_or_impact": "The server may behave inconsistently when handling large requests or URLs due to conflicting settings. While this might not directly cause a security vulnerability, it could result in unexpected denial-of-service conditions.",
+      "solution_suggestion": "Ensure that only one requestLimits section is present with consistent and appropriate values for maxAllowedContentLength, maxUrl, and maxQueryString based on the application's needs.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP error mode set to DetailedLocalOnly",
+      "issue_line_content": "    <httpErrors errorMode=\"DetailedLocalOnly\" existingResponse=\"Auto\" />",
+      "warning_level": "moderate",
+      "issue_description": "The httpErrors element is configured with errorMode=\"DetailedLocalOnly\", which can expose detailed server information to local users but may inadvertently reveal sensitive details if misconfigured or if the application does not properly restrict access to these errors.",
+      "potential_risk_or_impact": "An attacker who gains access to the server or local user account might be able to see internal error messages, stack traces, and other diagnostic information that could aid in further exploitation of vulnerabilities such as SQL injection, path traversal, or other application flaws.",
+      "solution_suggestion": "Consider using a more secure error mode like 'Custom' with a generic error page for all users, especially if the server is exposed externally. Ensure that error details are not shown to unauthorized users.",
+      "corrected_line": "    <httpErrors errorMode=\"Custom\" existingResponse=\"Auto\" />"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Request filtering allows only specific verbs",
+      "issue_line_content": "        <verbs allowUnlisted=\"false\"><add verb=\"GET\" allowed=\"true\" /><add verb=\"HEAD\" allowed=\"true\" /><add verb=\"POST\" allowed=\"true\" /></verbs>",
+      "warning_level": "low",
+      "issue_description": "The verbs configuration correctly restricts access to only GET, HEAD, and POST methods. While this is good for limiting attack surface, it may be overly restrictive in some environments where additional HTTP methods are required.",
+      "potential_risk_or_impact": "If legitimate applications require other HTTP methods (e.g., PUT, DELETE), restricting them could break functionality. This setting itself does not introduce a security risk but might affect system behavior.",
+      "solution_suggestion": "Ensure that only necessary HTTP verbs are allowed based on application requirements. If additional verbs are needed, add them explicitly rather than leaving the configuration open.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "File extensions filtering is restrictive but not comprehensive",
+      "issue_line_content": "        <fileExtensions allowUnlisted=\"false\"><add fileExtension=\".html\" allowed=\"true\" /><add fileExtension=\".css\" allowed=\"true\" /><add fileExtension=\".js\" allowed=\"true\" /></fileExtensions>",
+      "warning_level": "low",
+      "issue_description": "The fileExtensions configuration allows only .html, .css, and .js files, which is appropriate for preventing execution of potentially dangerous file types like .asp, .php, or .exe. However, this list should be reviewed periodically to ensure it aligns with actual content served.",
+      "potential_risk_or_impact": "If the application serves dynamic content using other extensions that are not included in the allowed list, they will be blocked, potentially causing service disruption. This setting is a defensive measure but does not inherently introduce a risk if correctly maintained.",
+      "solution_suggestion": "Regularly audit and update the fileExtensions list to include only those extensions necessary for serving valid content. Ensure that dynamic content is handled by appropriate handlers or modules outside of static file serving.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Hidden segments defined without considering potential bypasses",
+      "issue_line_content": "        <hiddenSegments><add segment=\"bin\" /><add segment=\"App_Data\" /></hiddenSegments>",
+      "warning_level": "moderate",
+      "issue_description": "The hiddenSegments section restricts access to certain paths such as 'bin' and 'App_Data'. However, these segments may still be accessible through URL encoding or other means unless additional protections are applied.",
+      "potential_risk_or_impact": "An attacker could potentially bypass this restriction by encoding the segment names in URLs (e.g., using %62%69%6E for 'bin') and accessing restricted directories, leading to exposure of sensitive files like compiled assemblies or database files.",
+      "solution_suggestion": "Apply additional security measures such as URL rewriting rules or more robust access control mechanisms to prevent path traversal attacks. Ensure that all potentially sensitive paths are secured at the web server level.",
+      "corrected_line": ""
+    }
+  ]
+}

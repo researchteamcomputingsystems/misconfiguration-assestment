@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PHP version information exposed via headers",
+      "issue_line_content": "expose_php = On",
+      "warning_level": "moderate",
+      "issue_description": "The 'expose_php' directive is set to 'On', which allows the PHP version to be disclosed in HTTP response headers. This exposure can provide attackers with information about the server's software stack, potentially aiding in targeted attacks.",
+      "potential_risk_or_impact": "An attacker can identify the exact PHP version running on the server, increasing the chance of exploiting known vulnerabilities specific to that version.",
+      "solution_suggestion": "Set 'expose_php' to 'Off' to prevent PHP version disclosure in HTTP headers. This improves the security posture by reducing information available to potential attackers.",
+      "corrected_line": "expose_php = Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Error messages displayed publicly",
+      "issue_line_content": "display_errors = On",
+      "warning_level": "high",
+      "issue_description": "The 'display_errors' directive is enabled, which causes PHP errors to be shown directly in the browser output. This can expose sensitive internal details like file paths, database queries, and code structure that attackers could exploit.",
+      "potential_risk_or_impact": "Attackers may gain insight into application internals and potentially identify exploitable weaknesses such as SQL injection points or directory traversal vulnerabilities.",
+      "solution_suggestion": "Disable 'display_errors' by setting it to 'Off'. Instead, log errors to a file for debugging purposes while keeping them hidden from users.",
+      "corrected_line": "display_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Remote URL inclusion enabled",
+      "issue_line_content": "allow_url_include = On",
+      "warning_level": "high",
+      "issue_description": "The 'allow_url_include' directive is set to 'On', which allows PHP to include files from remote URLs. This creates a significant security risk, especially if user input can influence the URL being included.",
+      "potential_risk_or_impact": "An attacker could potentially execute arbitrary code or read sensitive files by manipulating parameters that affect remote file inclusion, leading to remote code execution (RCE).",
+      "solution_suggestion": "Set 'allow_url_include' to 'Off' to prevent inclusion of files from remote sources. This helps mitigate risks associated with unintended code execution.",
+      "corrected_line": "allow_url_include = Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Dynamic extension loading enabled",
+      "issue_line_content": "enable_dl = On",
+      "warning_level": "high",
+      "issue_description": "The 'enable_dl' directive is set to 'On', allowing dynamic loading of PHP extensions at runtime. This can be exploited by attackers to load malicious modules if they have control over the input used in the dl() function.",
+      "potential_risk_or_impact": "An attacker who gains access to a script that allows user-controlled input into the dl() function may load malicious shared libraries, enabling privilege escalation or code execution.",
+      "solution_suggestion": "Disable dynamic loading of extensions by setting 'enable_dl' to 'Off'. Extensions should be pre-configured and not loaded dynamically unless absolutely necessary.",
+      "corrected_line": "enable_dl = Off"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "HTTP-only flag not set for session cookies",
+      "issue_line_content": "session.cookie_httponly = 0",
+      "warning_level": "moderate",
+      "issue_description": "The 'session.cookie_httponly' directive is set to '0', meaning that JavaScript can access session cookies. This increases the risk of cross-site scripting (XSS) attacks where an attacker might steal session tokens.",
+      "potential_risk_or_impact": "If a website is vulnerable to XSS, attackers could use this weakness to read session cookie values via client-side scripts and hijack user sessions.",
+      "solution_suggestion": "Set 'session.cookie_httponly' to '1' to ensure that session cookies are accessible only over HTTP and not through client-side scripting languages like JavaScript.",
+      "corrected_line": "session.cookie_httponly = 1"
+    }
+  ]
+}

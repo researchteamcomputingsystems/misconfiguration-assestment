@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak Authentication Services Configuration",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NONE)",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.AUTHENTICATION_SERVICES directive is set to (NONE), which disables all authentication mechanisms. This configuration effectively prevents any client from connecting to the Oracle database, as no valid authentication method is available.",
+      "potential_risk_or_impact": "This setting renders the Oracle database inaccessible to all legitimate users and applications, causing a denial of service. It also indicates an incorrect or misconfigured setup that may lead to operational issues or misinterpretation of intended security policies.",
+      "solution_suggestion": "Configure appropriate authentication services such as NTLM, Kerberos, or LDAP depending on your environment's requirements. Ensure that the database allows at least one secure method for client authentication before enabling access.",
+      "corrected_line": "SQLNET.AUTHENTICATION_SERVICES = (NTS)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Outdated SSL Version Usage",
+      "issue_line_content": "SSL_VERSION = 1.2",
+      "warning_level": "moderate",
+      "issue_description": "The SSL_VERSION is set to 1.2, which although currently supported, is considered outdated and less secure compared to newer TLS versions like 1.3. Older versions are vulnerable to known attacks and lack modern cryptographic enhancements.",
+      "potential_risk_or_impact": "Using an older version of SSL/TLS may expose the database connection to vulnerabilities such as POODLE or BEAST, which can be exploited by attackers to decrypt communications or impersonate users.",
+      "solution_suggestion": "Upgrade the SSL/TLS version to at least 1.3, and disable support for older protocols including SSLv2 and SSLv3 if they are enabled elsewhere in the configuration. This ensures stronger encryption and better protection against known vulnerabilities.",
+      "corrected_line": "SSL_VERSION = 1.3"
+    }
+  ]
+}

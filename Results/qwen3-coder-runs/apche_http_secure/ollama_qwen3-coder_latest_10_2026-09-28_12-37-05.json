@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "HTTP server exposes full version information",
+      "issue_line_content": "ServerTokens Prod",
+      "warning_level": "low",
+      "issue_description": "The ServerTokens Prod directive reduces the amount of information exposed by the server, but it still reveals that the server is running Apache. While not a critical vulnerability, it provides some fingerprinting capability to attackers.",
+      "potential_risk_or_impact": "An attacker with knowledge of specific Apache versions may exploit known vulnerabilities in that version if they can identify the exact version through server headers or error messages.",
+      "solution_suggestion": "Consider setting ServerTokens Minimal or Off for further obfuscation. This helps reduce information available to potential attackers without breaking functionality.",
+      "corrected_line": "ServerTokens Minimal"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Directory access allows all users",
+      "issue_line_content": "Require all granted",
+      "warning_level": "moderate",
+      "issue_description": "The <Directory> block grants full access to the web root directory. This is a major security concern because it allows anyone to access files and potentially execute malicious code if any scripts or content are uploaded.",
+      "potential_risk_or_impact": "An attacker who gains access to the server could read sensitive files, upload malware, or exploit vulnerabilities in applications hosted on the server.",
+      "solution_suggestion": "Restrict directory permissions more strictly. Only allow necessary access for specific users or groups and remove global access unless explicitly required.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "HTTP TRACE method is enabled",
+      "issue_line_content": "TraceEnable Off",
+      "warning_level": "low",
+      "issue_description": "While TraceEnable Off is present, it's generally recommended to ensure that the HTTP TRACE method is disabled in all configurations for security reasons.",
+      "potential_risk_or_impact": "The TRACE method can be used in Cross-Site Tracing (XST) attacks. Even though it's off here, leaving the directive unspecified may lead to inconsistent behavior across different Apache versions or environments.",
+      "solution_suggestion": "Explicitly disable TRACE method via TraceEnable Off and ensure this setting is consistent with security policies.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "KeepAlive timeout set to low value",
+      "issue_line_content": "KeepAliveTimeout 5",
+      "warning_level": "low",
+      "issue_description": "A short KeepAliveTimeout (5 seconds) can affect performance and increase overhead for clients making multiple requests, but is not inherently insecure.",
+      "potential_risk_or_impact": "This may result in increased latency or connection overhead for users with slow networks or high request volumes.",
+      "solution_suggestion": "Consider increasing the timeout slightly to balance between resource usage and user experience. A value of 10-15 seconds is often reasonable.",
+      "corrected_line": "KeepAliveTimeout 10"
+    }
+  ]
+}

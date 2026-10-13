@@ -1,0 +1,53 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting listen_addresses settings",
+      "issue_line_content": "listen_addresses = '*'",
+      "warning_level": "high",
+      "issue_description": "The listen_addresses parameter is set twice with conflicting values. The first value 'localhost' is overridden by the second value '*', which exposes the PostgreSQL service to all network interfaces.",
+      "potential_risk_or_impact": "An attacker who can reach the PostgreSQL port on any interface could connect to the database without proper authorization, potentially leading to unauthorized access and data exposure.",
+      "solution_suggestion": "Set listen_addresses to a specific IP or subnet that is trusted. If you need to bind to all interfaces for testing purposes only, ensure appropriate firewall rules are in place to restrict access.",
+      "corrected_line": "listen_addresses = 'localhost'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure SSL/TLS protocol version",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "high",
+      "issue_description": "The minimum TLS protocol version is set to TLSv1, which is deprecated and vulnerable to attacks such as POODLE. Modern PostgreSQL installations should require at least TLSv1.2.",
+      "potential_risk_or_impact": "An attacker can exploit known vulnerabilities in TLSv1 to perform man-in-the-middle attacks or decrypt communications, compromising confidentiality of data transferred between clients and the database server.",
+      "solution_suggestion": "Set ssl_min_protocol_version to 'TLSv1.2' or higher to enforce secure communication protocols and prevent downgrade attacks.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_name": "Weak password encryption method",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "moderate",
+      "issue_description": "The password_encryption parameter is set to 'md5', which is considered weak and susceptible to rainbow table attacks. SCRAM-SHA-256 provides better security for password hashing.",
+      "potential_risk_or_impact": "If an attacker gains access to the database's password hashes, they may be able to crack MD5-based passwords more easily than those hashed with SCRAM-SHA-256.",
+      "solution_suggestion": "Change password_encryption to 'scram-sha-256' for stronger authentication. Note that this will require users to reset their passwords after changing the setting.",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Disabled connection logging",
+      "issue_line_content": "log_connections = off",
+      "warning_level": "moderate",
+      "issue_description": "The log_connections parameter is set to 'off', which disables logging of successful connections. This reduces the ability to monitor and detect unauthorized access attempts.",
+      "potential_risk_or_impact": "Without connection logs, it becomes difficult to audit who accessed the database and when, making incident response and compliance harder.",
+      "solution_suggestion": "Enable log_connections by setting it to 'on' to track all successful connections. This helps in detecting suspicious behavior or unauthorized access.",
+      "corrected_line": "log_connections = on"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Disabled disconnection logging",
+      "issue_line_content": "log_disconnections = off",
+      "warning_level": "moderate",
+      "issue_description": "The log_disconnections parameter is set to 'off', which disables logging of failed connection attempts and session terminations. This limits visibility into potential intrusion attempts.",
+      "potential_risk_or_impact": "Failure to log disconnections means that denial-of-service or brute-force attack patterns may go unnoticed, reducing the ability to respond effectively to threats.",
+      "solution_suggestion": "Set log_disconnections = on to capture information about failed connections and session terminations for better security monitoring.",
+      "corrected_line": "log_disconnections = on"
+    }
+  ]
+}

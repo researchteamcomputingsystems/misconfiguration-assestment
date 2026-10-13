@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting bind-address configuration",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The bind-address directive is set to 0.0.0.0, which exposes the MariaDB service on all network interfaces. This conflicts with an earlier setting of bind-address = 127.0.0.1 and allows external connections to the database server.",
+      "potential_risk_or_impact": "An attacker could remotely connect to the MariaDB instance if firewall rules permit, potentially leading to unauthorized access, data leakage, or privilege escalation depending on the authentication method and user permissions.",
+      "solution_suggestion": "Ensure that bind-address is set consistently to either 127.0.0.1 for local-only access or to a specific internal IP address if remote access is required. Remove or comment out conflicting lines.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local file import enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "high",
+      "issue_description": "The local-infile directive is enabled, allowing clients to load data from local files on the server using the LOAD DATA LOCAL INFILE statement. This can be exploited in SQL injection attacks to read arbitrary files or execute commands if not properly secured.",
+      "potential_risk_or_impact": "An attacker who gains access to a database user with sufficient privileges could use this feature to read sensitive files from the server filesystem, potentially leading to data exposure or privilege escalation.",
+      "solution_suggestion": "Disable local file imports by setting local-infile = 0 unless there is an explicit need for it. If required, ensure that only trusted users have access and implement additional restrictions like limiting the use of LOAD DATA LOCAL INFILE statements.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Empty secure-file-priv directive",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "moderate",
+      "issue_description": "The secure-file-priv directive is set to an empty value, which disables the restriction of file operations in MariaDB. This allows users to import or export data from any location on the filesystem.",
+      "potential_risk_or_impact": "An attacker with database access could potentially write malicious files to unexpected locations or read sensitive information using file-based SQL functions such as LOAD_FILE() or SELECT INTO OUTFILE.",
+      "solution_suggestion": "Set secure-file-priv to a specific directory path where file operations are allowed, ensuring that only necessary directories are accessible for data import/export.",
+      "corrected_line": "secure-file-priv = \"/var/lib/mysql-files\""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Outdated TLS version support enabled",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "high",
+      "issue_description": "The tls-version directive includes support for deprecated TLS versions (TLSv1.0 and TLSv1.1), which are vulnerable to known cryptographic weaknesses such as POODLE and BEAST attacks.",
+      "potential_risk_or_impact": "Enabling older TLS versions allows attackers to perform downgrade attacks or exploit known vulnerabilities, compromising the confidentiality and integrity of communication between clients and MariaDB server.",
+      "solution_suggestion": "Update tls-version to include only secure versions (e.g., TLSv1.2 and TLSv1.3). Remove support for TLSv1.0 and TLSv1.1 to ensure strong encryption is enforced.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    }
+  ]
+}

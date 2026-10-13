@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak encryption types enabled for Kerberos",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration enables DES encryption types, which are cryptographically weak and vulnerable to brute-force attacks. These algorithms are deprecated and should not be used in secure environments.",
+      "potential_risk_or_impact": "An attacker who can intercept Kerberos tickets may exploit the weak DES encryption to recover credentials or impersonate users. This could lead to unauthorized access to services protected by Kerberos authentication.",
+      "solution_suggestion": "Remove all DES-based encryption types from permitted_enctypes, default_tkt_enctypes, and default_tgs_enctypes. Prefer strong encryption types such as aes256-cts-hmac-sha384-192 or aes128-cts-hmac-sha256-128.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Allowing weak cryptographic algorithms in Kerberos",
+      "issue_line_content": "allow_weak_crypto = true",
+      "warning_level": "high",
+      "issue_description": "Enabling allow_weak_crypto allows the use of weak cryptographic mechanisms that are inherently insecure and susceptible to various attacks including man-in-the-middle and credential recovery.",
+      "potential_risk_or_impact": "With this setting enabled, Kerberos may accept weak encryption keys or authentication methods, making it easier for attackers to perform credential harvesting or impersonation attacks against the system.",
+      "solution_suggestion": "Set allow_weak_crypto = false to enforce strong cryptographic standards and prevent usage of known insecure algorithms.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Forwardable tickets enabled in Kerberos",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling forwardable tickets allows tickets to be forwarded to other hosts, increasing the attack surface if a compromised host gains access to these tickets.",
+      "potential_risk_or_impact": "If an attacker compromises a system that holds a forwardable ticket, they can use it to authenticate to other services on behalf of the user, potentially escalating privileges across multiple systems.",
+      "solution_suggestion": "Unless explicitly required for specific service configurations, disable forwardable tickets by setting forwardable = false to reduce exposure.",
+      "corrected_line": "forwardable = false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Proxiable tickets enabled in Kerberos",
+      "issue_line_content": "proxiable = true",
+      "warning_level": "moderate",
+      "issue_description": "Enabling proxiable tickets allows a ticket to be used to request another ticket for a different principal, increasing the risk of unauthorized delegation.",
+      "potential_risk_or_impact": "A compromised ticket with proxy capabilities can be used to gain access to additional services or resources by impersonating other users or services, expanding the scope of potential compromise.",
+      "solution_suggestion": "Unless required for specific use cases like Kerberos constrained delegation, disable proxiable tickets by setting proxiable = false.",
+      "corrected_line": "proxiable = false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Long ticket lifetime in Kerberos",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "A long ticket lifetime increases the window of opportunity for an attacker to exploit a stolen ticket before it expires.",
+      "potential_risk_or_impact": "If an attacker steals a valid Kerberos ticket, they can use it for up to 7 days without needing new credentials, which significantly increases their ability to access protected resources.",
+      "solution_suggestion": "Reduce the ticket_lifetime value to a shorter duration such as 24 hours or less depending on organizational requirements and operational constraints.",
+      "corrected_line": "ticket_lifetime = 24h"
+    }
+  ]
+}

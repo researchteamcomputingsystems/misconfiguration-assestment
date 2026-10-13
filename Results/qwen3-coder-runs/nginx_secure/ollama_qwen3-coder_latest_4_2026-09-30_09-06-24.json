@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure SSL/TLS configuration with weak ciphers and outdated protocols",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The 'ssl_ciphers ALL;' directive enables the use of all available ciphers, including those that are deprecated or considered weak. This includes ciphers with known vulnerabilities such as RC4 and DES, which can be exploited by attackers to decrypt communications.",
+      "potential_risk_or_impact": "An attacker may exploit weak cipher suites to perform downgrade attacks or decrypt sensitive data transmitted over HTTPS, leading to exposure of user credentials or private information.",
+      "solution_suggestion": "Use a strong, secure cipher suite that excludes deprecated and weak algorithms. Prefer modern cipher suites like ECDHE-RSA-AES256-GCM-SHA384 or ECDHE-ECDSA-AES256-GCM-SHA384 and disable support for older protocols such as SSLv3, TLSv1, and TLSv1.1.",
+      "corrected_line": "ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Mixed TLS protocols with outdated versions enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "Enabling both TLSv1 and TLSv1.1 alongside TLSv1.2 is insecure because these older protocols are vulnerable to known attacks such as POODLE and BEAST. These versions should be disabled in favor of only supporting TLSv1.2 and TLSv1.3.",
+      "potential_risk_or_impact": "Supporting outdated TLS versions allows attackers to perform protocol downgrade attacks, potentially compromising encrypted sessions and exposing sensitive data.",
+      "solution_suggestion": "Restrict SSL/TLS protocols to only TLSv1.2 and TLSv1.3 by updating the ssl_protocols directive to exclude older insecure versions.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Server tokens exposed in HTTP headers",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling 'server_tokens on;' exposes Nginx version information in HTTP response headers, which provides attackers with detailed knowledge about the server environment. This can be used to tailor attacks based on known vulnerabilities specific to certain versions.",
+      "potential_risk_or_impact": "Attackers may leverage this information to identify potential exploits targeting the exact Nginx version, increasing the chance of successful compromise.",
+      "solution_suggestion": "Set 'server_tokens off;' to prevent exposing server version details in HTTP headers, reducing attack surface by hiding internal implementation details.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Autoindex enabled on SSL-enabled site",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The 'autoindex on;' directive allows directory listing of files served by Nginx. While not inherently dangerous, it can expose file structure and potentially sensitive content if not properly controlled.",
+      "potential_risk_or_impact": "Directory listings may reveal internal file paths, configuration files, or other assets that could aid in further reconnaissance or exploitation.",
+      "solution_suggestion": "Disable 'autoindex' unless explicitly required for a specific purpose. If needed, ensure appropriate access controls are implemented to restrict visibility of directory contents.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy SSL verification ('proxy_ssl_verify off;') means that Nginx will not validate the certificate presented by upstream servers. This opens the door to man-in-the-middle (MITM) attacks where malicious intermediaries can impersonate legitimate services.",
+      "potential_risk_or_impact": "An attacker could intercept communication between Nginx and backend services, potentially stealing or modifying data in transit without detection.",
+      "solution_suggestion": "Enable proxy SSL verification by setting 'proxy_ssl_verify on;' and specify the trusted CA bundle with 'proxy_ssl_trusted_certificate'. Ensure all upstream servers present valid certificates signed by a known authority.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

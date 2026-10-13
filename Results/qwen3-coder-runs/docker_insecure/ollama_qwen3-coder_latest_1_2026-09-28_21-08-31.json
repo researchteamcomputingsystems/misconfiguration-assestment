@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure registry configuration allows untrusted registries",
+      "issue_line_content": "  \"insecure-registries\": [\n    \"registry.example.com:5000\"\n  ]",
+      "warning_level": "high",
+      "issue_description": "The Docker daemon is configured to allow connections to an insecure registry. This enables man-in-the-middle attacks and allows potentially malicious images to be pulled without verification.",
+      "potential_risk_or_impact": "An attacker who controls the insecure registry can inject malicious container images that will be executed on systems pulling from it, leading to compromise of the host system or containers.",
+      "solution_suggestion": "Remove or secure the insecure registry entry. Use a trusted registry with TLS and proper authentication. If necessary, configure certificate verification for the registry.",
+      "corrected_line": "  \"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Seccomp profile set to unconfined",
+      "issue_line_content": "  \"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The seccomp profile is set to 'unconfined', which disables syscall filtering and removes an important security boundary for containers. This allows containers to make arbitrary system calls that could be exploited.",
+      "potential_risk_or_impact": "A compromised container may exploit unrestricted syscalls to escape the container sandbox, access host resources, or perform privilege escalation attacks.",
+      "solution_suggestion": "Set the seccomp profile to a more restrictive setting such as 'default' or use a custom profile that limits allowed system calls.",
+      "corrected_line": "  \"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Debug mode enabled in Docker daemon",
+      "issue_line_content": "  \"debug\": true",
+      "warning_level": "moderate",
+      "issue_description": "Docker debug mode is enabled, which increases logging verbosity and can expose sensitive information about the system and containers.",
+      "potential_risk_or_impact": "Excessive logging in debug mode may reveal internal system details or container configurations that could aid attackers in understanding the environment.",
+      "solution_suggestion": "Disable debug mode in production environments to reduce information exposure and improve performance.",
+      "corrected_line": "  \"debug\": false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "TLS disabled for Docker daemon",
+      "issue_line_content": "  \"tls\": false",
+      "warning_level": "high",
+      "issue_description": "Docker daemon TLS is disabled, meaning communication between the Docker client and daemon is not encrypted. This can lead to credential interception or command injection.",
+      "potential_risk_or_impact": "An attacker on the same network can intercept Docker commands and credentials sent between the client and daemon, potentially gaining full administrative control over Docker operations.",
+      "solution_suggestion": "Enable TLS for the Docker daemon by configuring certificates and ensuring secure communication channels.",
+      "corrected_line": "  \"tls\": true"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "TLS verification disabled for Docker daemon",
+      "issue_line_content": "  \"tlsverify\": false",
+      "warning_level": "high",
+      "issue_description": "Docker TLS verification is disabled, allowing connections to the daemon without validating the server certificate. This makes it possible for attackers to impersonate the daemon.",
+      "potential_risk_or_impact": "An attacker can perform a man-in-the-middle attack and intercept or manipulate communication with the Docker daemon, potentially gaining unauthorized access to container management functions.",
+      "solution_suggestion": "Enable TLS verification by setting tlsverify to true and ensuring proper certificate configuration for the Docker daemon.",
+      "corrected_line": "  \"tlsverify\": true"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Log driver set to none, disabling audit logging",
+      "issue_line_content": "  \"log-driver\": \"none\"",
+      "warning_level": "moderate",
+      "issue_description": "The Docker daemon is configured to use the 'none' log driver, which disables all container logs. This prevents auditing and troubleshooting of container activity.",
+      "potential_risk_or_impact": "Without logs, it becomes difficult to monitor or audit container behavior, detect anomalies, or investigate security incidents involving containers.",
+      "solution_suggestion": "Use a proper log driver such as 'json-file' or 'journald' to ensure container activities are recorded for compliance and forensic analysis purposes.",
+      "corrected_line": "  \"log-driver\": \"json-file\""
+    }
+  ]
+}

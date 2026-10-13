@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Host network access enabled for kube-apiserver Pod",
+      "issue_line_content": "  hostNetwork: true",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver Pod is configured to use the host network namespace, which exposes all host-level network interfaces and ports directly to the Pod. This bypasses Kubernetes network policies and increases the attack surface of the cluster.",
+      "potential_risk_or_impact": "An attacker who compromises the kube-apiserver container could gain access to sensitive host-level information or exploit services running on the host, such as other containers or system processes. It also violates the principle of least privilege by granting excessive network access.",
+      "solution_suggestion": "Avoid using hostNetwork: true unless absolutely necessary. If network isolation is required, consider configuring appropriate Kubernetes network policies and restrict Pod access to only essential ports.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Missing TLS configuration for kube-apiserver",
+      "issue_line_content": "    - kube-apiserver",
+      "warning_level": "high",
+      "issue_description": "The kube-apiserver is missing explicit TLS configuration parameters, including --tls-cert-file and --tls-private-key-file. These are required to enforce secure communication between clients and the API server.",
+      "potential_risk_or_impact": "Without proper TLS settings, client connections to the API server may be vulnerable to man-in-the-middle attacks or eavesdropping. It also violates Kubernetes security best practices which mandate encrypted communication.",
+      "solution_suggestion": "Add --tls-cert-file and --tls-private-key-file arguments pointing to valid certificate and private key files for securing API server communications.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insufficient audit log configuration",
+      "issue_line_content": "    - --audit-log-path=/var/log/kubernetes/audit.log",
+      "warning_level": "moderate",
+      "issue_description": "While an audit log path is specified, there are no explicit settings for audit policy or maximum log retention. This can lead to audit logs being too verbose or not sufficient for compliance purposes.",
+      "potential_risk_or_impact": "Inadequate auditing may prevent detection of unauthorized access attempts or malicious activity within the cluster, especially if audit policies are not clearly defined and enforced.",
+      "solution_suggestion": "Define an audit policy file using --audit-policy-file and ensure that log rotation is configured appropriately to manage disk space usage. Additionally, review the log retention settings based on organizational compliance requirements.",
+      "corrected_line": ""
+    }
+  ]
+}

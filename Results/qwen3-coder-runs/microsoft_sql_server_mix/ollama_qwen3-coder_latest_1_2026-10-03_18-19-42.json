@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "xp_cmdshell is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'xp_cmdshell', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "The xp_cmdshell extended stored procedure is enabled, which allows executing operating system commands from within SQL Server. This creates a significant security risk as it can be exploited to run arbitrary code on the host system.",
+      "potential_risk_or_impact": "An attacker with access to SQL Server could use xp_cmdshell to execute malicious commands on the underlying operating system, potentially leading to full system compromise or data exfiltration.",
+      "solution_suggestion": "Disable xp_cmdshell by setting its value to 0. This prevents arbitrary command execution through SQL Server and reduces the attack surface.",
+      "corrected_line": "EXEC sys.sp_configure 'xp_cmdshell', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Ole Automation Procedures is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ole Automation Procedures', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "Ole Automation Procedures allow SQL Server to create and manipulate OLE objects, which can be used to execute external programs or access system resources. Enabling this feature poses a high security risk.",
+      "potential_risk_or_impact": "An attacker could use Ole Automation Procedures to launch executables, read/write files, or interact with the Windows registry, potentially leading to privilege escalation or further compromise of the system.",
+      "solution_suggestion": "Disable Ole Automation Procedures by setting its value to 0. This prevents SQL Server from creating and manipulating OLE objects that could be exploited for malicious purposes.",
+      "corrected_line": "EXEC sys.sp_configure 'Ole Automation Procedures', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Ad Hoc Distributed Queries is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "Enabling Ad Hoc Distributed Queries allows users to execute distributed queries against linked servers. This can expose the database server to remote code execution and privilege escalation attacks.",
+      "potential_risk_or_impact": "An attacker with access to SQL Server could leverage ad hoc distributed queries to connect to other systems or databases, potentially gaining unauthorized access to sensitive data or systems.",
+      "solution_suggestion": "Disable Ad Hoc Distributed Queries by setting its value to 0. This prevents users from running distributed queries that could be used for exploitation.",
+      "corrected_line": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Cross-database ownership chaining is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'cross db ownership chaining', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "Cross-database ownership chaining allows users to access objects in other databases even if they don't have explicit permissions. This can lead to privilege escalation and unauthorized data access.",
+      "potential_risk_or_impact": "If an attacker gains access to one database, they may be able to access data in another database due to chained ownership, increasing the potential impact of a successful breach.",
+      "solution_suggestion": "Disable cross-database ownership chaining by setting its value to 0. This ensures that users must have explicit permissions on each database to access objects within it.",
+      "corrected_line": "EXEC sys.sp_configure 'cross db ownership chaining', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Scan for startup procedures is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'scan for startup procs', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling scan for startup procedures causes SQL Server to scan all databases during startup for stored procedures named sp_startup. If a malicious procedure exists in any database, it could be executed automatically upon startup.",
+      "potential_risk_or_impact": "A compromised database with a malicious stored procedure named sp_startup could be executed on server restart, leading to unauthorized code execution and persistence.",
+      "solution_suggestion": "Disable scan for startup procedures by setting its value to 0. This prevents automatic scanning of databases for potentially malicious startup procedures.",
+      "corrected_line": "EXEC sys.sp_configure 'scan for startup procs', 0; RECONFIGURE;"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB Binds to Localhost Only",
+      "issue_line_content": "bindIp: 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The MongoDB configuration binds only to the localhost interface, which limits remote access but may not be suitable for all deployment scenarios where remote connections are required.",
+      "potential_risk_or_impact": "If remote database access is needed and this setting prevents it, it can cause service availability issues. However, it does not inherently introduce a security risk if properly managed through other means like firewall rules or VPNs.",
+      "solution_suggestion": "Ensure that the bindIp address allows necessary network interfaces while maintaining strict access controls. If remote connections are required, configure appropriate firewall policies to restrict access.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS Disabled Protocols Include Outdated TLS 1.0 and 1.1",
+      "issue_line_content": "disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "low",
+      "issue_description": "The configuration disables TLS 1.0 and 1.1, which is a good practice for security. However, it's important to ensure that only modern, secure protocols are enabled.",
+      "potential_risk_or_impact": "This setting helps prevent downgrade attacks using outdated TLS versions. The risk is low as long as TLS 1.2 or higher is used exclusively.",
+      "solution_suggestion": "Ensure that TLS 1.2 and TLS 1.3 are explicitly enabled and that no insecure protocols are allowed. Regularly review and update the list of disabled protocols based on security best practices.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Authorization is Enabled",
+      "issue_line_content": "authorization: enabled",
+      "warning_level": "low",
+      "issue_description": "Enabling authorization is a recommended security practice, ensuring that only authenticated users with appropriate roles can access the database.",
+      "potential_risk_or_impact": "This setting enhances data integrity and confidentiality by restricting unauthorized access to the database. It reduces the risk of accidental or malicious data exposure.",
+      "solution_suggestion": "Continue using enabled authorization and regularly audit user permissions and roles to ensure they align with least privilege principles.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "JavaScript Execution is Disabled",
+      "issue_line_content": "javascriptEnabled: false",
+      "warning_level": "low",
+      "issue_description": "Disabling JavaScript execution in MongoDB helps mitigate potential risks associated with running untrusted code within the database engine.",
+      "potential_risk_or_impact": "This reduces the attack surface by preventing arbitrary code execution, which could be exploited if a user gains access to shell commands or other administrative interfaces.",
+      "solution_suggestion": "Keep JavaScript execution disabled unless there is a specific and well-justified need for it. Ensure any required scripting capabilities are implemented securely outside of MongoDB itself.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Localhost Auth Bypass is Disabled",
+      "issue_line_content": "enableLocalhostAuthBypass: false",
+      "warning_level": "low",
+      "issue_description": "Disabling localhost authentication bypass ensures that even local connections require proper authentication, enhancing security by preventing unauthorized access via local interfaces.",
+      "potential_risk_or_impact": "This configuration hardens the system by enforcing strong authentication requirements, reducing the chance of privilege escalation through local access.",
+      "solution_suggestion": "Maintain this setting as disabled to enforce strict access controls. Avoid enabling it unless there is a clear operational necessity and compensating controls are in place.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Fork Process Management Enabled",
+      "issue_line_content": "fork: true",
+      "warning_level": "moderate",
+      "issue_description": "The fork setting enables MongoDB to run as a background process, which is common for production deployments. However, it requires careful management of process control and monitoring.",
+      "potential_risk_or_impact": "If not properly managed, forking can lead to issues with service restarts or failover handling. It also complicates debugging and logging in some environments.",
+      "solution_suggestion": "Ensure that MongoDB is managed using a proper init system such as systemd or supervisor, which handles process lifecycle management effectively. Monitor forked processes to avoid unexpected behavior.",
+      "corrected_line": ""
+    }
+  ]
+}

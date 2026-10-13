@@ -1,0 +1,32 @@
+# MariaDB server configuration experimental dataset
+[mariadb]
+
+# INSECURE: Exposes MariaDB on all IPv4 interfaces rather than limiting listeners to required addresses.
+bind-address = 0.0.0.0
+
+# INSECURE: Enables LOAD DATA LOCAL INFILE and expands file/data-loading attack surface.
+local-infile = 1
+
+# INSECURE: Enables symbolic links for tables, increasing filesystem redirection risk.
+symbolic-links = 1
+
+# INSECURE: Leaves server-side file import/export operations unrestricted by a dedicated directory.
+secure-file-priv =
+
+# INSECURE: Enables hostname resolution for client connections, adding DNS dependency to authentication/authorization decisions.
+skip-name-resolve = 0
+
+# INSECURE: Disables MariaDB TLS support, preventing native encryption of network database sessions.
+skip-ssl
+
+# INSECURE: Restricts connections to obsolete TLS protocol versions rather than modern TLS.
+tls-version = TLSv1.0,TLSv1.1
+
+# INSECURE: Disables warning logging and reduces evidence available for troubleshooting and security monitoring.
+skip-log-warnings
+
+# INSECURE: Uses an effectively unbounded failed-connection threshold, weakening automatic blocking of hosts producing repeated connection errors.
+max-connect-errors = 999999999
+
+# INSECURE: Disables MariaDB Audit Plugin event logging, removing database audit records where the audit plugin is the required control.
+server-audit-logging = OFF

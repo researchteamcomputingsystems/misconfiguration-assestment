@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Insecure registry configuration allows untrusted registries",
+      "issue_line_content": "  \"insecure-registries\": [\n    \"registry.example.com:5000\"\n  ],",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly defines an insecure registry, which allows Docker to pull images from a registry without TLS verification or certificate validation. This creates a significant security risk as it enables man-in-the-middle attacks and allows potentially malicious images to be pulled and executed.",
+      "potential_risk_or_impact": "An attacker who controls the network or the registry can inject malicious containers into the system, leading to privilege escalation, data compromise, or full system takeover. The lack of TLS verification removes an essential layer of trust for container image integrity.",
+      "solution_suggestion": "Remove the insecure registry from the list unless absolutely necessary, and ensure all registries are accessed over secure connections with valid certificates. If a local registry is required, configure it securely with proper TLS and authentication mechanisms.",
+      "corrected_line": "  \"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Seccomp profile set to unconfined",
+      "issue_line_content": "  \"seccomp-profile\": \"unconfined\",",
+      "warning_level": "high",
+      "issue_description": "Setting the seccomp profile to 'unconfined' disables system call filtering, which is a critical security feature designed to restrict what a container can do. This exposes the host system to potential privilege escalation and other container escape risks.",
+      "potential_risk_or_impact": "A compromised container could gain full access to host system resources, potentially leading to privilege escalation, data exfiltration, or system compromise. The lack of seccomp filtering removes a key defense-in-depth mechanism against container escapes.",
+      "solution_suggestion": "Set the seccomp profile to a restricted policy such as 'default' or a custom profile that limits dangerous system calls based on the container's actual needs. Use tools like Docker's default seccomp profile or a custom profile tailored to your environment.",
+      "corrected_line": "  \"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Debug mode enabled in Docker daemon",
+      "issue_line_content": "  \"debug\": true,",
+      "warning_level": "moderate",
+      "issue_description": "Enabling debug mode increases the verbosity of logs and may expose sensitive information about the internal workings of the Docker daemon. While not directly exploitable, it can aid attackers in understanding system behavior and potentially aid in crafting more targeted attacks.",
+      "potential_risk_or_impact": "Increased logging detail may reveal internal implementation details, which could be leveraged by attackers to develop more precise exploits or bypass security controls. Debug logs often include sensitive operational data that should not be exposed.",
+      "solution_suggestion": "Disable debug mode in production environments to reduce information disclosure and avoid potential exposure of internal system details. Only enable it temporarily for troubleshooting purposes.",
+      "corrected_line": "  \"debug\": false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Log driver set to none",
+      "issue_line_content": "  \"log-driver\": \"none\",",
+      "warning_level": "moderate",
+      "issue_description": "Setting the log driver to 'none' disables logging of container output. While this might be intended for performance reasons, it hampers security monitoring and incident response capabilities by removing visibility into container activities.",
+      "potential_risk_or_impact": "Without logs, it becomes difficult to detect malicious activity or anomalies within containers. This can prevent timely identification of breaches or misconfigurations, increasing the risk of undetected compromise.",
+      "solution_suggestion": "Use a secure logging driver such as 'json-file' or 'journald', and ensure that logs are centrally collected and monitored. Configure appropriate log retention and access controls to maintain compliance with security policies.",
+      "corrected_line": "  \"log-driver\": \"json-file\""
+    }
+  ]
+}

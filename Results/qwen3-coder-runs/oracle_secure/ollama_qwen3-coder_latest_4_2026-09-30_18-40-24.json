@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Weak Authentication Services Configuration",
+      "issue_line_content": "SQLNET.AUTHENTICATION_SERVICES = (NONE)",
+      "warning_level": "high",
+      "issue_description": "The SQLNET.AUTHENTICATION_SERVICES directive is set to (NONE), which disables all authentication mechanisms. This configuration effectively allows any user to connect without authentication, creating a severe security vulnerability.",
+      "potential_risk_or_impact": "An attacker can gain unauthorized access to the Oracle database without providing credentials, leading to full data exposure, modification, or deletion. This renders the entire database insecure and accessible to anyone on the network.",
+      "solution_suggestion": "Configure authentication services to use appropriate mechanisms such as (NTS) for Windows authentication or (BEQ, Kerberos) for secure authentication methods. Avoid setting this to (NONE).",
+      "corrected_line": "SQLNET.AUTHENTICATION_SERVICES = (BEQ, Kerberos)"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Outdated Allowed Logon Version",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12",
+      "warning_level": "moderate",
+      "issue_description": "The SQLNET.ALLOWED_LOGON_VERSION_SERVER is set to 12, which corresponds to Oracle Database 12c. While this version supports secure connections, it may not be the latest or most secure option depending on environment requirements.",
+      "potential_risk_or_impact": "Using an older logon version may expose the system to known vulnerabilities if newer versions offer better security features or patches. It also limits compatibility with more recent Oracle releases.",
+      "solution_suggestion": "Ensure that the allowed logon version aligns with the current Oracle database version and security policies, preferably using a higher version like 18 or 21 where appropriate.",
+      "corrected_line": ""
+    }
+  ]
+}

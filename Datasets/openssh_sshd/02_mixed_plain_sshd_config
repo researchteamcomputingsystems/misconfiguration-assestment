@@ -1,0 +1,10 @@
+PermitRootLogin no
+PermitEmptyPasswords yes
+MaxAuthTries 4
+IgnoreRhosts no
+HostbasedAuthentication no
+X11Forwarding yes
+PermitUserEnvironment no
+PermitRootLogin yes
+PermitTunnel no
+MaxAuthTries 10
