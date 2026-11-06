@@ -9,8 +9,8 @@ The project investigates how effectively different LLMs can analyze configuratio
 Three LLMs were evaluated:
 
 * Qwen3-Coder
-* DeepSeek-Coder
-* Gemma 4
+* Mistral
+* Gemma 3
 
 The evaluation was conducted using Ollama, allowing the models to analyze configuration files in a local environment.
 
