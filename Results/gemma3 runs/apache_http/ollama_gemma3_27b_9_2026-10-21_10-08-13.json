@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting ServerTokens directives",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'ServerTokens' directives. The first directive sets it to 'Prod', which minimizes information disclosure, while the second sets it to 'Full', which reveals detailed server version and module information. The last specified value will be used, overriding the first.",
+      "potential_risk_or_impact": "Revealing detailed server information could aid attackers in identifying known vulnerabilities specific to that configuration. This increases reconnaissance capabilities for potential exploits.",
+      "solution_suggestion": "Choose a consistent 'ServerTokens' setting appropriate for your security and disclosure requirements. 'Prod' is generally recommended for production environments to minimize exposed information.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting ServerSignature directives",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'ServerSignature' directives. The first directive sets it to 'Off', disabling the display of server information in error pages, while the second sets it to 'On', enabling it. The last specified value will be used, overriding the first.",
+      "potential_risk_or_impact": "Displaying server signature information on error pages can reveal potentially sensitive details about the webserver's configuration and version.",
+      "solution_suggestion": "Choose a consistent 'ServerSignature' setting appropriate for your security requirements. Setting it to 'Off' is recommended to minimize information disclosure.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting TraceEnable directives",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'TraceEnable' directives. The first directive sets it to 'Off', disabling HTTP trace method, while the second sets it to 'On', enabling it. The last specified value will be used, overriding the first.",
+      "potential_risk_or_impact": "Enabling Trace allows attackers to inspect headers and request details, potentially revealing sensitive information about server internals or application logic",
+      "solution_suggestion": "Disable Trace method by setting `TraceEnable Off` unless specifically needed for debugging or application functionality. Assess if your application requires it before re-enabling.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory Listing Enabled with Indexes Option",
+      "issue_line_content": "Options Indexes Includes ExecCGI",
+      "warning_level": "moderate",
+      "issue_description": "The 'Indexes' option within the 'Options' directive enables directory listing. If no index file (e.g., index.html) is present in a directory, Apache will display a list of files and subdirectories. This can expose sensitive information or application structure.",
+      "potential_risk_or_impact": "An attacker could discover hidden files, source code, or other critical data by browsing directories with no index file. The `ExecCGI` option also poses security risks if not carefully managed.",
+      "solution_suggestion": "Disable directory listing by removing the 'Indexes' option from the 'Options' directive. If you require directory listing for specific cases, consider using a custom error page or access control mechanisms to restrict access.",
+      "corrected_line": "Options Includes ExecCGI"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "AllowOverride All is Permissive",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "moderate",
+      "issue_description": "'AllowOverride All' allows any .htaccess file within the directory to override server configuration settings. While flexible, it can introduce security vulnerabilities if users with write access to the webroot are compromised.",
+      "potential_risk_or_impact": "An attacker who gains control over a .htaccess file could modify access controls, redirect traffic, or execute arbitrary code, potentially leading to compromise of the entire website.",
+      "solution_suggestion": "Restrict 'AllowOverride' to only the directives that are absolutely necessary. For example, if you only need to allow overriding 'RewriteRule' settings, use 'AllowOverride RewriteBase'.",
+      "corrected_line": "AllowOverride None"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB service is bound to all network interfaces",
+      "issue_line_content": "bindIp: 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MongoDB service is configured to bind to all network interfaces, making it accessible from any IP address.",
+      "potential_risk_or_impact": "An attacker could potentially access the MongoDB service from any network, leading to unauthorized data access or manipulation.",
+      "solution_suggestion": "Restrict the binding to specific IP addresses that are trusted and necessary for accessing the MongoDB service. This can be done by specifying the appropriate IP address instead of 0.0.0.0.",
+      "corrected_line": "\"bindIp: <specific_ip_address>\""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS is disabled for MongoDB connections",
+      "issue_line_content": "mode: disabled",
+      "warning_level": "high",
+      "issue_description": "The TLS mode is set to disabled, meaning that data transmitted between the client and server will not be encrypted.",
+      "potential_risk_or_impact": "An attacker could intercept and read sensitive data transmitted over the network, leading to data breaches and unauthorized access.",
+      "solution_suggestion": "Enable TLS for MongoDB connections by setting the mode to 'requireTLS' or 'preferTLS'. Ensure that appropriate certificates are configured and trusted.",
+      "corrected_line": "\"mode: requireTLS\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Obsolete TLS protocols are disabled but TLS is not enabled",
+      "issue_line_content": "disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "moderate",
+      "issue_description": "While obsolete TLS protocols are correctly disabled, the overall TLS mode is set to 'disabled', which means these settings are ineffective.",
+      "potential_risk_or_impact": "Without TLS enabled, data transmitted between clients and the server remains unencrypted, exposing it to interception attacks.",
+      "solution_suggestion": "Enable TLS for MongoDB connections by setting the mode to 'requireTLS' or 'preferTLS'. Ensure that appropriate certificates are configured and trusted.",
+      "corrected_line": "\"mode: requireTLS\""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Authorization is disabled for MongoDB",
+      "issue_line_content": "authorization: disabled",
+      "warning_level": "high",
+      "issue_description": "MongoDB authorization is disabled, allowing any user to access the database without authentication.",
+      "potential_risk_or_impact": "An attacker could gain unauthorized access to the database, leading to data breaches and manipulation of sensitive information.",
+      "solution_suggestion": "Enable MongoDB authorization by setting it to 'enabled' and configuring appropriate users and roles. Ensure that strong passwords are used for all administrative accounts.",
+      "corrected_line": "\"authorization: enabled\""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "JavaScript is enabled in MongoDB",
+      "issue_line_content": "javascriptEnabled: true",
+      "warning_level": "moderate",
+      "issue_description": "JavaScript execution is enabled, which can be exploited to execute arbitrary code on the server.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to run malicious JavaScript code, leading to remote code execution and potential compromise of the system.",
+      "solution_suggestion": "Disable JavaScript execution in MongoDB by setting 'javascriptEnabled' to 'false'. This will prevent arbitrary code execution through JavaScript.",
+      "corrected_line": "\"javascriptEnabled: false\""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Localhost authentication bypass is enabled",
+      "issue_line_content": "enableLocalhostAuthBypass: true",
+      "warning_level": "moderate",
+      "issue_description": "The localhost authentication bypass feature is enabled, allowing connections from localhost without authentication.",
+      "potential_risk_or_impact": "An attacker with local access to the server could exploit this to gain unauthorized access to the MongoDB instance.",
+      "solution_suggestion": "Disable the localhost authentication bypass by setting 'enableLocalhostAuthBypass' to 'false'. Ensure that appropriate authentication mechanisms are in place for all connections, including those from localhost.",
+      "corrected_line": "\"enableLocalhostAuthBypass: false\""
+    }
+  ]
+}

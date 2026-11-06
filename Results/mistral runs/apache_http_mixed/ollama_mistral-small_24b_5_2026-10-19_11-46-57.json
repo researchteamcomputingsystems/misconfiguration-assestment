@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "ServerTokens directive is overridden",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is set to 'Full' later in the configuration, overriding the initial setting of 'Prod'. This can expose unnecessary information about the server software and version.",
+      "potential_risk_or_impact": "An attacker could use this information to identify vulnerabilities specific to the server software and version, increasing the risk of exploitation.",
+      "solution_suggestion": "Ensure that ServerTokens is consistently set to 'Prod' to minimize information disclosure. Remove or comment out the conflicting directive.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "ServerSignature is enabled",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The ServerSignature directive is set to 'On', which appends a server signature to error pages. This can disclose information about the server software and version.",
+      "potential_risk_or_impact": "An attacker could use this information to identify vulnerabilities specific to the server software and version, increasing the risk of exploitation.",
+      "solution_suggestion": "Disable ServerSignature by setting it to 'Off' to minimize information disclosure. Reload or restart Apache after making this change.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TRACE method is enabled",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "moderate",
+      "issue_description": "The TraceEnable directive is set to 'On', which enables the TRACE HTTP method. This can be exploited in cross-site tracing (XST) attacks.",
+      "potential_risk_or_impact": "An attacker could use the TRACE method to steal cookies and other sensitive information from users' browsers.",
+      "solution_suggestion": "Disable TraceEnable by setting it to 'Off' to prevent XST attacks. Reload or restart Apache after making this change.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory permissions are overly permissive",
+      "issue_line_content": "Require all granted",
+      "warning_level": "high",
+      "issue_description": "The Require directive is set to 'all granted', which allows unrestricted access to the directory. This can expose sensitive files and directories.",
+      "potential_risk_or_impact": "An attacker could access sensitive files and directories, leading to unauthorized data exposure or further exploitation.",
+      "solution_suggestion": "Restrict access by setting appropriate Require directives based on user groups or IP addresses. Reload or restart Apache after making this change.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "FileETag is disabled but not necessary",
+      "issue_line_content": "FileETag None",
+      "warning_level": "low",
+      "issue_description": "The FileETag directive is set to 'None', which disables entity tags. This can affect caching behavior and may not be necessary for all environments.",
+      "potential_risk_or_impact": "Disabling ETags can impact performance and caching efficiency, but it does not pose a direct security risk.",
+      "solution_suggestion": "Evaluate the need for disabling ETags. If caching is important, consider re-enabling ETags or using alternative methods to control caching behavior. Reload or restart Apache after making this change.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Options directive allows execution of scripts",
+      "issue_line_content": "Options Indexes Includes ExecCGI",
+      "warning_level": "high",
+      "issue_description": "The Options directive includes 'ExecCGI', which allows the execution of CGI scripts. This can be exploited if the scripts are vulnerable.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in CGI scripts to execute arbitrary code on the server.",
+      "solution_suggestion": "Remove 'ExecCGI' from the Options directive unless it is absolutely necessary. Reload or restart Apache after making this change.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "AllowOverride is set to All",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "moderate",
+      "issue_description": "The AllowOverride directive is set to 'All', which allows .htaccess files to override server configuration directives. This can be exploited if the .htaccess files are misconfigured.",
+      "potential_risk_or_impact": "An attacker could exploit misconfigurations in .htaccess files to gain unauthorized access or modify server behavior.",
+      "solution_suggestion": "Limit AllowOverride to specific directives that are necessary for your environment. Reload or restart Apache after making this change.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent 'icc' setting",
+      "issue_line_content": "icc: true",
+      "warning_level": "moderate",
+      "issue_description": "The 'icc' (isolate container capabilities) directive is defined multiple times with conflicting values.  This may lead to unexpected behavior as the last definition might be applied, or the container runtime might issue a warning/error.",
+      "potential_risk_or_impact": "Inconsistent isolation settings can compromise security if a later setting unintentionally weakens the overall container isolation.",
+      "solution_suggestion": "Review and standardize the 'icc' value.  Decide on a consistent policy for container capabilities isolation (true or false) and ensure only one such definition exists.",
+      "corrected_line": "icc: true"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Empty userns-remap value",
+      "issue_line_content": "userns-remap: \"\"",
+      "warning_level": "low",
+      "issue_description": "The 'userns-remap' directive is set to an empty string. While this might be a valid configuration, it effectively disables user namespace remapping which is a security enhancement that isolates the container’s root user from the host system.",
+      "potential_risk_or_impact": "Without user namespace remapping, containers run with more privileges on the host potentially allowing them to affect the host filesystem or other processes. ",
+      "solution_suggestion": "Consider configuring 'userns-remap' appropriately. A common recommendation is to use a dedicated range of UIDs/GIDs for container users.",
+      "corrected_line": "userns-remap: \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "no-new-privileges disabled and insecure registries defined",
+      "issue_line_content": "insecure-registries: [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "'no-new-privileges' is set to false, allowing containers to gain more privileges than initially granted. This combined with defining 'insecure-registries' (allowing connections to registries without TLS verification) introduces a significant security risk.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in insecure registries or inject malicious layers into images pulled from them. The disabled privilege escalation protection ('no-new-privileges: false') further amplifies the impact, enabling an attacker with compromised container to escalate privileges on the host system",
+      "solution_suggestion": "Enable 'no-new-privileges' to limit container capabilities and mitigate privilege escalation risks. Avoid using insecure registries whenever possible; configure TLS for secure communication.",
+      "corrected_line": "no-new-privileges: true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unconfined seccomp profile",
+      "issue_line_content": "seccomp-profile: \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The 'seccomp-profile' is set to 'unconfined'. This disables the use of secure computing mode (Seccomp) which restricts the system calls a container can make, enhancing its security. Using 'unconfined' essentially removes a critical layer of defense.",
+      "potential_risk_or_impact": "An attacker who gains access inside a container could potentially execute arbitrary system calls on the host machine, leading to complete compromise if vulnerabilities are present. ",
+      "solution_suggestion": "Use a more restrictive Seccomp profile. Consider using a default or custom profile that restricts unnecessary system calls and strengthens the container’s isolation.",
+      "corrected_line": "seccomp-profile: \"default\""
+    }
+  ]
+}

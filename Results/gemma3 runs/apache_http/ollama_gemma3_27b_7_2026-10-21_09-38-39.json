@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting ServerTokens directives",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'ServerTokens' directives. The file first sets it to 'Prod', then later to 'Full'. The last directive will take precedence, but the initial setting is unnecessary and may indicate confusion.",
+      "potential_risk_or_impact": "While not a direct security risk, inconsistent configurations can lead to unexpected behavior or obscure legitimate server information when debugging. It can hinder incident response and potentially expose more server details than intended.",
+      "solution_suggestion": "Remove the first 'ServerTokens Prod' line, leaving only the final 'ServerTokens Full' line to ensure consistent behavior. Consider whether 'Full', 'Prod', 'Minimal', or 'OS' best suits your information disclosure requirements.",
+      "corrected_line": "ServerTokens Full"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting ServerSignature directives",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'ServerSignature' directives. The file first sets it to 'Off', then later to 'On'.  The last directive will take precedence, but the initial setting is unnecessary and may indicate confusion.",
+      "potential_risk_or_impact": "Although not a high-severity issue, inconsistent configurations can cause unexpected behavior or make troubleshooting more difficult. Enabling ServerSignature reveals server version information that could be used in targeted attacks.",
+      "solution_suggestion": "Remove the first 'ServerSignature Off' line, leaving only the final 'ServerSignature On' line to ensure consistent behavior. Consider setting it to 'Off' for production environments to minimize information disclosure.",
+      "corrected_line": "ServerSignature On"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting TraceEnable directives",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'TraceEnable' directives. The file first sets it to 'Off', then later to 'On'.  The last directive will take precedence, but the initial setting is unnecessary and may indicate confusion.",
+      "potential_risk_or_impact": "Enabling TRACE method can expose internal server workings which can assist attackers in identifying vulnerabilities or crafting exploits. It should be disabled on production systems unless specifically required for debugging purposes.",
+      "solution_suggestion": "Remove the first 'TraceEnable Off' line, leaving only the final 'TraceEnable On' line to ensure consistent behavior. If not needed disable Trace method to reduce attack surface.",
+      "corrected_line": "TraceEnable On"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory Options allow Indexes and ExecCGI",
+      "issue_line_content": "Options Indexes Includes ExecCGI",
+      "warning_level": "moderate",
+      "issue_description": "The 'Indexes' option in the directory configuration allows web server to list the contents of a directory if no index file is present. The 'ExecCGI' option enables execution of CGI scripts within the specified directory.",
+      "potential_risk_or_impact": "Enabling Indexes can reveal sensitive files or directory structure information, aiding attackers in reconnaissance. ExecCGI can introduce security vulnerabilities if CGI scripts are not properly secured. ",
+      "solution_suggestion": "Remove 'Indexes' and 'ExecCGI' options unless absolutely necessary. If index files exist, remove the 'Indexes' option to prevent directory listing. Carefully review and secure any CGI scripts before enabling ExecCGI.",
+      "corrected_line": "Options Includes"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "AllowOverride All is permissive",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "moderate",
+      "issue_description": "The 'AllowOverride All' directive allows all .htaccess directives to override the main server configuration within the specified directory. This can introduce security risks and makes it difficult to maintain a consistent configuration.",
+      "potential_risk_or_impact": "An attacker who gains access to modify .htaccess files can change server settings, redirect traffic, or even execute malicious code. It also creates maintenance issues as changes in .htaccess files may not be immediately apparent when reviewing the main configuration.",
+      "solution_suggestion": "Restrict 'AllowOverride' to only specific directives that are actually needed (e.g., AllowOverride Options FileInfo Indexes). Avoid using 'AllowOverride All' whenever possible to improve security and maintainability.",
+      "corrected_line": "AllowOverride None"
+    }
+  ]
+}

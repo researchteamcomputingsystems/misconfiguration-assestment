@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting SQLNET.ENCRYPTION_SERVER settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED\nSQLNET.ENCRYPTION_SERVER = REJECTED",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for SQLNET.ENCRYPTION_SERVER, with one setting it to REQUIRED and another to REJECTED. This conflict can lead to unpredictable behavior and potential security vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to bypass encryption requirements or cause a denial of service by forcing the server into an undefined state.",
+      "solution_suggestion": "Remove one of the conflicting directives to ensure a consistent encryption policy. Decide whether encryption is required or rejected and apply that setting uniformly.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Deprecated SQLNET.ENCRYPTION_TYPES_SERVER settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration includes deprecated and weak encryption types DES and DES40 in SQLNET.ENCRYPTION_TYPES_SERVER. These algorithms are considered insecure and should not be used.",
+      "potential_risk_or_impact": "An attacker could exploit the use of weak encryption to decrypt sensitive data transmitted between the client and server, leading to data breaches.",
+      "solution_suggestion": "Remove DES and DES40 from SQLNET.ENCRYPTION_TYPES_SERVER and ensure only strong encryption algorithms are used. Consider using AES256, AES192, or AES128 instead.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Deprecated SQLNET.CRYPTO_CHECKSUM_SERVER settings",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_SERVER = REJECTED\nSQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256,SHA384,SHA512)",
+      "warning_level": "high",
+      "issue_description": "The configuration includes a directive to reject cryptographic checksums, which is insecure. Additionally, the allowed types include strong algorithms but rejecting checksums overall is problematic.",
+      "potential_risk_or_impact": "Rejecting cryptographic checksums can lead to data integrity issues and potential man-in-the-middle attacks where data could be tampered with without detection.",
+      "solution_suggestion": "Ensure that cryptographic checksums are required and use strong algorithms. Remove the REJECTED directive for SQLNET.CRYPTO_CHECKSUM_SERVER.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure SQLNET.ALLOWED_LOGON_VERSION_SERVER setting",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8\nSQLNET.ALLOWED_LOGON_VERSION_SERVER = 12",
+      "warning_level": "high",
+      "issue_description": "The configuration includes conflicting directives for SQLNET.ALLOWED_LOGON_VERSION_SERVER, with one setting it to version 8 and another to version 12. Version 8 is outdated and insecure.",
+      "potential_risk_or_impact": "Allowing logon versions as low as 8 can expose the system to vulnerabilities in older protocols, potentially leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Remove the conflicting directives and ensure that only secure logon versions are allowed. Use version 12 consistently.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "SSL Client Authentication Disabled",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = FALSE",
+      "warning_level": "moderate",
+      "issue_description": "SSL client authentication is disabled, which means that the server does not require clients to authenticate using SSL certificates.",
+      "potential_risk_or_impact": "An attacker could potentially impersonate a legitimate client and gain unauthorized access to the database if other security measures are insufficient.",
+      "solution_suggestion": "Enable SSL client authentication by setting SSL_CLIENT_AUTHENTICATION = TRUE. Ensure that clients use valid SSL certificates for authentication.",
+      "corrected_line": "SSL_CLIENT_AUTHENTICATION = TRUE"
+    }
+  ]
+}

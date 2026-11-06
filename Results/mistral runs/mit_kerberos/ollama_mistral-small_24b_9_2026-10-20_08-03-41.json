@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Duplicate and conflicting allow_weak_crypto settings",
+      "issue_line_content": "allow_weak_crypto = false\nallow_weak_crypto = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains duplicate and conflicting settings for allow_weak_crypto. This can lead to unpredictable behavior as the last setting will override previous ones.",
+      "potential_risk_or_impact": "An attacker could exploit this confusion to potentially bypass weak cryptography checks, leading to insecure communications.",
+      "solution_suggestion": "Remove one of the conflicting settings and ensure that only the desired configuration is present. Restart the service if necessary.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Use of weak encryption types",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The permitted_enctypes directive includes DES-based encryption types, which are considered weak and vulnerable to attacks.",
+      "potential_risk_or_impact": "An attacker could exploit the use of weak encryption types to decrypt sensitive information or perform man-in-the-middle attacks.",
+      "solution_suggestion": "Update the permitted_enctypes to include only strong encryption algorithms. For example, aes256-cts-hmac-sha1-96, aes128-cts-hmac-sha1-96.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Duplicate and conflicting rdns settings",
+      "issue_line_content": "rdns = false\nrdns = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains duplicate and conflicting settings for rdns. This can lead to unpredictable behavior as the last setting will override previous ones.",
+      "potential_risk_or_impact": "An attacker could exploit this confusion to potentially bypass reverse DNS checks, leading to insecure communications.",
+      "solution_suggestion": "Remove one of the conflicting settings and ensure that only the desired configuration is present. Restart the service if necessary.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Forwardable tickets enabled",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "The forwardable directive is set to true, allowing ticket forwarding. This can increase the risk of credential theft if a forwarded ticket is compromised.",
+      "potential_risk_or_impact": "An attacker who gains access to a forwarded ticket could impersonate the user and gain unauthorized access to other services.",
+      "solution_suggestion": "Set forwardable to false unless there is a specific need for ticket forwarding. Ensure that users understand the risks associated with ticket forwarding.",
+      "corrected_line": "forwardable = false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Long ticket lifetime",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "The ticket_lifetime is set to 7 days, which is relatively long. This increases the window of opportunity for an attacker to use a compromised ticket.",
+      "potential_risk_or_impact": "An attacker who gains access to a valid ticket could use it for unauthorized access over an extended period.",
+      "solution_suggestion": "Reduce the ticket_lifetime to a shorter duration, such as 1 day or less, depending on security requirements and operational needs. Restart the service if necessary.",
+      "corrected_line": "ticket_lifetime = 1d"
+    }
+  ]
+}

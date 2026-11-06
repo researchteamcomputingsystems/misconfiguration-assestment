@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting server_tokens directives",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for the server_tokens setting. The first directive sets it to off, while a later directive sets it to on.",
+      "potential_risk_or_impact": "This conflict can lead to unpredictable behavior in how server information is disclosed, potentially exposing sensitive details about the server software and version.",
+      "solution_suggestion": "Ensure that the server_tokens directive is set consistently throughout the configuration. Decide whether you want to disclose server information or not and apply the setting accordingly.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Deprecated SSL/TLS protocols enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The configuration enables deprecated and insecure SSL/TLS protocols (TLSv1, TLSv1.1). These protocols are known to have vulnerabilities that can be exploited by attackers.",
+      "potential_risk_or_impact": "Enabling these protocols exposes the server to man-in-the-middle attacks, data breaches, and other security risks.",
+      "solution_suggestion": "Disable deprecated SSL/TLS protocols and use only TLSv1.2 and TLSv1.3. Ensure that clients support these versions before making the change.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak SSL ciphers enabled",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The configuration allows all SSL ciphers, including weak and insecure ones. This can expose the server to various cryptographic attacks.",
+      "potential_risk_or_impact": "Weak ciphers can be exploited by attackers to decrypt sensitive data or perform other malicious activities.",
+      "solution_suggestion": "Specify a strong set of SSL ciphers that exclude weak and insecure algorithms. Use a cipher suite that is considered secure according to current best practices.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "SSL session tickets enabled",
+      "issue_line_content": "ssl_session_tickets off;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration disables SSL session tickets, which can improve performance and reduce the load on the server by reusing session keys.",
+      "potential_risk_or_impact": "Disabling SSL session tickets may not be a security risk but could impact performance negatively. It is generally recommended to enable them for better performance unless there are specific security concerns.",
+      "solution_suggestion": "Consider enabling SSL session tickets if performance is a concern and no specific security issues exist that require disabling them.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The configuration disables proxy SSL verification, which means that the server will not verify the SSL certificates of proxied connections.",
+      "potential_risk_or_impact": "This can expose the server to man-in-the-middle attacks and other security risks, as it trusts any certificate presented by the proxied server without verification.",
+      "solution_suggestion": "Enable proxy SSL verification to ensure that the server verifies the SSL certificates of proxied connections. This requires having valid certificates for the proxied servers.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Autoindex enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables autoindex, which allows directory listings to be served. This can expose the contents of directories to unauthorized users.",
+      "potential_risk_or_impact": "Exposing directory listings can reveal sensitive information about the server's file structure and potentially disclose files that should not be publicly accessible.",
+      "solution_suggestion": "Disable autoindex unless it is absolutely necessary for your use case. If directory listings are required, ensure that they do not expose sensitive information.",
+      "corrected_line": "autoindex off;"
+    }
+  ]
+}

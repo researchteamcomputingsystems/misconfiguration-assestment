@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting ICC settings",
+      "issue_line_content": "\"icc\": false, \"icc\": true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for the 'icc' directive. This can lead to unpredictable behavior and potential security risks due to inconsistent configurations.",
+      "potential_risk_or_impact": "Conflicting settings may cause the system to behave unpredictably, leading to security vulnerabilities or operational issues.",
+      "solution_suggestion": "Ensure that there is only one 'icc' directive in the configuration file with a consistent value. Remove any duplicate or conflicting directives.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Unset user namespace remapping",
+      "issue_line_content": "\"userns-remap\": \"\",",
+      "warning_level": "moderate",
+      "issue_description": "The 'userns-remap' directive is set to an empty string, which disables user namespace remapping. This can lead to security risks if not properly configured.",
+      "potential_risk_or_impact": "Disabling user namespace remapping may expose the host system to attacks from within containers, as it allows container processes to run with the same UID/GID on the host.",
+      "solution_suggestion": "Set the 'userns-remap' directive to a valid value that maps container users to non-privileged users on the host. For example: \"userns-remap\": \"default\".",
+      "corrected_line": "\"userns-remap\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "New privileges allowed",
+      "issue_line_content": "\"no-new-privileges\": false,",
+      "warning_level": "high",
+      "issue_description": "The 'no-new-privileges' directive is set to false, allowing new privileges to be acquired by processes within the container. This can lead to privilege escalation attacks.",
+      "potential_risk_or_impact": "An attacker who gains control of a process within the container may be able to escalate privileges and gain full control over the host system.",
+      "solution_suggestion": "Set the 'no-new-privileges' directive to true to prevent processes from acquiring new privileges. This helps mitigate privilege escalation attacks.",
+      "corrected_line": "\"no-new-privileges\": true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure registries configured",
+      "issue_line_content": "\"insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The 'insecure-registries' directive is set to allow connections to an insecure registry. This can expose the system to man-in-the-middle attacks and other security risks.",
+      "potential_risk_or_impact": "An attacker who intercepts traffic between the container and the insecure registry may be able to inject malicious code or steal sensitive data.",
+      "solution_suggestion": "Remove the 'insecure-registries' directive or configure it to use secure registries only. Ensure that all registry connections are encrypted using TLS/SSL.",
+      "corrected_line": "\"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unconfined seccomp profile",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The 'seccomp-profile' directive is set to 'unconfined', which disables seccomp filtering. This can lead to security risks as it allows processes to perform any system call.",
+      "potential_risk_or_impact": "An attacker who gains control of a process within the container may be able to perform arbitrary system calls, potentially leading to privilege escalation or other attacks.",
+      "solution_suggestion": "Set the 'seccomp-profile' directive to a valid seccomp profile that restricts the allowed system calls. For example: \"seccomp-profile\": \"default\".",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    }
+  ]
+}

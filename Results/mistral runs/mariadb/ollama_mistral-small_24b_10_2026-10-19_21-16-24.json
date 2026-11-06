@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB is bound to all network interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to listen on all network interfaces, which exposes the database service to potential attacks from any network-connected device.",
+      "potential_risk_or_impact": "An attacker could attempt to exploit vulnerabilities in the MariaDB server or gain unauthorized access if proper security measures are not in place. This configuration increases the attack surface significantly.",
+      "solution_suggestion": "Restrict the bind-address directive to only allow connections from trusted networks or specific IP addresses. For example, bind it to localhost (127.0.0.1) unless remote access is explicitly required.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local infile loading is enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The local-infile directive allows the server to read files from the client machine, which can be exploited for data exfiltration or other malicious activities.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to read sensitive files from the client's filesystem if they gain access to the database. This poses a significant risk of information disclosure.",
+      "solution_suggestion": "Disable local-infile loading unless it is absolutely necessary for your application. Ensure that any use of this feature is carefully controlled and monitored.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Secure file privilege path is not set",
+      "issue_line_content": "secure-file-priv = ",
+      "warning_level": "moderate",
+      "issue_description": "The secure-file-priv directive is empty, which means the server will use the default directory for loading and exporting files. This can lead to security risks if the default directory is writable by unauthorized users.",
+      "potential_risk_or_impact": "An attacker could potentially exploit this to load or export files from insecure directories, leading to data leakage or other security issues.",
+      "solution_suggestion": "Set the secure-file-priv directive to a directory that is only accessible by the database server and not writable by other users. For example, /var/lib/mysql-files/",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files/"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Deprecated TLS versions are enabled",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "high",
+      "issue_description": "The tls-version directive includes deprecated and insecure TLS versions (TLSv1.0 and TLSv1.1), which are vulnerable to various attacks.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these older TLS versions to intercept or tamper with encrypted communications, leading to data breaches or man-in-the-middle attacks.",
+      "solution_suggestion": "Disable deprecated TLS versions and use only the latest secure version. For example, tls-version = TLSv1.2,TLSv1.3",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Configuration conflicts in bind-address directive",
+      "issue_line_content": "bind-address = 127.0.0.1\nbind-address = 0.0.0.0",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting values for the bind-address directive, which can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "The server may not bind to the intended interfaces, leading to either unintended exposure or denial of service. This can result in unauthorized access or loss of availability.",
+      "solution_suggestion": "Ensure that there is only one value for the bind-address directive and that it is set correctly based on your security requirements. Remove any conflicting entries.",
+      "corrected_line": ""
+    }
+  ]
+}

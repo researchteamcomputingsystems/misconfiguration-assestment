@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting server_tokens directives",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "The configuration includes both 'server_tokens off;' and 'server_tokens on;'. The last directive encountered will take precedence. This inconsistency can lead to confusion.",
+      "potential_risk_or_impact": "Inconsistent behavior, potential for information disclosure if the final setting is 'on', as it may reveal Nginx version details which could assist attackers in identifying known vulnerabilities.",
+      "solution_suggestion": "Remove one of the directives to ensure consistent server token handling.  Consider keeping 'server_tokens off;' for increased security by hiding the Nginx version.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure SSL Ciphers",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The 'ssl_ciphers ALL;' directive enables all available ciphers, including those considered weak or vulnerable. This poses a significant security risk.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in outdated or insecure cipher suites to decrypt sensitive traffic or compromise the server's security.",
+      "solution_suggestion": "Replace 'ssl_ciphers ALL;' with a more restrictive and modern cipher suite that prioritizes strong encryption algorithms. A common recommendation is: 'ssl_ciphers HIGH:!aNULL:!MD5:' . Ensure compatibility by testing changes thoroughly.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5:"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Unverified Proxy SSL Connection",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "moderate",
+      "issue_description": "Disabling 'proxy_ssl_verify' bypasses certificate verification for connections to the proxied server. This can lead to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and potentially modify traffic between Nginx and the upstream server if they compromise the network or perform a successful man-in-the-middle attack. ",
+      "solution_suggestion": "Enable 'proxy_ssl_verify on;' and configure trusted certificate authorities to verify the identity of the proxied server. If self-signed certificates are used, ensure that the correct CA file is specified.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory Listing Enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling 'autoindex' allows directory listings to be displayed in the browser if no index file (e.g., index.html) is present.  This can expose sensitive files and information.",
+      "potential_risk_or_impact": "An attacker could discover hidden files, configuration details, or other sensitive data by browsing exposed directories. This also provides reconnaissance for potential exploits.",
+      "solution_suggestion": "Disable 'autoindex' unless it is explicitly required for a specific use case. If needed, restrict access to the directory using appropriate authentication and authorization mechanisms.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "TLSv1/TLSv1.1 Enabled - Weak Protocols",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables TLS 1.0 and TLS 1.1, which are considered insecure due to known vulnerabilities. These protocols should be disabled.",
+      "potential_risk_or_impact": "An attacker could exploit weaknesses in TLS 1.0 or TLS 1.1 to decrypt sensitive traffic, perform man-in-the-middle attacks, or compromise the server’s security.",
+      "solution_suggestion": "Remove 'TLSv1' and 'TLSv1.1' from the 'ssl_protocols' directive.  Use only TLS 1.2 and TLS 1.3 for optimal security: 'ssl_protocols TLSv1.2 TLSv1.3;'",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    }
+  ]
+}

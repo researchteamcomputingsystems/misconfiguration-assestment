@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Anonymous Authentication Settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting settings for anonymous authentication. The directive `--anonymous-auth` is set to `false` and then later set to `true`.  Kubernetes will use the last specified value, effectively enabling anonymous authentication which allows unauthenticated access to the API server.",
+      "potential_risk_or_impact": "Enabling anonymous authentication without appropriate safeguards (e.g., proper auditing or network restrictions) can expose the Kubernetes API server to unauthorized access and potential compromise.",
+      "solution_suggestion": "Choose a single, definitive setting for `--anonymous-auth`. If anonymous access is not required, set it explicitly to `false` and remove any subsequent occurrences.  If limited anonymous access is necessary, ensure appropriate auditing, network policies, and authorization are in place.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure Authorization Mode: AlwaysAllow",
+      "issue_line_content": "--authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The `--authorization-mode` is set to `AlwaysAllow`. This completely bypasses authorization checks, allowing any user or service account to perform any action on the Kubernetes API server.  This overrides the earlier specification of `Node,RBAC`, meaning RBAC will not be used.",
+      "potential_risk_or_impact": "This setting grants unrestricted access to the Kubernetes cluster and constitutes a significant security vulnerability. An attacker gaining access could compromise the entire system.",
+      "solution_suggestion": "Never use `--authorization-mode=AlwaysAllow` in production environments.  Use a secure authorization mode such as `RBAC` or `Node,RBAC`. Ensure that appropriate RoleBindings and ClusterRoleBindings are configured to grant users and service accounts only the necessary permissions.",
+      "corrected_line": "--authorization-mode=Node,RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Profiling Settings",
+      "issue_line_content": "--profiling=false",
+      "warning_level": "low",
+      "issue_description": "The `--profiling` flag is set to `false`, then subsequently set to `true`. The latter value will take precedence, enabling profiling. While not inherently insecure, this inconsistency introduces operational confusion and may indicate a misunderstanding of the configuration.",
+      "potential_risk_or_impact": "Profiling can introduce performance overhead and potentially expose sensitive information if not secured properly. Inconsistent settings could lead to unexpected behavior or difficulties in troubleshooting.",
+      "solution_suggestion": "Choose either to enable or disable profiling consistently throughout the configuration file, depending on operational needs. If you do enable it ensure there are sufficient security measures such as network policies and authentication.",
+      "corrected_line": "--profiling=false"
+    }
+  ]
+}

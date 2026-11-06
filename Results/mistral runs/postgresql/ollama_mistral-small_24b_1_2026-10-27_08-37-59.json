@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting listen_addresses settings",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for the listen_addresses setting. The first directive sets it to 'localhost', while a later directive sets it to '*'. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit this misconfiguration to bind the PostgreSQL service to all network interfaces, exposing it to unauthorized access if not properly secured.",
+      "solution_suggestion": "Remove or comment out the conflicting directive. Ensure that listen_addresses is set to a specific value that aligns with your security requirements and operational needs.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting password_encryption settings",
+      "issue_line_content": "password_encryption = 'scram-sha-256'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for the password_encryption setting. The first directive sets it to 'scram-sha-256', while a later directive sets it to 'md5'. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "Using MD5 for password encryption is considered weak and vulnerable to brute-force attacks. An attacker could exploit this misconfiguration to gain unauthorized access to the database.",
+      "solution_suggestion": "Remove or comment out the conflicting directive. Ensure that password_encryption is set to a strong, secure value such as 'scram-sha-256'.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure SSL/TLS protocol version",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "high",
+      "issue_description": "The configuration specifies TLSv1 as the minimum SSL/TLS protocol version, which is outdated and insecure. TLSv1 is vulnerable to various attacks and should be disabled.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in TLSv1 to intercept or tamper with encrypted communications, leading to data breaches or unauthorized access.",
+      "solution_suggestion": "Update the ssl_min_protocol_version directive to a more secure version such as 'TLSv1.2' or 'TLSv1.3'. Ensure that all clients and servers support the updated protocol versions.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure log file permissions",
+      "issue_line_content": "log_file_mode = 0644",
+      "warning_level": "moderate",
+      "issue_description": "The log file mode is set to 0644, which allows read and write access to the owner and read-only access to the group and others. This can potentially expose sensitive information in the logs.",
+      "potential_risk_or_impact": "An unauthorized user with read access to the log files could gain insights into database operations, user activities, or other sensitive information.",
+      "solution_suggestion": "Set the log file mode to a more restrictive value such as 0640 to limit read access to the owner and group only. Ensure that the logs are stored in a secure location with appropriate permissions.",
+      "corrected_line": "log_file_mode = 0640"
+    }
+  ]
+}

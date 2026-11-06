@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent ICC Value",
+      "issue_line_content": "icc: false",
+      "warning_level": "low",
+      "issue_description": "The 'icc' directive is set to both 'false' and 'true' within the configuration. This inconsistency could lead to unpredictable behavior in container networking.",
+      "potential_risk_or_impact": "Unpredictable network connectivity between containers, potentially causing service disruptions or security vulnerabilities due to unexpected communication paths.",
+      "solution_suggestion": "Ensure that the 'icc' directive has a single, consistent value throughout the configuration. Choose either enable ('true') or disable ('false') inter-container communication based on your networking requirements and security policies.",
+      "corrected_line": "icc: true"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Empty userns-remap Value",
+      "issue_line_content": "userns-remap: \"\"",
+      "warning_level": "moderate",
+      "issue_description": "The 'userns-remap' directive is set to an empty string. This effectively disables user namespace remapping, potentially reducing security by allowing containers to share the host's UID/GID space.",
+      "potential_risk_or_impact": "A compromised container could escalate privileges on the host system if it can manipulate files or processes owned by the root user within the shared UID/GID space. This bypasses some of the isolation benefits provided by user namespaces.",
+      "solution_suggestion": "Enable user namespace remapping by setting 'userns-remap' to a valid default mapping, such as 'default', or configure it with specific mappings according to your security policies and container requirements.",
+      "corrected_line": "userns-remap: default"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "no-new-privileges Disabled Then Enabled",
+      "issue_line_content": "no-new-privileges: false",
+      "warning_level": "moderate",
+      "issue_description": "The 'no-new-privileges' directive is set to both true and false. This inconsistency could lead to an inconsistent security posture.",
+      "potential_risk_or_impact": "Containers might unexpectedly be able to gain new privileges or operate without the intended restrictions, leading to potential escalation of privilege vulnerabilities if exploited.",
+      "solution_suggestion": "Ensure that 'no-new-privileges' has a single consistent value. It is highly recommended to set it to true in most scenarios to enhance container security by preventing containers from acquiring unnecessary capabilities.",
+      "corrected_line": "no-new-privileges: true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure Registry Without TLS",
+      "issue_line_content": "insecure-registries: [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The 'insecure-registries' directive allows connections to a container registry without TLS verification. This makes the system vulnerable to man-in-the-middle attacks, where an attacker could intercept and modify images being pulled from or pushed to the registry.",
+      "potential_risk_or_impact": "An attacker could inject malicious code into the containers by replacing legitimate image layers with compromised ones during a pull operation or steal sensitive data if pushing containers. This constitutes a significant compromise of container security.",
+      "solution_suggestion": "Avoid using 'insecure-registries' in production environments. Configure your registry to use TLS and ensure that clients verify its certificate. If you must connect to an insecure registry for testing purposes, be aware of the risks and minimize exposure.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unconfined Seccomp Profile",
+      "issue_line_content": "seccomp-profile: \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The 'seccomp-profile' is set to 'unconfined', which disables seccomp filtering and allows containers to make arbitrary system calls. This significantly increases the attack surface of the container and weakens its isolation.",
+      "potential_risk_or_impact": "A compromised container could exploit a wide range of system vulnerabilities to escalate privileges on the host system or cause denial-of-service conditions. It substantially increases risk by allowing almost any system call within the container",
+      "solution_suggestion": "Use a restrictive seccomp profile that only allows necessary system calls for the container's intended functionality. Docker provides default profiles, and you can create custom profiles to tailor restrictions based on your application’s needs.",
+      "corrected_line": "seccomp-profile: default"
+    }
+  ]
+}

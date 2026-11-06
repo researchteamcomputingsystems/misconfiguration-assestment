@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Root login is enabled",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon permits direct authentication to the root account. Allowing remote users to authenticate directly as root removes the additional privilege-escalation boundary normally provided by logging in with an unprivileged account.",
+      "potential_risk_or_impact": "An attacker who obtains or successfully guesses root authentication credentials could immediately gain full administrative access to the system. It also increases the exposure of the most privileged account to remote authentication attacks.",
+      "solution_suggestion": "Disable direct SSH root login and require administrators to authenticate using individual non-root accounts before elevating privileges using sudo or an equivalent mechanism. Verify that a working administrative account exists before applying the change.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Empty passwords are permitted",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon allows authentication with empty passwords. This setting can be exploited by attackers to gain unauthorized access if any user account has an empty password.",
+      "potential_risk_or_impact": "An attacker could potentially log in to the system using accounts with empty passwords, leading to unauthorized access and potential compromise of the system.",
+      "solution_suggestion": "Disable authentication with empty passwords. Ensure that all user accounts have strong, non-empty passwords.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Configuration conflict in PermitRootLogin directive",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting values for the PermitRootLogin directive. The first occurrence sets it to 'no', while a later occurrence sets it to 'yes'. This conflict can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "The system may end up allowing root login due to the conflicting settings, increasing the risk of unauthorized access if an attacker exploits this inconsistency.",
+      "solution_suggestion": "Ensure that the PermitRootLogin directive has a consistent value throughout the configuration file. Remove or comment out any conflicting directives.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "High number of authentication attempts allowed",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The SSH daemon allows up to 10 authentication attempts before locking out the user. This setting can be exploited by attackers to perform brute-force attacks.",
+      "potential_risk_or_impact": "An attacker could attempt multiple login attempts, increasing the likelihood of successfully guessing a password and gaining unauthorized access.",
+      "solution_suggestion": "Reduce the number of allowed authentication attempts to a lower value, such as 3 or 4. This will help mitigate brute-force attacks by limiting the number of attempts an attacker can make before being locked out.",
+      "corrected_line": "MaxAuthTries 4"
+    }
+  ]
+}

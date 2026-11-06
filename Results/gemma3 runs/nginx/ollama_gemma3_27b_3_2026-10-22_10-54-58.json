@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting server_tokens directives",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "The `server_tokens` directive is defined both as 'off' and 'on'. Nginx processes configurations in the order they appear. The last definition takes precedence; however, this inconsistency can indicate a configuration error or misunderstanding.",
+      "potential_risk_or_impact": "Unexpected behavior or difficulty troubleshooting due to inconsistent server token settings. May lead to information leakage if 'on'.",
+      "solution_suggestion": "Remove the redundant `server_tokens off;` directive and ensure only one definition of `server_tokens` exists, aligned with your desired level of verbosity.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure SSL Ciphers in First Block",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The `ssl_ciphers` directive is set to 'HIGH:!aNULL:!MD5:!3DES;'. While excluding aNULL, MD5, and 3DES ciphers is good practice, the 'HIGH' cipher suite can still include older or weaker algorithms. It's better to explicitly list strong modern ciphers.",
+      "potential_risk_or_impact": "The server may negotiate less secure TLS connections than necessary, potentially leaving it vulnerable to attacks such as SWEET32 or other cipher-suite exploitation techniques if a client supports an outdated but 'HIGH'-rated cipher.",
+      "solution_suggestion": "Replace the HIGH cipher suite with a specific list of modern and strong ciphers.  Example: 'ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256'. Consult current security best practices for recommended cipher suites.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure SSL Protocols in First Block",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The `ssl_protocols` directive includes TLSv1 and TLSv1.1, which are considered insecure due to known vulnerabilities. These versions should be disabled.",
+      "potential_risk_or_impact": "Clients that negotiate TLSv1 or TLSv1.1 may be susceptible to man-in-the-middle attacks (e.g., POODLE) and other exploits targeting these protocols, compromising confidentiality and integrity of data in transit.",
+      "solution_suggestion": "Remove TLSv1 and TLSv1.1 from the `ssl_protocols` directive. Only allow TLSv1.2 and TLSv1.3: 'ssl_protocols TLSv1.2 TLSv1.3;'.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Inconsistent SSL Protocols and Ciphers",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The `ssl_ciphers` directive is set to 'ALL' while other directives aim to restrict ciphers. This cancels out the previous cipher restrictions.",
+      "potential_risk_or_impact": "Compromises the security benefits of explicitly defining secure ciphers and protocols, potentially enabling vulnerable or weak algorithms.",
+      "solution_suggestion": "Remove or comment out the 'ssl_ciphers ALL;' line to ensure that the previously defined cipher list is used. The configuration should be consistent.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Directory Listing Enabled (autoindex)",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "high",
+      "issue_description": "The `autoindex` directive is enabled, allowing directory listing. If no index file (e.g., index.html) exists in a directory, Nginx will display a list of files and folders within that directory.",
+      "potential_risk_or_impact": "This can expose sensitive files or information about the application structure to unauthorized users. An attacker could discover hidden directories, configuration files, or source code.",
+      "solution_suggestion": "Disable `autoindex` by setting it to 'off' unless explicitly needed for a specific purpose and you understand the risks. If directory listing is required, implement access controls to restrict who can view them.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Proxy SSL Verification Disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The `proxy_ssl_verify` directive is set to 'off', disabling SSL certificate verification for upstream servers. This means Nginx will not verify the authenticity of the SSL certificates presented by the proxied server.",
+      "potential_risk_or_impact": "An attacker could perform a man-in-the-middle attack, intercepting and modifying traffic between Nginx and the upstream server without detection.",
+      "solution_suggestion": "Enable `proxy_ssl_verify` and configure trusted certificate authorities to verify the SSL certificates of your upstream servers.  This significantly improves security by ensuring that you are communicating with the intended backend server.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

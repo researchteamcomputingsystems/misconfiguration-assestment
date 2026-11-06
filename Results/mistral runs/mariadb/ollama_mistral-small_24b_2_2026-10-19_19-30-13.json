@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB server is bound to all network interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to listen on all network interfaces, which exposes the database service to potential attacks from any network-connected device.",
+      "potential_risk_or_impact": "An attacker could exploit this configuration to gain unauthorized access to the database, leading to data breaches or manipulation of sensitive information.",
+      "solution_suggestion": "Restrict the MariaDB server to listen only on the local interface (127.0.0.1) unless it is explicitly required to be accessible from other hosts. If remote access is necessary, use a firewall and secure network configurations to limit exposure.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local infile loading is enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The local-infile directive allows the server to read files from the client host, which can be exploited for data exfiltration or unauthorized access.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to read sensitive files on the client machine if they have access to the database.",
+      "solution_suggestion": "Disable local-infile loading unless it is explicitly required. If enabled, ensure that only trusted clients can connect to the database and monitor for unusual file access patterns.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Secure file privilege directory is not set",
+      "issue_line_content": "secure-file-priv = ",
+      "warning_level": "moderate",
+      "issue_description": "The secure-file-priv directive is empty, which means that the server will use the default directory for loading files. This can lead to security risks if the default directory is writable by unauthorized users.",
+      "potential_risk_or_impact": "An attacker could exploit this configuration to load malicious files into the database, leading to data corruption or unauthorized access.",
+      "solution_suggestion": "Set a secure and restricted directory for loading files. Ensure that only authorized users have write permissions to this directory.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Deprecated TLS versions are enabled",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "high",
+      "issue_description": "The configuration enables deprecated and insecure TLS versions (TLSv1.0 and TLSv1.1), which are vulnerable to various attacks.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these older TLS versions to intercept or manipulate encrypted communications, leading to data breaches or unauthorized access.",
+      "solution_suggestion": "Disable deprecated TLS versions and use only the latest secure version (TLSv1.2 or higher). Ensure that all clients support the updated TLS version before making this change.",
+      "corrected_line": "tls-version = TLSv1.2"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Configuration conflicts in bind-address directive",
+      "issue_line_content": "bind-address = 127.0.0.1\nbind-address = 0.0.0.0",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting values for the bind-address directive, which can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "The server may not behave as expected, leading to unintended exposure of the database service or denial of service.",
+      "solution_suggestion": "Resolve the conflict by choosing a single value for the bind-address directive. Ensure that the chosen value aligns with the intended network configuration and security requirements.",
+      "corrected_line": ""
+    }
+  ]
+}

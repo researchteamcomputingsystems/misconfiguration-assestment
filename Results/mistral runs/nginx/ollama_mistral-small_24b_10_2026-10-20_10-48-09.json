@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Server tokens are enabled",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "The server_tokens directive is set to 'on', which exposes the version of Nginx in error messages and HTTP headers. This can help attackers identify vulnerabilities specific to that version.",
+      "potential_risk_or_impact": "An attacker could use this information to target known vulnerabilities in the exposed version of Nginx, potentially leading to unauthorized access or denial-of-service attacks.",
+      "solution_suggestion": "Disable server tokens by setting server_tokens off;. This will help obscure the version information from potential attackers.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "SSL/TLS protocols include deprecated versions",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The ssl_protocols directive includes TLSv1 and TLSv1.1, which are deprecated and have known vulnerabilities. Modern systems should use only TLSv1.2 and TLSv1.3.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these older protocols to intercept or manipulate encrypted communications, leading to data breaches or man-in-the-middle attacks.",
+      "solution_suggestion": "Update the ssl_protocols directive to include only TLSv1.2 and TLSv1.3. This will ensure that only secure versions of SSL/TLS are used for encryption.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "SSL/TLS ciphers include weak algorithms",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The ssl_ciphers directive is set to 'ALL', which includes weak and deprecated cipher suites. This can make the encryption vulnerable to attacks.",
+      "potential_risk_or_impact": "An attacker could exploit weaknesses in these cipher suites to decrypt encrypted communications, leading to data breaches or unauthorized access.",
+      "solution_suggestion": "Specify a strong set of ciphers that exclude weak and deprecated algorithms. This will ensure that only secure cipher suites are used for encryption.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "SSL session tickets are disabled",
+      "issue_line_content": "ssl_session_tickets off;",
+      "warning_level": "low",
+      "issue_description": "The ssl_session_tickets directive is set to 'off', which disables SSL session tickets. This can reduce the performance of SSL/TLS connections by requiring full handshakes for each connection.",
+      "potential_risk_or_impact": "Disabling SSL session tickets may not directly impact security but could degrade performance, leading to increased latency and reduced availability.",
+      "solution_suggestion": "Consider enabling ssl_session_tickets if performance is a concern. However, ensure that the server's configuration supports secure handling of session tickets.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Autoindexing is enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The autoindex directive is set to 'on', which enables directory listing. This can expose the contents of directories to unauthorized users.",
+      "potential_risk_or_impact": "An attacker could browse the directory structure, potentially revealing sensitive files or information about the server's configuration and content.",
+      "solution_suggestion": "Disable autoindexing by setting autoindex off; unless it is explicitly required for legitimate purposes. Ensure that directory listings are not exposed to unauthorized users.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Proxy SSL verification is disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The proxy_ssl_verify directive is set to 'off', which disables SSL certificate verification for proxied connections. This can allow man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and manipulate encrypted communications between the proxy and backend servers, leading to data breaches or unauthorized access.",
+      "solution_suggestion": "Enable SSL certificate verification by setting proxy_ssl_verify on;. Ensure that the proxy server verifies the authenticity of SSL certificates for proxied connections.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Conflicting SSL/TLS settings",
+      "issue_line_content": "",
+      "warning_level": "moderate",
+      "issue_description": "There are conflicting ssl_protocols and ssl_ciphers directives within the configuration. This can lead to unpredictable behavior and potential security vulnerabilities.",
+      "potential_risk_or_impact": "Conflicting settings may result in weaker encryption or unexpected behavior, potentially exposing sensitive data or allowing unauthorized access.",
+      "solution_suggestion": "Resolve the conflicts by ensuring that only one set of ssl_protocols and ssl_ciphers directives is used. Remove or comment out the conflicting directives to maintain a consistent and secure configuration.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting server_tokens directives",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting directives for the 'server_tokens' setting. The first directive sets it to off, while a later directive sets it to on.",
+      "potential_risk_or_impact": "This conflict can lead to inconsistent behavior where server tokens might be exposed in some responses and not in others, potentially disclosing version information that could aid an attacker in exploiting known vulnerabilities.",
+      "solution_suggestion": "Ensure consistency by removing the conflicting directive. It is recommended to keep 'server_tokens off;' to avoid exposing server version information.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL/TLS protocols enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The configuration enables outdated and insecure SSL/TLS protocols (TLSv1, TLSv1.1). These protocols are known to have vulnerabilities that can be exploited by attackers.",
+      "potential_risk_or_impact": "Enabling these protocols exposes the server to attacks such as POODLE, BEAST, and other protocol-specific vulnerabilities, which could lead to data breaches or unauthorized access.",
+      "solution_suggestion": "Disable TLSv1 and TLSv1.1 and ensure only secure protocols (TLSv1.2 and TLSv1.3) are enabled. Restart the Nginx service after making these changes.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak SSL/TLS ciphers enabled",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The configuration allows all SSL/TLS ciphers, including weak and insecure ones. This can expose the server to various cryptographic attacks.",
+      "potential_risk_or_impact": "Using weak ciphers can allow attackers to decrypt sensitive data transmitted between clients and the server, leading to data breaches and unauthorized access.",
+      "solution_suggestion": "Specify a strong set of ciphers that exclude weak and insecure algorithms. Restart the Nginx service after making these changes.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "SSL session tickets enabled",
+      "issue_line_content": "ssl_session_tickets off;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration disables SSL session tickets, which can improve security by preventing certain types of attacks. However, this setting is already correctly configured to be off.",
+      "potential_risk_or_impact": "Enabling SSL session tickets could expose the server to session hijacking and other related attacks if not properly managed.",
+      "solution_suggestion": "No action needed as the configuration is correct in disabling SSL session tickets. Ensure this setting remains off to maintain security.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The configuration disables proxy SSL verification, which means that the server will not verify the SSL certificates of upstream servers. This can expose the server to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and modify traffic between the Nginx server and upstream servers, leading to data breaches or unauthorized access.",
+      "solution_suggestion": "Enable proxy SSL verification by setting 'proxy_ssl_verify on;' and configure appropriate CA certificates for verification. Restart the Nginx service after making these changes.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Autoindex enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables directory indexing, which can expose the contents of directories to unauthorized users.",
+      "potential_risk_or_impact": "An attacker could browse the directory structure and potentially discover sensitive files or directories that should not be publicly accessible.",
+      "solution_suggestion": "Disable autoindexing by setting 'autoindex off;' unless it is explicitly required for legitimate purposes. Ensure that sensitive directories are protected with appropriate access controls.",
+      "corrected_line": "autoindex off;"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple Connectors on Port 8080",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration defines multiple connectors listening on the same port (8080). While not inherently insecure, this can lead to ambiguity and potential conflicts in handling incoming requests if not carefully managed. It also makes it harder to audit which connector handles specific traffic.",
+      "potential_risk_or_impact": "Potential for request misrouting, difficulty troubleshooting connection issues, or unexpected behavior when multiple connectors attempt to handle the same requests.",
+      "solution_suggestion": "Consider using a reverse proxy (like Apache HTTP Server or Nginx) in front of Tomcat to manage incoming traffic and route it to different backend servers. Alternatively, ensure each connector has a unique configuration that prevents conflicts, and clearly document which connector handles what types of requests. If the connectors are redundant, remove unnecessary ones.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "XPoweredBy Header Enabled/Disabled Inconsistently",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The `xpoweredBy` header is set to both 'true' and 'false' across multiple connectors. While not a critical security flaw, inconsistent headers can complicate debugging and potentially leak information about the server technology stack.",
+      "potential_risk_or_impact": "Information disclosure about the underlying server software.  This can aid attackers in identifying known vulnerabilities.",
+      "solution_suggestion": "Choose a consistent value for `xpoweredBy` across all connectors. Best practice is to disable it (`xpoweredBy=\"false\"`) to minimize information leakage.",
+      "corrected_line": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "AllowTrace Enabled on a Connector",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The `allowTrace` directive is set to 'true' for one connector. The TRACE HTTP method can be used by attackers to retrieve sensitive information, such as cookies or authentication headers. It should generally be disabled unless absolutely required.",
+      "potential_risk_or_impact": "An attacker could use the TRACE method to inspect request headers and potentially steal sensitive information (cookies, authentication tokens).",
+      "solution_suggestion": "Disable the TRACE method by setting `allowTrace=\"false\"` on all connectors where it is not explicitly needed. Only enable it if you have a specific application requirement.",
+      "corrected_line": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unbounded Post Size on One Connector",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "The `maxPostSize` directive is set to -1 for one connector, meaning there's no limit on the size of HTTP POST requests that can be submitted. This could lead to a denial-of-service attack.",
+      "potential_risk_or_impact": "An attacker could submit arbitrarily large POST requests, exhausting server resources (memory, disk space) and causing a denial-of-service condition. It also increases risk of resource exhaustion through malicious file uploads.",
+      "solution_suggestion": "Set a reasonable limit for `maxPostSize` based on your application's needs. A typical value is 2MB or 10MB.  Consider the maximum size of files/data that your application expects to receive via POST requests.",
+      "corrected_line": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"2097152\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged Context Configuration",
+      "issue_line_content": " <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "moderate",
+      "issue_description": "The `<Context>` element for the ROOT application is configured with `privileged=\"true\"`. This grants the web application additional privileges, potentially allowing it to bypass security restrictions and access system resources.",
+      "potential_risk_or_impact": "If the ROOT application is compromised, an attacker could leverage these elevated privileges to gain unauthorized access to system resources or execute arbitrary code. It can also increase the impact of vulnerabilities in the application.",
+      "solution_suggestion": "Avoid setting `privileged=\"true\"` unless absolutely necessary.  If you require specific privileged operations, carefully review and minimize the scope of those permissions. Ensure strong security measures are in place to protect the ROOT application from compromise.",
+      "corrected_line": " <Context path=\"\" docBase=\"ROOT\" />"
+    }
+  ]
+}

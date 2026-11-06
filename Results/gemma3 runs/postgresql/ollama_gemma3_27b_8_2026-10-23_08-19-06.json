@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting listen addresses",
+      "issue_line_content": "listen_addresses = '*'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration specifies both 'localhost' and '*' as `listen_addresses`. This creates a conflict.  While listening on 'localhost' restricts connections to the local machine, listening on '*' exposes the PostgreSQL server to all available network interfaces, potentially allowing remote connections from unintended sources.",
+      "potential_risk_or_impact": "If not properly firewalled, listening on all interfaces ('*') could allow unauthorized access to the database server. This is especially concerning if authentication is weak or vulnerabilities exist in the PostgreSQL installation.",
+      "solution_suggestion": "Choose a specific network interface or range of addresses to listen on instead of '*'.  If remote access is required, explicitly specify the trusted network(s) and implement appropriate firewall rules.  Consider using `listen_addresses = '127.0.0.1'` for local-only access.",
+      "corrected_line": "listen_addresses = '127.0.0.1'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MD5 password encryption is enabled",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration uses MD5 for password encryption, which is considered cryptographically weak and susceptible to rainbow table attacks. While `scram-sha-256` is enabled elsewhere, the presence of `md5` indicates a potential fallback or coexistence scenario where less secure authentication mechanisms might be used.",
+      "potential_risk_or_impact": "Attackers could potentially crack MD5-hashed passwords offline using precomputed rainbow tables or brute-force techniques.  This compromises account security and allows unauthorized access to sensitive data.",
+      "solution_suggestion": "Remove the `password_encryption = 'md5'` line entirely to force the use of stronger authentication methods like SCRAM-SHA-256. Ensure all clients support SCRAM-SHA-256 before making this change.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Inconsistent log connection settings",
+      "issue_line_content": "log_connections = off",
+      "warning_level": "low",
+      "issue_description": "The `log_connections` setting is both 'on' and 'off' within the configuration file, defined on different lines. The last definition will be used by PostgreSQL which in this case is 'off'. Disabling connection logging reduces visibility into database access attempts.",
+      "potential_risk_or_impact": "Disabling connection logging makes it more difficult to audit database activity, identify unauthorized access attempts, and investigate security incidents. It hinders forensic analysis.",
+      "solution_suggestion": "Choose a consistent value for `log_connections` (either 'on' or 'off') based on your auditing requirements. If enabled, ensure logs are adequately secured and monitored.",
+      "corrected_line": "log_connections = on"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "TLS version is outdated",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "moderate",
+      "issue_description": "The `ssl_min_protocol_version` is set to TLSv1. TLSv1 and earlier versions have known vulnerabilities and are considered insecure. Modern applications should use at least TLSv1.2, preferably TLSv1.3.",
+      "potential_risk_or_impact": "Using outdated TLS protocols exposes the database server to man-in-the-middle attacks and other cryptographic exploits. An attacker could intercept and decrypt sensitive data transmitted between the client and the server.",
+      "solution_suggestion": "Upgrade the `ssl_min_protocol_version` to at least TLSv1.2 or, preferably, TLSv1.3. Ensure that all clients support the chosen protocol version before making this change.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    }
+  ]
+}

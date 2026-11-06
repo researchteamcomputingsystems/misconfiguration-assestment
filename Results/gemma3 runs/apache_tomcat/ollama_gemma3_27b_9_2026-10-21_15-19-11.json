@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple Connectors on Port 8080",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "low",
+      "issue_description": "There are multiple connectors defined listening on the same port (8080). While not inherently insecure, this is unusual and may indicate a configuration error or unnecessary redundancy. It could also lead to conflicts in service discovery or load balancing.",
+      "potential_risk_or_impact": "Potential for port contention, unexpected behavior with request routing, or difficulties in diagnosing connection issues. May complicate scaling efforts.",
+      "solution_suggestion": "Review the purpose of each connector on port 8080 and consolidate them if possible. If distinct functionalities are required, consider using different ports for each connector.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "xpoweredBy Header Enabled/Disabled Inconsistently",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "low",
+      "issue_description": "The `xpoweredBy` header is enabled in some connectors and disabled in others. This inconsistency can create confusion and potentially aid attackers by revealing server technology information when enabled, or masking it inconsistently.",
+      "potential_risk_or_impact": "Information disclosure of the underlying web server technology. Inconsistent behavior could hinder debugging or security analysis.",
+      "solution_suggestion": "Establish a consistent policy for the `xpoweredBy` header across all connectors. Consider disabling it entirely to minimize information leakage, or enabling it consistently if its presence is required for specific monitoring purposes.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "allowTrace Enabled in Some Connectors",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The `allowTrace` attribute is enabled on some connectors, which allows HTTP TRACE requests.  TRACE can be exploited to reveal sensitive information or perform cross-site scripting (XSS) attacks if not properly handled by the application.",
+      "potential_risk_or_impact": "Potential for information disclosure and XSS attacks. An attacker could use TRACE to inspect request headers and potentially identify vulnerabilities in the web application.",
+      "solution_suggestion": "Disable HTTP TRACE unless it's explicitly required by the application. If needed, ensure the application properly sanitizes input and handles TRACE requests securely.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unrestricted maxPostSize with -1",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "Setting `maxPostSize` to `-1` disables the limit on the size of HTTP POST requests. This can lead to denial-of-service (DoS) attacks by allowing attackers to send arbitrarily large requests.",
+      "potential_risk_or_impact": "Denial of service due to resource exhaustion caused by oversized POST requests. Application instability or crashes if unable to handle excessively large data.",
+      "solution_suggestion": "Set a reasonable `maxPostSize` limit based on the expected needs of the application, such as 2097152 (2MB) or higher if required, but always with an upper bound. Evaluate and adjust based on application requirements and available resources.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"2097152\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged Context Configuration",
+      "issue_line_content": "<Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "moderate",
+      "issue_description": "The `privileged` attribute is set to 'true' within the root context. This allows web applications deployed in the ROOT context to perform operations that normally require administrative privileges.",
+      "potential_risk_or_impact": "A compromised application running in the ROOT context could potentially gain full system access, leading to a complete compromise of the server.",
+      "solution_suggestion": "Avoid setting `privileged=\"true\"` unless absolutely necessary. Carefully assess the security implications and ensure that applications deployed in the root context are thoroughly vetted and secured before enabling this attribute. Prefer least-privilege principles.",
+      "corrected_line": "<Context path=\"\" docBase=\"ROOT\" privileged=\"false\">"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Anonymous Authentication Settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains two conflicting settings for anonymous authentication: '--anonymous-auth=false' and '--anonymous-auth=true'. The last occurrence of the directive will take effect, but this demonstrates a potential operational mistake or misunderstanding of the configuration.",
+      "potential_risk_or_impact": "This could lead to unexpected behavior if an administrator expects anonymous authentication to be disabled when it is actually enabled. It can also indicate poor configuration management practices.",
+      "solution_suggestion": "Review and consolidate the anonymous authentication settings, ensuring only one setting is present and reflects the desired security posture. Determine whether anonymous access is truly needed and disable it completely if not.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure Authorization Mode: AlwaysAllow",
+      "issue_line_content": "--authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The authorization mode is set to 'AlwaysAllow', which bypasses all authorization checks and grants access to any authenticated user. This severely compromises the security of the API server.",
+      "potential_risk_or_impact": "An attacker who can authenticate (even with compromised credentials) will have unrestricted access to all Kubernetes resources, potentially leading to complete compromise of the cluster.",
+      "solution_suggestion": "Change the authorization mode to a more secure option such as 'RBAC' or 'Node,RBAC'. Ensure that appropriate RBAC roles and role bindings are configured to restrict access based on the principle of least privilege. Never use 'AlwaysAllow' in production environments.",
+      "corrected_line": "--authorization-mode=Node,RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Profiling Settings",
+      "issue_line_content": "--profiling=false",
+      "warning_level": "low",
+      "issue_description": "The configuration file contains two conflicting settings for profiling: '--profiling=false' and '--profiling=true'. The last occurrence of the directive will take effect, but this demonstrates a potential operational mistake or misunderstanding of the configuration.",
+      "potential_risk_or_impact": "This could lead to inconsistent logging or monitoring behavior if an administrator expects profiling to be disabled when it is actually enabled.",
+      "solution_suggestion": "Review and consolidate the profiling settings, ensuring only one setting is present. Determine whether profiling is truly needed in a production environment; disabling it can reduce overhead.",
+      "corrected_line": "--profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit Log Destination Set to '-'",
+      "issue_line_content": "--audit-log-path=-",
+      "warning_level": "moderate",
+      "issue_description": "The audit log path is set to '-', which disables audit logging by sending it to standard output. This prevents the long-term storage and analysis of important security events.",
+      "potential_risk_or_impact": "Without persistent audit logs, it becomes significantly more difficult to detect and investigate security incidents, perform forensic analysis, or demonstrate compliance with regulatory requirements.",
+      "solution_suggestion": "Configure a valid file path for the audit log (e.g., '/var/log/kubernetes/audit.log') to ensure that all audit events are captured and stored persistently. Ensure the log file is properly secured and rotated.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    }
+  ]
+}

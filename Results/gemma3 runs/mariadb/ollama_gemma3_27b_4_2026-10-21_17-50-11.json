@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting bind address settings",
+      "issue_line_content": "bind-address = 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains two `bind-address` directives with different values. The first one binds to the loopback interface (127.0.0.1), effectively restricting access to local connections only. However, the second directive sets it to 0.0.0.0, binding to all available interfaces and exposing the MariaDB server externally. The last defined setting will take precedence; in this case `bind-address = 0.0.0.0` which can lead to unintended exposure.",
+      "potential_risk_or_impact": "The MariaDB server is accessible from any network interface, potentially allowing unauthorized access if a firewall isn't properly configured. This could lead to data breaches, denial of service or other malicious activities.",
+      "solution_suggestion": "Choose either 127.0.0.1 for local-only access or a specific private IP address that restricts external exposure. Remove the duplicate `bind-address` line and ensure a firewall is in place if you require remote connectivity to the database. Consider using SSL/TLS encryption when enabling remote connections.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Inconsistent local infile setting",
+      "issue_line_content": "local-infile = 0",
+      "warning_level": "moderate",
+      "issue_description": "The `local-infile` option is first disabled (set to 0), then re-enabled (set to 1). The final value of 1 takes precedence.  While enabling `local-infile` can be useful, it also poses a security risk by allowing clients to request file data from the server.",
+      "potential_risk_or_impact": "An attacker could potentially exploit the `LOAD DATA LOCAL INFILE` statement to read sensitive files on the server that the MySQL user has access to. This is especially dangerous if the MySQL user runs with elevated privileges or accesses confidential information",
+      "solution_suggestion": "If file loading functionality isn't strictly required, it’s best practice to disable `local-infile`. If needed, carefully evaluate the security implications and implement appropriate restrictions and auditing.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Empty secure-file-priv setting",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "moderate",
+      "issue_description": "The `secure-file-priv` option is set to an empty string. This disables the restriction on the directories from which data can be imported or exported using `LOAD DATA INFILE` and `SELECT ... INTO OUTFILE`. When this option isn't configured, MySQL may allow reading and writing files in any location accessible by the server process.",
+      "potential_risk_or_impact": "This setting could lead to unauthorized file access. An attacker could read sensitive system files or write malicious scripts into locations where they can be executed, escalating their privileges or compromising the server's integrity.",
+      "solution_suggestion": "Specify a directory using the `secure-file-priv` option that restricts these operations to only specific safe directories and ensure proper filesystem permissions are in place on this directory. Do not allow writing to publicly accessible paths.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Weak TLS version configuration",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "high",
+      "issue_description": "The `tls-version` directive allows TLS versions 1.0 and 1.1. These protocols have known vulnerabilities and are considered insecure according to current security standards.",
+      "potential_risk_or_impact": "Using weak TLS versions exposes the server to man-in-the-middle attacks, protocol downgrade attacks (e.g., POODLE), and other vulnerabilities that could compromise data confidentiality and integrity.",
+      "solution_suggestion": "Configure MariaDB to only allow TLS 1.2 or higher. Newer versions of MariaDB support TLS 1.3 which should be preferred where possible. Remove the insecure protocols from this directive.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    }
+  ]
+}

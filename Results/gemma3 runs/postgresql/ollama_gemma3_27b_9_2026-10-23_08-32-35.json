@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting listen addresses",
+      "issue_line_content": "listen_addresses = '*'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting `listen_addresses` directives.  First 'localhost' and then '*' which means all interfaces. This could lead to unintended network exposure if the intention was only to listen on localhost.",
+      "potential_risk_or_impact": "If the intent was for PostgreSQL to only accept connections from the local machine, allowing it to listen on all interfaces ('*') exposes it to potential attacks from external networks, potentially leading to data breaches or denial of service. It also could be a misconfiguration that prevents remote clients from connecting when they should.",
+      "solution_suggestion": "Review and choose one `listen_addresses` value appropriate for the desired network accessibility. If only local connections are required, use 'localhost'.  If external connections are necessary, specify a comma-separated list of specific IP addresses or networks. Remove duplicate or conflicting lines.",
+      "corrected_line": "listen_addresses = 'localhost'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MD5 Password Encryption",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "high",
+      "issue_description": "The configuration uses MD5 for password encryption, which is considered cryptographically broken and vulnerable to rainbow table attacks. Modern PostgreSQL versions support stronger authentication methods.",
+      "potential_risk_or_impact": "An attacker with access to the hashed passwords (e.g., through a database dump) can easily crack them using precomputed tables or brute-force techniques, gaining unauthorized access to accounts.",
+      "solution_suggestion": "Upgrade password encryption to 'scram-sha-256', which is much more secure. Ensure that all client applications support this authentication method before making the change, and restart PostgreSQL after modifying this setting.  Consider using a combination of strong passwords and SCRAM-SHA-256 for enhanced security.",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TLS version is outdated",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "moderate",
+      "issue_description": "The configured minimum TLS protocol version is TLSv1. This protocol is considered outdated and has known vulnerabilities. Newer versions of PostgreSQL support TLS 1.2 or 1.3 which provide stronger security.",
+      "potential_risk_or_impact": "Using an outdated TLS version makes the connection vulnerable to man-in-the-middle attacks and other exploits that target weaknesses in older protocols. This could allow attackers to intercept, decrypt, or modify sensitive data transmitted between the client and server.",
+      "solution_suggestion": "Upgrade `ssl_min_protocol_version` to 'TLSv1.2' or preferably 'TLSv1.3'. Ensure that all clients connecting to PostgreSQL support the new protocol version before making the change. A restart of the PostgreSQL service is required after modifying this setting",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Inconsistent Password Encryption",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains multiple `password_encryption` directives with different values ('scram-sha-256' and 'md5'). The last defined value will be used. Using MD5 is insecure as described in ISSUE-002.",
+      "potential_risk_or_impact": "Inconsistent password encryption settings can lead to vulnerabilities, allowing attackers access to accounts if MD5 is ultimately selected due to the ordering of directives",
+      "solution_suggestion": "Ensure that all password encryption settings are consistent and use a modern, secure method such as 'scram-sha-256'. Remove or comment out any conflicting lines. Restart PostgreSQL after updating this setting.",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    }
+  ]
+}

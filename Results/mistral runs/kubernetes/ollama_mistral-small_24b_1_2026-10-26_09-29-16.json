@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting authorization modes",
+      "issue_line_content": "--authorization-mode=Node,RBAC",
+      "warning_level": "moderate",
+      "issue_description": "The configuration specifies multiple and conflicting authorization modes: Node, RBAC, AlwaysAllow. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit the conflict in authorization modes to gain unauthorized access or bypass intended access controls.",
+      "solution_suggestion": "Choose a single appropriate authorization mode based on your security requirements. For most production environments, RBAC is recommended.",
+      "corrected_line": "--authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting anonymous authentication settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting settings for anonymous authentication: both true and false. This can lead to unpredictable behavior.",
+      "potential_risk_or_impact": "An attacker could exploit the conflict in anonymous authentication settings to gain unauthorized access or bypass intended access controls.",
+      "solution_suggestion": "Ensure that only one setting is used for anonymous authentication based on your security requirements.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting profiling settings",
+      "issue_line_content": "--profiling=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting settings for profiling: both true and false. This can lead to unpredictable behavior.",
+      "potential_risk_or_impact": "An attacker could exploit the conflict in profiling settings to gain unauthorized access or bypass intended access controls.",
+      "solution_suggestion": "Ensure that only one setting is used for profiling based on your security requirements.",
+      "corrected_line": "--profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit log path disabled",
+      "issue_line_content": "--audit-log-path=-",
+      "warning_level": "moderate",
+      "issue_description": "The audit log path is set to '-', which disables logging. This can lead to insufficient auditing and make it difficult to detect unauthorized activities.",
+      "potential_risk_or_impact": "An attacker could perform malicious activities without leaving a trace, making detection and response more challenging.",
+      "solution_suggestion": "Enable audit logging by specifying a valid log path.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service account lookup disabled",
+      "issue_line_content": "--service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "The service account lookup is disabled, which can lead to issues with authentication and authorization for service accounts.",
+      "potential_risk_or_impact": "Service accounts may not be properly authenticated or authorized, leading to potential security risks.",
+      "solution_suggestion": "Enable service account lookup to ensure proper authentication and authorization for service accounts.",
+      "corrected_line": "--service-account-lookup=true"
+    }
+  ]
+}

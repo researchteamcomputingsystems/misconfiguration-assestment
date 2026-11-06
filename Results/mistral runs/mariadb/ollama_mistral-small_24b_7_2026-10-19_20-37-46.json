@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB bound to all interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to bind to all network interfaces, making it accessible from any IP address.",
+      "potential_risk_or_impact": "An attacker could potentially connect to the database from any network if proper firewall rules are not in place, leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Restrict MariaDB to bind only to localhost or specific trusted interfaces. Ensure that appropriate firewall rules are in place to limit access.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local infile loading enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The local-infile directive is enabled, allowing the server to read files from the client host.",
+      "potential_risk_or_impact": "An attacker with access to the database could potentially read arbitrary files on the client machine if they can exploit this feature.",
+      "solution_suggestion": "Disable local infile loading unless absolutely necessary. If it must be enabled, ensure that proper access controls and monitoring are in place.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Secure file privilege directory not set",
+      "issue_line_content": "secure-file-priv = ",
+      "warning_level": "moderate",
+      "issue_description": "The secure-file-priv directive is not set, which means the server can load files from any location on the filesystem.",
+      "potential_risk_or_impact": "An attacker could potentially exploit this to read sensitive files from the filesystem if they gain access to the database.",
+      "solution_suggestion": "Set the secure-file-priv directive to a restricted directory that only contains necessary files. Ensure proper permissions are set on this directory.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Deprecated TLS versions enabled",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "moderate",
+      "issue_description": "The server is configured to use deprecated and insecure TLS versions (TLSv1.0, TLSv1.1).",
+      "potential_risk_or_impact": "These older TLS versions are vulnerable to various attacks and should be disabled to protect against potential exploits.",
+      "solution_suggestion": "Disable the use of TLSv1.0 and TLSv1.1. Ensure that only secure TLS versions (TLSv1.2 or higher) are enabled.",
+      "corrected_line": "tls-version = TLSv1.2"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Configuration conflicts in bind-address setting",
+      "issue_line_content": "bind-address = 127.0.0.1\nbind-address = 0.0.0.0",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for the bind-address directive.",
+      "potential_risk_or_impact": "Conflicting configurations can lead to unpredictable behavior, making it difficult to ensure that the server is bound to the correct interfaces.",
+      "solution_suggestion": "Remove or comment out the conflicting bind-address setting. Ensure that only one valid bind-address directive is present in the configuration file.",
+      "corrected_line": ""
+    }
+  ]
+}

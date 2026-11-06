@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "ServerTokens directive is overridden",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is set to 'Full' which exposes the server version and other details. This can be useful for attackers in identifying vulnerabilities specific to that version.",
+      "potential_risk_or_impact": "An attacker could use this information to tailor attacks against known vulnerabilities in the specified Apache version, increasing the risk of a successful exploit.",
+      "solution_suggestion": "Set ServerTokens to 'Prod' or 'Minimal' to reduce the amount of information disclosed about the server. This change requires restarting the Apache service.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "ServerSignature directive is overridden",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The ServerSignature directive is set to 'On' which appends a server signature to error pages. This can disclose the server version and other details.",
+      "potential_risk_or_impact": "An attacker could use this information to tailor attacks against known vulnerabilities in the specified Apache version, increasing the risk of a successful exploit.",
+      "solution_suggestion": "Set ServerSignature to 'Off' to prevent the disclosure of server information. This change requires restarting the Apache service.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TraceEnable directive is overridden",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "high",
+      "issue_description": "The TraceEnable directive is set to 'On' which enables the TRACE method. This can be used in cross-site tracing (XST) attacks, allowing an attacker to steal cookies and other sensitive information.",
+      "potential_risk_or_impact": "An attacker could exploit this to perform XST attacks, potentially stealing session cookies or other sensitive data from users.",
+      "solution_suggestion": "Set TraceEnable to 'Off' to disable the TRACE method. This change requires restarting the Apache service.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory configuration allows excessive privileges",
+      "issue_line_content": "<Directory \"/var/www/html\">\n    Require all granted\n    FileETag None\n    Options Indexes Includes ExecCGI\n    AllowOverride All\n</Directory>",
+      "warning_level": "high",
+      "issue_description": "The directory configuration for /var/www/html allows all users to access the directory, includes server-side scripting options, and allows overriding of configurations. This can expose sensitive information and allow unauthorized execution of scripts.",
+      "potential_risk_or_impact": "An attacker could exploit this to execute arbitrary code on the server or access sensitive files.",
+      "solution_suggestion": "Restrict access to only authorized users and disable unnecessary options. For example, set Require all denied for untrusted directories and remove Options Includes ExecCGI unless absolutely necessary. This change requires restarting the Apache service.",
+      "corrected_line": ""
+    }
+  ]
+}

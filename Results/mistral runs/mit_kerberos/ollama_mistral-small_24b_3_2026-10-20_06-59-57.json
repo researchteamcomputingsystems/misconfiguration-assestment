@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting allow_weak_crypto settings",
+      "issue_line_content": "allow_weak_crypto = false\nallow_weak_crypto = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for the 'allow_weak_crypto' setting. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit the inconsistency in settings to bypass weak cryptographic protections, leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Ensure that the 'allow_weak_crypto' setting is consistent throughout the configuration file. Disable weak cryptography to enhance security.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting rdns settings",
+      "issue_line_content": "rdns = false\nrdns = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for the 'rdns' setting. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit the inconsistency in settings to bypass reverse DNS resolution checks, leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Ensure that the 'rdns' setting is consistent throughout the configuration file. Disable reverse DNS resolution if not needed for security.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Use of weak encryption types",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration allows the use of weak encryption types (des-cbc-crc and des-cbc-md5), which are vulnerable to various cryptographic attacks.",
+      "potential_risk_or_impact": "An attacker could exploit these weak encryption types to decrypt sensitive data, leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Update the 'permitted_enctypes' setting to use stronger encryption algorithms that are resistant to modern cryptographic attacks. Ensure compatibility with all clients and services.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Forwardable tickets enabled",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration allows ticket forwarding, which can increase the risk of credential theft and unauthorized access.",
+      "potential_risk_or_impact": "An attacker who gains access to a forwarded ticket could impersonate the user, leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Disable ticket forwarding unless absolutely necessary. If forwarding is required, implement additional controls to mitigate the risk of credential theft.",
+      "corrected_line": "forwardable = false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Long ticket lifetime",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "The configuration sets a long ticket lifetime of 7 days, which increases the window of opportunity for an attacker to use stolen tickets.",
+      "potential_risk_or_impact": "An attacker who gains access to a valid ticket could use it for unauthorized access over an extended period.",
+      "solution_suggestion": "Reduce the ticket lifetime to a shorter duration (e.g., 1 day) to minimize the risk of prolonged unauthorized access. Ensure that the reduced lifetime does not impact legitimate user sessions.",
+      "corrected_line": "ticket_lifetime = 1d"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent icc value",
+      "issue_line_content": "icc: true",
+      "warning_level": "moderate",
+      "issue_description": "The 'icc' (isolate capabilities) option is set to both false and true, potentially leading to unpredictable behavior. Docker uses the last defined value but it suggests a configuration error.",
+      "potential_risk_or_impact": "Unpredictable container isolation may lead to security vulnerabilities or unexpected application failures.",
+      "solution_suggestion": "Review the intended isolation strategy for containers and ensure 'icc' is consistently set to either true or false throughout the entire configuration. Prefer setting this globally at the daemon level.",
+      "corrected_line": "icc: true"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Empty userns-remap value",
+      "issue_line_content": "userns-remap: \"\"",
+      "warning_level": "low",
+      "issue_description": "The 'userns-remap' option is set to an empty string. While this might be intentional, it effectively disables user namespace remapping.",
+      "potential_risk_or_impact": "Disabling user namespace remapping can reduce container isolation and potentially expose the host system to security vulnerabilities.",
+      "solution_suggestion": "Review if 'userns-remap' is intentionally disabled. If user namespace remapping is desired, configure a valid mapping configuration file or range.",
+      "corrected_line": "userns-remap: \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "no-new-privileges toggling",
+      "issue_line_content": "no-new-privileges: false",
+      "warning_level": "moderate",
+      "issue_description": "The 'no-new-privileges' option is set to both true and false. Docker uses the last defined value but it suggests a configuration error.",
+      "potential_risk_or_impact": "Unpredictable privilege handling within containers may lead to security vulnerabilities or unexpected application failures.",
+      "solution_suggestion": "Review the intended privilege strategy for containers and ensure 'no-new-privileges' is consistently set to either true or false throughout the entire configuration. Prefer setting this globally at the daemon level.",
+      "corrected_line": "no-new-privileges: true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure Registry Configuration",
+      "issue_line_content": "insecure-registries: [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The 'insecure-registries' option allows Docker to connect to registries without TLS verification. This is highly discouraged for production environments.",
+      "potential_risk_or_impact": "An attacker could perform a man-in-the-middle attack and inject malicious images into the system if the registry does not enforce TLS or uses a self-signed certificate that isn’t trusted.",
+      "solution_suggestion": "Avoid using insecure registries whenever possible. If you must use an insecure registry, ensure it's only accessible within a highly controlled network environment and consider its security implications. Configure proper TLS verification with valid certificates instead of relying on this option.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unconfined seccomp profile",
+      "issue_line_content": "seccomp-profile: \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The 'seccomp-profile' is set to 'unconfined', effectively disabling the use of secure computing mode (seccomp) for restricting system calls made by containers.",
+      "potential_risk_or_impact": "Disabling seccomp significantly increases the attack surface within a container and allows it to make any system call, potentially leading to host compromise if an attacker gains control of the container.",
+      "solution_suggestion": "Use a pre-defined secure seccomp profile (e.g., 'default') or create a custom profile that restricts unnecessary syscalls to improve container security.  Ensure the selected profile is appropriate for the application running in the container.",
+      "corrected_line": "seccomp-profile: \"default\""
+    }
+  ]
+}

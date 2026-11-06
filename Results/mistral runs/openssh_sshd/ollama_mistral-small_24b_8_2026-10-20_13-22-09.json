@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Root login is enabled",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon permits direct authentication to the root account. Allowing remote users to authenticate directly as root removes the additional privilege-escalation boundary normally provided by logging in with an unprivileged account.",
+      "potential_risk_or_impact": "An attacker who obtains or successfully guesses root authentication credentials could immediately gain full administrative access to the system. It also increases the exposure of the most privileged account to remote authentication attacks.",
+      "solution_suggestion": "Disable direct SSH root login and require administrators to authenticate using individual non-root accounts before elevating privileges using sudo or an equivalent mechanism. Verify that a working administrative account exists before applying the change.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Empty passwords are permitted",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon allows authentication with empty passwords. This setting can be exploited by attackers to gain unauthorized access if any user account has an empty password.",
+      "potential_risk_or_impact": "An attacker could potentially log in to the system without providing a password, leading to unauthorized access and potential compromise of the system.",
+      "solution_suggestion": "Disable authentication with empty passwords. Ensure that all user accounts have strong, non-empty passwords.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Configuration conflict in PermitRootLogin directive",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for PermitRootLogin. The first instance sets it to 'no', while the second instance sets it to 'yes'. This conflict can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "The system may allow or deny root login based on which directive is processed last, leading to inconsistent security posture. An attacker could exploit this inconsistency to gain unauthorized access.",
+      "solution_suggestion": "Remove the conflicting directives and ensure that PermitRootLogin is set consistently across the configuration file. Verify the intended behavior and apply the correct setting.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Configuration conflict in MaxAuthTries directive",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for MaxAuthTries. The first instance sets it to '4', while the second instance sets it to '10'. This conflict can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "The system may allow a different number of authentication attempts based on which directive is processed last, leading to inconsistent security posture. An attacker could exploit this inconsistency to gain unauthorized access through brute-force attacks.",
+      "solution_suggestion": "Remove the conflicting directives and ensure that MaxAuthTries is set consistently across the configuration file. Verify the intended behavior and apply the correct setting.",
+      "corrected_line": ""
+    }
+  ]
+}

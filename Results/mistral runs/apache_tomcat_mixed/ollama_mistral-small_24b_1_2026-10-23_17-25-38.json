@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple HTTP connectors on the same port",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration defines multiple HTTP connectors on the same port (8080). This can lead to conflicts and unpredictable behavior, as only one connector can bind to a specific port at a time.",
+      "potential_risk_or_impact": "Conflicting connectors may cause the server to fail to start or operate incorrectly, leading to service disruption. It also complicates troubleshooting and maintenance.",
+      "solution_suggestion": "Remove or consolidate the redundant connectors to ensure only one connector is bound to each port. Verify that the remaining configuration meets operational requirements before applying changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Inconsistent xpoweredBy settings",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The configuration contains inconsistent settings for the 'xpoweredBy' attribute, with some connectors setting it to 'true' and others to 'false'. This can lead to information disclosure or confusion in security tools.",
+      "potential_risk_or_impact": "Inconsistent headers may expose server details to clients, aiding attackers in fingerprinting the server. It also complicates security audits and monitoring.",
+      "solution_suggestion": "Standardize the 'xpoweredBy' setting across all connectors to either 'true' or 'false', depending on the desired level of information disclosure. Ensure consistency in header management policies.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Inconsistent allowTrace settings",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The configuration contains inconsistent settings for the 'allowTrace' attribute, with some connectors setting it to 'true' and others to 'false'. This can lead to security vulnerabilities or unexpected behavior.",
+      "potential_risk_or_impact": "Inconsistent trace settings may expose internal server details or allow attackers to perform TRACE attacks. It also complicates security audits and monitoring.",
+      "solution_suggestion": "Standardize the 'allowTrace' setting across all connectors to either 'true' or 'false', depending on the desired level of security. Ensure consistency in header management policies.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unrestricted maxPostSize setting",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"2097152\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'maxPostSize' attribute is set to 2097152 bytes, which may be too large and could lead to denial-of-service attacks by exhausting server resources.",
+      "potential_risk_or_impact": "An attacker could send large POST requests to consume server memory and CPU, leading to a denial of service. It also increases the risk of buffer overflows or other resource exhaustion attacks.",
+      "solution_suggestion": "Reduce the 'maxPostSize' setting to a more reasonable limit based on expected usage patterns. Monitor server performance and adjust as necessary.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unrestricted maxParameterCount setting",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"1000\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'maxParameterCount' attribute is set to 1000, which may be too high and could lead to denial-of-service attacks by exhausting server resources.",
+      "potential_risk_or_impact": "An attacker could send requests with a large number of parameters to consume server memory and CPU, leading to a denial of service. It also increases the risk of buffer overflows or other resource exhaustion attacks.",
+      "solution_suggestion": "Reduce the 'maxParameterCount' setting to a more reasonable limit based on expected usage patterns. Monitor server performance and adjust as necessary.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Unrestricted maxPostSize setting",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "The 'maxPostSize' attribute is set to -1, which means there is no limit on the size of POST requests. This can lead to severe denial-of-service attacks by exhausting server resources.",
+      "potential_risk_or_impact": "An attacker could send extremely large POST requests to consume all available server memory and CPU, leading to a complete denial of service. It also increases the risk of buffer overflows or other resource exhaustion attacks.",
+      "solution_suggestion": "Set the 'maxPostSize' attribute to a reasonable limit based on expected usage patterns. Monitor server performance and adjust as necessary.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Auto-deployment enabled",
+      "issue_line_content": "<Host name=\"localhost\" appBase=\"webapps\" autoDeploy=\"true\" deployOnStartup=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'autoDeploy' and 'deployOnStartup' attributes are set to 'true', which means the server will automatically deploy applications from the specified directory. This can lead to unauthorized deployment of malicious applications.",
+      "potential_risk_or_impact": "An attacker with access to the application directory could deploy malicious web applications, leading to a compromise of the server and its data.",
+      "solution_suggestion": "Disable 'autoDeploy' and 'deployOnStartup' settings and manually manage application deployment. Ensure that only trusted applications are deployed and monitor the deployment process closely.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "Privileged context for web applications",
+      "issue_line_content": "<Context path=\"\" docBase=\"\" />",
+      "warning_level": "high",
+      "issue_description": "The configuration does not specify a 'privileged' attribute, which means the default context is used. This can lead to security vulnerabilities if the application runs with elevated privileges.",
+      "potential_risk_or_impact": "An attacker who compromises an application running in a privileged context could gain full control over the server and its data.",
+      "solution_suggestion": "Specify the 'privileged' attribute for each context to ensure that applications run with the minimum necessary privileges. Review and adjust permissions as needed.",
+      "corrected_line": ""
+    }
+  ]
+}

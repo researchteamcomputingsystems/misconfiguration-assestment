@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent ServerTokens Directive",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "low",
+      "issue_description": "The `ServerTokens` directive is configured with 'Full' after being set to 'Prod'. This inconsistency suggests a potential configuration oversight. While 'Prod' hides server version details, 'Full' reveals them, potentially aiding attackers in identifying the server software and known vulnerabilities.",
+      "potential_risk_or_impact": "Revealing detailed server information could assist attackers in targeting the server with specific exploits or attacks based on its version.",
+      "solution_suggestion": "Standardize the `ServerTokens` directive to either 'Prod' for enhanced security by minimizing information disclosure, or 'Full' if detailed server information is required for debugging or compatibility purposes.  Ensure consistent application throughout the configuration.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Inconsistent ServerSignature Directive",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "low",
+      "issue_description": "The `ServerSignature` directive is configured to 'On' after being set to 'Off'. This inconsistency suggests a potential configuration oversight.  Enabling the server signature displays Apache version and contact information in generated content, which could be useful for reconnaissance by attackers.",
+      "potential_risk_or_impact": "Exposing server details can aid attackers in identifying vulnerabilities specific to the configured Apache version.",
+      "solution_suggestion": "Standardize the `ServerSignature` directive.  It is generally recommended to set it to 'Off' for production environments to minimize information disclosure, or 'On' if administrative access information is useful during testing or development.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Inconsistent TraceEnable Directive",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "moderate",
+      "issue_description": "The `TraceEnable` directive is configured to 'On' after being set to 'Off'.  Enabling trace functionality can expose sensitive information and potentially allow attackers to probe the server, leading to debugging details leaking through HTTP responses.",
+      "potential_risk_or_impact": "Exposing detailed error or debugging messages can assist attackers in discovering vulnerabilities or understanding internal server logic. It also increases potential attack surface.",
+      "solution_suggestion": "Disable `TraceEnable` by setting it to 'Off'. Trace functionality is rarely needed in production environments and represents a security risk.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Potentially Excessive Directory Permissions",
+      "issue_line_content": "Require all granted",
+      "warning_level": "high",
+      "issue_description": "The `Require all granted` directive allows unrestricted access to the `/var/www/html` directory. This configuration grants anyone, including potentially malicious actors, read and execute privileges within that directory.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in web applications or files hosted within `/var/www/html` to gain unauthorized access to the server, modify content, or compromise sensitive data.",
+      "solution_suggestion": "Restrict access to the `/var/www/html` directory using appropriate `Require` directives based on specific IP addresses, hostnames, user groups, or authentication mechanisms.  Consider using `Require ip <allowed_ip>` or implementing an authentication scheme before granting access.",
+      "corrected_line": "Require local"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "AllowOverride All is Permissive",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "moderate",
+      "issue_description": "`AllowOverride All` permits `.htaccess` files to override all Apache configuration directives within the `/var/www/html` directory. While convenient, it can lead to security vulnerabilities if untrusted users can create or modify these files.",
+      "potential_risk_or_impact": "An attacker could exploit improperly configured `.htaccess` files to redirect traffic, execute arbitrary code, or bypass access controls. This is especially dangerous in shared hosting environments.",
+      "solution_suggestion": "Restrict the `AllowOverride` directive to only necessary directives (e.g., `AllowOverride Indexes`) and disable it entirely if `.htaccess` functionality is not required.",
+      "corrected_line": "AllowOverride None"
+    }
+  ]
+}

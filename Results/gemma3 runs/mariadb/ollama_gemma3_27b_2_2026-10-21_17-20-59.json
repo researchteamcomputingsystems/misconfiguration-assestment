@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting bind-address settings",
+      "issue_line_content": "bind-address = 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains two `bind-address` directives with different values (127.0.0.1 and 0.0.0.0). The last defined setting will take precedence, but this introduces potential confusion and may mask intended behavior. Binding to 0.0.0.0 exposes the MariaDB server to all network interfaces.",
+      "potential_risk_or_impact": "If the intention was to only allow local connections, the later `bind-address = 0.0.0.0` overrides this restriction and makes the database accessible from any IP address. This could lead to unauthorized access or data breaches if not properly secured by firewall rules.",
+      "solution_suggestion": "Remove the first `bind-address = 127.0.0.1` line, or explicitly define only one bind address based on the intended network accessibility of the MariaDB server. If remote access is required, ensure proper authentication, authorization, and firewall configurations are in place.",
+      "corrected_line": "bind-address = 0.0.0.0"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "local-infile enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The `local-infile` option is enabled, allowing clients to request that the server load files from the client machine. This can be exploited by attackers to read arbitrary files on the server.",
+      "potential_risk_or_impact": "An attacker with access to a MariaDB client could potentially use this feature to read sensitive files on the server’s filesystem if they have appropriate file system permissions. ",
+      "solution_suggestion": "Disable `local-infile` unless it is specifically required by an application. If needed, carefully restrict file access and validate loaded files.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure TLS version support",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "moderate",
+      "issue_description": "The `tls-version` directive includes TLS 1.0 and TLS 1.1, which are considered insecure due to known vulnerabilities. While TLS 1.2 is still present, enabling older versions weakens the overall security posture.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in TLS 1.0 or TLS 1.1 to perform man-in-the-middle attacks, decrypt sensitive data, or compromise the connection.",
+      "solution_suggestion": "Restrict the `tls-version` to only TLS 1.2 and/or TLS 1.3 (if supported). This ensures that only secure protocols are used for encryption.",
+      "corrected_line": "tls-version = TLSv1.2"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Empty secure-file-priv directive",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "high",
+      "issue_description": "The `secure-file-priv` option is set to an empty string. This disables the security restriction that limits file import/export operations, potentially allowing server to access any file on the system.",
+      "potential_risk_or_impact": "An attacker who can execute SQL commands (e.g., via a web application vulnerability) could use `LOAD DATA INFILE` or `SELECT ... INTO OUTFILE` statements to read arbitrary files from the server’s filesystem or write data to any location, potentially overwriting critical system files.",
+      "solution_suggestion": "Set the `secure-file-priv` directive to a specific directory path that restricts file access. This limits the scope of potential attacks and enhances security.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    }
+  ]
+}

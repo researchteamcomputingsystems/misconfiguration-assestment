@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "ServerTokens directive is overridden",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is set to 'Full' later in the configuration, overriding the initial setting of 'Prod'. This can expose more information about the server software version and modules, which could be useful for an attacker.",
+      "potential_risk_or_impact": "An attacker could use this information to identify vulnerabilities specific to the server's software version and modules, increasing the risk of a successful attack.",
+      "solution_suggestion": "Ensure that ServerTokens is consistently set to 'Prod' to minimize the exposure of server details. Remove or comment out the conflicting directive.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "ServerSignature is enabled",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The ServerSignature directive is set to 'On', which appends a server signature to error pages. This can disclose information about the server software and version.",
+      "potential_risk_or_impact": "An attacker could use this information to identify vulnerabilities specific to the server's software version, increasing the risk of a successful attack.",
+      "solution_suggestion": "Disable ServerSignature by setting it to 'Off' to minimize the exposure of server details. Reload or restart Apache after making this change.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TRACE method is enabled",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "moderate",
+      "issue_description": "The TraceEnable directive is set to 'On', which enables the TRACE HTTP method. This can be exploited in cross-site tracing (XST) attacks.",
+      "potential_risk_or_impact": "An attacker could use the TRACE method to steal sensitive information, such as cookies or authentication tokens, from users' browsers.",
+      "solution_suggestion": "Disable the TRACE method by setting TraceEnable to 'Off'. Reload or restart Apache after making this change.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory permissions are overly permissive",
+      "issue_line_content": "<Directory \"/var/www/html\">",
+      "warning_level": "moderate",
+      "issue_description": "The directory configuration for /var/www/html allows all users to access the content, which can be a security risk if sensitive information is stored in this directory.",
+      "potential_risk_or_impact": "An attacker could gain unauthorized access to sensitive information stored in this directory. Additionally, allowing all users to execute CGI scripts (ExecCGI) and include server-side includes (Includes) can introduce additional risks.",
+      "solution_suggestion": "Restrict access to the directory by setting appropriate permissions and disabling unnecessary options. For example, use 'Require ip 192.168.1.0/24' to restrict access to a specific IP range or 'Require valid-user' to require authentication. Disable ExecCGI and Includes if not needed.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "FileETag is disabled but Options are overly permissive",
+      "issue_line_content": "Options Indexes Includes ExecCGI",
+      "warning_level": "moderate",
+      "issue_description": "The FileETag directive is set to 'None', which disables the generation of ETags. However, the Options directive allows indexing and includes server-side includes (Includes) and execution of CGI scripts (ExecCGI), which can introduce security risks.",
+      "potential_risk_or_impact": "An attacker could exploit these options to execute arbitrary code or include malicious content in the web pages served by the server.",
+      "solution_suggestion": "Disable unnecessary options such as Indexes, Includes, and ExecCGI if they are not required. Reload or restart Apache after making this change.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "AllowOverride is set to All",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "moderate",
+      "issue_description": "The AllowOverride directive is set to 'All', which allows .htaccess files to override server configuration directives. This can introduce security risks if malicious users gain access to these files.",
+      "potential_risk_or_impact": "An attacker could use .htaccess files to modify server behavior, potentially leading to unauthorized access or data exposure.",
+      "solution_suggestion": "Limit the AllowOverride directive to 'None' unless specific overrides are required. If overrides are necessary, restrict them to specific directives using 'AllowOverride FileInfo AuthConfig Limit'. Reload or restart Apache after making this change.",
+      "corrected_line": "AllowOverride None"
+    }
+  ]
+}

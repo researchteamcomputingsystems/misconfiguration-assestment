@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting listen addresses",
+      "issue_line_content": "listen_addresses = '*'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file defines `listen_addresses` twice, first as 'localhost' and then as '*'. The second definition overrides the first. Setting `listen_addresses` to '*' will cause the PostgreSQL server to listen on all available network interfaces, potentially exposing it publicly if not properly firewalled.",
+      "potential_risk_or_impact": "Exposure of the database server to unintended networks which can lead to increased attack surface and potential compromise.",
+      "solution_suggestion": "Define a single `listen_addresses` value that accurately reflects the intended network access. If only local connections are needed, use 'localhost'. For specific interfaces, list their IP addresses separated by commas. Ensure appropriate firewall rules are in place if listening on any non-local interface.",
+      "corrected_line": "listen_addresses = 'localhost'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure password encryption - MD5",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "high",
+      "issue_description": "The `password_encryption` setting is configured to use 'md5', which is a deprecated and insecure hashing algorithm.  MD5 is vulnerable to collision attacks, making it easier for attackers to crack passwords.",
+      "potential_risk_or_impact": "Compromised password security, potentially allowing attackers to gain unauthorized access to the database if they obtain the hashed passwords.",
+      "solution_suggestion": "Upgrade the `password_encryption` setting to a more secure algorithm such as 'scram-sha-256'. SCRAM-SHA-256 is the recommended encryption method for PostgreSQL.  After changing this setting, all users will need to re-authenticate with their passwords.",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TLS version is outdated",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "moderate",
+      "issue_description": "The `ssl_min_protocol_version` is set to 'TLSv1', which is considered an older and less secure version of TLS. While it enables SSL/TLS, it permits the use of potentially vulnerable protocol versions.",
+      "potential_risk_or_impact": "Exposure to known vulnerabilities in TLSv1 and related protocols, potentially allowing attackers to intercept or decrypt sensitive data during transmission.",
+      "solution_suggestion": "Upgrade the `ssl_min_protocol_version` setting to a more recent and secure version of TLS such as 'TLSv1.2' or preferably 'TLSv1.3'. Ensure that all clients connecting to the database support the chosen protocol version.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Log file permissions are too open",
+      "issue_line_content": "log_file_mode = 0644",
+      "warning_level": "moderate",
+      "issue_description": "The `log_file_mode` setting is configured to 0644, which grants read and write access to the owner and read-only access to group and others. This could allow unauthorized users to read sensitive information from the PostgreSQL logs.",
+      "potential_risk_or_impact": "Potential exposure of sensitive data contained in database logs to unauthorized individuals or processes.",
+      "solution_suggestion": "Restrict log file permissions to prevent unauthorized access. A more secure permission setting is 0600, which grants only the owner read and write access. If group access is needed, consider using 0640.",
+      "corrected_line": "log_file_mode = 0600"
+    }
+  ]
+}

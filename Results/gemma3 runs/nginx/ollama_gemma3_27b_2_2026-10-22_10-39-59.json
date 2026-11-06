@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting SSL Protocols Enabled",
+      "issue_line_content": "ssl_protocols TLSv1.2 TLSv1.3;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration includes both modern and potentially insecure SSL protocols (TLSv1, TLSv1.1, TLSv1.2, TLSv1.3). The initial `server_tokens on;` allows for protocol negotiation with less secure versions if the client supports them which can be a security risk.",
+      "potential_risk_or_impact": "Clients supporting older, vulnerable protocols could establish connections using those protocols instead of more secure options such as TLS 1.3. This exposes the server to known vulnerabilities associated with the older protocols.",
+      "solution_suggestion": "Explicitly restrict SSL/TLS protocols to only TLSv1.2 and TLSv1.3. Remove or comment out any directives that enable older, insecure protocols.  Consider whether `server_tokens on;` is necessary. It's recommended to keep it off for production environments.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL Ciphers Enabled",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The `ssl_ciphers ALL;` directive enables all available ciphers, including those considered weak or vulnerable.  This significantly weakens the security of SSL/TLS connections.",
+      "potential_risk_or_impact": "An attacker could exploit weaknesses in these ciphers to decrypt sensitive data transmitted over the connection or perform man-in-the-middle attacks.",
+      "solution_suggestion": "Replace `ssl_ciphers ALL;` with a strong, modern cipher suite that prioritizes security and compatibility.  A recommended setting would be: `ssl_ciphers HIGH:!aNULL:!MD5:!3DES;`. Regularly update the ciphers based on current best practices.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Autoindexing Enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The `autoindex on;` directive enables directory listing. This allows attackers to enumerate files and directories served by the web server, potentially revealing sensitive information.",
+      "potential_risk_or_impact": "An attacker could discover hidden files or directories containing configuration details, source code, or other sensitive data.  This can aid in reconnaissance and exploitation efforts.",
+      "solution_suggestion": "Disable autoindexing by setting `autoindex off;`. Ensure that all served content is accessible through explicitly defined index pages or URLs.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Proxy SSL Verification Disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling `proxy_ssl_verify` bypasses SSL certificate validation when proxying to upstream servers. This can lead to man-in-the-middle attacks if the upstream server's certificate is invalid or untrusted.",
+      "potential_risk_or_impact": "An attacker could intercept and modify traffic between Nginx and the upstream server without being detected, potentially compromising sensitive data.",
+      "solution_suggestion": "Enable `proxy_ssl_verify` and configure it with a trusted certificate authority (CA) bundle. Ensure that the upstream server presents a valid SSL/TLS certificate signed by a trusted CA.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Conflicting Server Tokens configuration",
+      "issue_line_content": "server_tokens off; server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "The `server_tokens` directive is configured both to be off and on. The last declaration takes precedence, meaning the setting is effectively 'on'.  While this isn't an immediate security vulnerability it introduces configuration confusion.",
+      "potential_risk_or_impact": "This can lead to unexpected behavior or make debugging more difficult. In a production environment turning server tokens on exposes nginx version information which attackers could leverage",
+      "solution_suggestion": "Remove the redundant `server_tokens off;` line and use only `server_tokens off;`.",
+      "corrected_line": ""
+    }
+  ]
+}

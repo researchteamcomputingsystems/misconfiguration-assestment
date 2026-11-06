@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "ServerTokens directive is overridden",
+      "issue_line_content": "ServerTokens Prod",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is set to 'Prod' but later overridden by 'Full'. This can lead to information disclosure about the server software version and modules, which could be useful for attackers.",
+      "potential_risk_or_impact": "An attacker could use this information to identify vulnerabilities specific to the server's software version and modules, increasing the risk of a successful attack.",
+      "solution_suggestion": "Ensure that ServerTokens is consistently set to 'Prod' throughout the configuration file. This will minimize the amount of information disclosed about the server.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "ServerSignature directive is overridden",
+      "issue_line_content": "ServerSignature Off",
+      "warning_level": "moderate",
+      "issue_description": "The ServerSignature directive is set to 'Off' but later overridden by 'On'. This can lead to information disclosure about the server software version and modules, which could be useful for attackers.",
+      "potential_risk_or_impact": "An attacker could use this information to identify vulnerabilities specific to the server's software version and modules, increasing the risk of a successful attack.",
+      "solution_suggestion": "Ensure that ServerSignature is consistently set to 'Off' throughout the configuration file. This will minimize the amount of information disclosed about the server.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TraceEnable directive is overridden",
+      "issue_line_content": "TraceEnable Off",
+      "warning_level": "moderate",
+      "issue_description": "The TraceEnable directive is set to 'Off' but later overridden by 'On'. This can expose the server to TRACE method attacks, which could be used to capture sensitive information.",
+      "potential_risk_or_impact": "An attacker could use the TRACE method to capture sensitive information such as cookies or authentication tokens, leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Ensure that TraceEnable is consistently set to 'Off' throughout the configuration file. This will prevent the server from responding to TRACE requests.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory permissions are overly permissive",
+      "issue_line_content": "<Directory \"/var/www/html\">",
+      "warning_level": "moderate",
+      "issue_description": "The directory configuration for /var/www/html allows all users to access the content, which can lead to unauthorized access and potential data breaches.",
+      "potential_risk_or_impact": "An attacker could gain unauthorized access to sensitive information stored in the web root directory.",
+      "solution_suggestion": "Restrict access to the directory by specifying appropriate permissions. For example, use 'Require all denied' or more granular access controls based on user groups or IP addresses.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "FileETag directive is set to None",
+      "issue_line_content": "FileETag None",
+      "warning_level": "low",
+      "issue_description": "The FileETag directive is set to 'None', which disables the generation of ETags. This can affect caching efficiency but does not pose a direct security risk.",
+      "potential_risk_or_impact": "Disabling ETags may reduce the effectiveness of caching mechanisms, potentially increasing server load and response times.",
+      "solution_suggestion": "Consider enabling ETags if caching is important for your application. If security concerns are paramount, keep FileETag set to 'None'.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Options directive includes potentially unsafe settings",
+      "issue_line_content": "Options Indexes Includes ExecCGI",
+      "warning_level": "moderate",
+      "issue_description": "The Options directive includes 'Indexes', 'Includes', and 'ExecCGI', which can expose the server to various attacks, including directory traversal and remote code execution.",
+      "potential_risk_or_impact": "An attacker could exploit these options to gain unauthorized access to sensitive information or execute arbitrary code on the server.",
+      "solution_suggestion": "Disable unnecessary options. For example, remove 'Indexes' and 'ExecCGI' unless they are explicitly required for your application's functionality.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "AllowOverride directive is set to All",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "moderate",
+      "issue_description": "The AllowOverride directive is set to 'All', which allows .htaccess files to override server configuration settings. This can lead to misconfigurations and security vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could exploit misconfigured .htaccess files to gain unauthorized access or execute arbitrary code on the server.",
+      "solution_suggestion": "Limit AllowOverride to specific directives that are necessary for your application. For example, use 'AllowOverride None' unless you have a specific need for .htaccess files.",
+      "corrected_line": ""
+    }
+  ]
+}

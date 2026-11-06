@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting icc settings",
+      "issue_line_content": "icc: true",
+      "warning_level": "moderate",
+      "issue_description": "The 'icc' (Inter-Container Communication) setting is defined multiple times with conflicting values. First set to false, then to true. This can lead to unpredictable network behavior and potentially compromise container isolation.",
+      "potential_risk_or_impact": "Containers might be able to communicate when they shouldn't or vice versa, leading to data leakage or security breaches.",
+      "solution_suggestion": "Ensure consistency in the 'icc' setting throughout the configuration file.  Choose either enable ('true') or disable ('false') and remove any duplicate definitions. Review documentation on your container runtime (e.g., Docker) for implications of this setting.",
+      "corrected_line": "icc: false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure userns-remap configuration",
+      "issue_line_content": "userns-remap: default",
+      "warning_level": "moderate",
+      "issue_description": "Using 'default' for 'userns-remap' may not provide sufficient user namespace isolation. This setting relies on the host system’s configuration, which might not be adequately hardened.",
+      "potential_risk_or_impact": "Containers could potentially escalate privileges or access resources outside their intended scope if the underlying host user namespace is compromised.",
+      "solution_suggestion": "Consider specifying a dedicated and unprivileged user/group ID for 'userns-remap' to create a stronger isolation boundary. Alternatively, disable user namespace remapping completely if it’s not required but be aware of the security implications. Consult documentation specific to your container runtime.",
+      "corrected_line": "userns-remap: 1000:1000"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "no-new-privileges disabled",
+      "issue_line_content": "no-new-privileges: false",
+      "warning_level": "moderate",
+      "issue_description": "'no-new-privileges' is set to 'false', which allows the container process to gain new privileges. This can weaken isolation and potentially increase the attack surface.",
+      "potential_risk_or_impact": "A compromised container could attempt to exploit kernel vulnerabilities or misconfigurations to escalate privileges and gain control of the host system.",
+      "solution_suggestion": "Enable 'no-new-privileges' (set it to 'true') whenever possible to restrict the container process from acquiring new capabilities. This enforces a least-privilege principle and reduces the risk of privilege escalation.",
+      "corrected_line": "no-new-privileges: true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure registries without TLS",
+      "issue_line_content": "insecure-registries: [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The 'insecure-registries' option allows communication with a registry over unencrypted HTTP.  This exposes the transfer of container images and authentication credentials to potential eavesdropping and man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept sensitive information (like image layers or authentication tokens) during transit, compromise the integrity of downloaded images, or inject malicious content into containers.",
+      "solution_suggestion": "Avoid using insecure registries in production environments. Configure TLS/SSL for all registry connections by utilizing HTTPS instead of HTTP. If a secure connection is not possible with the existing registry, explore alternatives that support encryption.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unconfined seccomp profile",
+      "issue_line_content": "seccomp-profile: unconfined",
+      "warning_level": "high",
+      "issue_description": "The 'seccomp-profile' is set to 'unconfined', which disables secure computing mode (seccomp) filtering. This removes a critical layer of protection against potentially dangerous system calls.",
+      "potential_risk_or_impact": "A compromised container can execute any system call on the host, significantly increasing its ability to exploit vulnerabilities and compromise the host system's security.  This defeats a key component of container isolation.",
+      "solution_suggestion": "Use a restrictive seccomp profile that allows only necessary system calls for the container’s intended function. Several pre-defined profiles are available (e.g., docker/default). You can also create custom profiles tailored to your specific needs. Consult documentation on seccomp and container security best practices.",
+      "corrected_line": "seccomp-profile: default"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting listen addresses",
+      "issue_line_content": "listen_addresses = '*'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration specifies both 'localhost' and '*' as listen addresses.  This is contradictory; while 'localhost' restricts connections to the local machine, '*' allows connections from any network interface. This can lead to unintended exposure of the PostgreSQL service.",
+      "potential_risk_or_impact": "Allowing connections from all interfaces ('*') increases the attack surface and could allow unauthorized access if not properly secured with firewalls or other network restrictions.",
+      "solution_suggestion": "Choose either 'localhost' for local-only access, or a specific IP address/CIDR block to restrict access to trusted networks. Remove the conflicting listen_addresses directive.",
+      "corrected_line": "listen_addresses = 'localhost'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "MD5 password encryption is enabled",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration uses MD5 for password encryption, which is considered cryptographically weak.  MD5 is vulnerable to collision attacks and rainbow table attacks, making it easier to crack passwords.",
+      "potential_risk_or_impact": "An attacker who obtains a database dump containing hashed passwords using MD5 may be able to crack those passwords more easily than if a stronger hashing algorithm was used.",
+      "solution_suggestion": "Upgrade to SCRAM-SHA-256, which is a modern and secure password encryption method. Ensure your PostgreSQL version supports the desired algorithm before making changes.",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Inconsistent Password Encryption",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration has two instances of `password_encryption`, one set to 'scram-sha-256' and another to 'md5'. The last defined value will be used, meaning that MD5 is ultimately in effect. While scram-sha-256 is present, it is overwritten.",
+      "potential_risk_or_impact": "Using an outdated hash like md5 may lead to compromised credentials if the database is breached",
+      "solution_suggestion": "Ensure only one value for `password_encryption` is defined and that it corresponds to a secure modern algorithm such as scram-sha-256. Remove any redundant entries.",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "TLS version is outdated",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration sets the minimum TLS protocol version to TLSv1. TLSv1 is considered insecure and has known vulnerabilities. Newer versions of TLS offer significant security improvements.",
+      "potential_risk_or_impact": "Connections using only TLSv1 are susceptible to various attacks, including downgrade attacks and man-in-the-middle exploits.",
+      "solution_suggestion": "Upgrade the minimum TLS protocol version to TLSv1.2 or TLSv1.3 for stronger encryption and improved security.  Check compatibility with your clients before making changes.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Log connections are disabled after being enabled",
+      "issue_line_content": "log_connections = off",
+      "warning_level": "low",
+      "issue_description": "The configuration enables `log_connections` and then disables it. This is unnecessary as the final setting overrides the first.",
+      "potential_risk_or_impact": "Potentially obscures information that would be useful for auditing or troubleshooting connection attempts.",
+      "solution_suggestion": "Remove either of these directives to avoid confusion. If logging connections is desired, keep only `log_connections = on`.",
+      "corrected_line": "log_connections = on"
+    }
+  ]
+}

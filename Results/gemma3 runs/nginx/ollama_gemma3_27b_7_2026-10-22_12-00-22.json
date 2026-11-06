@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent server_tokens directive",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "The `server_tokens` directive is set to 'on' after being previously disabled with `server_tokens off;`. This inconsistency could lead to information leakage about the Nginx version and modules, potentially aiding attackers in identifying known vulnerabilities.",
+      "potential_risk_or_impact": "An attacker can glean information about the server software (Nginx) and its installed modules, increasing their ability to exploit potential vulnerabilities that affect specific versions or configurations. While not a direct compromise path, it aids reconnaissance.",
+      "solution_suggestion": "Ensure consistent configuration of `server_tokens`. Choose either 'off' for maximum security (recommended) or 'on' if you require detailed server information for debugging or other administrative purposes.  In production environments, generally disabling this is best practice.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLSv1 and TLSv1.1 are enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration allows for the use of TLS versions 1.0 and 1.1, which have known vulnerabilities (e.g., BEAST, POODLE) and are considered insecure.  Modern applications should only support TLS 1.2 or higher.",
+      "potential_risk_or_impact": "Clients that negotiate TLS 1.0 or 1.1 could be vulnerable to man-in-the-middle attacks or other exploits targeting these older protocols. This weakens the overall security of the HTTPS connection and potentially compromises confidentiality, integrity and availability.",
+      "solution_suggestion": "Disable support for TLS 1.0 and TLS 1.1 by specifying only TLSv1.2 and TLSv1.3 in the `ssl_protocols` directive. Verify that all clients accessing this server are compatible with TLS 1.2 or higher before making this change.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak SSL Ciphers",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The `ssl_ciphers` directive is set to 'ALL', which allows for the use of weak and vulnerable cipher suites.  This can significantly reduce the security of SSL/TLS connections.",
+      "potential_risk_or_impact": "An attacker could exploit weaknesses in the permitted ciphers to decrypt traffic, perform man-in-the-middle attacks, or compromise the confidentiality and integrity of sensitive data. Older ciphers may be susceptible to known attacks such as Sweet32.",
+      "solution_suggestion": "Specify a strong and modern cipher suite that prioritizes secure algorithms.  A commonly recommended configuration is 'HIGH:!aNULL:!MD5:!3DES'. Also consider using the Mozilla SSL Configuration Generator (https://ssl-config-generator.mozilla.org/) for a more tailored configuration based on browser support.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory Listing Enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The `autoindex` directive is enabled, which allows users to browse the contents of directories if no index file (e.g., index.html) is present.  This can expose sensitive files and information.",
+      "potential_risk_or_impact": "An attacker could discover and access files they shouldn't have access to, potentially revealing configuration details, source code, or other sensitive data. This poses an information disclosure risk.",
+      "solution_suggestion": "Disable `autoindex` in production environments unless directory listing is explicitly required for a specific purpose. If you need users to be able to download files, consider providing a dedicated index page with links to the desired resources instead.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "SSL Certificate Verification Disabled in Proxy",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The `proxy_ssl_verify` directive is set to 'off', which disables SSL certificate verification for upstream servers. This makes the server vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and potentially modify traffic between Nginx and the upstream server if they can compromise the network connection, as there is no validation of the server's SSL certificate.  This can lead to data theft, manipulation, or service disruption.",
+      "solution_suggestion": "Enable `proxy_ssl_verify` and configure the necessary parameters (e.g., `proxy_ssl_trusted_certificate`, `proxy_ssl_verify_depth`) to properly verify the SSL certificates of upstream servers. Only disable it temporarily for troubleshooting purposes, but never in a production environment.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

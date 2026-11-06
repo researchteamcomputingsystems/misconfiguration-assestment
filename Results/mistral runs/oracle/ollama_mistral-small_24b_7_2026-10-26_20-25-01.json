@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting SQLNET.ENCRYPTION_SERVER settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED\nSQLNET.ENCRYPTION_SERVER = REJECTED",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for SQLNET.ENCRYPTION_SERVER, with one setting it to REQUIRED and another to REJECTED. This conflict can lead to unpredictable behavior in encryption enforcement.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to bypass encryption requirements, leading to potential data interception or tampering.",
+      "solution_suggestion": "Remove the conflicting directive and ensure that only one setting for SQLNET.ENCRYPTION_SERVER is present in the configuration file. Verify the intended encryption policy and apply it consistently.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Deprecated cryptographic algorithms",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration includes deprecated and weak cryptographic algorithms DES and DES40 for SQLNET.ENCRYPTION_TYPES_SERVER. These algorithms are considered insecure and should not be used.",
+      "potential_risk_or_impact": "An attacker could exploit the use of these weak algorithms to decrypt sensitive data or perform man-in-the-middle attacks.",
+      "solution_suggestion": "Remove DES and DES40 from SQLNET.ENCRYPTION_TYPES_SERVER and replace them with stronger, modern cryptographic algorithms such as AES256, AES192, or AES128.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting SQLNET.CRYPTO_CHECKSUM_SERVER settings",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED\nSQLNET.CRYPTO_CHECKSUM_SERVER = REJECTED",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for SQLNET.CRYPTO_CHECKSUM_SERVER, with one setting it to REQUIRED and another to REJECTED. This conflict can lead to unpredictable behavior in checksum enforcement.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to bypass checksum requirements, leading to potential data tampering or integrity violations.",
+      "solution_suggestion": "Remove the conflicting directive and ensure that only one setting for SQLNET.CRYPTO_CHECKSUM_SERVER is present in the configuration file. Verify the intended checksum policy and apply it consistently.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Conflicting SQLNET.ALLOWED_LOGON_VERSION_SERVER settings",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12\nSQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for SQLNET.ALLOWED_LOGON_VERSION_SERVER, with one setting it to version 12 and another to version 8. This conflict can lead to unpredictable behavior in login version enforcement.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to bypass login version requirements, leading to potential unauthorized access or downgrade attacks.",
+      "solution_suggestion": "Remove the conflicting directive and ensure that only one setting for SQLNET.ALLOWED_LOGON_VERSION_SERVER is present in the configuration file. Verify the intended login version policy and apply it consistently.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "SSL client authentication disabled",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = FALSE",
+      "warning_level": "moderate",
+      "issue_description": "The configuration disables SSL client authentication, which means that the server does not verify the identity of the clients connecting to it.",
+      "potential_risk_or_impact": "An attacker could impersonate a legitimate client and gain unauthorized access to the database.",
+      "solution_suggestion": "Enable SSL client authentication by setting SSL_CLIENT_AUTHENTICATION to TRUE. Ensure that client certificates are properly configured and managed.",
+      "corrected_line": "SSL_CLIENT_AUTHENTICATION = TRUE"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting PermitRootLogin directives",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for 'PermitRootLogin'. It is first set to 'no' and then to 'yes'. The last occurrence of the directive will be applied, resulting in direct root login being permitted. This bypasses the initial security measure.",
+      "potential_risk_or_impact": "An attacker who obtains or successfully guesses root authentication credentials could immediately gain full administrative access to the system. It also increases the exposure of the most privileged account to remote authentication attacks.",
+      "solution_suggestion": "Remove the first 'PermitRootLogin no' directive, ensuring only a single 'PermitRootLogin yes' or 'PermitRootLogin no' setting exists.  It is strongly recommended to set this to 'no' to disable direct root login for enhanced security.  Verify that a working administrative account with sudo privileges exists before disabling root login.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PermitEmptyPasswords enabled",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The configuration allows accounts with empty passwords to authenticate via SSH.  This is a severe security risk, as it provides immediate access to those accounts.",
+      "potential_risk_or_impact": "An attacker can gain unauthorized access to any account with an empty password without needing to crack or guess any credentials.",
+      "solution_suggestion": "Set 'PermitEmptyPasswords' to 'no' to prevent authentication attempts using empty passwords. Ensure all user accounts have strong, non-empty passwords.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "MaxAuthTries mismatch",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The 'MaxAuthTries' directive is set to 10 after being initially configured as 4. The last value will be used, allowing potentially more failed authentication attempts.",
+      "potential_risk_or_impact": "A higher 'MaxAuthTries' value can increase the window of opportunity for brute-force attacks against SSH accounts, though other security measures (strong passwords, key-based authentication) are much more impactful.",
+      "solution_suggestion": "Choose a reasonable value for 'MaxAuthTries' considering your environment. A lower number like 3 or 4 is generally recommended to mitigate brute-forcing efforts while balancing usability.",
+      "corrected_line": "MaxAuthTries 4"
+    }
+  ]
+}

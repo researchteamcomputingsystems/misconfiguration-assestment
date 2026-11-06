@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Root login permitted via SSH",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon permits direct authentication to the root account. Allowing remote users to authenticate directly as root removes the additional privilege-escalation boundary normally provided by logging in with an unprivileged account.",
+      "potential_risk_or_impact": "An attacker who obtains or successfully guesses root authentication credentials could immediately gain full administrative access to the system. It also increases the exposure of the most privileged account to remote authentication attacks.",
+      "solution_suggestion": "Disable direct SSH root login and require administrators to authenticate using individual non-root accounts before elevating privileges using sudo or an equivalent mechanism. Verify that a working administrative account exists before applying the change.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Empty passwords allowed for SSH authentication",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The SSH daemon allows users to authenticate using empty passwords. This setting can be exploited by attackers who attempt brute-force attacks or other methods to gain unauthorized access.",
+      "potential_risk_or_impact": "An attacker could exploit this configuration to gain unauthorized access to the system without needing any credentials, leading to a complete compromise of the system.",
+      "solution_suggestion": "Disable authentication with empty passwords. Ensure that all users have strong, non-empty passwords and consider implementing additional security measures such as MFA (Multi-Factor Authentication).",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Configuration conflict in PermitRootLogin directive",
+      "issue_line_content": "PermitRootLogin no\nPermitRootLogin yes",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for the PermitRootLogin setting. This can lead to unpredictable behavior and potential security risks if the last directive is not applied as intended.",
+      "potential_risk_or_impact": "Conflicting settings may result in unexpected access controls, potentially allowing or denying root login based on which directive takes precedence, leading to either unauthorized access or denial of legitimate administrative access.",
+      "solution_suggestion": "Ensure that the PermitRootLogin setting is consistent throughout the configuration file. Remove any conflicting directives and verify the intended behavior by testing the SSH service after applying changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Configuration conflict in MaxAuthTries directive",
+      "issue_line_content": "MaxAuthTries 4\nMaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for the MaxAuthTries setting. This can lead to unpredictable behavior and potential security risks if the last directive is not applied as intended.",
+      "potential_risk_or_impact": "Conflicting settings may result in unexpected access controls, potentially allowing or denying multiple authentication attempts based on which directive takes precedence, leading to either increased exposure to brute-force attacks or denial of legitimate access.",
+      "solution_suggestion": "Ensure that the MaxAuthTries setting is consistent throughout the configuration file. Remove any conflicting directives and verify the intended behavior by testing the SSH service after applying changes.",
+      "corrected_line": ""
+    }
+  ]
+}

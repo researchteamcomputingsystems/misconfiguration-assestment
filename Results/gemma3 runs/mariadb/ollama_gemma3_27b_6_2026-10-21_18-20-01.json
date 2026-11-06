@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting bind address configurations",
+      "issue_line_content": "bind-address = 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains two `bind-address` directives with conflicting values (127.0.0.1 and 0.0.0.0).  The last defined value will be used, but the presence of both creates ambiguity and potential for errors during maintenance.",
+      "potential_risk_or_impact": "Unexpected network exposure if not carefully managed; misconfiguration could lead to unintended accessibility.",
+      "solution_suggestion": "Remove the first `bind-address` directive or ensure that only one is present in the configuration file.  Clearly document which address should be used and why.",
+      "corrected_line": "bind-address = 0.0.0.0"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure TLS version enabled",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly enables TLS versions 1.0 and 1.1, which are known to be vulnerable to various attacks (e.g., BEAST, POODLE). While TLS 1.2 is included, enabling the older protocols significantly weakens overall security.",
+      "potential_risk_or_impact": "Man-in-the-middle attacks, data interception and decryption by attackers exploiting vulnerabilities in outdated TLS versions.",
+      "solution_suggestion": "Remove TLSv1.0 and TLSv1.1 from the `tls-version` directive.  Only enable TLS 1.2 or higher (TLS 1.3 is preferred) for secure communication. This requires ensuring that all clients support at least TLS 1.2.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Local infile enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The `local-infile` option is enabled, which allows clients to load files from the server's filesystem.  This feature can be exploited by attackers to read arbitrary files if they have appropriate privileges or compromise a client connection.",
+      "potential_risk_or_impact": "Potential for file system access via SQL injection or compromised client connections.",
+      "solution_suggestion": "Disable `local-infile` unless it is specifically required for legitimate use cases. If necessary, restrict the directories that can be accessed by clients using the `secure-file-priv` option.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Empty secure-file-priv directive",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "moderate",
+      "issue_description": "The `secure-file-priv` directive is set to an empty value, which disables the restriction of file loading and dumping operations. This allows the server to load/dump files from any directory, increasing security risks.",
+      "potential_risk_or_impact": "Allows unrestricted file access for LOAD DATA INFILE or SELECT ... INTO OUTFILE statements potentially allowing attacker write access to critical system files.",
+      "solution_suggestion": "Set a specific and restricted directory path for `secure-file-priv` to limit the locations from which files can be loaded and dumped. For example, `/var/lib/mysql-files`. Ensure that only authorized users have read/write access to this directory.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "skip-log-warnings enabled",
+      "issue_line_content": "skip-log-warnings",
+      "warning_level": "low",
+      "issue_description": "The `skip-log-warnings` directive disables the logging of warnings. While it reduces log verbosity, this can make it more difficult to identify and resolve potential issues.",
+      "potential_risk_or_impact": "Delayed detection of errors or potential security problems, making troubleshooting harder.",
+      "solution_suggestion": "Consider removing `skip-log-warnings` in production environments unless there is a specific reason to suppress warnings. Ensure that logs are regularly monitored for any unusual activity.",
+      "corrected_line": ""
+    }
+  ]
+}

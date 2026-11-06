@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting listen addresses",
+      "issue_line_content": "listen_addresses = '*'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains two 'listen_addresses' directives with conflicting values. One line sets it to 'localhost', while another sets it to '*'. The last defined directive will take precedence, resulting in PostgreSQL listening on all available interfaces which can expose the database server to unintended network access.",
+      "potential_risk_or_impact": "If not properly secured by a firewall or other network controls, allowing PostgreSQL to listen on all interfaces ('*') could allow unauthorized access from remote machines, leading to data breaches or system compromise.",
+      "solution_suggestion": "Choose a single 'listen_addresses' value that meets the intended requirements. If only local access is needed, set it to 'localhost'. If external access is required, specify specific IP addresses or network ranges instead of using '*'.",
+      "corrected_line": "listen_addresses = 'localhost'"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure Password Encryption - MD5",
+      "issue_line_content": "password_encryption = 'md5'",
+      "warning_level": "high",
+      "issue_description": "The password encryption method is set to 'md5', which is a deprecated and weak hashing algorithm.  MD5 is susceptible to collision attacks, making it easier for attackers to crack passwords.",
+      "potential_risk_or_impact": "Compromised passwords can allow unauthorized access to the database, leading to data breaches or system compromise. MD5's weakness significantly reduces the security of password storage.",
+      "solution_suggestion": "Change the 'password_encryption' setting to a more secure algorithm like 'scram-sha-256'. This requires PostgreSQL 9.4 or later and provides enhanced protection against brute-force attacks and other password cracking techniques.",
+      "corrected_line": "password_encryption = 'scram-sha-256'"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TLS Version is Obsolete",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "moderate",
+      "issue_description": "The minimum TLS protocol version is set to 'TLSv1', which is considered obsolete and vulnerable.  TLSv1 has known vulnerabilities that could be exploited by attackers.",
+      "potential_risk_or_impact": "Using an outdated TLS protocol can allow man-in-the-middle attacks, data breaches, or other security compromises. Attackers may exploit known vulnerabilities in TLSv1 to intercept and decrypt sensitive data transmitted between the client and server.",
+      "solution_suggestion": "Upgrade the 'ssl_min_protocol_version' to a more secure version such as 'TLSv1.2' or 'TLSv1.3'. Ensure that clients are compatible with the new protocol versions before making this change.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Potentially Excessive File Permissions on Log Files",
+      "issue_line_content": "log_file_mode = 0644",
+      "warning_level": "low",
+      "issue_description": "The log file permissions are set to 0644, which allows world-readable access. While useful for monitoring, this exposes potentially sensitive information within the logs.",
+      "potential_risk_or_impact": "Log files may contain sensitive data such as usernames, database queries, or error messages.  World-readable access could allow unauthorized users to view these details.",
+      "solution_suggestion": "Restrict log file permissions to a more secure setting like 0600 (owner read/write) or 0640 (owner and group read/write). If wider access is absolutely necessary for monitoring, consider implementing additional security controls.",
+      "corrected_line": "log_file_mode = 0600"
+    }
+  ]
+}

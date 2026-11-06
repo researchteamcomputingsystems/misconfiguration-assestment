@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Anonymous Authentication Settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file includes conflicting settings for anonymous authentication. It is first disabled with `--anonymous-auth=false` and then enabled again with `--anonymous-auth=true`. The last occurrence of a flag takes precedence, effectively enabling anonymous authentication.",
+      "potential_risk_or_impact": "Enabling anonymous authentication allows unauthenticated access to the API server, potentially exposing sensitive information or allowing unauthorized operations.  This bypasses standard authorization mechanisms and creates a significant security vulnerability.",
+      "solution_suggestion": "Remove either `--anonymous-auth=false` or `--anonymous-auth=true` to ensure consistent behavior. It is strongly recommended to disable anonymous authentication entirely unless there's a very specific and well-understood reason for enabling it.  Assess the need for anonymous access carefully and implement appropriate restrictions if necessary.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Overly Permissive Authorization Mode",
+      "issue_line_content": "--authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The `--authorization-mode` is set to `AlwaysAllow`, which bypasses all authorization checks. This effectively grants unrestricted access to the kube-apiserver.",
+      "potential_risk_or_impact": "An attacker gaining access to the API server will have full control over the Kubernetes cluster, including the ability to create, modify, and delete resources without any restrictions. This represents a critical security risk and compromises the integrity and confidentiality of the entire system.",
+      "solution_suggestion": "Change `--authorization-mode` to a more secure setting such as `RBAC` or `Node,RBAC`. RBAC (Role-Based Access Control) is the recommended approach for controlling access to Kubernetes resources.  Ensure that appropriate roles and role bindings are configured to grant only necessary permissions.",
+      "corrected_line": "--authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Audit Logging Configurations",
+      "issue_line_content": "--audit-log-path=/var/log/kubernetes/audit.log",
+      "warning_level": "moderate",
+      "issue_description": "The audit logging configuration is inconsistent.  `--audit-log-path=/var/log/kubernetes/audit.log` specifies a file path, but `--audit-log-path=-` disables audit logging by directing output to standard out/standard error.",
+      "potential_risk_or_impact": "Audit logs are critical for security monitoring and incident response. Disabling audit logging hinders the ability to track API server activity and detect malicious behavior. While potentially using stdout can be helpful, it doesn’t provide persistence without external log collection tools configured correctly.",
+      "solution_suggestion": "Choose either a file path or disable audit logging completely; do not configure both simultaneously. If audit logging is required, ensure that the specified file path is valid and accessible to the kube-apiserver process. A dedicated log rotation strategy should be implemented for the audit logs.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    }
+  ]
+}

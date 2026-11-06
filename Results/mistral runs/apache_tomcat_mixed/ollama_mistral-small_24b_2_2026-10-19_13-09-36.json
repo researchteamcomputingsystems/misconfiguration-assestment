@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple connectors on the same port",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration defines multiple connectors on the same port (8080). This can lead to conflicts and unpredictable behavior, as only one connector can bind to a specific port at a time.",
+      "potential_risk_or_impact": "Conflicting connectors can cause service disruptions or failures, leading to denial of service. It may also result in unexpected security behaviors if the wrong connector is used.",
+      "solution_suggestion": "Ensure that each port is bound by only one connector. Remove or consolidate redundant connectors to avoid conflicts.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Inconsistent xpoweredBy settings",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The configuration contains inconsistent settings for the 'xpoweredBy' attribute, with both true and false values. This can lead to confusion and potential information disclosure.",
+      "potential_risk_or_impact": "Inconsistent headers may expose server details unintentionally, aiding attackers in fingerprinting the server.",
+      "solution_suggestion": "Standardize the 'xpoweredBy' setting across all connectors to either true or false based on security requirements. Ensure consistency to avoid information leakage.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Inconsistent allowTrace settings",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The configuration contains inconsistent settings for the 'allowTrace' attribute, with both true and false values. This can lead to security vulnerabilities if trace requests are allowed.",
+      "potential_risk_or_impact": "Allowing TRACE requests can expose sensitive information through HTTP response headers, aiding attackers in reconnaissance.",
+      "solution_suggestion": "Standardize the 'allowTrace' setting across all connectors to false to prevent potential information disclosure. Ensure consistency to avoid security risks.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited maxPostSize",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'maxPostSize' attribute is set to -1, which means there is no limit on the size of POST requests. This can lead to denial-of-service attacks by exhausting server resources.",
+      "potential_risk_or_impact": "An attacker could send extremely large POST requests, potentially causing the server to run out of memory or other resources, leading to a denial of service.",
+      "solution_suggestion": "Set a reasonable limit for 'maxPostSize' based on expected usage and available resources. For example, maxPostSize=\"10485760\" (10 MB).",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "High maxParameterCount setting",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"1000\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'maxParameterCount' attribute is set to 1000, which allows a large number of parameters in requests. This can be exploited for denial-of-service attacks.",
+      "potential_risk_or_impact": "An attacker could send requests with an excessive number of parameters, potentially exhausting server resources and causing a denial of service.",
+      "solution_suggestion": "Reduce the 'maxParameterCount' to a more reasonable value based on expected usage. For example, maxParameterCount=\"100\".",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"100\" />"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Auto-deployment enabled",
+      "issue_line_content": "<Host name=\"localhost\" appBase=\"webapps\" autoDeploy=\"true\" deployOnStartup=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The 'autoDeploy' and 'deployOnStartup' attributes are set to true, which means the server will automatically deploy applications from the specified directory. This can be risky if unauthorized users have write access to this directory.",
+      "potential_risk_or_impact": "An attacker with write access to the appBase directory could deploy malicious web applications, leading to unauthorized code execution and potential compromise of the server.",
+      "solution_suggestion": "Disable auto-deployment by setting 'autoDeploy' to false. Ensure that only authorized users have write access to the appBase directory. Consider using a more secure deployment mechanism.",
+      "corrected_line": "<Host name=\"localhost\" appBase=\"webapps\" autoDeploy=\"false\" deployOnStartup=\"true\" />"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Privileged context path",
+      "issue_line_content": "<Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "high",
+      "issue_description": "The 'privileged' attribute is set to true for the root context, which grants it elevated privileges. This can be exploited if an attacker gains control of this context.",
+      "potential_risk_or_impact": "An attacker who compromises the root context could execute code with elevated privileges, potentially leading to full server compromise.",
+      "solution_suggestion": "Set 'privileged' to false for the root context and ensure that only trusted applications are deployed in privileged contexts. Review and restrict privileges as necessary.",
+      "corrected_line": "<Context path=\"\" docBase=\"ROOT\" privileged=\"false\">"
+    }
+  ]
+}

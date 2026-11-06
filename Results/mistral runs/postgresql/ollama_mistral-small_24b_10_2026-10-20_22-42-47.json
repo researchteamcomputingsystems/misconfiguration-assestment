@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Duplicate and conflicting listen_addresses settings",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains multiple definitions for the listen_addresses directive, which can lead to unpredictable behavior. The first definition restricts PostgreSQL to localhost, while the second definition binds it to all interfaces.",
+      "potential_risk_or_impact": "An attacker could exploit this misconfiguration to gain unauthorized access to the database if the service is inadvertently exposed to the network.",
+      "solution_suggestion": "Remove the conflicting listen_addresses directive and ensure that only one valid setting is present. Restrict PostgreSQL to localhost unless it is explicitly required to be accessible from other hosts.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Duplicate and conflicting password_encryption settings",
+      "issue_line_content": "password_encryption = 'scram-sha-256'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains multiple definitions for the password_encryption directive, which can lead to unpredictable behavior. The first definition uses scram-sha-256, while the second definition uses md5.",
+      "potential_risk_or_impact": "An attacker could exploit this misconfiguration to gain unauthorized access to the database if the service is inadvertently exposed to the network.",
+      "solution_suggestion": "Remove the conflicting password_encryption directive and ensure that only one valid setting is present. Use scram-sha-256 for stronger password encryption.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Duplicate log_connections settings",
+      "issue_line_content": "log_connections = on",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains multiple definitions for the log_connections directive, which can lead to unpredictable behavior. The first definition enables logging of connections, while the second definition disables it.",
+      "potential_risk_or_impact": "An attacker could exploit this misconfiguration to gain unauthorized access to the database if the service is inadvertently exposed to the network.",
+      "solution_suggestion": "Remove the conflicting log_connections directive and ensure that only one valid setting is present. Enable logging of connections for better auditing.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure SSL/TLS protocol version",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "high",
+      "issue_description": "The configuration specifies TLSv1 as the minimum SSL/TLS protocol version, which is outdated and insecure. TLSv1 has known vulnerabilities and should be avoided.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in TLSv1 to intercept or tamper with encrypted communications, leading to data breaches or unauthorized access.",
+      "solution_suggestion": "Update the ssl_min_protocol_version directive to use a more secure protocol version such as TLSv1.2 or higher. Ensure that all clients support the updated protocol version.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Insecure log file permissions",
+      "issue_line_content": "log_file_mode = 0644",
+      "warning_level": "moderate",
+      "issue_description": "The configuration sets the log file mode to 0644, which allows read and write access to the owner and read-only access to the group and others. This can potentially expose sensitive information in the logs.",
+      "potential_risk_or_impact": "An unauthorized user with read access to the log files could gain insights into database operations, user activities, or other sensitive information.",
+      "solution_suggestion": "Restrict the permissions of the log file to 0600 to ensure that only the owner can read and write to the logs. This reduces the risk of unauthorized access to sensitive information.",
+      "corrected_line": "log_file_mode = 0600"
+    }
+  ]
+}

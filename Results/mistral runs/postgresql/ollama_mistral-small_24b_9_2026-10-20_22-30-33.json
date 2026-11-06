@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple conflicting listen_addresses directives",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains multiple conflicting listen_addresses directives. The first directive sets it to 'localhost', while the second directive sets it to '*'. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit this misconfiguration to gain unauthorized access to the PostgreSQL database, as the server might bind to all interfaces unexpectedly.",
+      "solution_suggestion": "Remove or comment out one of the conflicting directives. Ensure that the listen_addresses directive is set to a specific value that aligns with your security requirements.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Multiple conflicting password_encryption directives",
+      "issue_line_content": "password_encryption = 'scram-sha-256'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains multiple conflicting password_encryption directives. The first directive sets it to 'scram-sha-256', while the second directive sets it to 'md5'. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit this misconfiguration to gain unauthorized access to the PostgreSQL database, as the server might use a weaker encryption method unexpectedly.",
+      "solution_suggestion": "Remove or comment out one of the conflicting directives. Ensure that the password_encryption directive is set to 'scram-sha-256' for stronger security.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Log connections disabled",
+      "issue_line_content": "log_connections = off",
+      "warning_level": "low",
+      "issue_description": "Logging of database connections is disabled, which can make it difficult to audit and monitor access to the PostgreSQL database.",
+      "potential_risk_or_impact": "An attacker could exploit this misconfiguration to gain unauthorized access without leaving a trace in the logs.",
+      "solution_suggestion": "Enable logging of database connections to improve auditing and monitoring capabilities. This can help detect and respond to unauthorized access attempts more effectively.",
+      "corrected_line": "log_connections = on"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Weak SSL/TLS protocol version",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "high",
+      "issue_description": "The configuration specifies TLSv1 as the minimum SSL/TLS protocol version, which is outdated and insecure. Modern standards recommend using at least TLSv1.2.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in TLSv1 to intercept or tamper with encrypted communications, leading to data breaches or man-in-the-middle attacks.",
+      "solution_suggestion": "Update the ssl_min_protocol_version directive to use a more secure protocol version such as TLSv1.2 or higher. This will enhance the security of encrypted communications.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Insecure log file permissions",
+      "issue_line_content": "log_file_mode = 0644",
+      "warning_level": "moderate",
+      "issue_description": "The log file mode is set to 0644, which allows read and write access to the owner and read-only access to the group and others. This can expose sensitive information in the logs.",
+      "potential_risk_or_impact": "An unauthorized user with read access to the log files could gain sensitive information about database operations and users.",
+      "solution_suggestion": "Restrict the permissions of the log file to 0640 or more restrictive, ensuring that only the owner can read and write to the logs. This will limit exposure of sensitive information.",
+      "corrected_line": "log_file_mode = 0640"
+    }
+  ]
+}

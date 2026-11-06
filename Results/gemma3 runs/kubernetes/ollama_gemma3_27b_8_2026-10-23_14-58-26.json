@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Anonymous Authentication Settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for anonymous authentication. The directive `--anonymous-auth` is set to `false` and then again to `true`. Kubernetes will likely use the last specified value which in this case is true, enabling anonymous access to the API server.",
+      "potential_risk_or_impact": "Enabling anonymous authentication can allow unauthenticated users to access sensitive information or perform unauthorized actions. This significantly increases the attack surface of the Kubernetes cluster.",
+      "solution_suggestion": "Remove the first `--anonymous-auth=false` line, and ensure only one value for this setting exists; or explicitly set `--anonymous-auth=false` for disabling anonymous authentication.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure Authorization Mode - AlwaysAllow",
+      "issue_line_content": "--authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The `--authorization-mode` is set to `AlwaysAllow`, which bypasses all authorization checks. This allows any user, including unauthenticated users (if anonymous auth is enabled), to perform any action on the Kubernetes API server.",
+      "potential_risk_or_impact": "An attacker could gain complete control over the Kubernetes cluster by sending malicious requests without needing to authenticate or be authorized.",
+      "solution_suggestion": "Change `--authorization-mode` to a secure mode such as `RBAC`. Ensure that RoleBindings and ClusterRoleBindings are properly configured to grant only necessary permissions.  The original setting of 'Node,RBAC' prior to the conflict seems appropriate if RBAC is intended",
+      "corrected_line": "--authorization-mode=Node,RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Audit Logging Configuration",
+      "issue_line_content": "--audit-log-path=/var/log/kubernetes/audit.log",
+      "warning_level": "moderate",
+      "issue_description": "The configuration sets `--audit-log-path` to `/var/log/kubernetes/audit.log`, but later overrides it with `--audit-log-path=-`. The latter disables audit logging entirely.",
+      "potential_risk_or_impact": "Disabling audit logging prevents tracking of API server activity, hindering security investigations and making it difficult to identify malicious behavior or policy violations. This significantly reduces the cluster's observability.",
+      "solution_suggestion": "Remove `--audit-log-path=-` or replace it with a valid path for audit logs. Ensure appropriate permissions are set on the log directory to prevent unauthorized access.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Service Account Lookup Disabled",
+      "issue_line_content": "--service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "The `--service-account-lookup` flag is set to false. This disables the ability for the API server to discover service account tokens, potentially preventing pods from authenticating correctly.",
+      "potential_risk_or_impact": "Pods may be unable to authenticate with the Kubernetes API server if service account lookup is disabled, leading to application failures or unexpected behavior.",
+      "solution_suggestion": "Unless there's a specific reason to disable it and you are handling authentication in another way, set `--service-account-lookup=true` to allow proper pod authentication. Consider any implications of enabling this feature in your environment.",
+      "corrected_line": "--service-account-lookup=true"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Host Network Enabled",
+      "issue_line_content": "hostNetwork: true",
+      "warning_level": "moderate",
+      "issue_description": "The `hostNetwork` setting is set to `true`. This causes the pod to share the host's network namespace. It bypasses Kubernetes networking features and can lead to port conflicts and security vulnerabilities.",
+      "potential_risk_or_impact": "Pods using the host network may be able to access services on the host machine, potentially exposing sensitive data or allowing unauthorized access.  It also limits portability.",
+      "solution_suggestion": "Avoid using `hostNetwork: true` unless absolutely necessary. Consider using Kubernetes Services and NetworkPolicies for proper network isolation and management within the cluster. If it is needed ensure appropriate firewall rules are in place on the host node to restrict external access.",
+      "corrected_line": "hostNetwork: false"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB bound to all network interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to listen on all network interfaces, which exposes the database service to potential attacks from any network-connected device.",
+      "potential_risk_or_impact": "An attacker could attempt to exploit vulnerabilities in the MariaDB service or gain unauthorized access if proper security measures are not in place. This configuration increases the attack surface significantly.",
+      "solution_suggestion": "Restrict the bind-address directive to only allow connections from trusted networks or localhost. Ensure that firewall rules and other network security controls are properly configured to limit access to the database server.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local infile loading enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The local-infile directive is enabled, allowing the server to read files from the client host. This can be exploited by an attacker to read arbitrary files on the server.",
+      "potential_risk_or_impact": "An attacker with access to the database could potentially read sensitive files on the server, leading to information disclosure.",
+      "solution_suggestion": "Disable local-infile loading unless it is absolutely necessary. If enabled, ensure that proper access controls and monitoring are in place to mitigate potential risks.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Symbolic links not skipped",
+      "issue_line_content": "",
+      "warning_level": "moderate",
+      "issue_description": "The skip-symbolic-links directive is commented out, which means symbolic links are not skipped. This can be exploited to access files outside the intended directory.",
+      "potential_risk_or_impact": "An attacker could potentially use symbolic links to read or modify files that should not be accessible, leading to unauthorized data access or modification.",
+      "solution_suggestion": "Ensure that the skip-symbolic-links directive is enabled to prevent the server from following symbolic links. This helps mitigate potential security risks associated with symbolic link attacks.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Secure file privilege directory not set",
+      "issue_line_content": "secure-file-priv = ",
+      "warning_level": "moderate",
+      "issue_description": "The secure-file-priv directive is empty, which means there is no restricted directory for loading and exporting data files. This can lead to unauthorized access or modification of sensitive files.",
+      "potential_risk_or_impact": "An attacker could potentially exploit this configuration to read or write arbitrary files on the server, leading to information disclosure or data corruption.",
+      "solution_suggestion": "Set the secure-file-priv directive to a restricted directory that is not writable by unauthorized users. This helps limit the potential impact of file-related vulnerabilities.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "DNS resolution enabled",
+      "issue_line_content": "skip-name-resolve = ",
+      "warning_level": "moderate",
+      "issue_description": "The skip-name-resolve directive is commented out, which means DNS resolution is enabled. This can lead to performance issues and potential security risks if the DNS server is compromised.",
+      "potential_risk_or_impact": "An attacker could potentially exploit DNS vulnerabilities to perform man-in-the-middle attacks or redirect traffic to malicious servers.",
+      "solution_suggestion": "Enable the skip-name-resolve directive to disable DNS resolution. This helps improve performance and reduce potential security risks associated with DNS.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Obsolete TLS versions enabled",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "high",
+      "issue_description": "The tls-version directive includes obsolete and insecure TLS versions (TLSv1.0, TLSv1.1). These versions are vulnerable to various attacks and should be disabled.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these older TLS versions to intercept or tamper with encrypted communications, leading to data breaches or unauthorized access.",
+      "solution_suggestion": "Update the tls-version directive to include only secure and modern TLS versions (e.g., TLSv1.2, TLSv1.3). Ensure that all clients support the updated TLS versions before applying the change.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Log warnings disabled",
+      "issue_line_content": "skip-log-warnings = ",
+      "warning_level": "moderate",
+      "issue_description": "The skip-log-warnings directive is commented out, which means log warnings are enabled. This can lead to excessive logging and potential performance issues.",
+      "potential_risk_or_impact": "Excessive logging can consume significant disk space and CPU resources, leading to performance degradation or even denial of service conditions.",
+      "solution_suggestion": "Enable the skip-log-warnings directive to disable log warnings. This helps reduce unnecessary logging and improve server performance.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-008",
+      "issue_name": "Configuration conflicts",
+      "issue_line_content": "",
+      "warning_level": "moderate",
+      "issue_description": "There are conflicting configurations for bind-address, local-infile, and secure-file-priv directives. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "Conflicting configurations can cause the server to behave unpredictably, leading to security vulnerabilities or operational issues.",
+      "solution_suggestion": "Resolve configuration conflicts by ensuring that each directive has a single, consistent value. Review the configuration file for any other conflicting settings and address them accordingly.",
+      "corrected_line": ""
+    }
+  ]
+}

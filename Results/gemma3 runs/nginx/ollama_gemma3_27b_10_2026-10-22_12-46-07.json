@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting server_tokens directives",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains two 'server_tokens' directives with conflicting values. The first directive sets it to 'off', while the second sets it to 'on'. Nginx will use the last defined value, which is 'on'. This exposes the nginx version in error pages and server banners, potentially aiding attackers in identifying vulnerabilities.",
+      "potential_risk_or_impact": "An attacker can determine the exact version of Nginx running on the server. Knowing the version allows them to search for known vulnerabilities specific to that release.",
+      "solution_suggestion": "Choose a single value for 'server_tokens' based on security needs. Setting it to 'off' is generally recommended to minimize information disclosure. Remove or comment out the first 'server_tokens off;' directive",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure SSL Ciphers in First Block",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The initial `ssl_ciphers` directive includes relatively weak and outdated cipher suites. While excluding aNULL, MD5, and 3DES is good practice, the 'HIGH' suite can still include ciphers that are susceptible to attacks.",
+      "potential_risk_or_impact": "Using older ciphers reduces forward secrecy capabilities and increases vulnerability to man-in-the-middle (MITM) attacks. An attacker might be able to decrypt SSL/TLS traffic if they compromise the private key in the future.",
+      "solution_suggestion": "Use a more modern and restrictive cipher suite configuration that prioritizes strong, current algorithms with perfect forward secrecy. For example: 'ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305'. Also, the second block of `ssl_ciphers ALL;` overwrites this one.",
+      "corrected_line": "ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Overly Permissive SSL Ciphers in Second Block",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The `ssl_ciphers ALL;` directive overrides the previous, more restrictive cipher suite configuration. This allows Nginx to negotiate any cipher supported by the client, including weak and vulnerable ones.",
+      "potential_risk_or_impact": "This enables attackers to force the use of insecure ciphers, allowing them to eavesdrop on or manipulate traffic even if stronger algorithms are available on both the server and client.",
+      "solution_suggestion": "Remove this line entirely. Use a carefully selected cipher suite that prioritizes strong, modern algorithms with forward secrecy. The previous `ssl_ciphers HIGH:!aNULL:!MD5:!3DES;` block should be replaced by more modern configurations as suggested in ISSUE-002.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "SSL Session Tickets Disabled",
+      "issue_line_content": "ssl_session_tickets off;",
+      "warning_level": "low",
+      "issue_description": "Disabling SSL session tickets can increase the overhead of establishing secure connections, as clients must perform full handshakes more often. While it enhances privacy in some scenarios (preventing long-term tracking of sessions), it may degrade performance.",
+      "potential_risk_or_impact": "Increased CPU usage on the server and increased latency for clients when re-establishing SSL/TLS connections.",
+      "solution_suggestion": "Consider enabling SSL session tickets if performance is a priority and privacy concerns are addressed through other mechanisms (e.g., short ticket lifetimes, key rotation).",
+      "corrected_line": "ssl_session_tickets on;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Autoindex Enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "high",
+      "issue_description": "The 'autoindex' directive is enabled, which allows directory listing if no index file (e.g., index.html) exists in the specified root directory. This can expose sensitive files and information about the server’s structure.",
+      "potential_risk_or_impact": "An attacker could enumerate the contents of a directory, potentially revealing source code, configuration files, or other sensitive data if no index file is present.",
+      "solution_suggestion": "Disable 'autoindex' to prevent unauthorized access to directory listings. Ensure that an index file exists in all directories served by Nginx.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Proxy SSL Verification Disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling proxy SSL verification bypasses security checks for the backend server’s SSL/TLS certificate. This is highly insecure when communicating with an HTTPS backend.",
+      "potential_risk_or_impact": "An attacker could perform a man-in-the-middle (MITM) attack by intercepting traffic between Nginx and the backend server, potentially stealing sensitive data or injecting malicious content.",
+      "solution_suggestion": "Enable SSL verification for the backend connection. Ensure that Nginx has access to a trusted certificate authority (CA) bundle and verify the backend server’s certificate against it.",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting allow_weak_crypto settings",
+      "issue_line_content": "allow_weak_crypto = false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains two conflicting directives for 'allow_weak_crypto'. The first line sets it to 'false', while the second sets it to 'true'. The last occurrence of a directive usually takes precedence, meaning weak crypto is allowed. This indicates a potential misconfiguration or oversight.",
+      "potential_risk_or_impact": "Allowing weak cryptographic algorithms can lead to man-in-the-middle attacks and compromise the confidentiality and integrity of Kerberos communication. An attacker might be able to decrypt network traffic if weak encryption types are used.",
+      "solution_suggestion": "Remove the first 'allow_weak_crypto = false' line or ensure that only one setting is present, with the desired value (preferably 'false' for increased security). Review and understand the implications of allowing weak crypto in your environment.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Permitted Enctypes Include Weak Ciphers",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The 'permitted_enctypes' setting includes DES-CBC-CRC and DES-CBC-MD5, which are considered weak and vulnerable cryptographic algorithms. These ciphers are susceptible to various attacks.",
+      "potential_risk_or_impact": "An attacker could exploit the weaknesses in these ciphers to decrypt Kerberos tickets or forge authentication requests, gaining unauthorized access to network resources. Using obsolete encryption standards can lead to data breaches and compromise system security.",
+      "solution_suggestion": "Remove DES-CBC-CRC and DES-CBC-MD5 from the 'permitted_enctypes' list. Prioritize stronger encryption types like AES (e.g., aes256-cts-hmac-sha1-96) or ChaCha20-Poly1305. Consider compatibility requirements when making changes, but prioritize security.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha1-96"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "rdns setting has conflicting values",
+      "issue_line_content": "rdns = true",
+      "warning_level": "low",
+      "issue_description": "The 'rdns' directive is set to 'false' and then again to 'true'.  The last value will be used, but the initial definition followed by a redefinition suggests possible confusion or an attempt at configuration that was not completed.",
+      "potential_risk_or_impact": "This is primarily an operational issue. The first setting could have been intended as a default that was subsequently overridden. If oversight occurs during future modifications there might be unintended changes in the system behavior",
+      "solution_suggestion": "Remove the initial 'rdns = false' line to simplify and clarify the configuration.",
+      "corrected_line": ""
+    }
+  ]
+}

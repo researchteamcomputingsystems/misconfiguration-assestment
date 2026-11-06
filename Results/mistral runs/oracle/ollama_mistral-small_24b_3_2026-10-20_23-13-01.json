@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting SQLNET.ENCRYPTION_SERVER settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED\nSQLNET.ENCRYPTION_SERVER = REJECTED",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for SQLNET.ENCRYPTION_SERVER, with one setting it to REQUIRED and another to REJECTED. This conflict can lead to unpredictable behavior in encryption enforcement.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to bypass encryption requirements, leading to potential data interception or tampering.",
+      "solution_suggestion": "Resolve the conflict by ensuring that SQLNET.ENCRYPTION_SERVER is set consistently across the configuration file. Choose either REQUIRED or REJECTED based on the security policy and ensure all relevant settings are aligned.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Deprecated encryption types",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration includes deprecated and weak encryption types DES and DES40. These algorithms are considered insecure and should not be used.",
+      "potential_risk_or_impact": "An attacker could exploit the use of these weak encryption types to decrypt sensitive data, compromising confidentiality and integrity.",
+      "solution_suggestion": "Remove or replace deprecated encryption types with stronger, more secure algorithms. For example, use AES256, AES192, or AES128 instead.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Deprecated cryptographic checksum types",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256,SHA384,SHA512)",
+      "warning_level": "moderate",
+      "issue_description": "The configuration includes deprecated and weak cryptographic checksum types SHA256, SHA384, and SHA512. These algorithms are considered insecure and should not be used.",
+      "potential_risk_or_impact": "An attacker could exploit the use of these weak checksum types to tamper with data without detection, compromising integrity.",
+      "solution_suggestion": "Remove or replace deprecated cryptographic checksum types with stronger, more secure algorithms. For example, use SHA-256, SHA-384, or SHA-512 instead.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure SQLNET.ALLOWED_LOGON_VERSION_SERVER setting",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "moderate",
+      "issue_description": "The configuration allows logon version 8, which is outdated and insecure. Newer versions should be used to ensure better security.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in the older logon version to gain unauthorized access or compromise the system.",
+      "solution_suggestion": "Update SQLNET.ALLOWED_LOGON_VERSION_SERVER to a more secure and current version, such as 12. This may require updating the Oracle client and server software to compatible versions.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "SSL Client Authentication Disabled",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = FALSE",
+      "warning_level": "moderate",
+      "issue_description": "SSL client authentication is disabled, which means that clients are not required to authenticate using SSL certificates.",
+      "potential_risk_or_impact": "An attacker could potentially impersonate a legitimate client and gain unauthorized access to the database.",
+      "solution_suggestion": "Enable SSL client authentication by setting SSL_CLIENT_AUTHENTICATION = TRUE. Ensure that all clients have valid SSL certificates issued by a trusted Certificate Authority (CA).",
+      "corrected_line": ""
+    }
+  ]
+}

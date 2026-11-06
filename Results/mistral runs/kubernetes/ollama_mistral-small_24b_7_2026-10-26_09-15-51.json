@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting anonymous-auth settings",
+      "issue_line_content": "--anonymous-auth=false --anonymous-auth=true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for the --anonymous-auth flag, which controls whether anonymous requests are allowed. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to gain unauthorized access or bypass authentication mechanisms.",
+      "solution_suggestion": "Ensure that the configuration file contains only one directive for --anonymous-auth and set it according to the desired security policy. Restart the kube-apiserver service after making changes.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting authorization-mode settings",
+      "issue_line_content": "--authorization-mode=Node,RBAC --authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for the --authorization-mode flag, which controls the authorization mechanisms. This can lead to unauthorized access and significant security risks.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to gain unauthorized administrative access or perform actions without proper authorization.",
+      "solution_suggestion": "Ensure that the configuration file contains only one directive for --authorization-mode and set it according to the desired security policy. Restart the kube-apiserver service after making changes.",
+      "corrected_line": "--authorization-mode=Node,RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting profiling settings",
+      "issue_line_content": "--profiling=false --profiling=true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for the --profiling flag, which controls whether profiling is enabled. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to gain unauthorized access or bypass authentication mechanisms.",
+      "solution_suggestion": "Ensure that the configuration file contains only one directive for --profiling and set it according to the desired operational needs. Restart the kube-apiserver service after making changes.",
+      "corrected_line": "--profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Conflicting audit-log-path settings",
+      "issue_line_content": "--audit-log-path=/var/log/kubernetes/audit.log --audit-log-path=-",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting directives for the --audit-log-path flag, which controls the path to the audit log. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to gain unauthorized access or bypass authentication mechanisms.",
+      "solution_suggestion": "Ensure that the configuration file contains only one directive for --audit-log-path and set it according to the desired operational needs. Restart the kube-apiserver service after making changes.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service account lookup disabled",
+      "issue_line_content": "--service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "The service account lookup is disabled, which means that the kube-apiserver will not perform service account lookups. This can lead to potential security risks and operational issues.",
+      "potential_risk_or_impact": "An attacker could exploit this setting to gain unauthorized access or bypass authentication mechanisms.",
+      "solution_suggestion": "Enable service account lookup by setting --service-account-lookup=true. Restart the kube-apiserver service after making changes.",
+      "corrected_line": "--service-account-lookup=true"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Host network enabled",
+      "issue_line_content": "hostNetwork: true",
+      "warning_level": "high",
+      "issue_description": "The pod is configured to use the host's network stack, which can expose it to security risks and operational issues.",
+      "potential_risk_or_impact": "An attacker could exploit this setting to gain unauthorized access to the host network or perform actions without proper isolation.",
+      "solution_suggestion": "Disable host network usage by setting hostNetwork: false. Ensure that the pod has appropriate network policies and security contexts applied.",
+      "corrected_line": "hostNetwork: false"
+    }
+  ]
+}

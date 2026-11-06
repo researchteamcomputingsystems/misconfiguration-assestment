@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "xp_cmdshell is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'xp_cmdshell', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "The xp_cmdshell extended stored procedure allows execution of operating system commands from within SQL Server. Enabling this feature can expose the server to significant security risks, including remote code execution and privilege escalation.",
+      "potential_risk_or_impact": "An attacker who gains access to the SQL Server could execute arbitrary commands on the underlying operating system, potentially leading to full compromise of the host machine.",
+      "solution_suggestion": "Disable xp_cmdshell unless absolutely necessary. Ensure that any use of this feature is carefully controlled and monitored.",
+      "corrected_line": "EXEC sys.sp_configure 'xp_cmdshell', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Ole Automation Procedures are enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ole Automation Procedures', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "The Ole Automation Procedures feature allows SQL Server to interact with COM objects, which can be exploited for remote code execution and other malicious activities.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to execute arbitrary code on the server, leading to full compromise of the system.",
+      "solution_suggestion": "Disable Ole Automation Procedures unless absolutely necessary. Ensure that any use of this feature is carefully controlled and monitored.",
+      "corrected_line": "EXEC sys.sp_configure 'Ole Automation Procedures', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Ad Hoc Distributed Queries are enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling Ad Hoc Distributed Queries allows SQL Server to execute queries against OLE DB data sources. This can expose the server to security risks if not properly managed.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to query external data sources, potentially leading to information disclosure or other malicious activities.",
+      "solution_suggestion": "Disable Ad Hoc Distributed Queries unless absolutely necessary. Ensure that any use of this feature is carefully controlled and monitored.",
+      "corrected_line": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Cross DB Ownership Chaining is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'cross db ownership chaining', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling Cross DB Ownership Chaining allows stored procedures in one database to access objects in another database with the same owner. This can lead to unintended privilege escalation.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to gain unauthorized access to databases owned by the same user, potentially leading to data breaches or other malicious activities.",
+      "solution_suggestion": "Disable Cross DB Ownership Chaining unless absolutely necessary. Ensure that database ownership and permissions are carefully managed.",
+      "corrected_line": "EXEC sys.sp_configure 'cross db ownership chaining', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "CLR Integration is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'clr enabled', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling CLR Integration allows SQL Server to execute .NET code. This can introduce security risks if not properly managed.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to execute malicious .NET code, potentially leading to full compromise of the system.",
+      "solution_suggestion": "Disable CLR Integration unless absolutely necessary. Ensure that any use of this feature is carefully controlled and monitored.",
+      "corrected_line": ""
+    }
+  ]
+}

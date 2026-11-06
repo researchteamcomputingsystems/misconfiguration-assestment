@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent ICC value",
+      "issue_line_content": "icc: false",
+      "warning_level": "low",
+      "issue_description": "The `icc` setting appears twice with different values (false and true). This inconsistency could lead to unexpected behavior in container networking.",
+      "potential_risk_or_impact": "Unpredictable network connectivity between containers, potentially causing application failures or security vulnerabilities if network isolation is not as intended.",
+      "solution_suggestion": "Define a single consistent value for the `icc` setting based on the desired inter-container communication policy.  Consider using true to enable basic container networking or false to disable it when another network solution is in place.",
+      "corrected_line": "icc: true"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Empty userns-remap value",
+      "issue_line_content": "userns-remap: \"\"",
+      "warning_level": "moderate",
+      "issue_description": "The `userns-remap` setting is an empty string, effectively disabling user namespace remapping. User namespace remapping provides a significant security enhancement by mapping container UIDs/GIDs to different host UIDs/GIDs.",
+      "potential_risk_or_impact": "Without userns-remap, containers run with the same UIDs and GIDs as processes on the host, potentially allowing a compromised container process to escalate privileges on the host system.",
+      "solution_suggestion": "Configure `userns-remap` to a valid remapping configuration or a dedicated user range. Using 'default' is usually sufficient for basic remapping, or specify explicit mappings if more control is needed. Ensure the specified user/group exists on the host.",
+      "corrected_line": "userns-remap: default"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "no-new-privileges disabled then enabled",
+      "issue_line_content": "no-new-privileges: false",
+      "warning_level": "moderate",
+      "issue_description": "The `no-new-privileges` setting appears to be initially set to true, but is subsequently overwritten with the value 'false'. Disabling this feature allows containers to gain new privileges beyond those defined by the user namespace.",
+      "potential_risk_or_impact": "A compromised container may be able to escalate its privileges on the host system if it finds a way to acquire additional capabilities or access sensitive resources.",
+      "solution_suggestion": "Set `no-new-privileges` to 'true' for enhanced security.  This restricts containers from acquiring new privileges during runtime, minimizing potential attack surfaces.",
+      "corrected_line": "no-new-privileges: true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure Registry Without TLS",
+      "issue_line_content": "insecure-registries: [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The `insecure-registries` directive allows Docker to communicate with a registry over plain HTTP instead of HTTPS. This exposes sensitive image data and authentication credentials (if any) in transit.",
+      "potential_risk_or_impact": "Man-in-the-middle attacks can intercept images, modify them, or steal credentials used to access the registry.  This could lead to compromised images being deployed or unauthorized access to private repositories.",
+      "solution_suggestion": "Configure the registry to use HTTPS and provide a valid TLS certificate signed by a trusted Certificate Authority (CA). Avoid using `insecure-registries` whenever possible. If HTTPS is not feasible, carefully consider the risks and implement additional security measures such as network segmentation.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unconfined seccomp profile",
+      "issue_line_content": "seccomp-profile: unconfined",
+      "warning_level": "high",
+      "issue_description": "The `seccomp-profile` is set to 'unconfined', which disables the use of seccomp filters. Seccomp (Secure Computing Mode) restricts the system calls a container can make, providing an important security layer.",
+      "potential_risk_or_impact": "A compromised container has unrestricted access to system calls, increasing its ability to exploit vulnerabilities and potentially escape the container environment. This drastically increases the attack surface of the host machine.",
+      "solution_suggestion": "Use a restrictive seccomp profile that only allows necessary system calls. Docker provides a default seccomp profile which is generally sufficient for many workloads. You can also create custom profiles tailored to your specific application requirements.",
+      "corrected_line": "seccomp-profile: default"
+    }
+  ]
+}

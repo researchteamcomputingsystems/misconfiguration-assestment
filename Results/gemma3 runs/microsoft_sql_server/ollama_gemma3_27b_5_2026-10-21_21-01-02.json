@@ -1,0 +1,73 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Advanced Options Enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'show advanced options', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling 'show advanced options' allows modification of potentially dangerous server settings that are hidden by default. While sometimes necessary for legitimate configuration, it broadens the attack surface and increases risk if not carefully managed.",
+      "potential_risk_or_impact": "An attacker who gains administrative access could leverage exposed advanced options to further compromise the system or escalate privileges.",
+      "solution_suggestion": "Only enable 'show advanced options' when required for specific configurations. After making necessary changes, consider disabling it again to minimize risk.",
+      "corrected_line": "EXEC sys.sp_configure 'show advanced options', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "xp_cmdshell Enabled then Disabled",
+      "issue_line_content": "EXEC sys.sp_configure 'xp_cmdshell', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "The `xp_cmdshell` extended stored procedure allows SQL Server to execute operating system commands. Enabling this feature poses a significant security risk because it enables arbitrary command execution on the host server.",
+      "potential_risk_or_impact": "An attacker who can inject SQL code could use `xp_cmdshell` to execute malicious commands, potentially gaining full control of the underlying server. This includes reading sensitive data, modifying files, or installing malware.",
+      "solution_suggestion": "Disable `xp_cmdshell` unless absolutely necessary. If it must be enabled for a specific purpose, carefully restrict access and monitor its use.",
+      "corrected_line": "EXEC sys.sp_configure 'xp_cmdshell', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Ole Automation Procedures Enabled then Disabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ole Automation Procedures', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "Enabling Ole Automation Procedures allows SQL Server to interact with OLE automation objects, potentially executing code outside of the database engine's security context.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in OLE automation objects or use them to access restricted resources on the server. It opens up attack vectors like arbitrary file manipulation and remote code execution.",
+      "solution_suggestion": "Disable Ole Automation Procedures unless required for specific functionality. If enabled, restrict access and carefully monitor usage.",
+      "corrected_line": "EXEC sys.sp_configure 'Ole Automation Procedures', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Ad Hoc Distributed Queries Enabled then Disabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "Enabling Ad Hoc Distributed Queries allows SQL Server to connect and query other linked servers without predefined configurations. This can be exploited by attackers if not properly secured.",
+      "potential_risk_or_impact": "An attacker could use ad hoc distributed queries to access sensitive data on linked servers or execute malicious code on those systems. It weakens the security boundary between databases.",
+      "solution_suggestion": "Disable Ad Hoc Distributed Queries unless required for specific functionality. Use predefined, well-secured linked server configurations instead.",
+      "corrected_line": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "CLR Enabled then Disabled",
+      "issue_line_content": "EXEC sys.sp_configure 'clr enabled', 0; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling Common Language Runtime (CLR) integration allows SQL Server to execute .NET code within the database engine. This expands functionality but also introduces security risks.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in CLR assemblies or use them to access restricted resources on the server, including system-level privileges. Maliciously crafted assemblies can bypass standard SQL Server security measures.",
+      "solution_suggestion": "Disable CLR integration unless absolutely necessary. If enabled, carefully audit and control the deployment of CLR assemblies.",
+      "corrected_line": "EXEC sys.sp_configure 'clr enabled', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Cross DB Ownership Chaining Enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'cross db ownership chaining', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "Enabling cross database ownership chaining allows a user with ownership in one database to access objects in another database without explicit permissions. This is considered an insecure practice as it weakens the security boundaries between databases.",
+      "potential_risk_or_impact": "An attacker who gains ownership privileges in one database could potentially escalate those privileges and gain unauthorized access to data or functionality in other databases on the server.",
+      "solution_suggestion": "Disable cross-database ownership chaining. Implement explicit permissions for accessing resources across different databases to maintain strict access control.",
+      "corrected_line": "EXEC sys.sp_configure 'cross db ownership chaining', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Scan for Startup Procedures Enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'scan for startup procs', 1; RECONFIGURE;",
+      "warning_level": "low",
+      "issue_description": "Enabling the scan for startup procedures causes SQL Server to search for and execute procedures marked as startup procedures during server startup. While generally harmless, it can introduce a slight performance overhead and potential risk if untrusted startup procedures are present.",
+      "potential_risk_or_impact": "A malicious or poorly written startup procedure could cause instability or security issues during server startup. The impact is dependent on the specific procedure being executed.",
+      "solution_suggestion": "Review all startup procedures to ensure they are trusted and necessary. Consider disabling this setting if no startup procedures are required."
+    }
+  ]
+}

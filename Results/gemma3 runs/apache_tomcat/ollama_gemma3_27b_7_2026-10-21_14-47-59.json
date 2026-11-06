@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple Connectors with Same Port",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "low",
+      "issue_description": "There are multiple connectors defined using the same port (8080). This might not be an immediate security issue, but can cause ambiguity or unexpected behavior depending on how requests are routed and handled by the application server. It could lead to conflicts if different applications try to bind to the same port.",
+      "potential_risk_or_impact": "Unexpected connection errors, routing issues, or prioritization conflicts among connectors listening on the same port. This may impact availability or performance.",
+      "solution_suggestion": "Review the purpose of each connector and consider using different ports for each one if they serve distinct functions. If the connectors are intended to handle different types of requests, ensure that appropriate routing rules are in place to direct traffic correctly. Carefully assess whether multiple connectors on the same port offer any functional benefit.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "XPoweredBy Header Configuration Mismatch",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The `xpoweredBy` header is set to 'false' in some connectors while set to 'true' in others. This inconsistency can cause unpredictable behavior and could provide unnecessary information about the server technology being used.",
+      "potential_risk_or_impact": "Inconsistent header values may lead to unexpected application behavior or expose server information, which might be exploited by attackers for reconnaissance purposes",
+      "solution_suggestion": "Choose a consistent value for `xpoweredBy` across all connectors.  Generally it is best practice to set it 'false' as exposing such information is not necessary.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "allowTrace Enabled",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The `allowTrace` directive is enabled for one of the connectors, which allows HTTP TRACE requests.  TRACE can be used to collect information about the server configuration and potentially bypass security controls.",
+      "potential_risk_or_impact": "An attacker could use TRACE requests to gather information about the backend server infrastructure or exploit certain vulnerabilities if not properly protected by other mechanisms like a web application firewall (WAF).",
+      "solution_suggestion": "Disable `allowTrace` on all connectors unless it is specifically required for debugging purposes.  If absolutely necessary, ensure appropriate security measures are in place.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unrestricted maxPostSize",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "The `maxPostSize` is set to -1, indicating unlimited POST request size. This could lead to denial of service attacks by allowing attackers to send extremely large requests that exhaust server resources.",
+      "potential_risk_or_impact": "An attacker can exploit this unrestricted setting and launch a denial-of-service attack by sending very large POST requests causing resource exhaustion. It may cause the application server to become unresponsive or crash.",
+      "solution_suggestion": "Set a reasonable limit for `maxPostSize` based on expected application needs. A typical value might be 2MB, but it depends on how the application is used and the resources available. Regularly review and adjust this setting as needed.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"2097152\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged Context",
+      "issue_line_content": "<Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "moderate",
+      "issue_description": "The `privileged` attribute on the context is set to true.  This allows the web application deployed in ROOT context access to internal APIs or resources that a normal, unprivileged web app would not have access to.",
+      "potential_risk_or_impact": "If the web application becomes compromised, an attacker could exploit the privileged access to escalate privileges, compromise other parts of the system, or extract sensitive data. It bypasses security boundaries intended for ordinary applications.",
+      "solution_suggestion": "Remove the `privileged` attribute unless absolutely necessary and clearly understood. Carefully review any code that relies on this privilege before removing it. Ensure proper authorization checks are implemented within the application itself.",
+      "corrected_line": "<Context path=\"\" docBase=\"ROOT\">"
+    }
+  ]
+}

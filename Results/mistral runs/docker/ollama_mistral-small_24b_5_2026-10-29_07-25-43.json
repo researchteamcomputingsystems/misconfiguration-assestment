@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting ICC settings",
+      "issue_line_content": "\"icc\": false, \"icc\": true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting values for the 'icc' setting. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "Conflicting settings may cause the system to behave unpredictably, leading to security vulnerabilities or operational failures.",
+      "solution_suggestion": "Ensure that there is only one value for the 'icc' setting. Remove any duplicate or conflicting entries and verify the intended configuration.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Unset user namespace remapping",
+      "issue_line_content": "\"userns-remap\": \"\",",
+      "warning_level": "moderate",
+      "issue_description": "The 'userns-remap' setting is empty, which means user namespace remapping is not configured. This can lead to security risks if the system relies on user namespaces for isolation.",
+      "potential_risk_or_impact": "Without proper user namespace remapping, containers may have unintended access to host resources, leading to potential privilege escalation or data breaches.",
+      "solution_suggestion": "Configure the 'userns-remap' setting with an appropriate value that matches your security requirements. Ensure that user namespaces are correctly set up for isolation.",
+      "corrected_line": "\"userns-remap\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "New privileges allowed",
+      "issue_line_content": "\"no-new-privileges\": false,",
+      "warning_level": "high",
+      "issue_description": "The 'no-new-privileges' setting is disabled, allowing new privileges to be acquired. This can lead to privilege escalation vulnerabilities.",
+      "potential_risk_or_impact": "An attacker who gains access to a container with this setting enabled could potentially escalate their privileges within the container or on the host system.",
+      "solution_suggestion": "Enable the 'no-new-privileges' setting to prevent containers from acquiring new privileges. This helps mitigate privilege escalation risks.",
+      "corrected_line": "\"no-new-privileges\": true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure registries configured",
+      "issue_line_content": "\"insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The 'insecure-registries' setting includes a registry that is not using TLS, making it vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and modify the data transmitted between the container runtime and the insecure registry, leading to potential data breaches or unauthorized access.",
+      "solution_suggestion": "Remove the insecure registry from the configuration or ensure that it uses TLS for secure communication. Verify that all registries are configured with proper security measures.",
+      "corrected_line": "\"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unconfined seccomp profile",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The 'seccomp-profile' setting is set to 'unconfined', which disables seccomp filtering. This can lead to significant security risks as it allows containers to perform any system call.",
+      "potential_risk_or_impact": "An attacker who gains access to a container with an unconfined seccomp profile could exploit this to perform malicious actions on the host system, leading to data breaches or system compromises.",
+      "solution_suggestion": "Configure the 'seccomp-profile' setting with a secure profile that restricts the system calls available to containers. Ensure that seccomp filtering is enabled for all containers.",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    }
+  ]
+}

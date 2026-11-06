@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PHP display errors are enabled",
+      "issue_line_content": "display_errors = On",
+      "warning_level": "moderate",
+      "issue_description": "Enabling `display_errors` in a production environment exposes potentially sensitive information (e.g., file paths, database connection strings) to users. This can aid attackers in understanding the application's structure and identifying potential vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could use exposed error messages to gather information about the server, application code, or underlying data stores, aiding in reconnaissance and exploitation attempts.",
+      "solution_suggestion": "Disable `display_errors` in production environments. Use logging mechanisms (e.g., `log_errors`) to capture errors for debugging without exposing them to users.",
+      "corrected_line": "display_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PHP startup error display is enabled",
+      "issue_line_content": "display_startup_errors = On",
+      "warning_level": "moderate",
+      "issue_description": "Similar to `display_errors`, enabling `display_startup_errors` reveals internal server details during PHP initialization, potentially providing valuable information to attackers.",
+      "potential_risk_or_impact": "Attackers can gain insights into the system configuration and identify potential weaknesses from startup error messages.",
+      "solution_suggestion": "Disable `display_startup_errors` in production environments. Review server logs for startup errors instead.",
+      "corrected_line": "display_startup_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "allow_url_fopen is enabled",
+      "issue_line_content": "allow_url_fopen = On",
+      "warning_level": "moderate",
+      "issue_description": "`allow_url_fopen` allows PHP to include files from remote URLs. This can pose a security risk if the external resource is compromised or malicious, potentially leading to remote code execution.",
+      "potential_risk_or_impact": "An attacker could host a malicious file on a remote server and then use `allow_url_fopen` to include it in the application, executing arbitrary code on the server. It can also be used for Server-Side Request Forgery (SSRF).",
+      "solution_suggestion": "Disable `allow_url_fopen` unless absolutely necessary. Use more secure alternatives like cURL or file_get_contents with proper validation and sanitization.",
+      "corrected_line": "allow_url_fopen = Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "allow_url_include is enabled",
+      "issue_line_content": "allow_url_include = On",
+      "warning_level": "high",
+      "issue_description": "`allow_url_include` allows PHP to include files from remote URLs, similar to `allow_url_fopen`. This directive has significant security implications and is highly discouraged due to the risk of Remote Code Execution (RCE).",
+      "potential_risk_or_impact": "An attacker can host a malicious PHP file on an external server and use this setting to inject arbitrary code into your application. It's one of the most dangerous PHP configurations.",
+      "solution_suggestion": "Disable `allow_url_include` immediately. There are very few legitimate uses for this directive, and the risks far outweigh any potential benefits.",
+      "corrected_line": "allow_url_include = Off"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "enable_dl is enabled",
+      "issue_line_content": "enable_dl = On",
+      "warning_level": "moderate",
+      "issue_description": "`enable_dl` allows PHP to dynamically load extensions using the `dl()` function. While useful for development, this poses a security risk in production environments.",
+      "potential_risk_or_impact": "An attacker could potentially upload and execute malicious extensions, gaining control of the server or compromising sensitive data.",
+      "solution_suggestion": "Disable `enable_dl` in production environments to prevent unauthorized extension loading. Pre-install all required extensions during deployment.",
+      "corrected_line": "enable_dl = Off"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "session.cookie_httponly is set to 0",
+      "issue_line_content": "session.cookie_httponly = 0",
+      "warning_level": "moderate",
+      "issue_description": "`session.cookie_httponly` should be set to `1` to prevent JavaScript from accessing the session cookie. When set to `0`, client-side scripts can steal the session ID, potentially leading to session hijacking.",
+      "potential_risk_or_impact": "An attacker could inject malicious JavaScript code into a website or use cross-site scripting (XSS) attacks to steal the user's session ID and gain unauthorized access to their account.",
+      "solution_suggestion": "Set `session.cookie_httponly = 1` to enhance session security. This prevents client-side scripts from accessing the session cookie, mitigating XSS risks.",
+      "corrected_line": "session.cookie_httponly = 1"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Conflicting expose_php settings",
+      "issue_line_content": "expose_php = Off\nexpose_php = On",
+      "warning_level": "low",
+      "issue_description": "The directive `expose_php` is defined multiple times with conflicting values. The last setting will be used, but this practice can lead to confusion and unexpected behavior.",
+      "potential_risk_or_impact": "While the final value of 'On' isn't a critical vulnerability in itself, these kind of contradictions introduces instability",
+      "solution_suggestion": "Remove any redundant declarations for `expose_php`, ensuring only one definition exists and its value is consistent.",
+      "corrected_line": "expose_php = Off"
+    }
+  ]
+}

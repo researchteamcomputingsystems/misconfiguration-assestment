@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Configuration conflict in 'icc' setting",
+      "issue_line_content": "\"icc\": false, \"icc\": true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting values for the 'icc' setting. This can lead to unpredictable behavior as it is unclear which value will be applied.",
+      "potential_risk_or_impact": "Unpredictable behavior in the system due to conflicting settings, potentially leading to operational issues or security vulnerabilities if the correct setting is not enforced.",
+      "solution_suggestion": "Ensure that only one value for 'icc' is present in the configuration file. Remove any duplicate entries and verify the intended setting.",
+      "corrected_line": "\"icc\": true"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Unsafe user namespace remapping",
+      "issue_line_content": "\"userns-remap\": \"default\", \"userns-remap\": \"\"",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting values for the 'userns-remap' setting. Additionally, an empty value is specified which can disable user namespace remapping entirely.",
+      "potential_risk_or_impact": "Disabling user namespace remapping can expose the host system to security risks if containers are not properly isolated from each other and the host.",
+      "solution_suggestion": "Ensure that 'userns-remap' is set to a valid value or remove it entirely if not needed. Verify the intended isolation strategy for containers.",
+      "corrected_line": "\"userns-remap\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "No new privileges setting disabled",
+      "issue_line_content": "\"no-new-privileges\": false",
+      "warning_level": "high",
+      "issue_description": "The 'no-new-privileges' setting is disabled, allowing containers to gain additional privileges.",
+      "potential_risk_or_impact": "Containers with elevated privileges can potentially exploit vulnerabilities in the host system or other containers, leading to unauthorized access and data breaches.",
+      "solution_suggestion": "Enable 'no-new-privileges' to prevent containers from gaining additional privileges beyond what is explicitly granted.",
+      "corrected_line": "\"no-new-privileges\": true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure registries configuration",
+      "issue_line_content": "\"insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The 'insecure-registries' setting allows communication with an insecure registry, which can expose sensitive data during transmission.",
+      "potential_risk_or_impact": "Sensitive information such as container images and credentials can be intercepted by attackers if transmitted over unencrypted channels.",
+      "solution_suggestion": "Remove the 'insecure-registries' setting or ensure that communication with registries is encrypted using TLS/SSL. Verify that all registry communications are secure.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unconfined seccomp profile",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The 'seccomp-profile' is set to 'unconfined', which disables all seccomp filtering and allows containers to perform any system call.",
+      "potential_risk_or_impact": "Containers can exploit this setting to perform unauthorized actions on the host system, leading to potential security breaches and data loss.",
+      "solution_suggestion": "Set 'seccomp-profile' to a secure profile such as 'default' or a custom profile that restricts system calls based on the container's requirements. Verify that seccomp filtering is enabled.",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    }
+  ]
+}

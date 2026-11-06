@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Encryption Requirements",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The `SQLNET.ENCRYPTION_SERVER` parameter is set to 'REQUIRED' initially, mandating encryption for all server-side connections. However, it is subsequently set to 'REJECTED', effectively disabling the requirement and creating a conflict in configuration. The last definition will take precedence resulting in no required encryption.",
+      "potential_risk_or_impact": "Data transmitted between the client and server may be vulnerable to interception and manipulation if encryption is not enforced.  This could lead to credential theft, data breaches, or unauthorized access to sensitive information.",
+      "solution_suggestion": "Review and correct the conflicting settings. Determine whether encryption should be mandatory ('REQUIRED') or optional/disabled ('REJECTED'). Remove one of the conflicting definitions to ensure a clear, consistent configuration. If encryption is desired, ensure it's set to 'REQUIRED'.",
+      "corrected_line": "SQLNET.ENCRYPTION_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure Encryption Types - DES/DES40",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configured encryption types include Data Encryption Standard (DES) and its weaker variant DES40. These algorithms are considered cryptographically broken due to their short key lengths. They provide insufficient protection against modern attacks.",
+      "potential_risk_or_impact": "Attackers can easily break DES/DES40 encryption, allowing them to decrypt sensitive data transmitted over the network or stored at rest.  This could compromise confidential information like usernames, passwords, and other critical business data.",
+      "solution_suggestion": "Replace DES and DES40 with stronger encryption algorithms such as AES256, AES192, or AES128 (as also defined elsewhere in the configuration). Prioritize AES-GCM for authenticated encryption where possible. Ensure client applications are compatible with the chosen algorithm.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256)"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Checksum Requirements",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The `SQLNET.CRYPTO_CHECKSUM_SERVER` parameter is initially set to 'REQUIRED', but then is later reset to 'REJECTED'. This creates a conflict, where the last setting overrides the first meaning checksums will not be required.",
+      "potential_risk_or_impact": "Without crypto checksums, it’s possible for an attacker to modify network traffic without detection, potentially leading to data corruption or man-in-the-middle attacks. Data integrity is compromised",
+      "solution_suggestion": "Review and correct the conflicting settings. Ensure that a consistent value is used. If data integrity is important, set this parameter to 'REQUIRED'. Remove any other configuration of this setting.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure Allowed Logon Version",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "moderate",
+      "issue_description": "The `SQLNET.ALLOWED_LOGON_VERSION_SERVER` parameter is set to 8, allowing connections using older Oracle Net protocols (version 8 and below).  These older versions may have known vulnerabilities or lack modern security features.",
+      "potential_risk_or_impact": "Allowing older logon versions increases the attack surface by enabling potentially vulnerable connection methods. An attacker could exploit weaknesses in these older protocols to compromise database access. It also impacts compatibility with more recent client versions which might default to newer (more secure) login protocols",
+      "solution_suggestion": "Restrict `SQLNET.ALLOWED_LOGON_VERSION_SERVER` to the minimum supported version required by your applications, ideally 12 or higher. Ensure that all clients are updated to use modern logon methods.",
+      "corrected_line": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Client Authentication Disabled",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = FALSE",
+      "warning_level": "moderate",
+      "issue_description": "The `SSL_CLIENT_AUTHENTICATION` parameter is set to 'FALSE', meaning the server does not require clients to present SSL certificates for authentication. This could increase risk by allowing unauthorized access.",
+      "potential_risk_or_impact": "An attacker may be able to connect to the database server without providing valid credentials, potentially gaining unauthorized access or performing malicious activities if other security measures are insufficient",
+      "solution_suggestion": "If client certificate authentication is supported and desired, set this parameter to 'TRUE' to enforce mutual TLS authentication. Consider the operational implications of requiring clients to present certificates.",
+      "corrected_line": "SSL_CLIENT_AUTHENTICATION = TRUE"
+    }
+  ]
+}

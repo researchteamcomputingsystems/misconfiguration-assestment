@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting authorization modes",
+      "issue_line_content": "--authorization-mode=Node,RBAC",
+      "warning_level": "moderate",
+      "issue_description": "The configuration specifies multiple and conflicting authorization modes: Node, RBAC, AlwaysAllow. This can lead to unpredictable behavior and potential security vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could exploit the conflict in authorization modes to gain unauthorized access or bypass security controls.",
+      "solution_suggestion": "Choose a single, appropriate authorization mode based on your security requirements. Ensure that all conflicting directives are removed.",
+      "corrected_line": "--authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting anonymous authentication settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting directives for anonymous authentication: both --anonymous-auth=false and --anonymous-auth=true are present. This can lead to unpredictable behavior.",
+      "potential_risk_or_impact": "An attacker could exploit the conflict in anonymous authentication settings to gain unauthorized access or bypass security controls.",
+      "solution_suggestion": "Choose a single, appropriate setting for anonymous authentication based on your security requirements. Ensure that all conflicting directives are removed.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting profiling settings",
+      "issue_line_content": "--profiling=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting directives for profiling: both --profiling=false and --profiling=true are present. This can lead to unpredictable behavior.",
+      "potential_risk_or_impact": "An attacker could exploit the conflict in profiling settings to gain unauthorized access or bypass security controls.",
+      "solution_suggestion": "Choose a single, appropriate setting for profiling based on your operational requirements. Ensure that all conflicting directives are removed.",
+      "corrected_line": "--profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Service account lookup disabled",
+      "issue_line_content": "--service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "The service account lookup is disabled, which can lead to issues with authentication and authorization for service accounts.",
+      "potential_risk_or_impact": "Disabling service account lookup can result in unauthorized access or improper functioning of services that rely on service accounts.",
+      "solution_suggestion": "Enable service account lookup unless there is a specific reason to disable it. Ensure that all services relying on service accounts are properly configured.",
+      "corrected_line": "--service-account-lookup=true"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Host network enabled",
+      "issue_line_content": "hostNetwork: true",
+      "warning_level": "moderate",
+      "issue_description": "The pod is configured to use the host's network stack, which can expose it to security risks and reduce isolation.",
+      "potential_risk_or_impact": "An attacker could exploit this configuration to gain access to the host network or other pods running on the same node.",
+      "solution_suggestion": "Disable host network unless absolutely necessary. Ensure proper network policies are in place to restrict access.",
+      "corrected_line": ""
+    }
+  ]
+}

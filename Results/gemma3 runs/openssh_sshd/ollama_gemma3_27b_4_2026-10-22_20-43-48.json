@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting PermitRootLogin directives",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for `PermitRootLogin`. It is first set to 'no' and later set to 'yes'. The last occurrence of the directive will take precedence, which in this case enables direct root login.",
+      "potential_risk_or_impact": "Enabling direct root login exposes the system to increased risk of compromise. An attacker who obtains or guesses the root password gains immediate administrative access.",
+      "solution_suggestion": "Remove the first `PermitRootLogin no` line to ensure that the last directive is honored, and keep only `PermitRootLogin yes`. However, it's strongly recommended to change this to 'no' for security best practices. If you need root access, use other methods such as sudo after logging in with a regular user account.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PermitEmptyPasswords enabled",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The `PermitEmptyPasswords` directive is set to 'yes', allowing accounts with empty passwords to authenticate. This poses a severe security risk.",
+      "potential_risk_or_impact": "An attacker can gain unauthorized access to the system simply by attempting to connect using an account with no password, especially if combined with default credentials or common usernames.",
+      "solution_suggestion": "Immediately disable `PermitEmptyPasswords` and enforce strong passwords for all accounts. This is a critical security hardening step.",
+      "corrected_line": "PermitEmptyPasswords no"
+    }
+  ]
+}

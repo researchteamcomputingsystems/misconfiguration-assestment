@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting bind-address directives",
+      "issue_line_content": "bind-address = 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains multiple `bind-address` directives with conflicting values (127.0.0.1 and 0.0.0.0). The last defined directive, `bind-address = 0.0.0.0`, will take effect, which binds the MariaDB server to all interfaces.",
+      "potential_risk_or_impact": "Binding to all interfaces (0.0.0.0) exposes the MariaDB server to external networks if a firewall is not properly configured. This can lead to unauthorized access and potential compromise of sensitive data.",
+      "solution_suggestion": "Review network requirements and explicitly define only one `bind-address`. If external access isn't necessary, bind to 127.0.0.1 for local connections only.  If remote access is required, carefully configure a firewall (e.g., iptables, firewalld) to restrict access to the MariaDB port (typically 3306) to trusted networks or hosts.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure TLS version enabled",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "moderate",
+      "issue_description": "The `tls-version` directive includes TLS 1.0 and TLS 1.1 which are considered insecure due to known vulnerabilities. While TLS 1.2 is acceptable, it’s best practice to enforce TLS 1.2 or higher.",
+      "potential_risk_or_impact": "Using outdated TLS versions makes the MariaDB server vulnerable to man-in-the-middle attacks and other exploits that target weaknesses in older protocols. Attackers could potentially decrypt sensitive data transmitted between the client and the server.",
+      "solution_suggestion": "Configure `tls-version` to only allow TLS 1.2 or higher (TLS 1.3 is recommended when supported by both the server and clients).",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Empty secure-file-priv setting",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "moderate",
+      "issue_description": "The `secure-file-priv` directive is empty, effectively disabling the restriction on files that can be imported or exported using statements like LOAD DATA INFILE and SELECT ... INTO OUTFILE.  This allows any file readable by the MariaDB server process to be accessed for these operations.",
+      "potential_risk_or_impact": "An attacker could exploit this configuration to read arbitrary files on the server, potentially exposing sensitive data like passwords or configuration files. They could also write to arbitrary locations if the user has appropriate permissions.",
+      "solution_suggestion": "Set `secure-file-priv` to a specific directory path that only allows access to safe and necessary files for import/export operations. The specified directory should have restrictive permissions.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "local-infile enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The `local_infile` setting is enabled. This allows clients to request that the server read files from the client machine, which introduces a potential security risk.",
+      "potential_risk_or_impact": "If an attacker can connect to the MariaDB server, they may be able to leverage the local-infile feature to gain access to sensitive files on the server by sending malicious file requests. This is particularly dangerous in environments where untrusted clients have network connectivity to the database server.",
+      "solution_suggestion": "Disable `local_infile` unless it's absolutely necessary for specific application requirements. If it must be enabled, carefully consider the implications and implement appropriate security measures like limiting client access and validating file paths.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "skip-log-warnings directive",
+      "issue_line_content": "skip-log-warnings",
+      "warning_level": "low",
+      "issue_description": "The `skip-log-warnings` directive suppresses warning messages in the MariaDB error log. While this reduces noise, it can also mask important issues that may indicate misconfigurations or potential security vulnerabilities.",
+      "potential_risk_or_impact": "Important system issues are not logged and could go unnoticed for extended periods of time, potentially delaying detection and remediation of critical problems.",
+      "solution_suggestion": "Avoid using `skip-log-warnings` unless absolutely necessary. Consider reviewing the logs regularly to identify and address any warnings that may arise. If the warnings are related to known benign issues, consider addressing them directly instead of suppressing them.",
+      "corrected_line": ""
+    }
+  ]
+}

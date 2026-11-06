@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Duplicate and conflicting allow_weak_crypto settings",
+      "issue_line_content": "allow_weak_crypto = false\nallow_weak_crypto = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains two conflicting directives for allow_weak_crypto, which can lead to unpredictable behavior. The first directive sets it to false, while the second sets it to true.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to potentially use weak cryptographic algorithms, leading to a compromise of confidentiality and integrity.",
+      "solution_suggestion": "Remove one of the conflicting directives to ensure a consistent configuration. It is recommended to set allow_weak_crypto to false to enforce stronger cryptographic standards.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Use of weak encryption types",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration specifies the use of DES-based encryption types, which are considered weak and vulnerable to attacks.",
+      "potential_risk_or_impact": "An attacker could exploit these weak encryption types to decrypt sensitive information, leading to a breach of confidentiality.",
+      "solution_suggestion": "Update the permitted_enctypes directive to include stronger encryption algorithms. For example, use aes256-cts-hmac-sha1-96 or other modern encryption types supported by your Kerberos implementation.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Duplicate and conflicting rdns settings",
+      "issue_line_content": "rdns = false\nrdns = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains two conflicting directives for rdns, which can lead to unpredictable behavior. The first directive sets it to false, while the second sets it to true.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to potentially bypass reverse DNS checks, leading to a compromise of authentication mechanisms.",
+      "solution_suggestion": "Remove one of the conflicting directives to ensure a consistent configuration. It is recommended to set rdns to false if reverse DNS lookups are not required for your environment.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Excessive ticket lifetime",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "The ticket lifetime is set to 7 days, which is excessively long. A longer ticket lifetime increases the window of opportunity for an attacker to use a compromised ticket.",
+      "potential_risk_or_impact": "An attacker who obtains a valid Kerberos ticket could use it for unauthorized access over an extended period.",
+      "solution_suggestion": "Reduce the ticket_lifetime to a shorter duration, such as 10 hours (10h), to limit the exposure window in case of a compromised ticket.",
+      "corrected_line": ""
+    }
+  ]
+}

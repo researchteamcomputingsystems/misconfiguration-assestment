@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting allow_weak_crypto directives",
+      "issue_line_content": "allow_weak_crypto = false",
+      "warning_level": "moderate",
+      "issue_description": "The 'allow_weak_crypto' directive is defined multiple times with conflicting values (false then true). The last definition will take precedence, effectively allowing weak cryptographic types. This can weaken the overall security of Kerberos authentication.",
+      "potential_risk_or_impact": "An attacker could potentially exploit weaker encryption algorithms to compromise Kerberos tickets or perform man-in-the-middle attacks if clients are configured to use those algorithms.",
+      "solution_suggestion": "Remove the duplicate and conflicting 'allow_weak_crypto' directives. Decide whether weak cryptographic types should be allowed based on security policy and interoperability requirements, then set the directive accordingly. If strong cryptography is desired, ensure 'allow_weak_crypto = false' remains the sole setting.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Permitted Enctypes include DES",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The permitted enctypes list includes DES-CBC-CRC and DES-CBC-MD5, which are considered weak and vulnerable cryptographic algorithms. These should be avoided due to their susceptibility to known attacks.",
+      "potential_risk_or_impact": "An attacker could potentially crack Kerberos tickets encrypted with DES due to its short key length, compromising user authentication and allowing unauthorized access.",
+      "solution_suggestion": "Remove DES-CBC-CRC and DES-CBC-MD5 from the permitted enctypes list. Prioritize stronger encryption types such as AES-256-CTS-HMAC-SHA1-96 or newer algorithms. Ensure all clients and servers support the new configuration before making changes.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha1-96"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "rdns setting inconsistency",
+      "issue_line_content": "rdns = true",
+      "warning_level": "low",
+      "issue_description": "The 'rdns' directive is set to both false and true in the configuration. The last definition takes precedence, which sets it to true but may not be intentional.",
+      "potential_risk_or_impact": "This inconsistency could lead to unexpected behavior with reverse DNS lookups, potentially impacting logging or auditing mechanisms.",
+      "solution_suggestion": "Review the intended 'rdns' setting and ensure only one value is specified. Choose either enable (true) or disable (false) based on your environment’s requirements.",
+      "corrected_line": "rdns = false"
+    }
+  ]
+}

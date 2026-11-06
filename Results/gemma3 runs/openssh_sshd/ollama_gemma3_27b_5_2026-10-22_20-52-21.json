@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting PermitRootLogin directives",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The SSH configuration contains conflicting `PermitRootLogin` directives. The first instance sets it to 'no', and the second sets it to 'yes'.  The last defined directive takes precedence, resulting in root login being permitted.",
+      "potential_risk_or_impact": "An attacker who obtains or successfully guesses root authentication credentials could immediately gain full administrative access to the system. It also increases the exposure of the most privileged account to remote authentication attacks.",
+      "solution_suggestion": "Remove the first `PermitRootLogin no` line and ensure that only `PermitRootLogin no` exists in the configuration file to explicitly disable direct root login.  Verify that a working administrative account exists before applying this change.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PermitEmptyPasswords enabled",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The `PermitEmptyPasswords` directive is set to 'yes', which allows accounts with empty passwords to authenticate via SSH. This is a critical security risk.",
+      "potential_risk_or_impact": "An attacker can gain access to the system using an account that has no password, even if they do not know any valid credentials. This is particularly dangerous in environments where accounts are created without explicitly setting passwords.",
+      "solution_suggestion": "Set `PermitEmptyPasswords` to 'no' immediately to prevent authentication with empty passwords.  Ensure all user accounts have strong, non-empty passwords.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "X11Forwarding enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "The `X11Forwarding` directive is enabled, allowing users to forward X11 connections over SSH. While this functionality can be useful, it also introduces security risks.",
+      "potential_risk_or_impact": "If a user's local X11 server is compromised, an attacker could potentially intercept or manipulate the forwarded X11 session, gaining access to applications and data running on the remote system.",
+      "solution_suggestion": "Disable `X11Forwarding` unless it is explicitly required. If necessary, restrict X11 forwarding to trusted users using firewall rules or other access controls.",
+      "corrected_line": "X11Forwarding no"
+    }
+  ]
+}

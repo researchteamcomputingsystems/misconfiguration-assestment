@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting authorization modes",
+      "issue_line_content": "--authorization-mode=Node,RBAC",
+      "warning_level": "moderate",
+      "issue_description": "The configuration specifies multiple conflicting authorization modes: Node, RBAC and AlwaysAllow. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit the conflict in authorization modes to gain unauthorized access or bypass security controls.",
+      "solution_suggestion": "Choose a single appropriate authorization mode based on your security requirements and remove the conflicting directives. Ensure that RBAC is configured correctly if it is chosen as the primary mode.",
+      "corrected_line": "--authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting anonymous authentication settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting directives for anonymous authentication: both --anonymous-auth=false and --anonymous-auth=true are present. This can lead to unpredictable behavior.",
+      "potential_risk_or_impact": "An attacker could exploit the conflict in anonymous authentication settings to gain unauthorized access or bypass security controls.",
+      "solution_suggestion": "Remove one of the conflicting directives to ensure a consistent configuration. Disable anonymous authentication by keeping --anonymous-auth=false.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting profiling settings",
+      "issue_line_content": "--profiling=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting directives for profiling: both --profiling=false and --profiling=true are present. This can lead to unpredictable behavior.",
+      "potential_risk_or_impact": "An attacker could exploit the conflict in profiling settings to gain unauthorized access or bypass security controls.",
+      "solution_suggestion": "Remove one of the conflicting directives to ensure a consistent configuration. Disable profiling by keeping --profiling=false.",
+      "corrected_line": "--profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Service account lookup disabled",
+      "issue_line_content": "--service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "The service account lookup is disabled, which can lead to issues with authentication and authorization for service accounts.",
+      "potential_risk_or_impact": "Disabling service account lookup can result in unauthorized access or improper functioning of services that rely on service accounts.",
+      "solution_suggestion": "Enable service account lookup by setting --service-account-lookup=true unless there is a specific reason to disable it. Ensure that service accounts are properly configured and managed.",
+      "corrected_line": "--service-account-lookup=true"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Audit log path set to null",
+      "issue_line_content": "--audit-log-path=-",
+      "warning_level": "moderate",
+      "issue_description": "The audit log path is set to null, which means audit logs will not be written. This can lead to insufficient auditing and monitoring of security events.",
+      "potential_risk_or_impact": "Without proper audit logging, it becomes difficult to detect and investigate security incidents or unauthorized activities.",
+      "solution_suggestion": "Set a valid path for the audit log to ensure that audit logs are written. Ensure that the log file has appropriate permissions and is regularly monitored.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Host network enabled",
+      "issue_line_content": "hostNetwork: true",
+      "warning_level": "moderate",
+      "issue_description": "The pod is configured to use the host network, which can expose it to security risks and reduce isolation between pods.",
+      "potential_risk_or_impact": "Using the host network can allow an attacker to access other services on the host or exploit vulnerabilities in the host network stack.",
+      "solution_suggestion": "Disable host network mode unless absolutely necessary. Ensure that the pod uses a separate network namespace for better isolation and security.",
+      "corrected_line": ""
+    }
+  ]
+}

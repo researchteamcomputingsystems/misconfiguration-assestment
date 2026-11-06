@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Encryption Requirements",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The configuration sets `SQLNET.ENCRYPTION_SERVER` to 'REQUIRED' and then again to 'REJECTED'. This creates a conflict, where the database will likely not enforce encryption because of the last defined value. Oracle reads parameters from top to bottom.",
+      "potential_risk_or_impact": "Sensitive data transmitted between the client and server may be exposed in plaintext if encryption is not enforced.  This could lead to credential theft, data breaches, or man-in-the-middle attacks.",
+      "solution_suggestion": "Remove the line `SQLNET.ENCRYPTION_SERVER = REJECTED`. Ensure the intended behavior of required encryption is present throughout all relevant configuration files.",
+      "corrected_line": "SQLNET.ENCRYPTION_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Deprecated Encryption Algorithms",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration specifies DES and DES40 as acceptable encryption algorithms. These algorithms are considered weak and vulnerable to brute-force attacks due to their short key lengths.",
+      "potential_risk_or_impact": "Attackers could potentially decrypt sensitive data transmitted over the network, compromising confidentiality and integrity.",
+      "solution_suggestion": "Remove DES and DES40 from `SQLNET.ENCRYPTION_TYPES_SERVER`. Replace them with stronger algorithms such as AES256, AES192, or AES128. Prioritize AES-GCM for authenticated encryption where possible.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Checksum Requirements",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_SERVER = REJECTED",
+      "warning_level": "moderate",
+      "issue_description": "The configuration sets `SQLNET.CRYPTO_CHECKSUM_SERVER` to 'REJECTED', disabling cryptographic checksums for data integrity.",
+      "potential_risk_or_impact": "Without cryptographic checksums, it's possible for attackers to manipulate data in transit without detection, potentially leading to data corruption or unauthorized modifications.",
+      "solution_suggestion": "Set `SQLNET.CRYPTO_CHECKSUM_SERVER` to 'REQUIRED' to enable data integrity protection. Choose appropriate checksum types from the `SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER` parameter.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure Logon Version Allowed",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "moderate",
+      "issue_description": "The configuration allows logon version 8, which is an older and less secure version of the Oracle Net protocol. It can be vulnerable to certain attacks.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in older protocols to compromise the database server or intercept sensitive data.",
+      "solution_suggestion": "Set `SQLNET.ALLOWED_LOGON_VERSION_SERVER` to 12 (or higher, if supported) to enforce a more secure protocol version. Verify compatibility with client applications before making this change.",
+      "corrected_line": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Client Authentication Disabled",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = FALSE",
+      "warning_level": "low",
+      "issue_description": "Disabling client authentication allows any client with network access to connect to the database server using SSL/TLS, without requiring a valid certificate for client-side identification.",
+      "potential_risk_or_impact": "An attacker could potentially impersonate a legitimate client if they can establish an SSL/TLS connection. This is less of a risk if other authentication mechanisms are in place and sufficiently strong.",
+      "solution_suggestion": "If possible, enable SSL client authentication (`SSL_CLIENT_AUTHENTICATION = TRUE`) and require clients to present valid certificates for identification. If client authentication is not required, ensure that other robust authentication methods (e.g., database passwords) are used.",
+      "corrected_line": "SSL_CLIENT_AUTHENTICATION = TRUE"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting ServerTokens directives",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'ServerTokens' directives. The initial directive sets it to 'Prod', which minimizes information disclosure, while the later directive changes it to 'Full', revealing extensive server information. The last defined value takes precedence, overriding the intended security benefit of the first setting.",
+      "potential_risk_or_impact": "Exposing detailed server version information can aid attackers in identifying known vulnerabilities and crafting targeted exploits. It also assists reconnaissance efforts by providing details about the server's software stack.",
+      "solution_suggestion": "Standardize on a single 'ServerTokens' directive that aligns with your security goals. For maximum security, use 'Prod'. If debugging or specific functionality requires more information, consider using 'OS' as a compromise, but avoid 'Full' in production environments.  Remove the initial conflicting entry.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting ServerSignature directives",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'ServerSignature' directives. The initial directive sets it to 'Off', which disables the display of server version and contact information in error pages, while the later directive changes it to 'On', enabling this potentially sensitive information disclosure. The last defined value takes precedence.",
+      "potential_risk_or_impact": "Enabling 'ServerSignature' exposes valuable information about the server software and system administrator, aiding attackers in reconnaissance and targeted attacks.",
+      "solution_suggestion": "Standardize on a single 'ServerSignature' directive. For enhanced security, set it to 'Off' to prevent information disclosure.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting TraceEnable directives",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'TraceEnable' directives. The initial directive sets it to 'Off', which disables HTTP TRACE method, while the later directive changes it to 'On'. The last defined value takes precedence.",
+      "potential_risk_or_impact": "Enabling Trace can allow attackers to retrieve sensitive information from server headers, potentially revealing details about internal workings or user sessions.",
+      "solution_suggestion": "Standardize on a single 'TraceEnable' directive. For enhanced security, set it to 'Off'.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "AllowOverride All is permissive",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "moderate",
+      "issue_description": "The 'AllowOverride All' directive allows any '.htaccess' file to override server configuration settings. This can introduce security vulnerabilities if untrusted users are able to modify these files, or if improperly configured directives within them compromise the server.",
+      "potential_risk_or_impact": "Attackers could potentially exploit misconfigured '.htaccess' files to gain unauthorized access, escalate privileges, or disrupt service availability. It also creates operational complexity and can lead to unexpected behavior due to cascading overrides.",
+      "solution_suggestion": "Restrict 'AllowOverride' to only the directives that are absolutely necessary for your application. Consider using Apache's configuration files directly instead of relying on '.htaccess' files whenever possible. If '.htaccess' is required, carefully audit its contents for potential security issues and limit access to it appropriately.",
+      "corrected_line": "AllowOverride None"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Options Indexes Includes ExecCGI enables potentially dangerous features",
+      "issue_line_content": "Options Indexes Includes ExecCGI",
+      "warning_level": "moderate",
+      "issue_description": "The 'Options' directive includes 'Indexes', which allows directory listing, and 'ExecCGI', which enables execution of CGI scripts. These options can introduce security risks if not carefully managed.",
+      "potential_risk_or_impact": "'Indexes' could expose sensitive files or directories to unauthorized users. 'ExecCGI' can be exploited by attackers to execute arbitrary code on the server if vulnerable CGI scripts are present.",
+      "solution_suggestion": "Disable unnecessary options in the 'Options' directive. For example, if directory listing is not required, remove 'Indexes'.  If CGI execution is needed, ensure that all CGI scripts are securely coded and properly validated to prevent injection attacks. Consider using more modern technologies like PHP or Python instead of CGI.",
+      "corrected_line": "Options None"
+    }
+  ]
+}

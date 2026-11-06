@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB server is bound to all network interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to listen on all network interfaces, which exposes it to potential attacks from any network-connected device.",
+      "potential_risk_or_impact": "An attacker could attempt to exploit vulnerabilities in the MariaDB service if it is exposed to untrusted networks. This increases the risk of unauthorized access and data breaches.",
+      "solution_suggestion": "Restrict the bind-address directive to specific network interfaces or IP addresses that are trusted and necessary for database operations. Ensure that the server is not accessible from public networks unless absolutely required.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local infile loading is enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The local-infile directive allows clients to read files from the server's filesystem, which can be exploited for unauthorized data access or information disclosure.",
+      "potential_risk_or_impact": "An attacker with database access could potentially read sensitive files on the server if they know the file path. This poses a risk of data leakage and unauthorized access to system files.",
+      "solution_suggestion": "Disable local-infile loading unless it is absolutely necessary for your application. If enabled, ensure that the MariaDB user has minimal privileges and that the filesystem permissions are tightly controlled.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Symbolic links are not skipped",
+      "issue_line_content": "",
+      "warning_level": "moderate",
+      "issue_description": "The skip-symbolic-links directive is commented out, which means symbolic links in the data directory could be followed. This can lead to unauthorized access or manipulation of files outside the intended directory.",
+      "potential_risk_or_impact": "An attacker with database access could potentially manipulate symbolic links to read or write files outside the intended directory, leading to unauthorized access or data corruption.",
+      "solution_suggestion": "Ensure that the skip-symbolic-links directive is enabled to prevent following symbolic links in the data directory. This helps mitigate the risk of unauthorized file access and manipulation.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Secure file privilege path is not set",
+      "issue_line_content": "secure-file-priv = ",
+      "warning_level": "moderate",
+      "issue_description": "The secure-file-priv directive is empty, which means that the server does not restrict the location of files that can be loaded or exported using LOAD DATA INFILE and SELECT ... INTO OUTFILE statements.",
+      "potential_risk_or_impact": "An attacker with database access could potentially load or export files from arbitrary locations on the filesystem, leading to unauthorized data access or information disclosure.",
+      "solution_suggestion": "Set the secure-file-priv directive to a specific directory that is tightly controlled and not accessible by unauthorized users. This helps mitigate the risk of unauthorized file access and manipulation.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "DNS resolution is enabled",
+      "issue_line_content": "skip-name-resolve",
+      "warning_level": "moderate",
+      "issue_description": "The skip-name-resolve directive is commented out, which means that the server performs DNS lookups for client connections. This can lead to performance issues and potential security risks if the DNS resolver is compromised.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in the DNS resolver or perform DNS spoofing attacks to redirect traffic or gain unauthorized access to the database.",
+      "solution_suggestion": "Enable the skip-name-resolve directive to disable DNS lookups for client connections. This helps improve performance and reduces the risk of DNS-related security issues.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "TLS versions include obsolete protocols",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "moderate",
+      "issue_description": "The tls-version directive includes TLSv1.0 and TLSv1.1, which are obsolete and have known vulnerabilities. These protocols should be disabled to enhance security.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these outdated protocols to perform man-in-the-middle attacks or decrypt encrypted communications.",
+      "solution_suggestion": "Update the tls-version directive to include only TLSv1.2 and higher, which are more secure. Ensure that all clients support the updated TLS versions.",
+      "corrected_line": "tls-version = TLSv1.2"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Log warnings are skipped",
+      "issue_line_content": "skip-log-warnings",
+      "warning_level": "low",
+      "issue_description": "The skip-log-warnings directive is enabled, which means that warning messages in the error log are suppressed. This can make it difficult to diagnose and troubleshoot issues.",
+      "potential_risk_or_impact": "Suppressing warning messages can lead to undetected security issues or operational problems, as important information may be missed.",
+      "solution_suggestion": "Disable the skip-log-warnings directive to ensure that all warning messages are logged. Regularly review the error log for any potential security issues or operational concerns.",
+      "corrected_line": ""
+    }
+  ]
+}

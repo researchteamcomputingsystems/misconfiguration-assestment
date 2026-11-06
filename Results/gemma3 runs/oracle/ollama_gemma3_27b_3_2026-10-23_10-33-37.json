@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Encryption Requirements",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED",
+      "warning_level": "high",
+      "issue_description": "The `SQLNET.ENCRYPTION_SERVER` parameter is set to `REQUIRED`, indicating that all connections must be encrypted. However, it's also set to `REJECTED` later in the file, creating a contradiction. The database will likely prioritize the last setting encountered, resulting in encryption not being enforced.",
+      "potential_risk_or_impact": "Data transmitted between the client and server may be exposed to eavesdropping or tampering if encryption is unexpectedly disabled, leading to confidentiality and integrity breaches.",
+      "solution_suggestion": "Remove the conflicting `SQLNET.ENCRYPTION_SERVER = REJECTED` line or consistently set it to either `REQUIRED` or `REJECTED`, depending on the desired security posture. If encryption is required, ensure proper key management and certificate configurations are in place.",
+      "corrected_line": "SQLNET.ENCRYPTION_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Use of Weak Encryption Algorithms",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration specifies DES and DES40 as acceptable encryption algorithms. These algorithms are considered weak and vulnerable to known attacks due to their short key lengths.",
+      "potential_risk_or_impact": "An attacker could potentially decrypt data encrypted using these algorithms, compromising confidentiality. The use of weaker encryption may also fail compliance requirements like PCI DSS or HIPAA.",
+      "solution_suggestion": "Remove DES and DES40 from the `SQLNET.ENCRYPTION_TYPES_SERVER` parameter. Use stronger algorithms such as AES256, AES192, or AES128, which are currently specified in another configuration line. Prioritize AES over other available options.",
+      "corrected_line": "SQLNET.ENCRYPTION_TYPES_SERVER = (AES256,AES192,AES128)"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Checksum Requirements",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_SERVER = REJECTED",
+      "warning_level": "moderate",
+      "issue_description": "Similar to the encryption setting, `SQLNET.CRYPTO_CHECKSUM_SERVER` is set to `REQUIRED` and then later changed to `REJECTED`. This causes ambiguity in whether data integrity checks will be enforced.",
+      "potential_risk_or_impact": "Without checksums, an attacker could potentially modify network traffic without detection, leading to data corruption or malicious code execution.",
+      "solution_suggestion": "Remove the conflicting `SQLNET.CRYPTO_CHECKSUM_SERVER = REJECTED` line, or consistently set it to either `REQUIRED` or `REJECTED`. Enabling checksums is a security best practice.",
+      "corrected_line": "SQLNET.CRYPTO_CHECKSUM_SERVER = REQUIRED"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Allowed Logon Version is Outdated",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "moderate",
+      "issue_description": "The `SQLNET.ALLOWED_LOGON_VERSION_SERVER` parameter is set to 8, allowing clients using older authentication protocols. These older protocols might have known vulnerabilities.",
+      "potential_risk_or_impact": "Clients utilizing insecure authentication protocols could be susceptible to man-in-the-middle attacks or credential theft. It may also limit compatibility with newer Oracle client versions.",
+      "solution_suggestion": "Increase the `SQLNET.ALLOWED_LOGON_VERSION_SERVER` parameter to 12 (or higher if appropriate). This will enforce stronger authentication protocols and improve overall security. Ensure all clients are updated to support this version.",
+      "corrected_line": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "SSL Client Authentication Disabled",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = FALSE",
+      "warning_level": "low",
+      "issue_description": "Client authentication via SSL is disabled. While not always necessary, disabling this prevents the server from verifying the identity of connecting clients using digital certificates.",
+      "potential_risk_or_impact": "An attacker could potentially impersonate a legitimate client if they can obtain or forge an appropriate certificate (though less likely without further vulnerabilities).",
+      "solution_suggestion": "Consider enabling SSL client authentication (`SSL_CLIENT_AUTHENTICATION = TRUE`) in environments where strong client identity verification is required. This adds another layer of security by ensuring that only authorized clients are able to connect.",
+      "corrected_line": "SSL_CLIENT_AUTHENTURATION = TRUE"
+    }
+  ]
+}

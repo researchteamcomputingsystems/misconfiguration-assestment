@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Duplicate and conflicting listen_addresses settings",
+      "issue_line_content": "listen_addresses = 'localhost'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains multiple definitions for the listen_addresses directive, which can lead to unpredictable behavior. The first definition restricts PostgreSQL to localhost, while the second definition binds it to all interfaces.",
+      "potential_risk_or_impact": "An attacker could exploit this misconfiguration to gain unauthorized access to the database if the service is inadvertently exposed to the network.",
+      "solution_suggestion": "Remove or comment out one of the listen_addresses directives to ensure a consistent and predictable configuration. Ensure that PostgreSQL is only bound to interfaces that are necessary for its operation.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Duplicate and conflicting password_encryption settings",
+      "issue_line_content": "password_encryption = 'scram-sha-256'",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains multiple definitions for the password_encryption directive, which can lead to unpredictable behavior. The first definition uses scram-sha-256, while the second definition uses md5.",
+      "potential_risk_or_impact": "An attacker could exploit this misconfiguration to gain unauthorized access to the database if the service is inadvertently exposed to the network.",
+      "solution_suggestion": "Remove or comment out one of the password_encryption directives to ensure a consistent and predictable configuration. Ensure that PostgreSQL uses a strong encryption method for passwords.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure SSL/TLS protocol version",
+      "issue_line_content": "ssl_min_protocol_version = 'TLSv1'",
+      "warning_level": "high",
+      "issue_description": "The configuration specifies TLSv1 as the minimum SSL/TLS protocol version, which is outdated and insecure. Modern systems should use at least TLSv1.2.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in TLSv1 to intercept or tamper with encrypted communications.",
+      "solution_suggestion": "Update the ssl_min_protocol_version directive to a more secure protocol version, such as TLSv1.2 or higher. Restart the PostgreSQL service after making this change.",
+      "corrected_line": "ssl_min_protocol_version = 'TLSv1.2'"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure log file permissions",
+      "issue_line_content": "log_file_mode = 0644",
+      "warning_level": "moderate",
+      "issue_description": "The log file mode is set to 0644, which allows read access to all users on the system. This could potentially expose sensitive information in the logs.",
+      "potential_risk_or_impact": "An unauthorized user with read access to the filesystem could view sensitive information logged by PostgreSQL, such as authentication attempts or error messages.",
+      "solution_suggestion": "Set the log file mode to a more restrictive value, such as 0640, to limit read access to the owner and group. Ensure that the logs are stored in a secure location with appropriate permissions.",
+      "corrected_line": "log_file_mode = 0640"
+    }
+  ]
+}

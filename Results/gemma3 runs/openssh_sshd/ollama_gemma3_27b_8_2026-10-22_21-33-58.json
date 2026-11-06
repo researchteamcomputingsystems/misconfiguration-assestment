@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting PermitRootLogin directives",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting settings for the `PermitRootLogin` directive. It is first set to 'no' and then overridden with 'yes'. The last occurrence of a directive generally takes precedence, meaning root login *is* permitted.",
+      "potential_risk_or_impact": "An attacker could attempt to directly authenticate as root via SSH, potentially gaining full administrative access if credentials are compromised or weak. This bypasses a critical security measure intended to limit exposure.",
+      "solution_suggestion": "Remove the first 'PermitRootLogin no' directive or ensure the second line is absent. Setting `PermitRootLogin` to 'no' is the recommended hardening step to prevent direct root login.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PermitEmptyPasswords enabled",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The `PermitEmptyPasswords` directive is set to 'yes', which allows accounts with empty passwords to authenticate via SSH. This is a severe security risk.",
+      "potential_risk_or_impact": "An attacker could gain unauthorized access to the system by attempting to log in as any user account that has an empty password.  This bypasses all password-based authentication measures for those accounts and drastically increases vulnerability to brute-force attacks.",
+      "solution_suggestion": "Set `PermitEmptyPasswords` to 'no' immediately. Ensure all user accounts have strong, non-empty passwords. This is a critical security measure that should not be disabled under any circumstances.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "X11Forwarding enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "The `X11Forwarding` directive is set to 'yes'. This allows remote users to forward X11 connections (graphical applications) over SSH.",
+      "potential_risk_or_impact": "If combined with other vulnerabilities, X11 forwarding can potentially be exploited by an attacker to compromise the server or gain access to sensitive information displayed in graphical applications.  It expands the attack surface and introduces additional complexity.",
+      "solution_suggestion": "Consider disabling `X11Forwarding` if it is not explicitly required. If necessary, restrict X11 forwarding to specific trusted users using the `Match` directive in SSH configuration.",
+      "corrected_line": "X11Forwarding no"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "PermitUserEnvironment enabled",
+      "issue_line_content": "PermitUserEnvironment no",
+      "warning_level": "low",
+      "issue_description": "The `PermitUserEnvironment` directive is set to 'no', preventing users from specifying their own environment variables. This setting, while generally secure, can impact the functionality of certain applications.",
+      "potential_risk_or_impact": "While this improves security by preventing malicious environment variable injection, it might break applications that rely on user-defined environments, leading to usability issues or functional failures.",
+      "solution_suggestion": "Evaluate if any users require customized environments for specific applications. If necessary and after thorough evaluation, consider enabling `PermitUserEnvironment` cautiously, combined with appropriate validation of the provided environment variables.",
+      "corrected_line": "PermitUserEnvironment no"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Inconsistent MaxAuthTries value",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The `MaxAuthTries` directive is set to '10'. It was previously defined as '4', indicating a potentially unintended override. A lower number of authentication attempts reduces the effectiveness of brute-force attacks.",
+      "potential_risk_or_impact": "Increasing MaxAuthTries increases the window of opportunity for attackers to attempt brute-force password cracking, even if rate limiting or account lockout mechanisms are in place.  It expands the potential attack surface during authentication.",
+      "solution_suggestion": "Review and standardize the `MaxAuthTries` value across your SSH configuration. A smaller number (e.g., 3 or 4) is generally recommended to limit brute-force attempts without impacting legitimate users significantly.",
+      "corrected_line": "MaxAuthTries 4"
+    }
+  ]
+}

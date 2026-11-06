@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting SQLNET.ENCRYPTION_SERVER settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED\nSQLNET.ENCRYPTION_SERVER = REJECTED",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for SQLNET.ENCRYPTION_SERVER, with one setting it to REQUIRED and another to REJECTED. This conflict can lead to unpredictable behavior and potential security vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could exploit this conflict to bypass encryption requirements, leading to unauthorized access or data interception.",
+      "solution_suggestion": "Remove the conflicting directive and ensure that SQLNET.ENCRYPTION_SERVER is set consistently across the configuration file. Restart the Oracle Net service after making changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak encryption types specified",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration specifies weak and deprecated encryption types (DES and DES40) for SQLNET.ENCRYPTION_TYPES_SERVER. These algorithms are considered insecure and should not be used.",
+      "potential_risk_or_impact": "An attacker could exploit the use of weak encryption to decrypt sensitive data transmitted over the network, leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Remove the weak encryption types from SQLNET.ENCRYPTION_TYPES_SERVER and ensure that only strong encryption algorithms are used. Restart the Oracle Net service after making changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak cryptographic checksum types specified",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256,SHA384,SHA512)",
+      "warning_level": "low",
+      "issue_description": "The configuration specifies strong cryptographic checksum types for SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER. However, it is a good practice to ensure that only the necessary and most secure algorithms are used.",
+      "potential_risk_or_impact": "While the specified checksum types are strong, using additional or unnecessary algorithms can increase the attack surface and complexity of the configuration.",
+      "solution_suggestion": "Review the necessity of each checksum type and remove any that are not required for your environment. Restart the Oracle Net service after making changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Low allowed logon version specified",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "moderate",
+      "issue_description": "The configuration specifies a low allowed logon version (8) for SQLNET.ALLOWED_LOGON_VERSION_SERVER. This version is outdated and may not support modern security features.",
+      "potential_risk_or_impact": "Using an outdated logon version could expose the system to vulnerabilities that have been addressed in newer versions, potentially leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Update SQLNET.ALLOWED_LOGON_VERSION_SERVER to a higher and more secure version. Restart the Oracle Net service after making changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "SSL client authentication disabled",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = FALSE",
+      "warning_level": "moderate",
+      "issue_description": "The configuration disables SSL client authentication. This means that clients connecting to the database are not required to authenticate using SSL certificates.",
+      "potential_risk_or_impact": "Disabling SSL client authentication increases the risk of man-in-the-middle attacks and unauthorized access, as clients can connect without proper verification.",
+      "solution_suggestion": "Enable SSL client authentication by setting SSL_CLIENT_AUTHENTICATION = TRUE. Ensure that clients are configured to use SSL certificates for authentication. Restart the Oracle Net service after making changes.",
+      "corrected_line": ""
+    }
+  ]
+}

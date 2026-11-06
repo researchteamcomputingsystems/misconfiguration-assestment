@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting SQLNET.ENCRYPTION_SERVER settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED\nSQLNET.ENCRYPTION_SERVER = REJECTED",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for SQLNET.ENCRYPTION_SERVER, with one setting it to REQUIRED and another to REJECTED. This conflict can lead to unpredictable behavior in encryption enforcement.",
+      "potential_risk_or_impact": "An attacker could exploit this confusion to potentially bypass encryption requirements, leading to data exposure or unauthorized access.",
+      "solution_suggestion": "Remove the conflicting directives and ensure that only one consistent setting is applied. Verify the intended encryption policy and apply it uniformly across all relevant settings.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Deprecated SQLNET.ENCRYPTION_TYPES_SERVER settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The encryption types DES and DES40 are deprecated and considered weak. Using these algorithms can compromise the security of data in transit.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these weak encryption algorithms to decrypt sensitive data, leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Replace DES and DES40 with stronger encryption types such as AES256, AES192, or AES128. Ensure that the updated settings are compatible with all clients and servers in the network.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Deprecated SQLNET.CRYPTO_CHECKSUM_SERVER setting",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_SERVER = REJECTED",
+      "warning_level": "high",
+      "issue_description": "The configuration disables cryptographic checksums, which are essential for ensuring data integrity during transmission.",
+      "potential_risk_or_impact": "Disabling cryptographic checksums can allow an attacker to tamper with data in transit without detection, leading to data corruption or unauthorized modifications.",
+      "solution_suggestion": "Enable cryptographic checksums and use strong algorithms such as SHA256, SHA384, or SHA512. Ensure that the updated settings are compatible with all clients and servers in the network.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Low SQLNET.ALLOWED_LOGON_VERSION_SERVER setting",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "moderate",
+      "issue_description": "The allowed logon version is set to 8, which is an older and potentially less secure protocol. Newer versions provide enhanced security features.",
+      "potential_risk_or_impact": "Using an older logon version could expose the system to vulnerabilities that have been addressed in newer versions, increasing the risk of unauthorized access or data breaches.",
+      "solution_suggestion": "Update the allowed logon version to a higher value (e.g., 12) to ensure compatibility with more secure protocols. Verify that all clients and servers support the updated version before applying the change.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "SSL_CLIENT_AUTHENTICATION disabled",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = FALSE",
+      "warning_level": "moderate",
+      "issue_description": "Client authentication via SSL is disabled, which means that clients are not required to authenticate using certificates.",
+      "potential_risk_or_impact": "Disabling client authentication can allow unauthorized clients to connect to the database, increasing the risk of unauthorized access or data breaches.",
+      "solution_suggestion": "Enable SSL client authentication and configure it to require valid client certificates. Ensure that all clients have the necessary certificates and that the server is configured to verify them.",
+      "corrected_line": ""
+    }
+  ]
+}

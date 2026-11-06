@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Anonymous Authentication Settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for anonymous authentication.  `--anonymous-auth` is initially set to `false`, and then later overridden to `true`. This indicates a potential misconfiguration or oversight, as the last defined setting typically takes precedence which would enable an insecure form of authentication.",
+      "potential_risk_or_impact": "Enabling anonymous authentication, even unintentionally, could allow unauthenticated users to access Kubernetes API resources. While seemingly innocuous, it broadens the attack surface and may be exploited by attackers or lead to unintended data exposure.",
+      "solution_suggestion": "Review and standardize the anonymous authentication setting. Determine if anonymous access is genuinely required. If not, explicitly set `--anonymous-auth=false` as the only instance of this option. If anonymous access *is* needed, document its purpose and ensure appropriate RBAC controls are in place to limit the scope of access granted to unauthenticated users.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure Authorization Mode: AlwaysAllow",
+      "issue_line_content": "--authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The Kubernetes API server is configured with `--authorization-mode=AlwaysAllow`. This disables all authorization checks, meaning any authenticated user (or potentially anonymous users if authentication is enabled) can perform *any* action on the cluster.  This bypasses RBAC and other access controls.",
+      "potential_risk_or_impact": "An attacker who gains even limited credentials could achieve complete compromise of the Kubernetes cluster. This setting effectively removes all security boundaries, allowing any user to create, modify, or delete resources, including sensitive data and critical infrastructure components.",
+      "solution_suggestion": "Immediately remove `--authorization-mode=AlwaysAllow` from the configuration. Implement a robust authorization mode such as `RBAC` (Role-Based Access Control) or `ABAC` (Attribute-Based Access Control).  Ensure RBAC roles are appropriately configured to grant users only the minimum necessary permissions.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Authorization Mode Settings",
+      "issue_line_content": "--authorization-mode=Node,RBAC",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file includes two `--authorization-mode` settings: first `Node,RBAC`, and later overwritten to `AlwaysAllow`. The final value of the flag should be examined. It is likely the previous authorization mode is effectively discarded.",
+      "potential_risk_or_impact": "Inconsistent or incorrect authorization modes could result in unexpected access control behavior, potentially leading to privilege escalation or unauthorized resource access.",
+      "solution_suggestion": "Ensure only one `--authorization-mode` setting is present and that it aligns with your desired security policy. Remove the redundant/conflicting line. The `AlwaysAllow` mode should not be enabled if a more secure authorization method like RBAC is intended.",
+      "corrected_line": "--authorization-mode=RBAC"
+    }
+  ]
+}

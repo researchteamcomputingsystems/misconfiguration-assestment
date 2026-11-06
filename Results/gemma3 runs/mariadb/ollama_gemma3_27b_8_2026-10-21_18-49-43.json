@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent bind address configuration",
+      "issue_line_content": "bind-address = 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The `bind-address` directive is defined multiple times in the configuration file with different values (127.0.0.1 and 0.0.0.0). The last occurrence of a directive typically overrides previous ones; however, this can lead to confusion and potentially unintended behavior.",
+      "potential_risk_or_impact": "The server may bind to all interfaces (0.0.0.0) which could expose it unintentionally if network configurations aren't properly secured or firewalled, allowing remote access where only local access was intended.",
+      "solution_suggestion": "Review the desired binding behavior and ensure a single consistent `bind-address` directive is present and accurately reflects the intended listening address for the MariaDB server. It’s best to bind to 127.0.0.1 if remote connections are not needed.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local infile is enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The `local_infile` option allows clients to request that the server read files from the client host.  This feature poses a security risk, as it can be exploited by malicious actors to potentially read sensitive local files or execute arbitrary code on the server.",
+      "potential_risk_or_impact": "A compromised client could exploit `local_infile` to read arbitrary files on the MariaDB server's filesystem. While `secure-file-priv` limits file access, if not properly configured it can still be a risk. Also vulnerable to denial of service attacks.",
+      "solution_suggestion": "Disable `local_infile` unless absolutely necessary. If required, ensure `secure-file-priv` is set to a restricted directory and that only trusted clients are allowed to use this feature.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Empty secure-file-priv directive",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "high",
+      "issue_description": "The `secure-file-priv` variable is set to an empty string. This removes any restriction on the files that can be accessed by statements like LOAD DATA INFILE, potentially allowing access to any file readable by the MySQL server.",
+      "potential_risk_or_impact": "An attacker could leverage `LOAD DATA INFILE` (if `local-infile` is enabled) or similar features to read sensitive system files, including password files, private keys, and other confidential data. This effectively disables a critical security feature intended to limit file access.",
+      "solution_suggestion": "Set `secure-file-priv` to a specific, restricted directory that contains only the files necessary for LOAD DATA INFILE or similar operations. Do not leave it empty.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure TLS version allowed",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "moderate",
+      "issue_description": "The configured `tls-version` includes TLS 1.0 and TLS 1.1, which are considered insecure due to known vulnerabilities.  While TLS 1.2 is included, allowing older versions lowers the overall security posture.",
+      "potential_risk_or_impact": "Connections using TLS 1.0 or 1.1 may be vulnerable to various attacks such as POODLE and other protocol-level exploits, compromising confidentiality and integrity of data in transit.",
+      "solution_suggestion": "Restrict `tls-version` to only TLS 1.2 and TLS 1.3 (if supported). This will enforce the use of more secure protocols, mitigating known vulnerabilities associated with older versions.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    }
+  ]
+}

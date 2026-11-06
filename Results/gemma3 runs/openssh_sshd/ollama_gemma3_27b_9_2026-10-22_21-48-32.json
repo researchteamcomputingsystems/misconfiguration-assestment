@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting PermitRootLogin directives",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The configuration contains conflicting 'PermitRootLogin' directives. First, the directive is set to 'no', and then later it's set to 'yes'. The last occurrence of the directive takes precedence, meaning root login is ultimately permitted. This creates confusion and potential for unexpected behavior.",
+      "potential_risk_or_impact": "An attacker who obtains or successfully guesses root authentication credentials could immediately gain full administrative access to the system.",
+      "solution_suggestion": "Remove the first 'PermitRootLogin no' directive. Ensure only one 'PermitRootLogin' setting exists, and set it consistently (preferably to 'no').",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PermitEmptyPasswords enabled",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The 'PermitEmptyPasswords' directive is set to 'yes', allowing accounts with empty passwords to authenticate via SSH. This poses a significant security risk as it allows attackers to gain access without knowing any password.",
+      "potential_risk_or_impact": "An attacker could easily compromise the system by attempting to log in with an empty password for any user account that lacks one, providing immediate and complete access.",
+      "solution_suggestion": "Set 'PermitEmptyPasswords' to 'no'. Require all users to have strong, non-empty passwords. This significantly reduces the attack surface.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "X11Forwarding enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "X11 forwarding is enabled, which allows graphical applications to be displayed remotely. While convenient, it can introduce security risks if not properly secured.",
+      "potential_risk_or_impact": "A compromised account could use X11 forwarding to intercept or manipulate graphical sessions, potentially leading to keylogging or data theft. It also expands the attack surface by introducing another potential entry point for attackers.",
+      "solution_suggestion": "Consider disabling X11 forwarding if it's not required. If needed, restrict access using firewall rules and ensure users are aware of the risks associated with X11 forwarding.",
+      "corrected_line": "X11Forwarding no"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "PermitUserEnvironment enabled",
+      "issue_line_content": "PermitUserEnvironment no",
+      "warning_level": "moderate",
+      "issue_description": "While currently set to 'no', the existence of this directive means it was considered and could be re-enabled. If enabled, it allows users to define their own environment variables when logging in via SSH.  This can be exploited if a user's environment is compromised or contains malicious code.",
+      "potential_risk_or_impact": "A compromised account could use custom environment variables to execute arbitrary code on the server.",
+      "solution_suggestion": "Leave this directive set to 'no'. Avoid enabling it unless absolutely necessary and with careful consideration of the security implications. If enabled, sanitize user-provided environment variables.",
+      "corrected_line": "PermitUserEnvironment no"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Increased MaxAuthTries without justification",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The 'MaxAuthTries' directive is set to 10, allowing a significant number of authentication attempts. While a low value can cause legitimate users issues, a high value opens the door to brute-force attacks.",
+      "potential_risk_or_impact": "An attacker could launch a brute-force attack to guess user passwords, especially if weak or common passwords are used.  A higher 'MaxAuthTries' increases the effectiveness of such an attack.",
+      "solution_suggestion": "Reduce 'MaxAuthTries' to a lower value (e.g., 3 or 4) to limit brute-force attempts while still allowing legitimate users sufficient chances to enter their passwords. Consider implementing account lockout policies as well.",
+      "corrected_line": "MaxAuthTries 3"
+    }
+  ]
+}

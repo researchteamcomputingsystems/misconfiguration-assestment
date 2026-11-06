@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple Connectors on Port 8080",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "low",
+      "issue_description": "There are multiple connectors defined for the same port (8080). While not inherently insecure, this can lead to ambiguity and potential conflicts in how requests are handled. It's best practice to consolidate connector configurations when possible.",
+      "potential_risk_or_impact": "Unexpected behavior or connection errors if multiple connectors attempt to handle the same request simultaneously.",
+      "solution_suggestion": "Review the purpose of each connector on port 8080 and consolidate them into a single, well-defined configuration.  Consider merging attributes where appropriate. Ensure the intended functionality is preserved when consolidating configurations.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "xpoweredBy Header Enabled in Some Connectors",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The `xpoweredBy` header reveals information about the server-side technology used (e.g., Tomcat).  This can assist attackers in identifying known vulnerabilities associated with specific versions of that technology.",
+      "potential_risk_or_impact": "Information disclosure; increases attack surface by revealing server software details.",
+      "solution_suggestion": "Disable the `xpoweredBy` header to prevent information leakage. Setting it to 'false' is recommended for production environments.",
+      "corrected_line": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "allowTrace Enabled in Some Connectors",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "high",
+      "issue_description": "The `allowTrace` attribute enables the HTTP TRACE method. This method can be exploited by attackers to gather information about the server, bypass firewalls, and potentially steal sensitive data.",
+      "potential_risk_or_impact": "Information disclosure, cross-site scripting (XSS) vulnerabilities, potential for request smuggling attacks. Allowing trace can reveal internal paths and headers.",
+      "solution_suggestion": "Disable the HTTP TRACE method by setting `allowTrace` to 'false' in all connector configurations.",
+      "corrected_line": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unbounded Post Size in Some Connectors",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "Setting `maxPostSize` to -1 disables the limit on the size of HTTP POST requests. This opens the server up to denial-of-service (DoS) attacks where an attacker can send extremely large POST requests, consuming excessive resources.",
+      "potential_risk_or_impact": "Denial of Service (DoS), resource exhaustion",
+      "solution_suggestion": "Set a reasonable `maxPostSize` limit based on expected application requirements. A common value is 2MB (2097152 bytes). Monitor resource usage and adjust the value as needed.",
+      "corrected_line": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"2097152\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged Context Configuration",
+      "issue_line_content": " <Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "moderate",
+      "issue_description": "The `privileged` attribute on the context allows applications deployed to ROOT to perform operations that are normally restricted, such as accessing system resources or modifying server configuration.  This bypasses security constraints and can create significant vulnerabilities.",
+      "potential_risk_or_impact": "Privilege escalation; application compromise could lead to server compromise.",
+      "solution_suggestion": "Avoid setting `privileged=\"true\"` unless absolutely necessary. Carefully review the application's requirements and ensure it does not require elevated privileges.  If possible, deploy the application under a non-root context.",
+      "corrected_line": " <Context path=\"\" docBase=\"ROOT\" privileged=\"false\">"
+    }
+  ]
+}

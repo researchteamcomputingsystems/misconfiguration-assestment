@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting allow_weak_crypto settings",
+      "issue_line_content": "allow_weak_crypto = false",
+      "warning_level": "moderate",
+      "issue_description": "The 'allow_weak_crypto' setting is defined twice with conflicting values (false and true). The last definition takes precedence, potentially enabling support for insecure cryptographic algorithms.",
+      "potential_risk_or_impact": "Enabling weak cryptography can leave the system vulnerable to man-in-the-middle attacks or compromise of encrypted communications.",
+      "solution_suggestion": "Ensure consistency in the 'allow_weak_crypto' setting.  It is generally recommended to set this to false for enhanced security, unless there are specific legacy applications that absolutely require weak crypto support. Remove one of the lines to resolve the conflict, prioritizing the desired secure value.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Permitted Enctypes include DES",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The permitted encryption types include DES-CBC-CRC and DES-CBC-MD5, which are considered weak and vulnerable to known attacks. These ciphers should be avoided in favor of stronger algorithms.",
+      "potential_risk_or_impact": "An attacker could exploit the weakness of these outdated encryption algorithms to decrypt sensitive data transmitted between clients and Kerberos services, or potentially gain unauthorized access to resources.",
+      "solution_suggestion": "Remove DES-CBC-CRC and DES-CBC-MD5 from the 'permitted_enctypes' list.  Prioritize stronger encryption types such as AES256-CTS-HMAC-SHA1-96, AES128-CTS-HMAC-SHA1-96, or newer algorithms supported by your Kerberos implementation and clients.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96"
+    }
+  ]
+}

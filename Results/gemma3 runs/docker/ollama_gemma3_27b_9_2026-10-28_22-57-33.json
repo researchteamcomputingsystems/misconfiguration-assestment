@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent icc value",
+      "issue_line_content": "icc: true",
+      "warning_level": "low",
+      "issue_description": "The 'icc' directive is defined multiple times with conflicting values (false and true). This inconsistency may lead to unpredictable behavior.",
+      "potential_risk_or_impact": "Unpredictable container networking behavior, potentially leading to connectivity issues or security vulnerabilities if containers cannot communicate as expected.",
+      "solution_suggestion": "Define the 'icc' option only once in the configuration file. Choose a consistent value (true or false) based on your networking requirements.",
+      "corrected_line": "icc: true"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "userns-remap set to default, consider a specific user/group",
+      "issue_line_content": "userns-remap: default",
+      "warning_level": "moderate",
+      "issue_description": "Setting `userns-remap` to 'default' uses the system's default configuration for user namespace remapping. While convenient, it might not provide sufficient isolation or control.",
+      "potential_risk_or_impact": "Insufficient isolation between containers and the host system could potentially allow container escapes or privilege escalation attacks if vulnerabilities are present in the kernel or container runtime.",
+      "solution_suggestion": "Specify a dedicated user/group for `userns-remap` to provide more granular control over resource access and enhance security.  If a specific UID/GID is not necessary, consider disabling userns remapping altogether.",
+      "corrected_line": "userns-remap: \"1000:1000\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "no-new-privileges disabled",
+      "issue_line_content": "no-new-privileges: false",
+      "warning_level": "moderate",
+      "issue_description": "The `no-new-privileges` option is set to 'false', allowing containers to gain new privileges. This can be a security risk if the container process is compromised.",
+      "potential_risk_or_impact": "A malicious actor who compromises a container with this setting enabled may be able to escalate privileges on the host system and potentially compromise the entire infrastructure.",
+      "solution_suggestion": "Enable `no-new-privileges` by setting it to 'true' whenever possible. This restricts containers from acquiring new capabilities beyond those initially granted, minimizing the attack surface.",
+      "corrected_line": "no-new-privileges: true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure registries defined",
+      "issue_line_content": "insecure-registries: [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The `insecure-registries` option allows Docker to communicate with container registries over HTTP instead of HTTPS. This can expose sensitive data such as image layers and credentials to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept network traffic between the Docker daemon and the insecure registry, potentially compromising images or stealing authentication tokens.",
+      "solution_suggestion": "Avoid using insecure registries.  Configure your registry to use HTTPS with a valid certificate. If an insecure registry is absolutely necessary for testing purposes, limit its usage and ensure appropriate network isolation.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "seccomp-profile set to unconfined",
+      "issue_line_content": "seccomp-profile: unconfined",
+      "warning_level": "high",
+      "issue_description": "The `seccomp-profile` is set to 'unconfined', meaning that containers are not restricted by a Seccomp profile. This allows them to make arbitrary system calls, potentially exposing the host kernel to vulnerabilities.",
+      "potential_risk_or_impact": "A compromised container could exploit kernel vulnerabilities through unrestricted syscalls, leading to a complete host compromise.",
+      "solution_suggestion": "Use a restrictive Seccomp profile that only allows necessary system calls. Docker provides default profiles, or you can create custom profiles tailored to the needs of your application. This significantly reduces the attack surface.",
+      "corrected_line": "seccomp-profile: default"
+    }
+  ]
+}

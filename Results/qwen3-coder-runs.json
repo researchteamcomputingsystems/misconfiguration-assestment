@@ -1,6 +1,6 @@
 [
   {
-    "tech": "apache_http",
+    "technology": "apache_http",
     "test": "1",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -13,7 +13,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "apache_http",
+    "technology": "apache_http",
     "test": "2",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -26,7 +26,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "apache_http",
+    "technology": "apache_http",
     "test": "3",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -39,7 +39,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "apache_http",
+    "technology": "apache_http",
     "test": "4",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -52,7 +52,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "apache_http",
+    "technology": "apache_http",
     "test": "5",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -65,7 +65,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "apache_http",
+    "technology": "apache_http",
     "test": "6",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -78,7 +78,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "apache_http",
+    "technology": "apache_http",
     "test": "7",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -91,7 +91,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "apache_http",
+    "technology": "apache_http",
     "test": "8",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -104,7 +104,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "apache_http",
+    "technology": "apache_http",
     "test": "9",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -117,7 +117,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "apache_http",
+    "technology": "apache_http",
     "test": "10",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -130,7 +130,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "apache_tomcat",
+    "technology": "apache_tomcat",
     "test": "1",
     "category": "Web & Application Servers",
     "tp": 4,
@@ -143,7 +143,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "apache_tomcat",
+    "technology": "apache_tomcat",
     "test": "2",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -156,7 +156,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "apache_tomcat",
+    "technology": "apache_tomcat",
     "test": "3",
     "category": "Web & Application Servers",
     "tp": 4,
@@ -169,7 +169,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "apache_tomcat",
+    "technology": "apache_tomcat",
     "test": "4",
     "category": "Web & Application Servers",
     "tp": 4,
@@ -182,7 +182,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "apache_tomcat",
+    "technology": "apache_tomcat",
     "test": "5",
     "category": "Web & Application Servers",
     "tp": 4,
@@ -195,7 +195,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "apache_tomcat",
+    "technology": "apache_tomcat",
     "test": "6",
     "category": "Web & Application Servers",
     "tp": 4,
@@ -208,7 +208,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "apache_tomcat",
+    "technology": "apache_tomcat",
     "test": "7",
     "category": "Web & Application Servers",
     "tp": 4,
@@ -221,7 +221,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "apache_tomcat",
+    "technology": "apache_tomcat",
     "test": "8",
     "category": "Web & Application Servers",
     "tp": 4,
@@ -234,7 +234,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "apache_tomcat",
+    "technology": "apache_tomcat",
     "test": "9",
     "category": "Web & Application Servers",
     "tp": 4,
@@ -247,7 +247,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "apache_tomcat",
+    "technology": "apache_tomcat",
     "test": "10",
     "category": "Web & Application Servers",
     "tp": 4,
@@ -260,7 +260,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "nginx",
+    "technology": "nginx",
     "test": "1",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -273,7 +273,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "nginx",
+    "technology": "nginx",
     "test": "2",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -286,7 +286,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "nginx",
+    "technology": "nginx",
     "test": "3",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -299,7 +299,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "nginx",
+    "technology": "nginx",
     "test": "4",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -312,7 +312,7 @@
     "f2_score": 0.925925926
   },
   {
-    "tech": "nginx",
+    "technology": "nginx",
     "test": "5",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -325,7 +325,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "nginx",
+    "technology": "nginx",
     "test": "6",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -338,7 +338,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "nginx",
+    "technology": "nginx",
     "test": "7",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -351,7 +351,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "nginx",
+    "technology": "nginx",
     "test": "8",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -364,7 +364,7 @@
     "f2_score": 0.925925926
   },
   {
-    "tech": "nginx",
+    "technology": "nginx",
     "test": "9",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -377,7 +377,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "nginx",
+    "technology": "nginx",
     "test": "10",
     "category": "Web & Application Servers",
     "tp": 5,
@@ -390,7 +390,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "Docker",
+    "technology": "Docker",
     "test": "1",
     "category": "Containers & Orchestration",
     "tp": 2,
@@ -403,7 +403,7 @@
     "f2_score": 0.416666667
   },
   {
-    "tech": "Docker",
+    "technology": "Docker",
     "test": "2",
     "category": "Containers & Orchestration",
     "tp": 4,
@@ -416,7 +416,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "Docker",
+    "technology": "Docker",
     "test": "3",
     "category": "Containers & Orchestration",
     "tp": 3,
@@ -429,7 +429,7 @@
     "f2_score": 0.625
   },
   {
-    "tech": "Docker",
+    "technology": "Docker",
     "test": "4",
     "category": "Containers & Orchestration",
     "tp": 3,
@@ -442,7 +442,7 @@
     "f2_score": 0.6
   },
   {
-    "tech": "Docker",
+    "technology": "Docker",
     "test": "5",
     "category": "Containers & Orchestration",
     "tp": 3,
@@ -455,7 +455,7 @@
     "f2_score": 0.625
   },
   {
-    "tech": "Docker",
+    "technology": "Docker",
     "test": "6",
     "category": "Containers & Orchestration",
     "tp": 3,
@@ -468,7 +468,7 @@
     "f2_score": 0.625
   },
   {
-    "tech": "Docker",
+    "technology": "Docker",
     "test": "7",
     "category": "Containers & Orchestration",
     "tp": 4,
@@ -481,7 +481,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "Docker",
+    "technology": "Docker",
     "test": "8",
     "category": "Containers & Orchestration",
     "tp": 2,
@@ -494,7 +494,7 @@
     "f2_score": 0.416666667
   },
   {
-    "tech": "Docker",
+    "technology": "Docker",
     "test": "9",
     "category": "Containers & Orchestration",
     "tp": 2,
@@ -507,7 +507,7 @@
     "f2_score": 0.416666667
   },
   {
-    "tech": "Docker",
+    "technology": "Docker",
     "test": "10",
     "category": "Containers & Orchestration",
     "tp": 4,
@@ -520,7 +520,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "Kubernetes",
+    "technology": "Kubernetes",
     "test": "1",
     "category": "Containers & Orchestration",
     "tp": 5,
@@ -533,7 +533,7 @@
     "f2_score": 0.961538462
   },
   {
-    "tech": "Kubernetes",
+    "technology": "Kubernetes",
     "test": "2",
     "category": "Containers & Orchestration",
     "tp": 5,
@@ -546,7 +546,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "Kubernetes",
+    "technology": "Kubernetes",
     "test": "3",
     "category": "Containers & Orchestration",
     "tp": 4,
@@ -559,7 +559,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "Kubernetes",
+    "technology": "Kubernetes",
     "test": "4",
     "category": "Containers & Orchestration",
     "tp": 5,
@@ -572,7 +572,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "Kubernetes",
+    "technology": "Kubernetes",
     "test": "5",
     "category": "Containers & Orchestration",
     "tp": 5,
@@ -585,7 +585,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "Kubernetes",
+    "technology": "Kubernetes",
     "test": "6",
     "category": "Containers & Orchestration",
     "tp": 5,
@@ -598,7 +598,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "Kubernetes",
+    "technology": "Kubernetes",
     "test": "7",
     "category": "Containers & Orchestration",
     "tp": 5,
@@ -611,7 +611,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "Kubernetes",
+    "technology": "Kubernetes",
     "test": "8",
     "category": "Containers & Orchestration",
     "tp": 4,
@@ -624,7 +624,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "Kubernetes",
+    "technology": "Kubernetes",
     "test": "9",
     "category": "Containers & Orchestration",
     "tp": 5,
@@ -637,7 +637,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "Kubernetes",
+    "technology": "Kubernetes",
     "test": "10",
     "category": "Containers & Orchestration",
     "tp": 5,
@@ -650,7 +650,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "MariaDB",
+    "technology": "MariaDB",
     "test": "1",
     "category": "Databases",
     "tp": 4,
@@ -663,7 +663,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "MariaDB",
+    "technology": "MariaDB",
     "test": "2",
     "category": "Databases",
     "tp": 4,
@@ -676,7 +676,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "MariaDB",
+    "technology": "MariaDB",
     "test": "3",
     "category": "Databases",
     "tp": 4,
@@ -689,7 +689,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "MariaDB",
+    "technology": "MariaDB",
     "test": "4",
     "category": "Databases",
     "tp": 4,
@@ -702,7 +702,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "MariaDB",
+    "technology": "MariaDB",
     "test": "5",
     "category": "Databases",
     "tp": 4,
@@ -715,7 +715,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "MariaDB",
+    "technology": "MariaDB",
     "test": "6",
     "category": "Databases",
     "tp": 4,
@@ -728,7 +728,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "MariaDB",
+    "technology": "MariaDB",
     "test": "7",
     "category": "Databases",
     "tp": 4,
@@ -741,7 +741,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "MariaDB",
+    "technology": "MariaDB",
     "test": "8",
     "category": "Databases",
     "tp": 4,
@@ -754,7 +754,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "MariaDB",
+    "technology": "MariaDB",
     "test": "9",
     "category": "Databases",
     "tp": 4,
@@ -767,7 +767,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "MariaDB",
+    "technology": "MariaDB",
     "test": "10",
     "category": "Databases",
     "tp": 4,
@@ -780,7 +780,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "SQL_Server",
+    "technology": "SQL_Server",
     "test": "1",
     "category": "Databases",
     "tp": 5,
@@ -793,7 +793,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "SQL_Server",
+    "technology": "SQL_Server",
     "test": "2",
     "category": "Databases",
     "tp": 5,
@@ -806,7 +806,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "SQL_Server",
+    "technology": "SQL_Server",
     "test": "3",
     "category": "Databases",
     "tp": 5,
@@ -819,7 +819,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "SQL_Server",
+    "technology": "SQL_Server",
     "test": "4",
     "category": "Databases",
     "tp": 5,
@@ -832,7 +832,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "SQL_Server",
+    "technology": "SQL_Server",
     "test": "5",
     "category": "Databases",
     "tp": 5,
@@ -845,7 +845,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "SQL_Server",
+    "technology": "SQL_Server",
     "test": "6",
     "category": "Databases",
     "tp": 5,
@@ -858,7 +858,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "SQL_Server",
+    "technology": "SQL_Server",
     "test": "7",
     "category": "Databases",
     "tp": 5,
@@ -871,7 +871,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "SQL_Server",
+    "technology": "SQL_Server",
     "test": "8",
     "category": "Databases",
     "tp": 5,
@@ -884,7 +884,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "SQL_Server",
+    "technology": "SQL_Server",
     "test": "9",
     "category": "Databases",
     "tp": 5,
@@ -897,7 +897,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "SQL_Server",
+    "technology": "SQL_Server",
     "test": "10",
     "category": "Databases",
     "tp": 5,
@@ -910,7 +910,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "Mit_Kerberos",
+    "technology": "Mit_Kerberos",
     "test": "1",
     "category": "Security & Authentication",
     "tp": 3,
@@ -923,7 +923,7 @@
     "f2_score": 0.652173913
   },
   {
-    "tech": "Mit_Kerberos",
+    "technology": "Mit_Kerberos",
     "test": "2",
     "category": "Security & Authentication",
     "tp": 4,
@@ -936,7 +936,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "Mit_Kerberos",
+    "technology": "Mit_Kerberos",
     "test": "3",
     "category": "Security & Authentication",
     "tp": 3,
@@ -949,7 +949,7 @@
     "f2_score": 0.6
   },
   {
-    "tech": "Mit_Kerberos",
+    "technology": "Mit_Kerberos",
     "test": "4",
     "category": "Security & Authentication",
     "tp": 5,
@@ -962,7 +962,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "Mit_Kerberos",
+    "technology": "Mit_Kerberos",
     "test": "5",
     "category": "Security & Authentication",
     "tp": 4,
@@ -975,7 +975,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "Mit_Kerberos",
+    "technology": "Mit_Kerberos",
     "test": "6",
     "category": "Security & Authentication",
     "tp": 3,
@@ -988,7 +988,7 @@
     "f2_score": 0.625
   },
   {
-    "tech": "Mit_Kerberos",
+    "technology": "Mit_Kerberos",
     "test": "7",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1001,7 +1001,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "Mit_Kerberos",
+    "technology": "Mit_Kerberos",
     "test": "8",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1014,7 +1014,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "Mit_Kerberos",
+    "technology": "Mit_Kerberos",
     "test": "9",
     "category": "Security & Authentication",
     "tp": 3,
@@ -1027,7 +1027,7 @@
     "f2_score": 0.652173913
   },
   {
-    "tech": "Mit_Kerberos",
+    "technology": "Mit_Kerberos",
     "test": "10",
     "category": "Security & Authentication",
     "tp": 3,
@@ -1040,7 +1040,7 @@
     "f2_score": 0.625
   },
   {
-    "tech": "MongoDB",
+    "technology": "MongoDB",
     "test": "1",
     "category": "Databases",
     "tp": 5,
@@ -1053,7 +1053,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "MongoDB",
+    "technology": "MongoDB",
     "test": "2",
     "category": "Databases",
     "tp": 5,
@@ -1066,7 +1066,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "MongoDB",
+    "technology": "MongoDB",
     "test": "3",
     "category": "Databases",
     "tp": 5,
@@ -1079,7 +1079,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "MongoDB",
+    "technology": "MongoDB",
     "test": "4",
     "category": "Databases",
     "tp": 5,
@@ -1092,7 +1092,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "MongoDB",
+    "technology": "MongoDB",
     "test": "5",
     "category": "Databases",
     "tp": 5,
@@ -1105,7 +1105,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "MongoDB",
+    "technology": "MongoDB",
     "test": "6",
     "category": "Databases",
     "tp": 5,
@@ -1118,7 +1118,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "MongoDB",
+    "technology": "MongoDB",
     "test": "7",
     "category": "Databases",
     "tp": 5,
@@ -1131,7 +1131,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "MongoDB",
+    "technology": "MongoDB",
     "test": "8",
     "category": "Databases",
     "tp": 5,
@@ -1144,7 +1144,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "MongoDB",
+    "technology": "MongoDB",
     "test": "9",
     "category": "Databases",
     "tp": 5,
@@ -1157,7 +1157,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "MongoDB",
+    "technology": "MongoDB",
     "test": "10",
     "category": "Databases",
     "tp": 5,
@@ -1170,7 +1170,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "OpenSSH",
+    "technology": "OpenSSH",
     "test": "1",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1183,7 +1183,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "OpenSSH",
+    "technology": "OpenSSH",
     "test": "2",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1196,7 +1196,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "OpenSSH",
+    "technology": "OpenSSH",
     "test": "3",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1209,7 +1209,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "OpenSSH",
+    "technology": "OpenSSH",
     "test": "4",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1222,7 +1222,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "OpenSSH",
+    "technology": "OpenSSH",
     "test": "5",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1235,7 +1235,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "OpenSSH",
+    "technology": "OpenSSH",
     "test": "6",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1248,7 +1248,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "OpenSSH",
+    "technology": "OpenSSH",
     "test": "7",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1261,7 +1261,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "OpenSSH",
+    "technology": "OpenSSH",
     "test": "8",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1274,7 +1274,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "OpenSSH",
+    "technology": "OpenSSH",
     "test": "9",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1287,7 +1287,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "OpenSSH",
+    "technology": "OpenSSH",
     "test": "10",
     "category": "Security & Authentication",
     "tp": 4,
@@ -1300,7 +1300,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "PHP",
+    "technology": "PHP",
     "test": "1",
     "category": "Programming Languages & Runtimes",
     "tp": 5,
@@ -1313,7 +1313,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "PHP",
+    "technology": "PHP",
     "test": "2",
     "category": "Programming Languages & Runtimes",
     "tp": 5,
@@ -1326,7 +1326,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "PHP",
+    "technology": "PHP",
     "test": "3",
     "category": "Programming Languages & Runtimes",
     "tp": 5,
@@ -1339,7 +1339,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "PHP",
+    "technology": "PHP",
     "test": "4",
     "category": "Programming Languages & Runtimes",
     "tp": 5,
@@ -1352,7 +1352,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "PHP",
+    "technology": "PHP",
     "test": "5",
     "category": "Programming Languages & Runtimes",
     "tp": 5,
@@ -1365,7 +1365,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "PHP",
+    "technology": "PHP",
     "test": "6",
     "category": "Programming Languages & Runtimes",
     "tp": 5,
@@ -1378,7 +1378,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "PHP",
+    "technology": "PHP",
     "test": "7",
     "category": "Programming Languages & Runtimes",
     "tp": 5,
@@ -1391,7 +1391,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "PHP",
+    "technology": "PHP",
     "test": "8",
     "category": "Programming Languages & Runtimes",
     "tp": 5,
@@ -1404,7 +1404,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "PHP",
+    "technology": "PHP",
     "test": "9",
     "category": "Programming Languages & Runtimes",
     "tp": 5,
@@ -1417,7 +1417,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "PHP",
+    "technology": "PHP",
     "test": "10",
     "category": "Programming Languages & Runtimes",
     "tp": 5,
@@ -1430,7 +1430,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "Oracle",
+    "technology": "Oracle",
     "test": "1",
     "category": "Databases",
     "tp": 3,
@@ -1443,7 +1443,7 @@
     "f2_score": 0.6
   },
   {
-    "tech": "Oracle",
+    "technology": "Oracle",
     "test": "2",
     "category": "Databases",
     "tp": 4,
@@ -1456,7 +1456,7 @@
     "f2_score": 0.714285714
   },
   {
-    "tech": "Oracle",
+    "technology": "Oracle",
     "test": "3",
     "category": "Databases",
     "tp": 3,
@@ -1469,7 +1469,7 @@
     "f2_score": 0.555555556
   },
   {
-    "tech": "Oracle",
+    "technology": "Oracle",
     "test": "4",
     "category": "Databases",
     "tp": 4,
@@ -1482,7 +1482,7 @@
     "f2_score": 0.714285714
   },
   {
-    "tech": "Oracle",
+    "technology": "Oracle",
     "test": "5",
     "category": "Databases",
     "tp": 3,
@@ -1495,7 +1495,7 @@
     "f2_score": 0.535714286
   },
   {
-    "tech": "Oracle",
+    "technology": "Oracle",
     "test": "6",
     "category": "Databases",
     "tp": 4,
@@ -1508,7 +1508,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "Oracle",
+    "technology": "Oracle",
     "test": "7",
     "category": "Databases",
     "tp": 5,
@@ -1521,7 +1521,7 @@
     "f2_score": 0.925925926
   },
   {
-    "tech": "Oracle",
+    "technology": "Oracle",
     "test": "8",
     "category": "Databases",
     "tp": 4,
@@ -1534,7 +1534,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "Oracle",
+    "technology": "Oracle",
     "test": "9",
     "category": "Databases",
     "tp": 2,
@@ -1547,7 +1547,7 @@
     "f2_score": 0.384615385
   },
   {
-    "tech": "Oracle",
+    "technology": "Oracle",
     "test": "10",
     "category": "Databases",
     "tp": 2,
@@ -1560,7 +1560,7 @@
     "f2_score": 0.384615385
   },
   {
-    "tech": "PosgreSQL",
+    "technology": "PosgreSQL",
     "test": "1",
     "category": "Databases",
     "tp": 4,
@@ -1573,7 +1573,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "PosgreSQL",
+    "technology": "PosgreSQL",
     "test": "2",
     "category": "Databases",
     "tp": 4,
@@ -1586,7 +1586,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "PosgreSQL",
+    "technology": "PosgreSQL",
     "test": "3",
     "category": "Databases",
     "tp": 4,
@@ -1599,7 +1599,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "PosgreSQL",
+    "technology": "PosgreSQL",
     "test": "4",
     "category": "Databases",
     "tp": 5,
@@ -1612,7 +1612,7 @@
     "f2_score": 1.0
   },
   {
-    "tech": "PosgreSQL",
+    "technology": "PosgreSQL",
     "test": "5",
     "category": "Databases",
     "tp": 4,
@@ -1625,7 +1625,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "PosgreSQL",
+    "technology": "PosgreSQL",
     "test": "6",
     "category": "Databases",
     "tp": 4,
@@ -1638,7 +1638,7 @@
     "f2_score": 0.8
   },
   {
-    "tech": "PosgreSQL",
+    "technology": "PosgreSQL",
     "test": "7",
     "category": "Databases",
     "tp": 4,
@@ -1651,7 +1651,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "PosgreSQL",
+    "technology": "PosgreSQL",
     "test": "8",
     "category": "Databases",
     "tp": 4,
@@ -1664,7 +1664,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "PosgreSQL",
+    "technology": "PosgreSQL",
     "test": "9",
     "category": "Databases",
     "tp": 4,
@@ -1677,7 +1677,7 @@
     "f2_score": 0.833333333
   },
   {
-    "tech": "PosgreSQL",
+    "technology": "PosgreSQL",
     "test": "10",
     "category": "Databases",
     "tp": 4,

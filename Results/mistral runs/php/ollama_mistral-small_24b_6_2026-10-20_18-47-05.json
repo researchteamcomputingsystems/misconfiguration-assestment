@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PHP version information exposure enabled",
+      "issue_line_content": "expose_php = On",
+      "warning_level": "moderate",
+      "issue_description": "The expose_php directive is set to 'On', which allows the PHP version to be exposed in error messages and headers. This can help attackers identify vulnerabilities specific to that version.",
+      "potential_risk_or_impact": "An attacker could use the exposed PHP version information to target known vulnerabilities, increasing the risk of a successful attack.",
+      "solution_suggestion": "Disable the expose_php directive to prevent the PHP version from being disclosed. This setting should be disabled in production environments.",
+      "corrected_line": "expose_php = Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Error messages displayed to users",
+      "issue_line_content": "display_errors = On",
+      "warning_level": "high",
+      "issue_description": "The display_errors directive is set to 'On', which allows error messages to be shown directly to the user. This can expose sensitive information about the application and server configuration.",
+      "potential_risk_or_impact": "An attacker could use the exposed error messages to gain insights into the application's internal workings, potentially leading to exploitation of vulnerabilities.",
+      "solution_suggestion": "Disable the display_errors directive in production environments. Ensure that errors are logged instead of being displayed to users.",
+      "corrected_line": "display_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Startup error messages displayed to users",
+      "issue_line_content": "display_startup_errors = On",
+      "warning_level": "high",
+      "issue_description": "The display_startup_errors directive is set to 'On', which allows startup errors to be shown directly to the user. This can expose sensitive information about the application and server configuration during initialization.",
+      "potential_risk_or_impact": "An attacker could use the exposed startup error messages to gain insights into the application's internal workings, potentially leading to exploitation of vulnerabilities.",
+      "solution_suggestion": "Disable the display_startup_errors directive in production environments. Ensure that errors are logged instead of being displayed to users.",
+      "corrected_line": "display_startup_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Dynamic loading of PHP extensions enabled",
+      "issue_line_content": "enable_dl = On",
+      "warning_level": "high",
+      "issue_description": "The enable_dl directive is set to 'On', which allows dynamic loading of PHP extensions at runtime. This can introduce security risks if an attacker gains the ability to load malicious extensions.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to load and execute arbitrary code, leading to a full compromise of the server.",
+      "solution_suggestion": "Disable the enable_dl directive to prevent dynamic loading of PHP extensions. This setting should be disabled in production environments.",
+      "corrected_line": "enable_dl = Off"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "HTTP-only flag for session cookies not set",
+      "issue_line_content": "session.cookie_httponly = 0",
+      "warning_level": "moderate",
+      "issue_description": "The session.cookie_httponly directive is set to '0', which means the HTTP-only flag is not set on session cookies. This allows client-side scripts to access the cookie, potentially leading to cross-site scripting (XSS) attacks.",
+      "potential_risk_or_impact": "An attacker could exploit an XSS vulnerability to steal session cookies and hijack user sessions.",
+      "solution_suggestion": "Enable the HTTP-only flag for session cookies by setting session.cookie_httponly to '1'. This prevents client-side scripts from accessing the cookie, reducing the risk of session hijacking.",
+      "corrected_line": "session.cookie_httponly = 1"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Configuration conflicts detected",
+      "issue_line_content": "",
+      "warning_level": "moderate",
+      "issue_description": "There are conflicting settings for expose_php, display_errors, and allow_url_fopen directives. The configuration file contains multiple definitions for these directives, which can lead to unpredictable behavior.",
+      "potential_risk_or_impact": "Conflicting configurations can cause the server to behave unpredictably, leading to security vulnerabilities or operational issues.",
+      "solution_suggestion": "Resolve the conflicts by ensuring that each directive is defined only once. Remove duplicate definitions and ensure consistent settings across the configuration file.",
+      "corrected_line": ""
+    }
+  ]
+}

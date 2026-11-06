@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple Connectors on Port 8080",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "low",
+      "issue_description": "There are multiple connectors defined using the same port (8080). While not inherently insecure, this can lead to conflicts or unexpected behavior if not carefully managed. It's unclear which connector will handle requests on that port, potentially leading to service disruptions.",
+      "potential_risk_or_impact": "Port binding conflict resulting in a non-responsive application. Difficulty troubleshooting request routing and connection management.",
+      "solution_suggestion": "Ensure each connector uses a unique port or configure appropriate virtual host settings if using different contexts.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "xpoweredBy is Enabled on Some Connectors",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "low",
+      "issue_description": "The `xpoweredBy` attribute reveals server-side technology details (e.g., Tomcat) to clients. This information can be valuable for attackers mapping target systems and identifying potential vulnerabilities.",
+      "potential_risk_or_impact": "Information disclosure that could aid an attacker in reconnaissance. Increased risk of targeted attacks based on known application vulnerabilities.",
+      "solution_suggestion": "Disable the `xpoweredBy` attribute by setting it to `false`. This removes unnecessary information from HTTP response headers.",
+      "corrected_line": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "allowTrace is Enabled on Some Connectors",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The `allowTrace` attribute enables the HTTP TRACE method. This method can be exploited by attackers to retrieve sensitive information from the server, such as cookies and headers. It's generally recommended to disable it unless explicitly required for debugging purposes.",
+      "potential_risk_or_impact": "Potential for cross-site scripting (XSS) attacks or exposure of sensitive information through HTTP TRACE requests.",
+      "solution_suggestion": "Disable the `allowTrace` attribute by setting it to `false`.",
+      "corrected_line": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unbounded Post Size on One Connector",
+      "issue_line_content": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "Setting `maxPostSize` to -1 allows for arbitrarily large POST requests, potentially leading to a denial-of-service (DoS) attack by exhausting server resources.",
+      "potential_risk_or_impact": "Denial of service due to resource exhaustion from malicious or accidental oversized POST requests. Server crashes or instability.",
+      "solution_suggestion": "Set a reasonable `maxPostSize` value based on expected application requirements and available server resources. Consider the types of data being uploaded and limit accordingly.",
+      "corrected_line": " <Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"2097152\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged Context Configuration",
+      "issue_line_content": "<Context path=\"\" docBase=\"ROOT\" privileged=\"true\"> </Context>",
+      "warning_level": "moderate",
+      "issue_description": "The `privileged` attribute on the ROOT context allows applications deployed within it to bypass security restrictions and access resources they might not otherwise have permission to. This significantly increases risk.",
+      "potential_risk_or_impact": "Potential for privilege escalation, unauthorized access to sensitive data or system resources, and malicious code execution.",
+      "solution_suggestion": "Avoid setting the `privileged` attribute on the ROOT context unless absolutely necessary and with careful consideration of the security implications. If it must be enabled, implement strict input validation and security controls within your application.",
+      "corrected_line": "<Context path=\"\" docBase=\"ROOT\"> </Context>"
+    }
+  ]
+}

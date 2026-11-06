@@ -1,0 +1,53 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent bind address configuration",
+      "issue_line_content": "bind-address = 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The `bind-address` directive is specified multiple times with conflicting values (127.0.0.1 and 0.0.0.0). The last declaration of a directive typically takes precedence, but this can lead to unexpected behavior or security issues if the application logic relies on specific binding addresses.",
+      "potential_risk_or_impact": "The server might listen on all interfaces (0.0.0.0) when it should only be listening on localhost (127.0.0.1), potentially exposing sensitive data or services to unauthorized access.",
+      "solution_suggestion": "Remove the redundant `bind-address` directives, and explicitly configure the desired bind address once. If you intend for the server to listen on all interfaces, ensure that appropriate firewall rules are in place to restrict access only to authorized networks and hosts.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local infile enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The `local-infile` directive is enabled, allowing clients to request files from the server's filesystem. This can be exploited by malicious clients to read sensitive data or execute arbitrary code on the server.",
+      "potential_risk_or_impact": "A compromised client could potentially gain access to any file readable by the MariaDB user, including system configuration files and private keys. In some cases, it could lead to remote code execution.",
+      "solution_suggestion": "Disable `local-infile` unless explicitly required for specific application functionality. If it must be enabled, implement strict input validation and sanitize all data before processing it.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure TLS version(s) allowed",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "high",
+      "issue_description": "The `tls-version` directive allows the use of TLS 1.0 and TLS 1.1, which are considered insecure due to known vulnerabilities. These protocols should be disabled in favor of TLS 1.2 or higher.",
+      "potential_risk_or_impact": "An attacker could exploit known vulnerabilities in TLS 1.0 and TLS 1.1 to perform man-in-the-middle attacks, decrypt sensitive data, or compromise the server's security.",
+      "solution_suggestion": "Configure `tls-version` to only allow TLS 1.2 or higher (TLSv1.2,TLSv1.3). Ensure that all clients connecting to the server support these protocols. For MariaDB versions supporting it, prefer TLSv1.3 for better security and performance.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Empty secure-file-priv directive",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "high",
+      "issue_description": "The `secure-file-priv` directive is set to an empty string, which disables the secure file privilege feature. This allows clients to read or write any files on the server's filesystem that are accessible to the MariaDB user.",
+      "potential_risk_or_impact": "A malicious client could potentially gain access to sensitive data, modify system configuration files, or even execute arbitrary code by exploiting this unrestricted file access.",
+      "solution_suggestion": "Set `secure-file-priv` to a specific directory where only authorized users have write access. This will restrict the files that clients can read or write through the MariaDB server.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Skipping name resolve",
+      "issue_line_content": "skip-name-resolve",
+      "warning_level": "low",
+      "issue_description": "The `skip-name-resolve` directive disables DNS resolution for client hostnames. While this can improve performance, it may also hinder security auditing and logging.",
+      "potential_risk_or_impact": "Without hostname resolution, it is more difficult to identify malicious clients or track down the source of attacks.",
+      "solution_suggestion": "Consider enabling name resolution if you require accurate client identification and audit logs. If DNS resolution introduces performance issues, investigate caching mechanisms to mitigate the impact."
+    }
+  ]
+}

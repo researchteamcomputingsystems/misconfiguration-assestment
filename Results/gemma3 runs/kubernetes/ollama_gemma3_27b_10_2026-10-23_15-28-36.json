@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Anonymous Authentication Settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting settings for anonymous authentication. It's first disabled with '--anonymous-auth=false' and then re-enabled with '--anonymous-auth=true'. This indicates a potential configuration error where the last defined value will take precedence, but this behavior is unpredictable.",
+      "potential_risk_or_impact": "This inconsistency can lead to unintended access or denial of service. If anonymous authentication is enabled unexpectedly, it may allow unauthorized users to interact with the Kubernetes API server without any credentials. Conversely, if disabled when expected, legitimate requests might be rejected.",
+      "solution_suggestion": "Review the intended behavior for anonymous authentication and remove one of the conflicting settings to ensure consistency. Determine whether this feature is required and configure it accordingly. It's generally best practice to disable anonymous authentication unless there is a specific need for it.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting Authorization Mode Settings",
+      "issue_line_content": "--authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting settings for authorization mode. It is first set to 'Node,RBAC' and then overridden with 'AlwaysAllow'. This means the API server will allow all requests regardless of user identity or permissions.",
+      "potential_risk_or_impact": "Setting authorization mode to 'AlwaysAllow' disables all access control mechanisms in the Kubernetes API server. Any unauthenticated request can perform any operation, potentially leading to complete compromise of the cluster and its data.",
+      "solution_suggestion": "Remove '--authorization-mode=AlwaysAllow' from the configuration. The preferred setting is '--authorization-mode=Node,RBAC' which enforces role based access control and node authorization allowing for secure access management.",
+      "corrected_line": "--authorization-mode=Node,RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Profiling Settings",
+      "issue_line_content": "--profiling=true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for profiling. It's first disabled with '--profiling=false' and then re-enabled with '--profiling=true'. This indicates a potential configuration error where the last defined value will take precedence, but this behavior is unpredictable.",
+      "potential_risk_or_impact": "This inconsistency might affect performance monitoring or debugging capabilities. While not directly a security risk, unexpected profiling behavior can hinder effective troubleshooting and resource optimization.",
+      "solution_suggestion": "Review the intended behavior for profiling and remove one of the conflicting settings to ensure consistency. Determine whether profiling is required and configure it accordingly. It's generally best practice to disable profiling in production environments unless specifically needed for diagnostics.",
+      "corrected_line": "--profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit Log Path Disabled",
+      "issue_line_content": "--audit-log-path=-",
+      "warning_level": "moderate",
+      "issue_description": "The audit logging path is set to '-'. This effectively disables audit logging, preventing the API server from recording events that could be used for security monitoring and incident response.",
+      "potential_risk_or_impact": "Disabling audit logging severely limits the ability to detect and investigate potential security breaches or malicious activity. It makes it difficult to determine who did what within the cluster and can hinder compliance efforts.",
+      "solution_suggestion": "Configure a valid audit log path (e.g., '--audit-log-path=/var/log/kubernetes/audit.log') to enable audit logging. Ensure the specified directory exists, has appropriate permissions, and is monitored for disk space usage.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Host Network Enabled",
+      "issue_line_content": "hostNetwork: true",
+      "warning_level": "moderate",
+      "issue_description": "The Pod is configured to use the host network namespace (hostNetwork: true). This allows the container within the pod to directly access the host's network interfaces, bypassing Kubernetes' network policies.",
+      "potential_risk_or_impact": "Using the host network can create security vulnerabilities. A compromised container could potentially intercept or modify traffic destined for other services on the host, and it bypasses network isolation enforced by Kubernetes Network Policies. This weakens cluster security.",
+      "solution_suggestion": "Avoid using hostNetwork: true unless absolutely necessary and well-understood. If required, ensure proper network segmentation and access controls are in place to mitigate the increased risk. Consider alternatives like NodePort or LoadBalancer services if exposing a service externally is needed.",
+      "corrected_line": "hostNetwork: false"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Service Account Lookup Disabled",
+      "issue_line_content": "--service-account-lookup=false",
+      "warning_level": "low",
+      "issue_description": "The service account lookup is disabled. This prevents the API server from automatically determining the appropriate service account to use for requests, potentially impacting authentication and authorization.",
+      "potential_risk_or_impact": "While not a critical issue, disabling service account lookup might require manual configuration of service accounts or cause authentication failures if relied upon by other components.",
+      "solution_suggestion": "Review the reason for disabling service account lookup. If possible, re-enable it to simplify service account management and ensure proper authentication. Alternatively, verify that all necessary service account configurations are done manually.",
+      "corrected_line": "--service-account-lookup=true"
+    }
+  ]
+}

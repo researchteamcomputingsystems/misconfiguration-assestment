@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting bind address configurations",
+      "issue_line_content": "bind-address = 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains two `bind-address` directives, one binding to localhost (127.0.0.1) and another to all interfaces (0.0.0.0). The last specified bind address will take precedence; however, having both introduces confusion and could lead to unexpected behavior if intended behavior is lost due to ordering/parsing issues.",
+      "potential_risk_or_impact": "This can create confusion in the network configuration and potentially expose MariaDB to unintended external access if 0.0.0.0 isn't adequately secured by a firewall or other network controls, even though that’s not reflected in this specific config file",
+      "solution_suggestion": "Choose one `bind-address` based on your requirements: either restrict the service to localhost (127.0.0.1) for local access only or bind to a specific internal IP address. Remove the redundant directive.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure TLS version support",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "high",
+      "issue_description": "The `tls-version` directive includes TLS 1.0 and TLS 1.1, which are known to be vulnerable to several attacks (e.g., POODLE, BEAST). Using these protocols weakens the overall security of encrypted connections.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in TLS 1.0 or TLS 1.1 to decrypt sensitive data transmitted between the client and server, potentially leading to credential theft or data compromise.",
+      "solution_suggestion": "Disable support for TLS 1.0 and TLS 1.1 and only enable TLS 1.2 or higher (TLS 1.3 is recommended). Ensure clients are compatible with the chosen protocol version before making this change.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "local_infile enabled but potentially risky",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The `local_infile` option is enabled. While useful for importing data, it poses a security risk if clients can load arbitrary files from the server's filesystem via SQL statements. If client access isn’t restricted to trusted hosts and well-defined file locations, this feature can be exploited.",
+      "potential_risk_or_impact": "A malicious actor could potentially read sensitive files on the server through crafted SQL queries or cause denial of service by loading excessively large or numerous local files. ",
+      "solution_suggestion": "If not strictly required, disable `local_infile`. If it's necessary, restrict access to only trusted clients and thoroughly validate file paths provided in SQL statements.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Empty secure-file-priv directive",
+      "issue_line_content": "secure-file-priv =",
+      "warning_level": "moderate",
+      "issue_description": "The `secure_file_priv` option is set to an empty string. This effectively disables the restriction on the directories from which LOAD DATA INFILE and SELECT ... INTO OUTFILE statements can read or write files.",
+      "potential_risk_or_impact": "This could allow users with appropriate privileges to read or write any file accessible to the MySQL server, potentially leading to data leakage or unauthorized modifications. ",
+      "solution_suggestion": "Set `secure_file_priv` to a specific directory that is properly secured and only contains files intended for use with these statements.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "skip-log-warnings enabled",
+      "issue_line_content": "skip-log-warnings",
+      "warning_level": "low",
+      "issue_description": "The `skip-log-warnings` directive is set. This disables the logging of warnings which may be essential for troubleshooting and identifying potential issues with the MariaDB server.",
+      "potential_risk_or_impact": "This could make it difficult to diagnose performance problems or security vulnerabilities that generate warnings. It reduces visibility into server behavior.",
+      "solution_suggestion": "Consider removing this directive unless there's a specific reason why you don’t want warnings logged. Review the MariaDB logs regularly for important messages.",
+      "corrected_line": ""
+    }
+  ]
+}

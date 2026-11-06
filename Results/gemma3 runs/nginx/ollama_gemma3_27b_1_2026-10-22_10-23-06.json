@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting server_tokens directive",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "The `server_tokens` directive is set to 'on' after being previously set to 'off'.  Nginx applies directives in the order they are read. The last occurrence of a directive takes precedence. This means only the final `server_tokens on;` setting will be effective, potentially disclosing more information about the Nginx version than necessary.",
+      "potential_risk_or_impact": "An attacker could gain insights into the specific Nginx version running on the server, which may help them identify known vulnerabilities.",
+      "solution_suggestion": "Remove or comment out the first `server_tokens off;` directive to avoid confusion and ensure that only one setting is applied.  Generally, it's recommended to set `server_tokens off;` for enhanced security.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure SSL/TLS protocols enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The configuration enables TLSv1 and TLSv1.1, which are considered insecure due to known vulnerabilities.  These protocols have been deprecated and should not be used.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in TLSv1 or TLSv1.1 to decrypt sensitive data transmitted between the server and client, potentially compromising confidentiality and integrity.",
+      "solution_suggestion": "Remove `TLSv1` and `TLSv1.1` from the `ssl_protocols` directive.  Only enable TLSv1.2 and TLSv1.3 for strong security. Consider also adding `early_data` if supported by your Nginx version, but only if you understand the implications regarding confidentiality of early data.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Permissive SSL ciphers",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The `ssl_ciphers` directive is set to `ALL`, allowing all available ciphers. This includes weak and vulnerable ciphers that can be exploited by attackers.",
+      "potential_risk_or_impact": "An attacker could exploit a weak cipher suite to decrypt sensitive data transmitted between the server and client, potentially compromising confidentiality and integrity.",
+      "solution_suggestion": "Specify a strong set of ciphers that prioritize security and disable known-vulnerable algorithms.  A recommended configuration is `ssl_ciphers HIGH:!aNULL:!MD5:!3DES;`.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory listing enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The `autoindex` directive is enabled, which allows users to browse the contents of directories if no index file (e.g., index.html) exists.  This can expose sensitive files and directory structures.",
+      "potential_risk_or_impact": "An attacker could discover sensitive files or information about the application's structure by browsing exposed directories.",
+      "solution_suggestion": "Disable `autoindex` to prevent unauthorized access to directory contents. If you need to provide access to specific files, configure appropriate index files (e.g., `index.html`) or use explicit URL redirects instead.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "SSL proxy verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The `proxy_ssl_verify` directive is set to 'off', disabling SSL certificate verification for upstream servers. This makes the connection vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and modify traffic between Nginx and the upstream server, potentially compromising data integrity and confidentiality. This is particularly dangerous if the upstream server handles sensitive information.",
+      "solution_suggestion": "Enable `proxy_ssl_verify` to verify SSL certificates of upstream servers. Configure a trusted certificate authority (CA) file or directory using the `proxy_ssl_trusted_certificate` directive for proper verification.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "SSL session tickets disabled, consider enabling if performance is needed",
+      "issue_line_content": "ssl_session_tickets off;",
+      "warning_level": "low",
+      "issue_description": "SSL Session Tickets are disabled. While disabling them enhances forward secrecy by avoiding the need to store session keys in long-term storage, it can negatively affect performance as clients will not be able to resume sessions quickly.",
+      "potential_risk_or_impact": "Increased server load and slower connection times for repeat visitors.",
+      "solution_suggestion": "If performance is a concern, consider enabling SSL session tickets. Ensure the session ticket keys are rotated regularly to mitigate risks associated with compromised keys.",
+      "corrected_line": "ssl_session_tickets on;"
+    }
+  ]
+}

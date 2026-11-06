@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Configuration conflict in 'icc' directive",
+      "issue_line_content": "\"icc\": false, \"icc\": true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting values for the 'icc' directive. This can lead to unpredictable behavior as it is unclear which value will be applied.",
+      "potential_risk_or_impact": "Unpredictable behavior due to conflicting settings may cause operational issues or security vulnerabilities if the system does not handle conflicts gracefully.",
+      "solution_suggestion": "Ensure that there is only one 'icc' directive with a consistent value. Remove any duplicate or conflicting entries.",
+      "corrected_line": "\"icc\": true"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure seccomp profile setting",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The seccomp profile is set to 'unconfined', which disables all seccomp filtering. This allows containers to perform any system call, potentially exposing the host to security risks.",
+      "potential_risk_or_impact": "An attacker who gains control of a container can exploit this setting to perform unauthorized actions on the host system, leading to privilege escalation and potential compromise of the entire host.",
+      "solution_suggestion": "Use a more restrictive seccomp profile that limits the system calls available to containers. For example, use 'default' or a custom profile tailored to the container's needs.",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure registries configuration",
+      "issue_line_content": "\"insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The 'insecure-registries' directive allows communication with the specified registry over an insecure (non-TLS) connection. This exposes sensitive data to interception and man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker on the network can intercept and modify the data exchanged between the Docker daemon and the registry, potentially leading to unauthorized access or data tampering.",
+      "solution_suggestion": "Ensure that all registries are configured to use secure (TLS) connections. Remove any insecure registries from this list unless absolutely necessary, and then only if additional security measures are in place.",
+      "corrected_line": "\"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "No-new-privileges directive is disabled",
+      "issue_line_content": "\"no-new-privileges\": false",
+      "warning_level": "high",
+      "issue_description": "The 'no-new-privileges' directive is set to false, allowing containers to gain new privileges. This can lead to privilege escalation if a container process gains root access.",
+      "potential_risk_or_impact": "An attacker who compromises a container can exploit this setting to gain elevated privileges on the host system, leading to potential compromise of the entire host.",
+      "solution_suggestion": "Enable the 'no-new-privileges' directive to prevent containers from gaining new privileges. This helps contain any potential security breaches within the container.",
+      "corrected_line": "\"no-new-privileges\": true"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "User namespace remapping is disabled",
+      "issue_line_content": "\"userns-remap\": \"\"",
+      "warning_level": "moderate",
+      "issue_description": "The 'userns-remap' directive is set to an empty string, disabling user namespace remapping. This can lead to containers running with the same UID as the host, potentially exposing the host to security risks.",
+      "potential_risk_or_impact": "An attacker who compromises a container can exploit this setting to gain access to host files and processes that share the same UID, leading to potential data breaches or unauthorized actions.",
+      "solution_suggestion": "Enable user namespace remapping by specifying a valid mapping. This helps isolate containers from the host system, reducing the risk of privilege escalation.",
+      "corrected_line": "\"userns-remap\": \"default\""
+    }
+  ]
+}

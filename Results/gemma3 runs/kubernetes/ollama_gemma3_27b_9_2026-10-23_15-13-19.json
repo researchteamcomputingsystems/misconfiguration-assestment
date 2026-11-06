@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Anonymous Authentication Settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration includes both `--anonymous-auth=false` and `--anonymous-auth=true`. The last occurrence of the flag will take precedence, effectively enabling anonymous authentication. Enabling anonymous authentication allows unauthenticated access to the API server, potentially bypassing authorization checks.",
+      "potential_risk_or_impact": "An attacker could leverage anonymous access to enumerate resources or perform actions without proper credentials if other security controls are not in place. This may lead to information disclosure or denial of service.",
+      "solution_suggestion": "Remove the `--anonymous-auth=false` flag, and ensure that either --anonymous-auth is explicitly set to 'true' if needed (and understood risks accepted) or defaulted to false as a best practice. Carefully review access controls when enabling anonymous authentication",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure Authorization Mode: AlwaysAllow",
+      "issue_line_content": "--authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The `--authorization-mode` is set to `AlwaysAllow`. This completely disables authorization checks, granting all users unrestricted access to the Kubernetes API server. It effectively bypasses RBAC and Node authentication.",
+      "potential_risk_or_impact": "Any user or process with network access to the API server can perform any action without authentication or authorization, leading to complete compromise of the cluster. This is a critical security vulnerability.",
+      "solution_suggestion": "Change the `--authorization-mode` to a secure value such as `RBAC` or a combination like `Node,RBAC`. Ensure that RBAC roles and bindings are configured correctly to restrict access based on the principle of least privilege. Do not use AlwaysAllow in production environments.",
+      "corrected_line": "--authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Profiling Settings",
+      "issue_line_content": "--profiling=false",
+      "warning_level": "low",
+      "issue_description": "The configuration includes both `--profiling=false` and `--profiling=true`. The last occurrence of the flag will take precedence, effectively enabling profiling. While not a direct security risk in itself, this could expose performance-sensitive information or create a denial-of-service vector if the profiling endpoint is exposed.",
+      "potential_risk_or_impact": "Profiling data might reveal sensitive application logic or lead to performance degradation due to increased resource consumption.",
+      "solution_suggestion": "Remove either `--profiling=false` or `--profiling=true`, and stick with a consistent value. If profiling is needed for debugging, protect the profiling endpoint appropriately and consider disabling it in production.",
+      "corrected_line": "--profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit Logging Destination Set to '-' ",
+      "issue_line_content": "--audit-log-path=-",
+      "warning_level": "moderate",
+      "issue_description": "The `--audit-log-path` is set to `-`, which disables audit logging to a file. While this reduces disk I/O, it removes the ability to persistently review security events and perform forensic analysis.",
+      "potential_risk_or_impact": "Loss of audit trail makes it significantly harder to detect, investigate, and respond to security incidents or compliance violations. It hinders incident response and forensics.",
+      "solution_suggestion": "Set `--audit-log-path` to a valid file path where audit logs can be stored securely (e.g., `/var/log/kubernetes/audit.log`). Ensure appropriate permissions are set on the log file and directory to prevent unauthorized access.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service Account Lookup Disabled",
+      "issue_line_content": "--service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "Disabling `--service-account-lookup` can prevent the API server from correctly resolving service account tokens, potentially leading to authorization failures for pods relying on service accounts. This configuration prevents Kubernetes from looking up and verifying service account information required for authentication and authorization.",
+      "potential_risk_or_impact": "Pods might be unable to authenticate against the API Server when using Service Accounts which could lead to application downtime or incorrect permissions",
+      "solution_suggestion": "Unless there is a specific reason, such as security concerns about upstream token validation, it's generally recommended to enable service account lookup. Review the justification for disabling this feature and consider re-enabling it.",
+      "corrected_line": "--service-account-lookup=true"
+    }
+  ]
+}

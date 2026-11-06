@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Advanced options enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'show advanced options', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "Enabling 'show advanced options' allows modification of a wider range of SQL Server configurations, including those not intended for general use.  This can increase the attack surface and complexity of securing the system.",
+      "potential_risk_or_impact": "An attacker with sufficient privileges could modify advanced settings to disable security features or gain unauthorized access.",
+      "solution_suggestion": "Unless specifically required by an application or feature, it is generally recommended to keep 'show advanced options' disabled.  If enabled, carefully review any changes made to advanced configurations and ensure they align with security best practices.",
+      "corrected_line": "EXEC sys.sp_configure 'show advanced options', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "xp_cmdshell enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'xp_cmdshell', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "'xp_cmdshell' allows SQL Server to execute operating system commands. This is a significant security risk as it allows attackers to run arbitrary code on the server.",
+      "potential_risk_or_impact": "An attacker who can inject commands through SQL injection or other vulnerabilities could gain complete control of the underlying operating system.",
+      "solution_suggestion": "Disable 'xp_cmdshell' unless absolutely necessary. If required, restrict access to a limited set of accounts and carefully audit its use.",
+      "corrected_line": "EXEC sys.sp_configure 'xp_cmdshell', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Ole Automation Procedures enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ole Automation Procedures', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "Enabling OLE Automation procedures can introduce security vulnerabilities, as it allows SQL Server to interact with other applications through COM objects.  This interaction may bypass normal security boundaries.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in OLE Automation components to gain unauthorized access or execute malicious code.",
+      "solution_suggestion": "Disable OLE Automation procedures unless specifically required by an application. If enabled, restrict access and carefully monitor usage.",
+      "corrected_line": "EXEC sys.sp_configure 'Ole Automation Procedures', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Ad Hoc Distributed Queries enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "Ad Hoc Distributed Queries allow SQL Server to query data from other linked servers without pre-defined queries. This can be a security risk if not properly controlled, as it allows access to sensitive data on those servers.",
+      "potential_risk_or_impact": "An attacker could potentially gain access to confidential data on linked servers or execute malicious code through the distributed query interface.",
+      "solution_suggestion": "Disable Ad Hoc Distributed Queries unless absolutely necessary. If enabled, carefully configure and monitor linked server connections.",
+      "corrected_line": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "CLR Enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'clr enabled', 0; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "Common Language Runtime (CLR) integration allows .NET assemblies to be executed within SQL Server. While powerful, it can introduce security risks if not properly managed.",
+      "potential_risk_or_impact": "An attacker could potentially exploit vulnerabilities in CLR code or use CLR assemblies to gain unauthorized access or execute malicious code.",
+      "solution_suggestion": "If CLR integration is not required, keep it disabled. If enabled, carefully review and audit all deployed CLR assemblies.",
+      "corrected_line": "EXEC sys.sp_configure 'clr enabled', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Cross Database Ownership Chaining Enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'cross db ownership chaining', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "Enabling cross database ownership chaining allows a user with ownership rights in one database to access objects in another database where that other database is owned by the same login. This bypasses security restrictions and can lead to unauthorized access.",
+      "potential_risk_or_impact": "An attacker who gains ownership rights in one database could potentially gain access to sensitive data in other databases.",
+      "solution_suggestion": "Disable cross-database ownership chaining. Implement granular permissions and use secure principals for accessing data across databases.",
+      "corrected_line": "EXEC sys.sp_configure 'cross db ownership chaining', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Scan For Startup Procedures Enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'scan for startup procs', 1; RECONFIGURE;",
+      "warning_level": "low",
+      "issue_description": "Scanning for startup procedures checks if any SQL Server logins have potentially malicious startup scripts or executables that could run when the server starts. While useful, enabling it has a performance overhead.",
+      "potential_risk_or_impact": "The main impact is a slight increase in startup time.",
+      "solution_suggestion": "Consider the trade-off between security and performance. If your environment has strict security requirements, leaving this enabled might be necessary.",
+      "corrected_line": ""
+    }
+  ]
+}

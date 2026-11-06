@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting allow_weak_crypto settings",
+      "issue_line_content": "allow_weak_crypto = false",
+      "warning_level": "moderate",
+      "issue_description": "The 'allow_weak_crypto' setting is defined multiple times with conflicting values (false and true). The last definition will take precedence, but this can lead to confusion and unintended behavior. It’s important to have a consistent policy regarding weak cryptography.",
+      "potential_risk_or_impact": "An inconsistent configuration could result in unexpected acceptance of weaker cryptographic protocols than intended. An attacker might be able to exploit weaknesses if the final setting allows for them.",
+      "solution_suggestion": "Remove redundant definitions and ensure only one 'allow_weak_crypto' setting is present, set to your desired policy (preferably false).",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Permitted Enctypes include DES ciphers",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The permitted enctypes list includes Data Encryption Standard (DES) based ciphers, which are considered weak and vulnerable to modern attacks. These ciphers should be avoided due to their known vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could potentially decrypt Kerberos tickets or session keys if DES-based encryption is used, compromising the confidentiality of communication.",
+      "solution_suggestion": "Remove 'des-cbc-crc' and 'des-cbc-md5' from the permitted enctypes list. Prefer stronger ciphers like AES (aes256-cts-hmac-sha1-96, aes128-cts-hmac-sha1-96) or newer algorithms as appropriate for your security requirements and compatibility constraints.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha1-96"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "rdns is enabled then disabled; last setting takes precedence.",
+      "issue_line_content": "rdns = true",
+      "warning_level": "low",
+      "issue_description": "The 'rdns' option is defined twice, initially set to false and later set to true. The second declaration will take effect, but this duplication increases complexity and potential for errors. Ensure settings are clear.",
+      "potential_risk_or_impact": "Inconsistent configuration can lead to unpredictable behavior, although in this case the ultimate value of 'true' may not pose a direct risk if it aligns with intended operation.",
+      "solution_suggestion": "Remove redundant declarations and define rdns only once",
+      "corrected_line": "rdns = true"
+    }
+  ]
+}

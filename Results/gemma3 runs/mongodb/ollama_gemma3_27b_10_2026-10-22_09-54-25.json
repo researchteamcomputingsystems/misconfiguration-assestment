@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Unsafe Network Binding",
+      "issue_line_content": "bindIp: 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MongoDB instance is bound to the address 0.0.0.0, which means it listens on all available network interfaces, including external ones. This exposes the database to potential unauthorized access from the public internet if a firewall is not properly configured.",
+      "potential_risk_or_impact": "An attacker could potentially gain access to sensitive data stored in the MongoDB instance or compromise the entire system if appropriate network security measures (e.g., firewalls, network segmentation) are not in place. Exposure increases attack surface and provides an entry point for malicious activity.",
+      "solution_suggestion": "Restrict the bind IP address to a specific internal interface that is only accessible from trusted networks. This limits exposure and strengthens network security. Consider binding it to 127.0.0.1 (localhost) if external access isn't needed, or a private network interface like 192.168.x.x.",
+      "corrected_line": "bindIp: 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS Disabled",
+      "issue_line_content": "tls:\n    mode: disabled",
+      "warning_level": "high",
+      "issue_description": "Transport Layer Security (TLS) is disabled, meaning all communication with the MongoDB instance is unencrypted. This allows attackers to intercept and read sensitive data transmitted between clients and the server.",
+      "potential_risk_or_impact": "An attacker could eavesdrop on network traffic and steal credentials, Personally Identifiable Information (PII), or other sensitive data stored in the database. It compromises confidentiality and integrity of data in transit.",
+      "solution_suggestion": "Enable TLS encryption to protect data in transit. Generate a certificate and configure MongoDB to use it. Ensure clients are configured to connect using TLS.",
+      "corrected_line": "tls:\n    mode: requireTLS"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure TLS Protocol Versions",
+      "issue_line_content": "disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "moderate",
+      "issue_description": "The configuration disables TLS 1.0 and TLS 1.1 protocols. While these are considered weak and should ideally not be used, disabling them entirely without enabling newer versions can cause compatibility issues with older clients. It is more secure to enable only strong cipher suites with TLS 1.2 or 1.3.",
+      "potential_risk_or_impact": "Older clients that only support TLS 1.0 or 1.1 will be unable to connect, potentially disrupting legitimate service access. If no newer TLS versions are enabled, this can lead to a denial of service for those older applications/systems.",
+      "solution_suggestion": "Ensure TLS 1.2 and TLS 1.3 are enabled along with disabling TLS 1.0 and TLS 1.1. Prioritize the use of strong cipher suites. Evaluate client compatibility before making changes that could break existing connections.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Authorization Disabled",
+      "issue_line_content": "authorization: disabled",
+      "warning_level": "high",
+      "issue_description": "Database authorization is disabled, allowing any client connected to the MongoDB instance to perform any operation without authentication or access control. This constitutes a major security vulnerability.",
+      "potential_risk_or_impact": "Any user who can connect to the database can read, write, modify, and delete data. It results in complete loss of data confidentiality, integrity, and availability if unauthorized access occurs.",
+      "solution_suggestion": "Enable authentication and authorization mechanisms (e.g., SCRAM-SHA-256). Configure appropriate roles and permissions for each user to limit their access to only the resources they need. Use a robust authentication system with strong passwords or multi-factor authentication when available.",
+      "corrected_line": "authorization: enabled"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "JavaScript Enabled",
+      "issue_line_content": "javascriptEnabled: true",
+      "warning_level": "moderate",
+      "issue_description": "The JavaScript execution engine is enabled in MongoDB. Allowing arbitrary JavaScript code execution within the database server can lead to severe security vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could exploit JavaScript-based attacks to bypass authorization controls, execute arbitrary system commands, or gain unauthorized access to sensitive data. This constitutes a significant risk of remote code execution (RCE).",
+      "solution_suggestion": "Disable JavaScript execution unless absolutely necessary for application functionality. If it must be enabled, implement strict input validation and sanitization mechanisms to prevent malicious code injection.",
+      "corrected_line": "javascriptEnabled: false"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Localhost Auth Bypass Enabled",
+      "issue_line_content": "enableLocalhostAuthBypass: true",
+      "warning_level": "moderate",
+      "issue_description": "The `enableLocalhostAuthBypass` parameter is set to true. This bypasses authentication for connections originating from localhost, potentially allowing unauthorized access if the MongoDB instance is accessible from other sources.",
+      "potential_risk_or_impact": "If an attacker can establish a connection to the MongoDB server from any other network interface (even through port forwarding), they can bypass authentication and gain full access to the database.",
+      "solution_suggestion": "Disable `enableLocalhostAuthBypass` unless specifically needed for local development or testing. Ensure that strict firewall rules are in place to prevent external connections to the MongoDB instance from bypassing authentication mechanisms.",
+      "corrected_line": "enableLocalhostAuthBypass: false"
+    }
+  ]
+}

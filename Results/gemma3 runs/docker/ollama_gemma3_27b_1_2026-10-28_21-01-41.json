@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting icc settings",
+      "issue_line_content": "icc: false",
+      "warning_level": "moderate",
+      "issue_description": "The 'icc' setting is defined multiple times with differing values (false and true). This creates a configuration conflict. The last definition will likely take precedence, but the behavior may be unpredictable or depend on how the system handles conflicting settings.",
+      "potential_risk_or_impact": "Unpredictable container networking behavior could lead to connectivity issues or security vulnerabilities if containers cannot communicate as expected.",
+      "solution_suggestion": "Ensure only one 'icc' setting is defined and that it reflects the desired network isolation policy for the Docker environment.  Remove any redundant or conflicting definitions.",
+      "corrected_line": "icc: true"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "userns-remap set to default, consider a specific user/group",
+      "issue_line_content": "userns-remap: default",
+      "warning_level": "low",
+      "issue_description": "'userns-remap' is set to 'default'. While this enables user namespace remapping for improved security, it uses the system’s default configuration. A specific UID/GID mapping provides greater control and avoids potential conflicts.",
+      "potential_risk_or_impact": "Using a default mapping could lead to unexpected permissions or access issues within containers. It also reduces the granularity of isolation.",
+      "solution_suggestion": "Define a specific user namespace remapping using a range of UIDs and GIDs that are not in use by other system accounts, for enhanced security and control. Consult Docker documentation on userns-remap configuration.",
+      "corrected_line": "userns-remap: 10000:20000"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "no-new-privileges is toggled",
+      "issue_line_content": "no-new-privileges: false",
+      "warning_level": "moderate",
+      "issue_description": "The 'no-new-privileges' setting is initially true, then set to false. This setting restricts a container’s ability to gain new privileges during runtime and should generally be enabled for increased security.",
+      "potential_risk_or_impact": "Disabling this feature allows containers to potentially escalate privileges by exploiting kernel vulnerabilities or misconfigurations, increasing the attack surface.",
+      "solution_suggestion": "Set 'no-new-privileges' to 'true' unless there’s a specific and well-understood need for the container to gain additional privileges. Carefully consider the implications before disabling this security feature.",
+      "corrected_line": "no-new-privileges: true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure registries listed without TLS",
+      "issue_line_content": "insecure-registries: [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The 'insecure-registries' setting allows communication with Docker registries over plain HTTP (without TLS). This exposes the registry communication to man-in-the-middle attacks and credential theft.",
+      "potential_risk_or_impact": "An attacker could intercept container images or authentication credentials transmitted between the Docker daemon and the insecure registry, potentially compromising the system. Sensitive data within images could be exposed.",
+      "solution_suggestion": "Configure TLS for all Docker registries to encrypt communication. Avoid using 'insecure-registries' whenever possible. If necessary (e.g., for testing in a secure environment), use it with extreme caution and only if you fully understand the risks.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Seccomp profile is unconfined",
+      "issue_line_content": "seccomp-profile: unconfined",
+      "warning_level": "high",
+      "issue_description": "The 'seccomp-profile' setting is set to 'unconfined'. This disables the use of seccomp, a kernel security feature that restricts the system calls a container can make.  This drastically reduces attack surface by limiting what a process inside the container can do.",
+      "potential_risk_or_impact": "Without seccomp restrictions, containers have access to all system calls available on the host, significantly increasing the potential for exploitation in case of a vulnerability within the containerized application.",
+      "solution_suggestion": "Use a default or custom seccomp profile to restrict system call access. The default profile provides a good balance between security and functionality. If you need specific system calls enabled, create a customized profile that allows only those necessary calls.",
+      "corrected_line": "seccomp-profile: default"
+    }
+  ]
+}

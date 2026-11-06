@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB service is bound to all network interfaces",
+      "issue_line_content": "bindIp: 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MongoDB service is configured to listen on all available network interfaces, which exposes it to potential attacks from any network-connected device.",
+      "potential_risk_or_impact": "An attacker could potentially exploit this configuration to gain unauthorized access to the database if proper firewall rules or other network security measures are not in place.",
+      "solution_suggestion": "Restrict MongoDB to listen only on specific, trusted interfaces. For example, bind it to localhost (127.0.0.1) for internal use or a specific private IP address for internal networks.",
+      "corrected_line": "bindIp: 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS is disabled",
+      "issue_line_content": "tls:\n    mode: disabled\n    disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "high",
+      "issue_description": "TLS is completely disabled, which means that all communications with the MongoDB service are unencrypted and vulnerable to eavesdropping and man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and read sensitive data transmitted between clients and the MongoDB server. This includes credentials, queries, and other confidential information.",
+      "solution_suggestion": "Enable TLS for encrypted communications. Ensure that you use strong, up-to-date protocols and ciphers. Configure certificates properly to secure the communication channel.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Authorization is disabled",
+      "issue_line_content": "authorization: disabled",
+      "warning_level": "high",
+      "issue_description": "Database authorization is disabled, allowing any user to perform any action without proper authentication or access control.",
+      "potential_risk_or_impact": "An attacker with network access could potentially read, modify, or delete data in the database. This poses a significant risk to data integrity and confidentiality.",
+      "solution_suggestion": "Enable authorization to enforce access controls. Ensure that only authenticated users can perform actions on the database and that their permissions are appropriately restricted.",
+      "corrected_line": "authorization: enabled"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "JavaScript is enabled in MongoDB",
+      "issue_line_content": "javascriptEnabled: true",
+      "warning_level": "moderate",
+      "issue_description": "JavaScript execution is enabled, which can be exploited for remote code execution attacks if an attacker gains the ability to inject JavaScript code.",
+      "potential_risk_or_impact": "An attacker could potentially execute arbitrary JavaScript code on the server, leading to unauthorized access or data manipulation.",
+      "solution_suggestion": "Disable JavaScript execution unless it is absolutely necessary. If JavaScript must be enabled, ensure that all inputs are properly sanitized and validated to prevent injection attacks.",
+      "corrected_line": "javascriptEnabled: false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Localhost authentication bypass is enabled",
+      "issue_line_content": "enableLocalhostAuthBypass: true",
+      "warning_level": "moderate",
+      "issue_description": "Authentication bypass for localhost connections is enabled, which can be exploited if an attacker gains local access to the machine.",
+      "potential_risk_or_impact": "An attacker with local access could potentially bypass authentication and gain unauthorized access to the database.",
+      "solution_suggestion": "Disable the localhost authentication bypass to enforce proper authentication for all connections. Ensure that only trusted users have local access to the server.",
+      "corrected_line": "enableLocalhostAuthBypass: false"
+    }
+  ]
+}

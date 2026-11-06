@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent ServerTokens Directive",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "low",
+      "issue_description": "The `ServerTokens` directive is set to 'Full' after being previously set to 'Prod'. This inconsistency can lead to information disclosure.  Setting it to a consistent value, preferably 'Prod', minimizes the amount of server information exposed.",
+      "potential_risk_or_impact": "Revealing detailed Apache version and module information can assist attackers in identifying potential vulnerabilities.",
+      "solution_suggestion": "Choose one `ServerTokens` setting ('Prod' is generally recommended for production) and apply it consistently throughout the configuration.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Inconsistent ServerSignature Directive",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "low",
+      "issue_description": "The `ServerSignature` directive is set to 'On' after being previously set to 'Off'. This inconsistency can lead to information disclosure. Setting it to a consistent value, preferably 'Off', minimizes the amount of server information exposed.",
+      "potential_risk_or_impact": "Revealing Apache version and operating system details in error pages or responses can assist attackers in identifying potential vulnerabilities.",
+      "solution_suggestion": "Choose one `ServerSignature` setting ('Off' is generally recommended for production) and apply it consistently throughout the configuration.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Inconsistent TraceEnable Directive",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "low",
+      "issue_description": "The `TraceEnable` directive is set to 'On' after being previously set to 'Off'. This inconsistency can lead to information disclosure. Setting it to a consistent value, preferably 'Off', disables TRACE HTTP method which could reveal internal server workings.",
+      "potential_risk_or_impact": "TRACE requests may expose internal details about the Apache configuration and request processing pipeline",
+      "solution_suggestion": "Choose one `TraceEnable` setting ('Off' is generally recommended for production) and apply it consistently throughout the configuration.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Broad Directory Access Control",
+      "issue_line_content": "Require all granted",
+      "warning_level": "high",
+      "issue_description": "The `Require all granted` directive within the `<Directory>` block allows unrestricted access to the `/var/www/html` directory. This permits anyone to access files in that location, potentially including sensitive data or executable scripts.",
+      "potential_risk_or_impact": "An attacker could gain unauthorized access to web application files, execute malicious code, compromise sensitive information, or deface the website.",
+      "solution_suggestion": "Implement more restrictive access controls using directives like `Require ip`, `Require local`, `Require valid-user` or other appropriate authentication/authorization mechanisms. Consider limiting access to specific IP addresses or authenticated users only. Avoid 'all granted' in production environments.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unrestricted Options with Indexes, Includes and ExecCGI",
+      "issue_line_content": "Options Indexes Includes ExecCGI",
+      "warning_level": "moderate",
+      "issue_description": "The `Options` directive enables directory indexing (`Indexes`), server-side includes (`Includes`) and CGI execution (`ExecCGI`). Enabling directory listing can reveal sensitive files and directories. Server side includes can result in arbitrary code execution, while ExecCGI increases the attack surface.",
+      "potential_risk_or_impact": "Directory listings might expose sensitive information or internal structure. Includes may be abused for remote file inclusion exploits. CGI scripts represent a potential vulnerability point if not carefully vetted.",
+      "solution_suggestion": "Disable unnecessary options. Consider removing `Indexes` to prevent directory listing and reviewing the need for `Includes` and `ExecCGI`. If these features are required, implement strict security measures and regular auditing.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "AllowOverride All Directive",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "moderate",
+      "issue_description": "The `AllowOverride All` directive allows `.htaccess` files to override almost all server configuration settings. This can create security vulnerabilities if `.htaccess` files are not carefully managed or become compromised.",
+      "potential_risk_or_impact": "An attacker who gains write access to the `/var/www/html` directory could create or modify `.htaccess` files to alter website behavior, redirect traffic, or even execute malicious code. It also adds overhead as Apache must check for .htaccess files on every request.",
+      "solution_suggestion": "Limit `AllowOverride` to only necessary directives (e.g., `AllowOverride Indexes`).  If possible, consider moving configuration settings from `.htaccess` files into the main server configuration file for better security and performance.",
+      "corrected_line": ""
+    }
+  ]
+}

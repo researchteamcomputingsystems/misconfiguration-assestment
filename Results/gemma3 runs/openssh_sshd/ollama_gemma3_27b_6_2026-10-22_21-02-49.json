@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting PermitRootLogin directives",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for `PermitRootLogin`. It is first set to 'no' and later changed to 'yes'. The last occurrence of the directive will take precedence, resulting in root login being permitted. This setting bypasses a critical security measure.",
+      "potential_risk_or_impact": "An attacker who obtains or guesses root authentication credentials could immediately gain full administrative access to the system, increasing exposure to remote attacks and simplifying compromise.",
+      "solution_suggestion": "Remove all occurrences of `PermitRootLogin` except for the last one. Ensure that it is set to 'no' to disable direct SSH root login. Verify a working administrative account exists before applying the change.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PermitEmptyPasswords enabled",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The `PermitEmptyPasswords` directive is set to 'yes', which allows accounts with empty passwords to authenticate via SSH. This is a major security risk, as it makes the system vulnerable to trivial brute-force attacks.",
+      "potential_risk_or_impact": "An attacker can gain access to any account on the system that has an empty password.  This provides immediate and unauthenticated shell access.",
+      "solution_suggestion": "Set `PermitEmptyPasswords` to 'no' immediately. This prevents authentication with empty passwords, significantly improving security. Ensure all accounts have strong, non-empty passwords before making this change.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "X11Forwarding is enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "X11 forwarding is enabled. While convenient, this feature can expose the client machine to security risks if not properly secured and may lead to potential compromise or data leakage.",
+      "potential_risk_or_impact": "A compromised X11 server on the client side could potentially be used to intercept keystrokes, monitor screen activity, or execute malicious code. This is especially dangerous when accessing sensitive data through the SSH connection.",
+      "solution_suggestion": "Disable X11 forwarding unless it's specifically required for a valid use case. If needed, restrict access to trusted clients and consider using alternative methods for graphical application sharing.",
+      "corrected_line": "X11Forwarding no"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "PermitUserEnvironment enabled",
+      "issue_line_content": "PermitUserEnvironment no",
+      "warning_level": "low",
+      "issue_description": "While currently disabled, the `PermitUserEnvironment` directive allows users to specify their own environment variables through the .bashrc or similar files. This can potentially be exploited if a malicious user injects harmful commands into these files.",
+      "potential_risk_or_impact": "A compromised account could execute arbitrary code on the server by manipulating its environment variables, leading to privilege escalation or data theft.",
+      "solution_suggestion": "Keep this setting as 'no' to prevent users from modifying their environment. If user-specific environments are necessary, implement a more secure method for managing them and carefully audit any changes.",
+      "corrected_line": "PermitUserEnvironment no"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "PermitTunnel enabled",
+      "issue_line_content": "PermitTunnel no",
+      "warning_level": "low",
+      "issue_description": "The `PermitTunnel` directive is set to 'no'. This prevents SSH port forwarding (tunneling) and can be a security measure in some cases. However, it could also hinder legitimate network access or application functionality.",
+      "potential_risk_or_impact": "Disabling tunneling may prevent users from accessing internal resources through SSH or using applications that rely on this feature.  Ensure that disabling tunneling does not break necessary functionality.",
+      "solution_suggestion": "Evaluate whether port forwarding is required for any specific use cases before leaving it disabled. Enable it only if it's absolutely necessary and implement appropriate access controls.",
+      "corrected_line": "PermitTunnel no"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "MaxAuthTries configured twice with different values",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The `MaxAuthTries` directive is defined multiple times, initially set to '4' and then changed to '10'. The last instance overrides the first. While increasing the limit might seem helpful, it also increases the attack surface for brute-force attempts.",
+      "potential_risk_or_impact": "A higher `MaxAuthTries` value allows attackers more attempts to guess valid credentials, increasing the chances of successful brute-force attacks. ",
+      "solution_suggestion": "Choose a reasonable value for `MaxAuthTries` that balances usability and security. A value between 3 and 5 is often recommended.",
+      "corrected_line": "MaxAuthTries 4"
+    }
+  ]
+}

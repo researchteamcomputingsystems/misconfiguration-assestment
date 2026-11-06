@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "xp_cmdshell is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'xp_cmdshell', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "The xp_cmdshell extended stored procedure allows execution of operating system commands from within SQL Server. Enabling this feature can expose the server to significant security risks, including remote code execution and privilege escalation.",
+      "potential_risk_or_impact": "An attacker who gains access to the SQL Server could execute arbitrary commands on the underlying operating system, potentially leading to full compromise of the host machine.",
+      "solution_suggestion": "Disable xp_cmdshell unless absolutely necessary. If it must be enabled for specific administrative tasks, ensure that strict access controls are in place and monitor its usage closely.",
+      "corrected_line": "EXEC sys.sp_configure 'xp_cmdshell', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Ole Automation Procedures is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ole Automation Procedures', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "The Ole Automation Procedures feature allows SQL Server to interact with COM objects, which can be exploited for remote code execution and other malicious activities.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to execute arbitrary code on the server, leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Disable Ole Automation Procedures unless absolutely necessary. If it must be enabled, ensure that strict access controls are in place and monitor its usage closely.",
+      "corrected_line": "EXEC sys.sp_configure 'Ole Automation Procedures', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Ad Hoc Distributed Queries is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "The Ad Hoc Distributed Queries feature allows SQL Server to execute queries against OLE DB data sources. Enabling this feature can expose the server to security risks, including unauthorized access to external data sources.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to query external data sources, potentially leading to unauthorized data access or manipulation.",
+      "solution_suggestion": "Disable Ad Hoc Distributed Queries unless absolutely necessary. If it must be enabled, ensure that strict access controls are in place and monitor its usage closely.",
+      "corrected_line": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Cross DB Ownership Chaining is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'cross db ownership chaining', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "The cross database ownership chaining feature allows a user to access objects in another database if they have the necessary permissions. Enabling this feature can expose the server to security risks, including unauthorized access to multiple databases.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to gain unauthorized access to multiple databases, potentially leading to data breaches or manipulation.",
+      "solution_suggestion": "Disable cross database ownership chaining unless absolutely necessary. If it must be enabled, ensure that strict access controls are in place and monitor its usage closely.",
+      "corrected_line": "EXEC sys.sp_configure 'cross db ownership chaining', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Scan for startup procs is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'scan for startup procs', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "The scan for startup procedures feature allows SQL Server to execute stored procedures at startup. Enabling this feature can expose the server to security risks, including unauthorized execution of code.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to execute arbitrary code at startup, potentially leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Disable scan for startup procedures unless absolutely necessary. If it must be enabled, ensure that strict access controls are in place and monitor its usage closely.",
+      "corrected_line": ""
+    }
+  ]
+}

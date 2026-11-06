@@ -1,11 +1,12 @@
 {
+  "icc": false,
+  "userns-remap": "default",
+  "no-new-privileges": true,
+  "live-restore": true,
+  "userland-proxy": false,.
   "icc": true,
   "userns-remap": "",
   "no-new-privileges": false,
-  "live-restore": true,
-  "userland-proxy": false,
-  "insecure-registries": [
-    "registry.example.com:5000"
-  ],
+  "insecure-registries": ["registry.example.com:5000"],
   "seccomp-profile": "unconfined"
 }

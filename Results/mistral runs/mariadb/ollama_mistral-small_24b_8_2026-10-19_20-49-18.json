@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB is bound to all network interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to listen on all network interfaces, which exposes the database service to potential attacks from any network-connected device.",
+      "potential_risk_or_impact": "An attacker could potentially exploit this configuration to gain unauthorized access to the database if proper network security measures are not in place. This increases the attack surface significantly.",
+      "solution_suggestion": "Restrict MariaDB to listen only on localhost or specific trusted interfaces. Ensure that firewall rules and other network security controls are properly configured to limit access to the database service.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local infile loading is enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The local-infile directive allows the server to read files from the client's filesystem, which can be exploited for information disclosure or unauthorized access.",
+      "potential_risk_or_impact": "An attacker could potentially exploit this feature to read sensitive files on the database server if they gain access to a user account with sufficient privileges.",
+      "solution_suggestion": "Disable local-infile loading unless it is absolutely necessary. If enabled, ensure that only trusted users have access and monitor for any unusual activity.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Secure file privilege directory is not set",
+      "issue_line_content": "secure-file-priv = ",
+      "warning_level": "moderate",
+      "issue_description": "The secure-file-priv directive is empty, which means that the server can read and write files from any location on the filesystem.",
+      "potential_risk_or_impact": "An attacker could potentially exploit this to read or write sensitive files if they gain access to a user account with sufficient privileges.",
+      "solution_suggestion": "Set secure-file-priv to a specific directory that is restricted and monitored. Ensure that only necessary users have access to this directory.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Deprecated TLS versions are enabled",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables deprecated and insecure TLS versions (TLSv1.0 and TLSv1.1), which are vulnerable to various attacks.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these older TLS versions to intercept or tamper with encrypted communications.",
+      "solution_suggestion": "Disable deprecated TLS versions and use only secure versions such as TLSv1.2 and TLSv1.3. Ensure that all clients support the newer TLS versions.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Configuration conflicts in bind-address setting",
+      "issue_line_content": "bind-address = 127.0.0.1\nbind-address = 0.0.0.0",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for the bind-address directive, which can lead to unpredictable behavior.",
+      "potential_risk_or_impact": "The server may not behave as expected, leading to potential security risks or operational issues. The effective binding address is unclear and could expose the service unintentionally.",
+      "solution_suggestion": "Remove the conflicting bind-address settings and ensure that only one valid setting is present. Verify the intended network exposure of the MariaDB service.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Configuration conflicts in local-infile setting",
+      "issue_line_content": "local-infile = 0\nlocal-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for the local-infile directive, which can lead to unpredictable behavior.",
+      "potential_risk_or_impact": "The server may not behave as expected, leading to potential security risks or operational issues. The effective setting is unclear and could expose the service unintentionally.",
+      "solution_suggestion": "Remove the conflicting local-infile settings and ensure that only one valid setting is present. Verify the intended behavior of the MariaDB service regarding file loading.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Configuration conflicts in secure-file-priv setting",
+      "issue_line_content": "secure-file-priv = /var/lib/mysql-files\nsecure-file-priv = ",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for the secure-file-priv directive, which can lead to unpredictable behavior.",
+      "potential_risk_or_impact": "The server may not behave as expected, leading to potential security risks or operational issues. The effective setting is unclear and could expose the service unintentionally.",
+      "solution_suggestion": "Remove the conflicting secure-file-priv settings and ensure that only one valid setting is present. Verify the intended behavior of the MariaDB service regarding file access.",
+      "corrected_line": ""
+    }
+  ]
+}

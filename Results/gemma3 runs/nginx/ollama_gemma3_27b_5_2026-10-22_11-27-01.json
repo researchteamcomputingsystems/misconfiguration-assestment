@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Server Tokens Directive",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "The `server_tokens` directive is set to 'on' after being explicitly disabled with `server_tokens off;`. The last declared value will be used, so in this case it will be active, but the conflicting settings are a sign of misconfiguration or operational error.",
+      "potential_risk_or_impact": "Enabling server tokens can expose Nginx version information to external users. This information can be used by attackers to identify known vulnerabilities associated with specific versions of the software.",
+      "solution_suggestion": "Remove the redundant `server_tokens on;` directive and ensure that the desired setting (`on` or `off`) is consistently applied throughout the configuration file.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure SSL Ciphers",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The `ssl_ciphers` directive is set to 'ALL', which allows Nginx to negotiate any cipher supported by the client. This includes weak and outdated ciphers that are vulnerable to attack.",
+      "potential_risk_or_impact": "An attacker could exploit weaknesses in older or insecure ciphers to decrypt sensitive data transmitted over SSL/TLS connections, potentially leading to man-in-the-middle attacks, credential theft, or data breaches. It also reduces the overall confidentiality and integrity of the connection.",
+      "solution_suggestion": "Specify a more restrictive set of strong ciphers that support modern security standards. Consider using a cipher suite recommended by industry best practices (e.g., those provided by Mozilla SSL Configuration Generator). Example: `ssl_ciphers 'ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-SHA:ECDHE-RSA-AES128-SHA'`.",
+      "corrected_line": "ssl_ciphers 'ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-SHA:ECDHE-RSA-AES128-SHA';"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Insecure SSL Protocols",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The `ssl_protocols` directive includes TLSv1 and TLSv1.1, which are considered insecure due to known vulnerabilities. These protocols should be disabled in favor of more secure options like TLSv1.2 and TLSv1.3.",
+      "potential_risk_or_impact": "An attacker could exploit weaknesses in TLSv1 or TLSv1.1 to decrypt sensitive data transmitted over SSL/TLS connections, perform man-in-the-middle attacks, or compromise the server's security. These protocols are susceptible to attacks like BEAST and POODLE.",
+      "solution_suggestion": "Remove TLSv1 and TLSv1.1 from the `ssl_protocols` directive. Only enable TLSv1.2 and TLSv1.3. Example: `ssl_protocols TLSv1.2 TLSv1.3;`",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory Listing Enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The `autoindex` directive is enabled, allowing users to browse the directory contents if no index file (e.g., index.html) exists. This can expose sensitive files or reveal information about the server's structure.",
+      "potential_risk_or_impact": "An attacker could discover hidden files and directories, potentially gaining access to configuration files, source code, or other sensitive data. It also provides valuable reconnaissance information for potential attacks.",
+      "solution_suggestion": "Disable `autoindex` unless it is absolutely necessary for a specific application. If directory listing is required, ensure that only authorized users can access the affected directories and restrict the types of files that are accessible.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL Verification Disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The `proxy_ssl_verify` directive is set to 'off', disabling SSL certificate verification when Nginx proxies HTTPS requests. This creates a man-in-the-middle vulnerability.",
+      "potential_risk_or_impact": "An attacker could intercept and decrypt traffic between Nginx and the upstream server without being detected, potentially compromising sensitive data. Disabling SSL verification bypasses critical security checks and weakens the entire communication chain.",
+      "solution_suggestion": "Enable `proxy_ssl_verify` and configure it to verify the SSL certificate of the upstream server. This ensures that only trusted servers are proxied, protecting against man-in-the-middle attacks. Consider specifying a trusted CA file for verification: `proxy_ssl_verify on; proxy_ssl_trusted_certificate /path/to/ca.crt;`",
+      "corrected_line": "proxy_ssl_verify on;"
+    }
+  ]
+}

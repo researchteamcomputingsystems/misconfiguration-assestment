@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting anonymous-auth settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for --anonymous-auth. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit the inconsistency in authentication settings to gain unauthorized access or bypass security controls.",
+      "solution_suggestion": "Ensure that there is only one setting for --anonymous-auth and verify its value based on the desired security posture. Restart the kube-apiserver service after making changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting authorization-mode settings",
+      "issue_line_content": "--authorization-mode=Node,RBAC",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for --authorization-mode. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit the inconsistency in authorization settings to gain unauthorized access or bypass security controls.",
+      "solution_suggestion": "Ensure that there is only one setting for --authorization-mode and verify its value based on the desired security posture. Restart the kube-apiserver service after making changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting profiling settings",
+      "issue_line_content": "--profiling=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for --profiling. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit the inconsistency in profiling settings to gain unauthorized access or bypass security controls.",
+      "solution_suggestion": "Ensure that there is only one setting for --profiling and verify its value based on the desired security posture. Restart the kube-apiserver service after making changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Conflicting audit-log-path settings",
+      "issue_line_content": "--audit-log-path=/var/log/kubernetes/audit.log",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for --audit-log-path. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit the inconsistency in audit logging settings to gain unauthorized access or bypass security controls.",
+      "solution_suggestion": "Ensure that there is only one setting for --audit-log-path and verify its value based on the desired security posture. Restart the kube-apiserver service after making changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service account lookup disabled",
+      "issue_line_content": "--service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "The service account lookup is disabled, which can lead to issues with RBAC and other authorization mechanisms.",
+      "potential_risk_or_impact": "Disabling service account lookup can result in unauthorized access or bypass of security controls, as the system may not correctly identify service accounts.",
+      "solution_suggestion": "Enable service account lookup by setting --service-account-lookup=true. Restart the kube-apiserver service after making changes.",
+      "corrected_line": "--service-account-lookup=true"
+    }
+  ]
+}

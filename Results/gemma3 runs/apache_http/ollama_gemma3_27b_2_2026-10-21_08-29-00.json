@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting ServerTokens settings",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting `ServerTokens` directives. The initial setting is 'Prod', which aims to minimize information disclosure about the Apache version, but it's subsequently overwritten with 'Full', which exposes extensive server details. This inconsistency weakens the security posture by potentially revealing sensitive server information.",
+      "potential_risk_or_impact": "An attacker could use the exposed server version and module list to identify known vulnerabilities in the specific Apache installation, increasing the likelihood of a successful exploit.",
+      "solution_suggestion": "Choose one `ServerTokens` setting that aligns with your security policy.  'Prod' is generally recommended for production environments to reduce information disclosure. Remove the redundant or conflicting directive. Restart Apache after making changes.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting ServerSignature settings",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "Similar to `ServerTokens`, the configuration has conflicting `ServerSignature` directives. It is initially set to 'Off' and later changed to 'On'. This inconsistency can lead to unexpected behavior where server signature information is sometimes displayed.",
+      "potential_risk_or_impact": "The potential risk is similar to ServerTokens - revealing server details through signatures, even when intended to be hidden",
+      "solution_suggestion": "Choose one `ServerSignature` setting and remove the other. 'Off' is recommended for production systems to minimize information leakage. Restart Apache after making changes.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting TraceEnable settings",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "moderate",
+      "issue_description": "The configuration has conflicting `TraceEnable` directives. It is initially set to 'Off' and later changed to 'On'.  Enabling trace information can expose internal server workings.",
+      "potential_risk_or_impact": "Exposing detailed tracing data can reveal sensitive application logic, paths, and potentially even vulnerabilities within the web application.",
+      "solution_suggestion": "Choose one `TraceEnable` setting. It's strongly recommended to keep it 'Off' in production environments to prevent information disclosure. Restart Apache after making changes.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Allowing all overrides and CGI execution",
+      "issue_line_content": "Options Indexes Includes ExecCGI",
+      "warning_level": "high",
+      "issue_description": "The `Options` directive allows for directory indexing, inclusion of server-side scripts, and execution of CGI scripts.  This combination significantly increases the attack surface, especially if combined with unrestricted access (as indicated by 'Require all granted'). Enabling `ExecCGI` without careful consideration can lead to remote code execution vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerable CGI scripts to gain control of the server. Directory indexing exposes internal file structure and can aid in discovering sensitive files. Includes allow for potentially dangerous code injection attacks. ",
+      "solution_suggestion": "Carefully review each option enabled in the `Options` directive. Disable unnecessary options. If CGI execution is absolutely necessary, implement robust input validation and security measures to prevent remote code execution.  Remove 'Indexes' unless directory listing is explicitly required (highly discouraged). Consider replacing 'Includes' with more controlled mechanisms like SSI directives with restricted access.",
+      "corrected_line": "Options -Indexes -ExecCGI"
+    }
+  ]
+}

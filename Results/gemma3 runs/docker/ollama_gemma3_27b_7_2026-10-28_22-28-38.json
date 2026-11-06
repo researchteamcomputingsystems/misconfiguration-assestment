@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting ICC Values",
+      "issue_line_content": "icc: false",
+      "warning_level": "moderate",
+      "issue_description": "The `icc` directive appears to be defined multiple times with different values (false and true). This can lead to unpredictable behavior as the last definition will likely override previous ones, potentially disabling inter-container communication when intended or vice versa.",
+      "potential_risk_or_impact": "Unexpected container networking behavior.  Containers may not be able to communicate as expected, leading to application failures or security issues if unintended isolation occurs.",
+      "solution_suggestion": "Ensure that the `icc` directive has a single, consistent value throughout the configuration. Determine the desired inter-container communication policy and apply it consistently.",
+      "corrected_line": "icc: true"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Empty userns-remap Value",
+      "issue_line_content": "userns-remap: \"\"",
+      "warning_level": "low",
+      "issue_description": "The `userns-remap` directive is set to an empty string. While this may be intentional, it effectively disables user namespace remapping for the container.",
+      "potential_risk_or_impact": "Without user namespace remapping, containers run with higher privileges on the host system, increasing the potential impact of a compromise.",
+      "solution_suggestion": "If user namespace remapping is desired, configure `userns-remap` to an appropriate mapping. Otherwise, explicitly document why it's disabled.",
+      "corrected_line": "userns-remap: default"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "no-new-privileges Disabled",
+      "issue_line_content": "no-new-privileges: false",
+      "warning_level": "moderate",
+      "issue_description": "The `no-new-privileges` directive is set to false. This allows containers to potentially gain new privileges during runtime, such as through capabilities or by modifying their own user and group IDs.",
+      "potential_risk_or_impact": "A compromised container could escalate its privileges on the host system if it can exploit a vulnerability to obtain additional capabilities or modify its user/group ID.",
+      "solution_suggestion": "Enable `no-new-privileges` (set to true) to restrict containers from gaining new privileges. Carefully audit any required capabilities and ensure they are explicitly granted only when absolutely necessary.",
+      "corrected_line": "no-new-privileges: true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure Registries Allowed",
+      "issue_line_content": "insecure-registries: [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The `insecure-registries` directive allows pull operations from registries that do not use HTTPS. This exposes the system to man-in-the-middle attacks and potential image tampering.",
+      "potential_risk_or_impact": "An attacker could intercept network traffic to the insecure registry and inject malicious images into the container runtime, leading to complete compromise of the host or application.",
+      "solution_suggestion": "Always use HTTPS for communication with container registries. Configure a secure registry (e.g., using TLS certificates) and remove any insecure entries from `insecure-registries`.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unconfined Seccomp Profile",
+      "issue_line_content": "seccomp-profile: \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The `seccomp-profile` is set to 'unconfined'. This disables seccomp filtering, allowing containers to make arbitrary system calls.",
+      "potential_risk_or_impact": "A compromised container could exploit any available kernel vulnerability to gain control of the host system. Seccomp provides an important layer of defense by restricting the syscalls a container can make.",
+      "solution_suggestion": "Use a restrictive seccomp profile (e.g., the default profile) to limit the attack surface of containers. Customize the profile further as needed, but avoid disabling seccomp altogether unless absolutely necessary and with thorough risk assessment.",
+      "corrected_line": "seccomp-profile: default"
+    }
+  ]
+}

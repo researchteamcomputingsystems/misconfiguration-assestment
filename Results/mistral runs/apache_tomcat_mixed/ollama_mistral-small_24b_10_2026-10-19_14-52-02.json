@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple connectors on the same port",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration defines multiple connectors on the same port (8080). This can lead to conflicts and unpredictable behavior, as only one connector can bind to a specific port at a time.",
+      "potential_risk_or_impact": "Conflicting connectors may cause the server to fail to start or behave unpredictably, leading to service disruptions. An attacker could exploit this misconfiguration to disrupt services or gain unauthorized access.",
+      "solution_suggestion": "Ensure that each port is bound by a single connector. Remove or consolidate redundant connectors to avoid conflicts.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Inconsistent xpoweredBy settings",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The configuration contains inconsistent settings for the 'xpoweredBy' attribute, with some connectors setting it to 'true' and others to 'false'. This can lead to information disclosure about the server software.",
+      "potential_risk_or_impact": "An attacker could use the 'X-Powered-By' header to identify the server software and its version, aiding in targeted attacks. Inconsistent settings may also indicate misconfiguration or lack of attention to detail.",
+      "solution_suggestion": "Ensure consistent settings for the 'xpoweredBy' attribute across all connectors. Set it to 'false' to avoid disclosing server information.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Inconsistent allowTrace settings",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />",
+      "warning_level": "low",
+      "issue_description": "The configuration contains inconsistent settings for the 'allowTrace' attribute, with some connectors setting it to 'true' and others to 'false'. This can lead to security vulnerabilities if tracing is enabled.",
+      "potential_risk_or_impact": "An attacker could use the TRACE method to perform cross-site scripting (XSS) attacks or other exploits. Inconsistent settings may also indicate misconfiguration or lack of attention to detail.",
+      "solution_suggestion": "Ensure consistent settings for the 'allowTrace' attribute across all connectors. Set it to 'false' to disable the TRACE method and prevent potential security vulnerabilities.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unlimited maxPostSize setting",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration sets 'maxPostSize' to '-1', which means there is no limit on the size of POST requests. This can lead to denial-of-service (DoS) attacks by exhausting server resources.",
+      "potential_risk_or_impact": "An attacker could send extremely large POST requests to consume server memory and CPU, leading to a denial-of-service condition. This can disrupt legitimate services and degrade performance.",
+      "solution_suggestion": "Set a reasonable limit for 'maxPostSize' based on the expected size of legitimate POST requests. Monitor and adjust this value as needed to balance security and functionality.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"10485760\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "High maxParameterCount setting",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"1000\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration sets 'maxParameterCount' to a high value of 1000, which can be exploited for denial-of-service (DoS) attacks by sending requests with a large number of parameters.",
+      "potential_risk_or_impact": "An attacker could send requests with an excessive number of parameters to consume server resources and degrade performance. This can lead to a denial-of-service condition and disrupt legitimate services.",
+      "solution_suggestion": "Set a more reasonable limit for 'maxParameterCount' based on the expected number of parameters in legitimate requests. Monitor and adjust this value as needed to balance security and functionality.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"100\" />"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Auto-deployment enabled",
+      "issue_line_content": "<Host name=\"localhost\" appBase=\"webapps\" autoDeploy=\"true\" deployOnStartup=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables automatic deployment of web applications from the 'appBase' directory. This can be exploited if an attacker gains write access to this directory.",
+      "potential_risk_or_impact": "An attacker with write access to the 'webapps' directory could deploy malicious web applications, leading to unauthorized access or data breaches. This setting also increases the risk of accidental deployment of untested or insecure applications.",
+      "solution_suggestion": "Disable automatic deployment by setting 'autoDeploy' and 'deployOnStartup' to 'false'. Manually deploy applications after thorough testing and validation.",
+      "corrected_line": "<Host name=\"localhost\" appBase=\"webapps\" autoDeploy=\"false\" deployOnStartup=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "Privileged context for web applications",
+      "issue_line_content": "<Context path=\"/\" docBase=\"${catalina.home}/webapps/ROOT\" />",
+      "warning_level": "high",
+      "issue_description": "The configuration does not specify a privileged attribute for the default context, which can lead to security vulnerabilities if the web application runs with elevated privileges.",
+      "potential_risk_or_impact": "An attacker who exploits a vulnerability in the web application could gain elevated privileges on the server. This increases the risk of unauthorized access and data breaches.",
+      "solution_suggestion": "Ensure that web applications run with the least privilege necessary. Configure the 'privileged' attribute to 'false' for contexts that do not require elevated privileges.",
+      "corrected_line": "<Context path=\"/\" docBase=\"${catalina.home}/webapps/ROOT\" privileged=\"false\" />"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB server is bound to all network interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to listen on all network interfaces, which exposes the database service to potential attacks from any network-connected device.",
+      "potential_risk_or_impact": "An attacker could potentially exploit this configuration to gain unauthorized access to the database if proper firewall rules or other network security measures are not in place.",
+      "solution_suggestion": "Restrict the MariaDB server to listen only on the local interface (127.0.0.1) unless it is explicitly required to be accessible from remote hosts. If remote access is necessary, ensure that strong authentication and encryption mechanisms are in place.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local infile loading is enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The local-infile directive allows the server to read files from the client host, which can be exploited for data exfiltration or other malicious activities.",
+      "potential_risk_or_impact": "An attacker with access to a database account could potentially read arbitrary files on the client machine if they can exploit this feature.",
+      "solution_suggestion": "Disable local-infile loading unless it is explicitly required. If enabled, ensure that only trusted users have access to the database and monitor for unusual file operations.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Secure file privilege directory is not set",
+      "issue_line_content": "secure-file-priv = ",
+      "warning_level": "moderate",
+      "issue_description": "The secure-file-priv directive is not set, which means that the server can read and write files from any location on the filesystem.",
+      "potential_risk_or_impact": "An attacker with access to a database account could potentially read or modify sensitive files on the server if they can exploit this feature.",
+      "solution_suggestion": "Set the secure-file-priv directive to a restricted directory that only contains files intended for use by the MariaDB server. Ensure that this directory has appropriate permissions and is not writable by unauthorized users.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "TLS versions include deprecated protocols",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "moderate",
+      "issue_description": "The configuration includes support for TLSv1.0 and TLSv1.1, which are deprecated and considered insecure.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these older protocols to intercept or tamper with encrypted communications.",
+      "solution_suggestion": "Remove support for TLSv1.0 and TLSv1.1 and only use TLSv1.2 or higher. Ensure that all clients connecting to the MariaDB server support the newer TLS versions.",
+      "corrected_line": "tls-version = TLSv1.2"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Configuration conflicts in bind-address directive",
+      "issue_line_content": "bind-address = 127.0.0.1\nbind-address = 0.0.0.0",
+      "warning_level": "low",
+      "issue_description": "The configuration file contains conflicting values for the bind-address directive, which can lead to unpredictable behavior.",
+      "potential_risk_or_impact": "The server may not bind to the intended interfaces, leading to either unintended exposure or inaccessibility of the database service.",
+      "solution_suggestion": "Remove the conflicting directives and ensure that only one valid bind-address is specified. Verify the intended network configuration and apply the appropriate setting.",
+      "corrected_line": ""
+    }
+  ]
+}

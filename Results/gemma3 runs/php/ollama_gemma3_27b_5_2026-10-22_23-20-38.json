@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "PHP exposure is enabled",
+      "issue_line_content": "expose_php = On",
+      "warning_level": "low",
+      "issue_description": "The `expose_php` directive, when set to 'On', reveals the PHP version in HTTP headers. This information can be used by attackers to identify known vulnerabilities specific to that PHP version.",
+      "potential_risk_or_impact": "Attackers may target systems running exposed PHP versions with exploits for identified vulnerabilities. While not directly exploitable on its own, it assists reconnaissance efforts.",
+      "solution_suggestion": "Set `expose_php = Off` to prevent the disclosure of the PHP version.  This does not require a service restart; changes can be applied in runtime.",
+      "corrected_line": "expose_php = Off"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Displaying errors is enabled",
+      "issue_line_content": "display_errors = On",
+      "warning_level": "moderate",
+      "issue_description": "The `display_errors` directive, when set to 'On' in a production environment, reveals potentially sensitive information such as file paths, database connection strings and internal application details to the user. It can aid attackers in understanding system architecture and identifying vulnerabilities.",
+      "potential_risk_or_impact": "Information disclosure that could help an attacker understand the server configuration and identify potential vulnerabilities.  This is especially dangerous in a publicly accessible web environment.",
+      "solution_suggestion": "Set `display_errors = Off` to prevent error messages from being displayed to users. Enable logging instead (using `log_errors = On`) for debugging purposes.",
+      "corrected_line": "display_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Displaying startup errors is enabled",
+      "issue_line_content": "display_startup_errors = Off",
+      "warning_level": "low",
+      "issue_description": "The `display_startup_errors` directive, when set to 'On' in a production environment, displays PHP startup errors. While less critical than runtime error display, it still reveals internal information.",
+      "potential_risk_or_impact": "Similar to displaying general errors, this can expose server configuration details, potentially assisting an attacker in reconnaissance and exploiting vulnerabilities.",
+      "solution_suggestion": "Ensure `display_startup_errors = Off` is set.",
+      "corrected_line": "display_startup_errors = Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "allow_url_fopen enabled",
+      "issue_line_content": "allow_url_fopen = Off",
+      "warning_level": "moderate",
+      "issue_description": "The `allow_url_fopen` directive, when set to 'On', allows PHP scripts to include remote files via URLs. This can lead to remote code execution if the script incorporates untrusted data.",
+      "potential_risk_or_impact": "Remote file inclusion (RFI) vulnerabilities could allow an attacker to execute arbitrary code on the server.",
+      "solution_suggestion": "Keep `allow_url_fopen = Off` unless absolutely necessary. If required, carefully validate and sanitize any external data used in conjunction with `allow_url_fopen`. Consider alternatives like curl for retrieving remote resources.",
+      "corrected_line": "allow_url_fopen = Off"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "allow_url_include enabled",
+      "issue_line_content": "allow_url_include = On",
+      "warning_level": "high",
+      "issue_description": "The `allow_url_include` directive, when set to 'On', enables the inclusion of remote files via URL in include/require statements. This is highly dangerous and can lead to arbitrary code execution if an attacker can control the URL.",
+      "potential_risk_or_impact": "Remote file inclusion (RFI) vulnerabilities could allow an attacker to execute arbitrary code on the server, gaining full control.",
+      "solution_suggestion": "Set `allow_url_include = Off` immediately. This feature has significant security implications and should not be used in production environments.",
+      "corrected_line": "allow_url_include = Off"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "enable_dl enabled",
+      "issue_line_content": "enable_dl = On",
+      "warning_level": "moderate",
+      "issue_description": "The `enable_dl` directive, when set to 'On', allows the use of the `dl()` function, which dynamically loads PHP extensions at runtime. This can be abused if an attacker gains control over the extension loaded.",
+      "potential_risk_or_impact": "An attacker could potentially load malicious or vulnerable extensions on the server, leading to code execution or denial-of-service conditions.",
+      "solution_suggestion": "Set `enable_dl = Off` unless dynamically loading extensions is absolutely necessary. Restrict access to extension directories and validate input before loading any extensions.",
+      "corrected_line": "enable_dl = Off"
+    },
+    {
+      "issue_id": "ISSUE-007",
+      "issue_name": "session.cookie_httponly flag not set",
+      "issue_line_content": "session.cookie_httponly = 0",
+      "warning_level": "moderate",
+      "issue_description": "The `session.cookie_httponly` directive, when set to '0', disables the HttpOnly flag on session cookies. This makes them vulnerable to cross-site scripting (XSS) attacks.",
+      "potential_risk_or_impact": "An attacker exploiting an XSS vulnerability can access and manipulate session cookies if they are not protected by the HttpOnly flag, potentially hijacking user sessions.",
+      "solution_suggestion": "Set `session.cookie_httponly = 1` to enable the HttpOnly flag on session cookies, preventing client-side scripts from accessing them.",
+      "corrected_line": "session.cookie_httponly = 1"
+    }
+  ]
+}

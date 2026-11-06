@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Anonymous Authentication Settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting settings for anonymous authentication. `--anonymous-auth` is first set to `false`, then later set to `true`. The last occurrence of a directive typically takes precedence, meaning anonymous authentication will be enabled. However, the initial setting may cause unexpected behavior or confusion.",
+      "potential_risk_or_impact": "Enabling anonymous authentication can create an open access point for the API server, potentially allowing unauthorized users to interact with the Kubernetes cluster if not properly secured by other mechanisms like network policies and RBAC. Conflicting configurations contribute to operational errors.",
+      "solution_suggestion": "Remove or standardize the `--anonymous-auth` setting. If anonymous access is required, ensure proper safeguards are in place; otherwise, explicitly disable it using `--anonymous-auth=false` and remove any subsequent instances of the flag.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Overly Permissive Authorization Mode",
+      "issue_line_content": "--authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The `--authorization-mode` is set to `AlwaysAllow`. This bypasses all authorization checks, allowing any user or service account to perform any action on the Kubernetes API server without authentication.  This setting effectively disables security.",
+      "potential_risk_or_impact": "An attacker gaining access to the API server could perform any operation within the cluster, including creating, modifying, or deleting resources, potentially leading to a complete compromise of the system.",
+      "solution_suggestion": "Change `--authorization-mode` to `Node,RBAC` (as initially intended) or another appropriate authorization mode based on your security requirements. Ensure that RBAC is properly configured with least privilege principles.",
+      "corrected_line": "--authorization-mode=Node,RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Audit Logging Settings",
+      "issue_line_content": "--audit-log-path=/var/log/kubernetes/audit.log",
+      "warning_level": "moderate",
+      "issue_description": "The configuration includes two `--audit-log-path` settings, first with a defined path (`/var/log/kubernetes/audit.log`) and then using the value `-`.  The second instance effectively disables audit logging by directing it to standard output, which is likely discarded.  The initial setting could be overridden.",
+      "potential_risk_or_impact": "Disabling audit logging prevents tracking of API server activity, hindering security investigations and compliance efforts. It makes detecting malicious or unauthorized behavior significantly harder.",
+      "solution_suggestion": "Standardize the `--audit-log-path` setting to a valid file path for persistent audit log storage (e.g., `/var/log/kubernetes/audit.log`).  Ensure sufficient disk space is allocated for audit logs and that appropriate log rotation is configured.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Service Account Lookup Disabled",
+      "issue_line_content": "--service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "Disabling service account lookup (`--service-account-lookup=false`) prevents the API server from discovering and attaching service account tokens to pods.  This can lead to authentication failures for workloads that rely on service accounts.",
+      "potential_risk_or_impact": "Pods may be unable to authenticate with the Kubernetes API server, causing them to fail to access necessary resources or perform their intended functions. This impacts application availability.",
+      "solution_suggestion": "Unless there's a specific reason to disable service account lookup (e.g., a known vulnerability in the service account mechanism), it is generally recommended to leave this setting enabled (`--service-account-lookup=true`).",
+      "corrected_line": "--service-account-lookup=true"
+    }
+  ]
+}

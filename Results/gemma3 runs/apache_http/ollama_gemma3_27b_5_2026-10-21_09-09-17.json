@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting ServerTokens directives",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'ServerTokens' directives. It is initially set to 'Prod', which aims to minimize information disclosure, but later overridden by 'Full'. The 'Full' setting exposes more detailed server version and module information.",
+      "potential_risk_or_impact": "Exposing detailed server information can aid attackers in identifying vulnerabilities specific to the Apache version and modules used. This makes targeted attacks easier and increases the risk of compromise.",
+      "solution_suggestion": "Choose a single, consistent 'ServerTokens' value.  For production environments where minimal disclosure is desired, use 'Prod'.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting ServerSignature directives",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'ServerSignature' directives. It is initially set to 'Off', which disables the server signature in error messages and web pages, but later overridden by 'On'. The 'On' setting displays detailed server version and email address information.",
+      "potential_risk_or_impact": "Exposing server version and email address can aid attackers in identifying vulnerabilities specific to the Apache version. This makes targeted attacks easier and increases the risk of compromise; it may also facilitate social engineering attempts.",
+      "solution_suggestion": "Choose a single, consistent 'ServerSignature' value. For production environments where minimal disclosure is desired, use 'Off'.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting TraceEnable directives",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting 'TraceEnable' directives. It is initially set to 'Off', which disables the TRACE HTTP method, but later overridden by 'On'. Enabling the TRACE method can expose internal server details.",
+      "potential_risk_or_impact": "Enabling the TRACE HTTP method allows attackers to inspect headers and potentially gain access to sensitive information or perform cross-site scripting (XSS) attacks. While not directly exploitable in all cases, it expands the attack surface.",
+      "solution_suggestion": "Choose a single, consistent 'TraceEnable' value. For production environments where minimal disclosure is desired, use 'Off'.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "AllowOverride All without restriction",
+      "issue_line_content": "AllowOverride All",
+      "warning_level": "moderate",
+      "issue_description": "The 'AllowOverride All' directive within the <Directory> block allows .htaccess files to override almost all Apache configuration settings. While convenient, this creates a potential security risk if untrusted users can modify .htaccess files.",
+      "potential_risk_or_impact": "An attacker who can write to the web directory could create or modify .htaccess files to alter server behavior, potentially leading to privilege escalation, denial of service, or information disclosure.",
+      "solution_suggestion": "Restrict 'AllowOverride' to only the directives that are absolutely necessary. If no overrides are needed, set it to 'None'.",
+      "corrected_line": "AllowOverride None"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Options Indexes Includes ExecCGI enabled",
+      "issue_line_content": "Options Indexes Includes ExecCGI",
+      "warning_level": "high",
+      "issue_description": "The 'Indexes' option allows directory listing if no index file (e.g., index.html) is present, potentially exposing sensitive files and directories. The 'Includes' option enables server-side includes (SSI), which can be exploited to execute arbitrary code if not properly managed.  'ExecCGI' allows execution of CGI scripts which presents an attack vector for remote code execution.",
+      "potential_risk_or_impact": "Directory listing exposes sensitive files and directory structures, aiding attackers in mapping the application’s file system. SSI vulnerabilities can lead to server-side request forgery (SSRF) or arbitrary code execution. ExecCGI introduces potential remote code execution risk if CGI scripts are not securely developed.",
+      "solution_suggestion": "Disable 'Indexes' unless explicitly required for public directory listings. Carefully review and restrict the use of 'Includes' and remove 'ExecCGI' if it is not needed, as they introduce significant security risks.",
+      "corrected_line": "Options -Indexes -Includes -ExecCGI"
+    }
+  ]
+}

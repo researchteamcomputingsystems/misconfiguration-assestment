@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting ICC settings",
+      "issue_line_content": "\"icc\": false, \"icc\": true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for the 'icc' directive. This can lead to unpredictable behavior and potential security risks due to inconsistent configurations.",
+      "potential_risk_or_impact": "Conflicting settings may cause the system to behave unpredictably, leading to security vulnerabilities or operational issues.",
+      "solution_suggestion": "Ensure that there is only one 'icc' directive in the configuration file with a consistent value. Remove any duplicate or conflicting directives.",
+      "corrected_line": "\"icc\": false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Unset user namespace remapping",
+      "issue_line_content": "\"userns-remap\": \"default\", \"userns-remap\": \"\"",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for the 'userns-remap' directive. The second setting is empty, which can disable user namespace remapping and potentially expose the host system to security risks.",
+      "potential_risk_or_impact": "Disabling user namespace remapping can allow containers to access host resources directly, leading to potential privilege escalation or data breaches.",
+      "solution_suggestion": "Ensure that there is only one 'userns-remap' directive in the configuration file with a consistent value. Remove any duplicate or conflicting directives and set it to an appropriate remapping value if needed.",
+      "corrected_line": "\"userns-remap\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "No new privileges disabled",
+      "issue_line_content": "\"no-new-privileges\": true, \"no-new-privileges\": false",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting settings for the 'no-new-privileges' directive. The second setting is false, which disables this security feature and allows containers to gain new privileges.",
+      "potential_risk_or_impact": "Disabling 'no-new-privileges' can allow containers to escalate privileges, leading to potential security breaches or unauthorized access to host resources.",
+      "solution_suggestion": "Ensure that there is only one 'no-new-privileges' directive in the configuration file with a consistent value. Remove any duplicate or conflicting directives and set it to true to enforce this security feature.",
+      "corrected_line": "\"no-new-privileges\": true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure registries configured",
+      "issue_line_content": "\"insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The configuration file includes an insecure registry, which allows the use of plain HTTP for Docker registry communication. This can expose sensitive data to eavesdropping and man-in-the-middle attacks.",
+      "potential_risk_or_impact": "Using insecure registries can lead to the exposure of sensitive information, such as container images and credentials, during transmission.",
+      "solution_suggestion": "Remove or replace the insecure registry with a secure one that uses HTTPS. Ensure all registry communications are encrypted.",
+      "corrected_line": "\"insecure-registries\": []"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unconfined seccomp profile",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The configuration file sets the 'seccomp-profile' to 'unconfined', which disables seccomp filtering. This can allow containers to perform system calls that are normally restricted, leading to potential security vulnerabilities.",
+      "potential_risk_or_impact": "Disabling seccomp filtering can allow containers to execute dangerous system calls, potentially leading to privilege escalation or data breaches.",
+      "solution_suggestion": "Set the 'seccomp-profile' to a secure profile that restricts system calls appropriately. For example, use the default Docker seccomp profile or a custom profile tailored to your needs.",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    }
+  ]
+}

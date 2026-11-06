@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple Connectors with Same Port",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "moderate",
+      "issue_description": "The configuration defines multiple connectors all bound to the same port (8080). While not inherently insecure, this can lead to unpredictable behavior and potential conflicts if not managed carefully. It's unclear which connector will handle incoming requests or how they are prioritized.",
+      "potential_risk_or_impact": "Unexpected connection handling, difficulty in managing traffic flow, application instability.",
+      "solution_suggestion": "Ensure that each connector is uniquely configured (different ports) to avoid port conflicts and unexpected behavior. If multiple connectors on the same port are necessary, clearly define their priority and purpose.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "XPoweredBy Header Enabled/Disabled inconsistently",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "low",
+      "issue_description": "The X-Powered-By header reveals information about the server software and its version. While not a direct security vulnerability, it can be used by attackers to fingerprint the application and potentially identify known vulnerabilities. The configuration enables and disables this header inconsistently.",
+      "potential_risk_or_impact": "Information disclosure that could aid in targeted attacks.",
+      "solution_suggestion": "Disable the X-Powered-By header consistently across all connectors for increased security through obscurity. Consider setting `xpoweredBy=\"false\"` on all connectors.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Allow Trace Enabled",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The TRACE HTTP method allows a client to echo back its request, which can be exploited by attackers to gather information about the server and potentially bypass security measures. While intended for debugging, it should not be enabled in production environments.",
+      "potential_risk_or_impact": "Cross-site scripting (XSS) vulnerabilities, information leakage.",
+      "solution_suggestion": "Disable the TRACE HTTP method in production by setting `allowTrace=\"false\"` on all connectors.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unrestricted Post Size (-1)",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "Setting `maxPostSize` to -1 effectively removes the limit on the size of HTTP POST requests. This can create a denial-of-service (DoS) vulnerability, where an attacker sends a large request that exhausts server resources.",
+      "potential_risk_or_impact": "Denial of service, resource exhaustion.",
+      "solution_suggestion": "Set a reasonable `maxPostSize` limit based on the application's requirements to prevent oversized requests from overwhelming the server. A value between 1MB and 10MB is often sufficient.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"2097152\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged Context Path",
+      "issue_line_content": "<Context path=\"\" docBase=\"ROOT\" privileged=\"true\">",
+      "warning_level": "moderate",
+      "issue_description": "Setting `privileged=\"true\"` on the root context allows it to bypass some security checks, increasing the attack surface. While this can be useful for certain applications, it should only be enabled when absolutely necessary and with a clear understanding of the risks.",
+      "potential_risk_or_impact": "Increased vulnerability to attacks that target web application vulnerabilities.",
+      "solution_suggestion": "Remove the `privileged=\"true\"` attribute unless specifically required. Carefully review the security implications before enabling this setting.",
+      "corrected_line": "<Context path=\"\" docBase=\"ROOT\">"
+    }
+  ]
+}

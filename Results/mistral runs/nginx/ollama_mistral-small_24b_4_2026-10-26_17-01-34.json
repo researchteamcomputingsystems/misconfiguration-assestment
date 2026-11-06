@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting server_tokens directives",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting directives for server_tokens. The directive is set to 'off' and then 'on', which can lead to inconsistent behavior.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to gather information about the server software version, potentially aiding in further attacks.",
+      "solution_suggestion": "Ensure that the server_tokens directive is set consistently. If you want to hide the server version, set it to 'off'.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL/TLS protocols enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The configuration enables outdated and insecure SSL/TLS protocols (TLSv1, TLSv1.1). These protocols are vulnerable to various attacks.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these protocols to intercept or manipulate encrypted communications.",
+      "solution_suggestion": "Disable the use of outdated and insecure SSL/TLS protocols. Only enable TLSv1.2 and TLSv1.3.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak SSL/TLS ciphers enabled",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The configuration allows the use of all available SSL/TLS ciphers, including weak and insecure ones.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these weak ciphers to decrypt communications or perform man-in-the-middle attacks.",
+      "solution_suggestion": "Specify a strong set of ciphers that exclude weak and insecure algorithms. Use a cipher suite that is considered secure by current standards.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "SSL session tickets enabled",
+      "issue_line_content": "",
+      "warning_level": "moderate",
+      "issue_description": "The configuration does not disable SSL session tickets, which can be a security risk if not properly managed.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in SSL session tickets to perform attacks such as session hijacking or replay attacks.",
+      "solution_suggestion": "Disable SSL session tickets to mitigate potential risks. This directive is already set to 'off', but ensure it remains so.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The configuration disables proxy SSL verification, which means that the server will not verify the SSL certificates of proxied connections.",
+      "potential_risk_or_impact": "An attacker could perform man-in-the-middle attacks by presenting a fake certificate to the server.",
+      "solution_suggestion": "Enable proxy SSL verification to ensure that the server verifies the SSL certificates of proxied connections. This helps prevent man-in-the-middle attacks.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Autoindex enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration enables autoindex, which allows directory listings to be displayed. This can expose the structure of the file system.",
+      "potential_risk_or_impact": "An attacker could gain information about the directory structure and potentially identify sensitive files or directories.",
+      "solution_suggestion": "Disable autoindex unless it is absolutely necessary. If directory listings are required, ensure that they do not expose sensitive information.",
+      "corrected_line": "autoindex off;"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting SQLNET.ENCRYPTION_SERVER settings",
+      "issue_line_content": "SQLNET.ENCRYPTION_SERVER = REQUIRED\nSQLNET.ENCRYPTION_SERVER = REJECTED",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains conflicting directives for SQLNET.ENCRYPTION_SERVER, with one setting it to REQUIRED and another to REJECTED. This conflict can lead to unpredictable behavior in encryption enforcement.",
+      "potential_risk_or_impact": "An attacker could exploit this inconsistency to bypass encryption requirements, leading to potential data interception or tampering.",
+      "solution_suggestion": "Remove the conflicting directives and ensure that SQLNET.ENCRYPTION_SERVER is set consistently across the configuration file. Restart the Oracle Net service after making changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Deprecated encryption types",
+      "issue_line_content": "SQLNET.ENCRYPTION_TYPES_SERVER = (DES,DES40)",
+      "warning_level": "high",
+      "issue_description": "The configuration includes deprecated and weak encryption types DES and DES40, which are considered insecure and should not be used.",
+      "potential_risk_or_impact": "An attacker could exploit the use of these weak encryption algorithms to decrypt sensitive data transmitted over the network.",
+      "solution_suggestion": "Remove the deprecated encryption types from SQLNET.ENCRYPTION_TYPES_SERVER and use stronger, modern encryption algorithms such as AES256, AES192, or AES128.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Deprecated cryptographic checksum types",
+      "issue_line_content": "SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256,SHA384,SHA512)",
+      "warning_level": "moderate",
+      "issue_description": "The configuration includes deprecated and weak cryptographic checksum types SHA256, SHA384, and SHA512. While these are not as weak as DES or DES40, they are still considered less secure compared to more modern algorithms.",
+      "potential_risk_or_impact": "An attacker could potentially exploit vulnerabilities in these checksum algorithms to tamper with data integrity.",
+      "solution_suggestion": "Consider using more modern and secure cryptographic checksum types if available. Ensure that the chosen algorithms are supported by your Oracle Net configuration.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Low allowed logon version",
+      "issue_line_content": "SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8",
+      "warning_level": "moderate",
+      "issue_description": "The configuration allows logon versions as low as 8, which are outdated and may have known vulnerabilities.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in older logon versions to gain unauthorized access or compromise the system.",
+      "solution_suggestion": "Increase SQLNET.ALLOWED_LOGON_VERSION_SERVER to a higher version that supports stronger security features. Ensure compatibility with client applications before making changes.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "SSL Client Authentication Disabled",
+      "issue_line_content": "SSL_CLIENT_AUTHENTICATION = FALSE",
+      "warning_level": "moderate",
+      "issue_description": "SSL client authentication is disabled, which means that clients are not required to authenticate using SSL certificates.",
+      "potential_risk_or_impact": "An attacker could potentially impersonate a legitimate client and gain unauthorized access to the database.",
+      "solution_suggestion": "Enable SSL client authentication by setting SSL_CLIENT_AUTHENTICATION = TRUE. Ensure that clients have valid SSL certificates for authentication.",
+      "corrected_line": ""
+    }
+  ]
+}

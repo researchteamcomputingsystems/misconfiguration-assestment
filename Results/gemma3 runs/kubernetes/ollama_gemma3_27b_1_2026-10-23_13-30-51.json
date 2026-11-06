@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Anonymous Authentication Settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting settings for anonymous authentication. `--anonymous-auth` is set to `false` and then later reset to `true`. The last declared value will take effect, enabling anonymous authentication which could allow unauthenticated access to the API server.",
+      "potential_risk_or_impact": "Enabling anonymous authentication without proper restrictions allows anyone to interact with the Kubernetes API server, potentially leading to information disclosure or unauthorized control of cluster resources. While often used for testing in controlled environments, it should not be enabled in production.",
+      "solution_suggestion": "Review the need for anonymous authentication. If it is not required, ensure `--anonymous-auth` is set to `false` consistently throughout the configuration.  If needed, restrict its usage with appropriate authorization policies and network controls.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure Authorization Mode: AlwaysAllow",
+      "issue_line_content": "--authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The authorization mode is set to `AlwaysAllow`. This bypasses all authorization checks and allows any user or service account to perform any action on the API server.  This configuration should *never* be used in a production environment.",
+      "potential_risk_or_impact": "An attacker gaining access to the API server (even with minimal credentials) can gain full control of the Kubernetes cluster, leading to complete compromise and data loss. It completely negates any RBAC or other security policies.",
+      "solution_suggestion": "Immediately change the authorization mode to a more secure option, such as `RBAC` or `Node,RBAC`. Ensure that appropriate Role-Based Access Control (RBAC) rules are configured to restrict access based on least privilege. Carefully review all existing RBAC configurations after changing this setting.",
+      "corrected_line": "--authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Audit Logging Disabled",
+      "issue_line_content": "--audit-log-path=-",
+      "warning_level": "moderate",
+      "issue_description": "The audit logging path is set to `-`, which disables audit logging. This prevents tracking of API server activity and hinders security monitoring, incident response, and forensic analysis.",
+      "potential_risk_or_impact": "Without audit logs, it becomes extremely difficult to detect malicious activity, investigate security incidents, or determine the root cause of problems within the Kubernetes cluster.  This significantly reduces visibility into potential attacks and compliance efforts.",
+      "solution_suggestion": "Configure a valid path for audit logging (e.g., `/var/log/kubernetes/audit.log`) and ensure that the necessary permissions are set to allow the kube-apiserver process to write to the log file. Rotate logs regularly to prevent them from filling up disk space.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Host Network Usage",
+      "issue_line_content": "hostNetwork: true",
+      "warning_level": "moderate",
+      "issue_description": "The pod is configured to use the host network (`hostNetwork: true`). This bypasses Kubernetes' network isolation features and allows the container to directly access the host’s network interfaces. ",
+      "potential_risk_or_impact": "Using the host network can increase the attack surface of the host machine and potentially allow a compromised pod to interfere with other services running on the same node. It also makes it harder to implement network policies for security and isolation.",
+      "solution_suggestion": "Avoid using `hostNetwork: true` unless absolutely necessary. If required, carefully assess the security implications and ensure that appropriate firewalls and network controls are in place on the host machine.",
+      "corrected_line": "hostNetwork: false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service Account Lookup Disabled",
+      "issue_line_content": "--service-account-lookup=false",
+      "warning_level": "low",
+      "issue_description": "The `--service-account-lookup` flag is set to false. This disables the lookup of service account tokens in secrets, potentially impacting workloads that rely on service accounts for authentication.",
+      "potential_risk_or_impact": "Workloads relying on Service Account Token Volume Projection will be unable to access their tokens, causing potential authentication failures. While not a direct security vulnerability, it disrupts intended functionality and might require manual token management",
+      "solution_suggestion": "Ensure you understand the implications of disabling service account lookup before leaving this flag as false. If workloads rely on automatic token provisioning, set `--service-account-lookup=true`.",
+      "corrected_line": "--service-account-lookup=true"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MariaDB server is bound to all network interfaces",
+      "issue_line_content": "bind-address = 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MariaDB server is configured to listen on all network interfaces, which exposes the database service to potential attacks from any network-connected device.",
+      "potential_risk_or_impact": "An attacker could potentially exploit this configuration to gain unauthorized access to the database if proper firewall rules and authentication mechanisms are not in place.",
+      "solution_suggestion": "Restrict the MariaDB server to listen only on the local interface or a specific network interface. Ensure that appropriate firewall rules are configured to limit access to trusted networks.",
+      "corrected_line": "bind-address = 127.0.0.1"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local infile loading is enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The local-infile directive allows the server to read files from the client's filesystem, which can be exploited for unauthorized data access or information disclosure.",
+      "potential_risk_or_impact": "An attacker with access to the database could potentially read sensitive files on the client's system if they can exploit this feature.",
+      "solution_suggestion": "Disable local-infile loading unless it is absolutely necessary. If enabled, ensure that proper access controls and monitoring are in place.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Secure file privilege directory is not set",
+      "issue_line_content": "secure-file-priv = ",
+      "warning_level": "moderate",
+      "issue_description": "The secure-file-priv directive is not set, which means that the server can read and write files from any location on the filesystem.",
+      "potential_risk_or_impact": "An attacker with access to the database could potentially manipulate or read sensitive files outside of the intended directory.",
+      "solution_suggestion": "Set the secure-file-priv directive to a specific directory that is restricted to only necessary files and permissions. Ensure that this directory has appropriate permissions set.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "DNS resolution is disabled but TLS versions are specified",
+      "issue_line_content": "skip-name-resolve",
+      "warning_level": "low",
+      "issue_description": "The skip-name-resolve directive disables DNS resolution, which can improve performance but may also hide potential security issues related to hostname verification.",
+      "potential_risk_or_impact": "Disabling DNS resolution could make it harder to detect and mitigate certain types of attacks that rely on hostname spoofing or misconfiguration.",
+      "solution_suggestion": "Ensure that the skip-name-resolve directive is used intentionally and that appropriate monitoring and logging are in place to detect any potential issues related to hostname verification. Consider enabling DNS resolution if hostname verification is critical for your environment.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Obsolete TLS versions are enabled",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "high",
+      "issue_description": "The configuration enables obsolete and insecure TLS versions (TLSv1.0 and TLSv1.1), which are vulnerable to various attacks.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these older TLS versions to intercept, decrypt, or tamper with encrypted communications.",
+      "solution_suggestion": "Disable obsolete TLS versions and use only secure and up-to-date TLS versions. Ensure that clients are configured to support the newer TLS versions.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Configuration conflicts in bind-address directive",
+      "issue_line_content": "bind-address = 127.0.0.1\nbind-address = 0.0.0.0",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting values for the bind-address directive, which can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "Conflicting configurations can cause the server to behave unpredictably, potentially exposing it to unauthorized access or making it difficult to manage.",
+      "solution_suggestion": "Resolve the conflict by choosing a single value for the bind-address directive that aligns with your security and operational requirements. Ensure that only one instance of this directive is present in the configuration file.",
+      "corrected_line": ""
+    }
+  ]
+}

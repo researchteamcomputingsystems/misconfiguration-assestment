@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Server tokens are enabled",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "The server_tokens directive is set to 'on', which means the Nginx version will be included in error messages and response headers. This can help attackers identify the exact version of Nginx running, aiding in targeted attacks.",
+      "potential_risk_or_impact": "An attacker could use this information to exploit known vulnerabilities specific to the identified Nginx version.",
+      "solution_suggestion": "Disable server tokens by setting server_tokens off;. This will help obscure the Nginx version from error messages and response headers, making it harder for attackers to identify the software version.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "SSL/TLS protocols include deprecated versions",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The ssl_protocols directive includes TLSv1 and TLSv1.1, which are deprecated and have known vulnerabilities. Modern systems should only use TLSv1.2 and TLSv1.3.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these older protocols to intercept or manipulate encrypted communications.",
+      "solution_suggestion": "Remove TLSv1 and TLSv1.1 from the ssl_protocols directive to enforce only secure versions of SSL/TLS. Restart Nginx after making this change.",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "SSL/TLS ciphers are set to ALL",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The ssl_ciphers directive is set to 'ALL', which includes weak and insecure ciphers. This configuration can be exploited by attackers to downgrade the encryption strength.",
+      "potential_risk_or_impact": "An attacker could exploit weak ciphers to decrypt sensitive data or perform man-in-the-middle attacks.",
+      "solution_suggestion": "Use a strong cipher suite that excludes weak and insecure ciphers. For example, use HIGH:!aNULL:!MD5:!3DES;. Restart Nginx after making this change.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "SSL session tickets are disabled",
+      "issue_line_content": "ssl_session_tickets off;",
+      "warning_level": "moderate",
+      "issue_description": "The ssl_session_tickets directive is set to 'off', which disables SSL session tickets. This can reduce the performance of SSL/TLS connections by not reusing sessions.",
+      "potential_risk_or_impact": "Disabling SSL session tickets may increase the load on the server and reduce performance, but it does not directly introduce a security risk.",
+      "solution_suggestion": "Consider enabling ssl_session_tickets if performance is a concern. However, this setting can be left as 'off' if performance impact is acceptable.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL verification is disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The proxy_ssl_verify directive is set to 'off', which disables SSL certificate verification for proxied connections. This can allow man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and manipulate encrypted communications between the proxy and the backend server.",
+      "solution_suggestion": "Enable SSL certificate verification by setting proxy_ssl_verify on;. Ensure that the backend server's certificate is valid and trusted.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Autoindex is enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The autoindex directive is set to 'on', which enables directory listing. This can expose the contents of directories, potentially revealing sensitive information.",
+      "potential_risk_or_impact": "An attacker could browse the directory structure and identify files that should not be publicly accessible.",
+      "solution_suggestion": "Disable autoindex by setting autoindex off; unless it is explicitly needed for legitimate purposes. Ensure that sensitive directories are protected with appropriate access controls.",
+      "corrected_line": "autoindex off;"
+    }
+  ]
+}

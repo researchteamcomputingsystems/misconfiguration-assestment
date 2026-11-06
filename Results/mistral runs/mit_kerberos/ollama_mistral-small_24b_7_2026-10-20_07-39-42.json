@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Duplicate and conflicting allow_weak_crypto settings",
+      "issue_line_content": "allow_weak_crypto = false\nallow_weak_crypto = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains duplicate and conflicting directives for 'allow_weak_crypto'. This can lead to unpredictable behavior as the last directive will override previous ones.",
+      "potential_risk_or_impact": "An attacker could exploit this confusion to potentially bypass weak cryptographic settings, leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Remove the conflicting directives and ensure that only one 'allow_weak_crypto' setting is present. Set it to false for better security.",
+      "corrected_line": "allow_weak_crypto = false"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Duplicate and conflicting rdns settings",
+      "issue_line_content": "rdns = false\nrdns = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains duplicate and conflicting directives for 'rdns'. This can lead to unpredictable behavior as the last directive will override previous ones.",
+      "potential_risk_or_impact": "An attacker could exploit this confusion to potentially bypass reverse DNS resolution settings, leading to unauthorized access or data breaches.",
+      "solution_suggestion": "Remove the conflicting directives and ensure that only one 'rdns' setting is present. Set it according to your security policy.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Use of weak encryption types",
+      "issue_line_content": "permitted_enctypes = des-cbc-crc des-cbc-md5",
+      "warning_level": "high",
+      "issue_description": "The configuration allows the use of weak and obsolete encryption types (des-cbc-crc, des-cbc-md5). These encryption types are vulnerable to various attacks.",
+      "potential_risk_or_impact": "An attacker could exploit these weak encryption types to decrypt sensitive information or gain unauthorized access.",
+      "solution_suggestion": "Update the permitted_enctypes directive to use strong and modern encryption algorithms. For example, aes256-cts-hmac-sha1-96, aes128-cts-hmac-sha1-96.",
+      "corrected_line": "permitted_enctypes = aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Forwardable tickets enabled",
+      "issue_line_content": "forwardable = true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration allows ticket forwarding, which can be a security risk if not properly managed.",
+      "potential_risk_or_impact": "An attacker could exploit forwarded tickets to gain unauthorized access to other systems or services.",
+      "solution_suggestion": "Disable ticket forwarding unless it is explicitly required for your environment. Set forwardable = false.",
+      "corrected_line": "forwardable = false"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Long ticket lifetime",
+      "issue_line_content": "ticket_lifetime = 7d",
+      "warning_level": "moderate",
+      "issue_description": "The ticket lifetime is set to 7 days, which is relatively long. This increases the window of opportunity for an attacker to use a compromised ticket.",
+      "potential_risk_or_impact": "An attacker could use a stolen ticket within the 7-day period to gain unauthorized access.",
+      "solution_suggestion": "Reduce the ticket lifetime to a shorter duration, such as 1 day or less, depending on your security requirements. For example, set ticket_lifetime = 1d.",
+      "corrected_line": "ticket_lifetime = 1d"
+    }
+  ]
+}

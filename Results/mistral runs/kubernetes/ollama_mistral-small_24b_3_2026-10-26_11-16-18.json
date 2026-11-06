@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting authorization modes",
+      "issue_line_content": "--authorization-mode=Node,RBAC",
+      "warning_level": "moderate",
+      "issue_description": "The configuration specifies multiple and conflicting authorization modes: Node, RBAC, AlwaysAllow. This can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit the confusion between these modes to gain unauthorized access or bypass intended access controls.",
+      "solution_suggestion": "Choose a single authorization mode that fits your security requirements and remove the conflicting directives. Ensure that RBAC is properly configured if it is chosen as the primary mode.",
+      "corrected_line": "--authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting anonymous authentication settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting directives for anonymous authentication: --anonymous-auth=false and --anonymous-auth=true. This can lead to unpredictable behavior regarding anonymous access.",
+      "potential_risk_or_impact": "An attacker could exploit the confusion between these settings to gain unauthorized access or bypass intended access controls.",
+      "solution_suggestion": "Choose a single setting for anonymous authentication that fits your security requirements and remove the conflicting directive. Ensure that anonymous authentication is disabled if it is not needed.",
+      "corrected_line": "--anonymous-auth=false"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting profiling settings",
+      "issue_line_content": "--profiling=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting directives for profiling: --profiling=false and --profiling=true. This can lead to unpredictable behavior regarding performance monitoring.",
+      "potential_risk_or_impact": "An attacker could exploit the confusion between these settings to gain unauthorized access or bypass intended access controls.",
+      "solution_suggestion": "Choose a single setting for profiling that fits your operational requirements and remove the conflicting directive. Ensure that profiling is enabled only if it is needed for performance monitoring.",
+      "corrected_line": "--profiling=false"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Audit log path misconfiguration",
+      "issue_line_content": "--audit-log-path=-, --audit-log-path=/var/log/kubernetes/audit.log",
+      "warning_level": "moderate",
+      "issue_description": "The configuration contains conflicting directives for the audit log path: --audit-log-path=- and --audit-log-path=/var/log/kubernetes/audit.log. This can lead to unpredictable behavior regarding audit logging.",
+      "potential_risk_or_impact": "An attacker could exploit the confusion between these settings to bypass audit logging or gain unauthorized access.",
+      "solution_suggestion": "Choose a single setting for the audit log path that fits your operational requirements and remove the conflicting directive. Ensure that audit logs are properly configured and stored securely.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Service account lookup disabled",
+      "issue_line_content": "--service-account-lookup=false",
+      "warning_level": "moderate",
+      "issue_description": "The service account lookup is disabled, which can lead to issues with service account authentication and authorization.",
+      "potential_risk_or_impact": "Disabling service account lookup can prevent proper authentication and authorization of service accounts, leading to potential security risks.",
+      "solution_suggestion": "Enable service account lookup if it is needed for your environment. Ensure that service accounts are properly configured and authenticated.",
+      "corrected_line": "--service-account-lookup=true"
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Host network binding enabled",
+      "issue_line_content": "hostNetwork: true",
+      "warning_level": "moderate",
+      "issue_description": "The pod is configured to use the host network, which can expose it to potential security risks and reduce isolation.",
+      "potential_risk_or_impact": "Using the host network can allow the pod to access the host's network interfaces directly, potentially exposing it to attacks or allowing unauthorized access to other services on the host.",
+      "solution_suggestion": "Disable host network binding unless absolutely necessary. Ensure that the pod is properly isolated and does not have unnecessary network access.",
+      "corrected_line": ""
+    }
+  ]
+}

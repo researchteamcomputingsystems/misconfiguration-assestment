@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "MongoDB service is bound to all network interfaces",
+      "issue_line_content": "bindIp: 0.0.0.0",
+      "warning_level": "high",
+      "issue_description": "The MongoDB service is configured to bind to all available IP addresses on the host, making it accessible from any network interface.",
+      "potential_risk_or_impact": "An attacker could potentially access the MongoDB instance from any network if not properly firewalled or secured. This exposes sensitive data and operations to unauthorized access.",
+      "solution_suggestion": "Restrict the bindIp setting to specific IP addresses that are necessary for MongoDB to function, such as localhost (127.0.0.1) or a specific internal network interface.",
+      "corrected_line": "\"bindIp: 127.0.0.1\""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "TLS is disabled for MongoDB connections",
+      "issue_line_content": "tls:\n    mode: disabled\n    disabledProtocols: TLS1_0,TLS1_1",
+      "warning_level": "high",
+      "issue_description": "The MongoDB service has TLS disabled, meaning all communications are unencrypted. This exposes data in transit to eavesdropping and man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and read sensitive data transmitted between the client and the MongoDB server, compromising confidentiality and integrity of the data.",
+      "solution_suggestion": "Enable TLS for MongoDB connections by configuring appropriate certificates and setting the mode to 'requireTLS'. Ensure that only strong TLS protocols are enabled.",
+      "corrected_line": "\"tls:\n    mode: requireTLS\n    disabledProtocols: \""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Authorization is disabled for MongoDB",
+      "issue_line_content": "authorization: disabled",
+      "warning_level": "high",
+      "issue_description": "The MongoDB service has authorization disabled, allowing any user to access the database without authentication.",
+      "potential_risk_or_impact": "An attacker could gain unauthorized access to the MongoDB instance and perform any operation, including data manipulation or extraction.",
+      "solution_suggestion": "Enable authorization in MongoDB by setting 'authorization: enabled' and configuring appropriate users and roles. Ensure that only authorized users have access to the database.",
+      "corrected_line": "\"authorization: enabled\""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "JavaScript is enabled in MongoDB",
+      "issue_line_content": "javascriptEnabled: true",
+      "warning_level": "moderate",
+      "issue_description": "The MongoDB service has JavaScript execution enabled, which can be exploited to execute arbitrary code on the server.",
+      "potential_risk_or_impact": "An attacker could exploit this feature to run malicious scripts on the MongoDB server, leading to unauthorized access or data manipulation.",
+      "solution_suggestion": "Disable JavaScript execution in MongoDB by setting 'javascriptEnabled: false'. This will prevent any potential exploitation of this feature.",
+      "corrected_line": "\"javascriptEnabled: false\""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Localhost authentication bypass is enabled",
+      "issue_line_content": "enableLocalhostAuthBypass: true",
+      "warning_level": "moderate",
+      "issue_description": "The MongoDB service has localhost authentication bypass enabled, allowing connections from localhost without authentication.",
+      "potential_risk_or_impact": "An attacker with local access to the server could potentially exploit this setting to gain unauthorized access to the MongoDB instance.",
+      "solution_suggestion": "Disable localhost authentication bypass by setting 'enableLocalhostAuthBypass: false'. Ensure that all connections, including those from localhost, are properly authenticated.",
+      "corrected_line": "\"enableLocalhostAuthBypass: false\""
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent server_tokens Directive",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "The `server_tokens` directive is set to 'on' after being previously set to 'off'.  Nginx applies directives in the order they appear. The last setting will take precedence, but the initial 'off' setting creates confusion and may indicate an oversight.",
+      "potential_risk_or_impact": "This inconsistency doesn't pose a direct security risk, but it reduces clarity for administrators maintaining the configuration.",
+      "solution_suggestion": "Remove the first `server_tokens off;` directive or ensure that only one `server_tokens` directive is present and set to your desired value.  Consider setting this to 'off' in production to minimize information disclosure about the Nginx version.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL Ciphers (First Block)",
+      "issue_line_content": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;",
+      "warning_level": "moderate",
+      "issue_description": "The initial `ssl_ciphers` directive includes 'HIGH' which can be broad and allow for less secure ciphers.  While excluding aNULL, MD5, and 3DES is good practice, specifying only 'HIGH' doesn't provide sufficient control over acceptable cipher suites.",
+      "potential_risk_or_impact": "Using overly permissive ciphers may weaken the security of SSL/TLS connections, increasing vulnerability to attacks like BEAST or SWEET32.  While mitigations exist, reducing attack surface is preferable.",
+      "solution_suggestion": "Replace this with a more restrictive and modern cipher suite specification tailored for your compatibility needs. Consider using an online tool to generate a strong cipher list that balances security and browser support. An example: 'ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:'",
+      "corrected_line": "ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak SSL Ciphers (Second Block)",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The `ssl_ciphers` directive is set to 'ALL'. This allows all available ciphers, including those considered weak or insecure. This presents a significant security risk.",
+      "potential_risk_or_impact": "Allows attackers to negotiate weak and compromised cipher suites, making SSL/TLS connections vulnerable to eavesdropping and man-in-the-middle attacks.",
+      "solution_suggestion": "Never use 'ssl_ciphers ALL;'. Always specify a restricted set of modern, strong ciphers. Refer to current best practices for selecting appropriate ciphers based on your requirements.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unsafe Proxy SSL Verification",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "The `proxy_ssl_verify off;` directive disables SSL certificate verification when proxying to an upstream server. This makes the connection vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and potentially modify traffic between Nginx and the upstream server without being detected, allowing for sensitive data exfiltration or malicious content injection.",
+      "solution_suggestion": "Enable SSL certificate verification by removing this line. Configure `proxy_ssl_certificate` and `proxy_ssl_trusted_certificate` to point to trusted CA certificates for verifying the upstream server’s identity. If you trust the upstream server but it uses a self-signed certificate, consider using  `proxy_ssl_verify_depth 1;` with a file containing only that cert.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Autoindex Enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "high",
+      "issue_description": "The `autoindex on;` directive enables directory listing. If no index file (e.g., index.html) is present in a requested directory, Nginx will display a list of files and directories within that location.",
+      "potential_risk_or_impact": "This can expose sensitive information about your application and infrastructure to unauthorized users. Attackers could discover hidden files or directories containing configuration details, source code, or other confidential data.",
+      "solution_suggestion": "Disable directory listing by setting `autoindex off;`. Ensure that all directories served by Nginx have a valid index file (e.g., index.html).",
+      "corrected_line": "autoindex off;"
+    }
+  ]
+}

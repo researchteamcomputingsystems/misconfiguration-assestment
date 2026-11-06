@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Server Tokens Setting",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "moderate",
+      "issue_description": "The 'server_tokens' directive is set to 'on' after being explicitly disabled earlier. This means Nginx will reveal more information about its version and modules than necessary, which can aid attackers in identifying potential vulnerabilities.",
+      "potential_risk_or_impact": "Attackers could use the exposed server details to target specific versions of Nginx with known exploits.",
+      "solution_suggestion": "Maintain a consistent 'server_tokens' setting throughout the configuration. It is generally recommended to set it to 'off' for production environments to minimize information disclosure.",
+      "corrected_line": "server_tokens off;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Insecure SSL Protocols Enabled",
+      "issue_line_content": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+      "warning_level": "high",
+      "issue_description": "The configuration explicitly enables the outdated and insecure TLS versions 1.0 and 1.1. These protocols have known vulnerabilities and should be disabled.",
+      "potential_risk_or_impact": "Attackers could exploit weaknesses in TLS 1.0 and 1.1 to perform man-in-the-middle attacks, decrypt sensitive data, or compromise the server's security.",
+      "solution_suggestion": "Disable TLS 1.0 and 1.1 and only allow TLS 1.2 and 1.3. Use `ssl_protocols TLSv1.2 TLSv1.3;`",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Weak SSL Ciphers Enabled",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The configuration uses the 'ALL' cipher suite, which includes weak and vulnerable ciphers. This compromises the security of SSL/TLS connections.",
+      "potential_risk_or_impact": "Attackers could exploit vulnerabilities in weak ciphers to decrypt sensitive data or compromise the server's security.",
+      "solution_suggestion": "Specify a strong set of ciphers that prioritize modern and secure algorithms. A recommended configuration is 'HIGH:!aNULL:!MD5:!3DES'.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory Listing Enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The 'autoindex' directive is enabled, which allows users to browse the contents of directories if no index file (e.g., index.html) exists. This can expose sensitive files or directory structures.",
+      "potential_risk_or_impact": "Attackers could discover hidden files, configuration details, or other sensitive information by browsing exposed directories.",
+      "solution_suggestion": "Disable 'autoindex' unless it is absolutely necessary for a specific use case. If needed, restrict access to the affected directories using appropriate authentication and authorization mechanisms.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Proxy SSL Verification Disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling 'proxy_ssl_verify' bypasses SSL certificate verification when proxying to upstream servers. This makes the connection vulnerable to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and modify traffic between Nginx and the upstream server without being detected, potentially compromising sensitive data or injecting malicious content.",
+      "solution_suggestion": "Enable 'proxy_ssl_verify' and configure it with appropriate trusted CA certificates to verify the SSL certificate of the upstream server. If a self-signed certificate is used, consider adding it to the trusted CA list.",
+      "corrected_line": ""
+    }
+  ]
+}

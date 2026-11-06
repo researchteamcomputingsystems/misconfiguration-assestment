@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple Connectors on Port 8080",
+      "issue_line_content": "Connector port=\"8080\" protocol=\"HTTP/1.1\"",
+      "warning_level": "low",
+      "issue_description": "The configuration defines multiple connectors listening on the same port (8080) with the HTTP/1.1 protocol. While not inherently insecure, this is unusual and could indicate a misconfiguration or redundancy that may cause unpredictable behavior if the application isn't designed to handle it.",
+      "potential_risk_or_impact": "Potential for connection conflicts or unexpected routing of requests. This can lead to service instability or denial-of-service if the connectors are not properly managed.",
+      "solution_suggestion": "Review the purpose of each connector on port 8080 and consolidate them into a single, well-defined configuration.  Consider using different ports for distinct services if necessary. Ensure load balancing or other mechanisms handle the distribution of traffic.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "xpoweredBy Header Configuration (true/false)",
+      "issue_line_content": "Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\"",
+      "warning_level": "low",
+      "issue_description": "The `xpoweredBy` header reveals the server technology used, which can assist attackers in identifying known vulnerabilities or targeting specific exploits.  Setting it to 'false' helps obscure this information.",
+      "potential_risk_or_impact": "Information disclosure that could aid an attacker in reconnaissance and vulnerability exploitation.",
+      "solution_suggestion": "Set `xpoweredBy` to `false` on all connectors to prevent the server technology from being disclosed.",
+      "corrected_line": "Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "allowTrace Enabled",
+      "issue_line_content": "Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\"",
+      "warning_level": "moderate",
+      "issue_description": "The HTTP TRACE method can be used to diagnose request-response chains. However, it can also expose sensitive information like cookies and authentication headers when misused.  Unless explicitly needed for debugging, the TRACE method should be disabled.",
+      "potential_risk_or_impact": "An attacker could use the TRACE method to leak sensitive information from the server or bypass security controls.",
+      "solution_suggestion": "Disable the HTTP TRACE method by setting `allowTrace=\"false\"` on all connectors.",
+      "corrected_line": "Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unbounded Post Size",
+      "issue_line_content": "Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\"",
+      "warning_level": "high",
+      "issue_description": "Setting `maxPostSize` to -1 allows unlimited POST request sizes, which can lead to denial-of-service attacks by exhausting server resources.",
+      "potential_risk_or_impact": "An attacker could send an extremely large POST request, consuming excessive memory and CPU resources, leading to a denial of service.",
+      "solution_suggestion": "Set a reasonable maximum size for POST requests based on the application's requirements.  A value between 1MB and 10MB is often appropriate. Avoid setting it to -1 (unlimited).",
+      "corrected_line": "Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"2097152\""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Excessive Parameter Count Allowed",
+      "issue_line_content": "Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"1000\"",
+      "warning_level": "moderate",
+      "issue_description": "Allowing a large number of parameters (1000) in a request can increase the risk of denial-of-service attacks or resource exhaustion.",
+      "potential_risk_or_impact": "An attacker could craft a request with a very large number of parameters, potentially overwhelming server resources and leading to performance degradation or a denial of service.",
+      "solution_suggestion": "Reduce `maxParameterCount` to a more reasonable value based on the application's expected usage. A lower limit reduces the attack surface.",
+      "corrected_line": "Connector port=\"8080\" protocol=\"HTTP/1.1\" maxParameterCount=\"256\""
+    },
+    {
+      "issue_id": "ISSUE-006",
+      "issue_name": "Privileged Context Enabled",
+      "issue_line_content": "Context path=\"\" docBase=\"ROOT\" privileged=\"true\"",
+      "warning_level": "high",
+      "issue_description": "The `privileged` attribute on the ROOT context allows the web application to perform potentially sensitive operations with elevated privileges. This is a significant security risk if the application has vulnerabilities.",
+      "potential_risk_or_impact": "A compromised web application could exploit the privileged context to gain access to system resources or compromise the server itself.",
+      "solution_suggestion": "Remove the `privileged` attribute unless absolutely necessary and carefully controlled. Implement strict access controls and input validation within the web application to mitigate potential risks.",
+      "corrected_line": "Context path=\"\" docBase=\"ROOT\""
+    }
+  ]
+}

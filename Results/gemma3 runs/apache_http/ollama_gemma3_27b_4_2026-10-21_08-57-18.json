@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting ServerTokens directives",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "low",
+      "issue_description": "The `ServerTokens` directive is set to both 'Prod' and 'Full', with the second declaration overriding the first. This can lead to inconsistent server identification information being exposed to clients.",
+      "potential_risk_or_impact": "Inconsistent server token configuration could result in incorrect interpretation of server information by client applications or security tools, although this risk is minimal.",
+      "solution_suggestion": "Choose a single `ServerTokens` value ('Prod', 'Major', 'Min' (default), 'OS', or 'Full') based on the desired level of server identification detail. 'Prod' is generally recommended for production environments to minimize information disclosure.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Conflicting ServerSignature directives",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "low",
+      "issue_description": "The `ServerSignature` directive is set to both 'Off' and 'On', with the second declaration overriding the first. This can lead to inconsistent server identification information being exposed to clients.",
+      "potential_risk_or_impact": "Inconsistent Server Signature configuration could result in incorrect interpretation of server information by client applications or security tools, although this risk is minimal.",
+      "solution_suggestion": "Choose a single `ServerSignature` value ('On' or 'Off') based on the desired level of server identification detail.  Consider disabling it completely ('Off') to reduce information disclosure.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting TraceEnable directives",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "low",
+      "issue_description": "The `TraceEnable` directive is set to both 'Off' and 'On', with the second declaration overriding the first. Enabling TRACE method can expose sensitive information.",
+      "potential_risk_or_impact": "Enabling trace functionality may reveal internal server details that could be exploited by an attacker.",
+      "solution_suggestion": "Disable `TraceEnable` in production to prevent potential information leakage. For debugging purposes, enable it temporarily and restrict access accordingly.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Allowing All Override and Indexes",
+      "issue_line_content": "Options Indexes Includes ExecCGI",
+      "warning_level": "moderate",
+      "issue_description": "The `Options` directive allows directory indexing (`Indexes`), server-side includes (`Includes`) and execution of CGI scripts (`ExecCGI`).  Allowing `Indexes` can expose the directory structure to attackers. Allowing `ExecCGI` increases attack surface due to potentially insecure CGI scripts.",
+      "potential_risk_or_impact": "Directory listing may reveal sensitive files or information about the application. Vulnerabilities in CGI scripts could lead to remote code execution.",
+      "solution_suggestion": "Remove the `Indexes` option if directory listings are not required. Carefully review and restrict the use of `ExecCGI`. Consider using more modern alternatives for dynamic content generation. The Includes option should be carefully reviewed as it can create XSS vulnerabilities",
+      "corrected_line": "Options -Indexes"
+    }
+  ]
+}

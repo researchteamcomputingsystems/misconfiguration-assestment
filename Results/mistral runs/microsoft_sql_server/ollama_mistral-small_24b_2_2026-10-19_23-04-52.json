@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "xp_cmdshell is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'xp_cmdshell', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "The xp_cmdshell extended stored procedure allows execution of operating system commands from within SQL Server. This can be exploited by attackers to execute arbitrary code on the server.",
+      "potential_risk_or_impact": "An attacker with sufficient privileges could use this feature to run malicious commands, leading to unauthorized access, data breaches, or complete compromise of the server.",
+      "solution_suggestion": "Disable xp_cmdshell unless absolutely necessary. Ensure that any usage is carefully monitored and restricted to trusted users only.",
+      "corrected_line": "EXEC sys.sp_configure 'xp_cmdshell', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Ole Automation Procedures are enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ole Automation Procedures', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "The Ole Automation Procedures feature allows SQL Server to interact with COM objects, which can be exploited by attackers to execute arbitrary code.",
+      "potential_risk_or_impact": "An attacker could use this feature to run malicious scripts or commands on the server, leading to unauthorized access and potential data breaches.",
+      "solution_suggestion": "Disable Ole Automation Procedures unless absolutely necessary. Ensure that any usage is carefully monitored and restricted to trusted users only.",
+      "corrected_line": "EXEC sys.sp_configure 'Ole Automation Procedures', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Ad Hoc Distributed Queries are enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 1; RECONFIGURE;",
+      "warning_level": "high",
+      "issue_description": "The Ad Hoc Distributed Queries feature allows SQL Server to execute queries against remote data sources. This can be exploited by attackers to access sensitive information on other systems.",
+      "potential_risk_or_impact": "An attacker could use this feature to query and retrieve sensitive data from connected systems, leading to unauthorized access and potential data breaches.",
+      "solution_suggestion": "Disable Ad Hoc Distributed Queries unless absolutely necessary. Ensure that any usage is carefully monitored and restricted to trusted users only.",
+      "corrected_line": "EXEC sys.sp_configure 'Ad Hoc Distributed Queries', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Cross DB Ownership Chaining is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'cross db ownership chaining', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "Cross DB Ownership Chaining allows a user to access objects in another database if they have the necessary permissions in their own database. This can be exploited by attackers to gain unauthorized access to other databases.",
+      "potential_risk_or_impact": "An attacker could use this feature to access sensitive data in other databases, leading to unauthorized access and potential data breaches.",
+      "solution_suggestion": "Disable Cross DB Ownership Chaining unless absolutely necessary. Ensure that database permissions are carefully managed and restricted to trusted users only.",
+      "corrected_line": "EXEC sys.sp_configure 'cross db ownership chaining', 0; RECONFIGURE;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Scan for Startup Procs is enabled",
+      "issue_line_content": "EXEC sys.sp_configure 'scan for startup procs', 1; RECONFIGURE;",
+      "warning_level": "moderate",
+      "issue_description": "The scan for startup procs feature allows SQL Server to execute stored procedures at startup. This can be exploited by attackers to run malicious code during server initialization.",
+      "potential_risk_or_impact": "An attacker could use this feature to execute arbitrary code during the server startup process, leading to unauthorized access and potential data breaches.",
+      "solution_suggestion": "Disable scan for startup procs unless absolutely necessary. Ensure that any stored procedures executed at startup are carefully monitored and restricted to trusted users only.",
+      "corrected_line": "EXEC sys.sp_configure 'scan for startup procs', 0; RECONFIGURE;"
+    }
+  ]
+}

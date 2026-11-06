@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Multiple conflicting bind-address settings",
+      "issue_line_content": "bind-address = 127.0.0.1",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains multiple conflicting 'bind-address' directives, which can lead to unpredictable behavior and potential security risks.",
+      "potential_risk_or_impact": "An attacker could exploit the unpredictability of service binding to gain unauthorized access or disrupt services.",
+      "solution_suggestion": "Remove one of the conflicting bind-address settings. Ensure that only one 'bind-address' directive is present in the configuration file and it reflects the intended network interface for MariaDB to listen on.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Local infile loading enabled",
+      "issue_line_content": "local-infile = 1",
+      "warning_level": "moderate",
+      "issue_description": "The 'local-infile' directive is set to 1, allowing clients to read files from the server's filesystem. This can be exploited for unauthorized data access.",
+      "potential_risk_or_impact": "An attacker with database access could read arbitrary files on the server, leading to potential data leakage or further exploitation.",
+      "solution_suggestion": "Disable local infile loading by setting 'local-infile = 0'. This prevents clients from reading files from the server's filesystem.",
+      "corrected_line": "local-infile = 0"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Secure file privilege directory not set",
+      "issue_line_content": "secure-file-priv = ",
+      "warning_level": "moderate",
+      "issue_description": "The 'secure-file-priv' directive is empty, meaning that the server does not restrict the location from which files can be loaded or saved. This can lead to unauthorized file access.",
+      "potential_risk_or_impact": "An attacker could exploit this setting to read or write arbitrary files on the server, leading to data leakage or further exploitation.",
+      "solution_suggestion": "Set 'secure-file-priv' to a specific directory that is restricted and secure. This limits the locations from which files can be loaded or saved.",
+      "corrected_line": "secure-file-priv = /var/lib/mysql-files"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Deprecated TLS versions enabled",
+      "issue_line_content": "tls-version = TLSv1.0,TLSv1.1,TLSv1.2",
+      "warning_level": "high",
+      "issue_description": "The 'tls-version' directive includes deprecated and insecure TLS versions (TLSv1.0, TLSv1.1). These versions are vulnerable to various attacks.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in these TLS versions to intercept or tamper with encrypted communications.",
+      "solution_suggestion": "Update the 'tls-version' directive to include only secure and supported TLS versions, such as TLSv1.2 and TLSv1.3. Remove deprecated versions.",
+      "corrected_line": "tls-version = TLSv1.2,TLSv1.3"
+    }
+  ]
+}

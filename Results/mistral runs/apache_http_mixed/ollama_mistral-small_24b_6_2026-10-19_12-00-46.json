@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "ServerTokens directive is duplicated and conflicting",
+      "issue_line_content": "ServerTokens Prod\nServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is defined twice with different values. The first occurrence sets it to 'Prod', which hides the server version, while the second occurrence sets it to 'Full', which exposes the full server signature.",
+      "potential_risk_or_impact": "An attacker could exploit the exposed server information to identify vulnerabilities specific to the server software and version, increasing the risk of targeted attacks.",
+      "solution_suggestion": "Remove or comment out one of the conflicting ServerTokens directives. Ensure that only the desired setting is active.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "ServerSignature directive is duplicated and conflicting",
+      "issue_line_content": "ServerSignature Off\nServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The ServerSignature directive is defined twice with different values. The first occurrence sets it to 'Off', which disables the server signature, while the second occurrence sets it to 'On', which enables it.",
+      "potential_risk_or_impact": "An attacker could exploit the exposed server information in the signature to identify vulnerabilities specific to the server software and version, increasing the risk of targeted attacks.",
+      "solution_suggestion": "Remove or comment out one of the conflicting ServerSignature directives. Ensure that only the desired setting is active.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TraceEnable directive is duplicated and conflicting",
+      "issue_line_content": "TraceEnable Off\nTraceEnable On",
+      "warning_level": "moderate",
+      "issue_description": "The TraceEnable directive is defined twice with different values. The first occurrence sets it to 'Off', which disables the TRACE method, while the second occurrence sets it to 'On', which enables it.",
+      "potential_risk_or_impact": "Enabling the TRACE method can expose sensitive information about the server and its configuration, increasing the risk of information disclosure attacks.",
+      "solution_suggestion": "Remove or comment out one of the conflicting TraceEnable directives. Ensure that only the desired setting is active.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory configuration allows excessive privileges",
+      "issue_line_content": "<Directory \"/var/www/html\">\n    Require all granted\n    FileETag None\n    Options Indexes Includes ExecCGI\n    AllowOverride All\n</Directory>",
+      "warning_level": "moderate",
+      "issue_description": "The Directory configuration for /var/www/html allows all users to access the directory, includes server-side scripting options (ExecCGI), and permits overriding of configuration directives via .htaccess files.",
+      "potential_risk_or_impact": "This configuration can expose sensitive information and allow unauthorized execution of scripts, increasing the risk of remote code execution attacks.",
+      "solution_suggestion": "Restrict access to only authorized users or groups. Disable unnecessary options such as ExecCGI and limit AllowOverride to specific directives if necessary. Ensure that .htaccess files are not used for overriding critical security settings.",
+      "corrected_line": ""
+    }
+  ]
+}

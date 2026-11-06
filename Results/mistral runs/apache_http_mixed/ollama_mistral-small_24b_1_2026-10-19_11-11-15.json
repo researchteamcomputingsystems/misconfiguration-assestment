@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "ServerTokens directive is overridden",
+      "issue_line_content": "ServerTokens Full",
+      "warning_level": "moderate",
+      "issue_description": "The ServerTokens directive is set to 'Full' which exposes the server version and other details. This can be useful for attackers in identifying vulnerabilities.",
+      "potential_risk_or_impact": "Exposing detailed information about the server software and versions can help attackers identify potential exploits or weaknesses specific to those versions.",
+      "solution_suggestion": "Set ServerTokens to 'Prod' to limit the amount of information disclosed. This reduces the risk of exposing sensitive details that could be used in an attack.",
+      "corrected_line": "ServerTokens Prod"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "ServerSignature directive is overridden",
+      "issue_line_content": "ServerSignature On",
+      "warning_level": "moderate",
+      "issue_description": "The ServerSignature directive is set to 'On' which appends a server signature to error pages. This can disclose the server version and other details.",
+      "potential_risk_or_impact": "Exposing detailed information about the server software and versions in error messages can help attackers identify potential exploits or weaknesses specific to those versions.",
+      "solution_suggestion": "Set ServerSignature to 'Off' to prevent the disclosure of sensitive details that could be used in an attack. This reduces the risk of exposing server-specific information.",
+      "corrected_line": "ServerSignature Off"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "TraceEnable directive is overridden",
+      "issue_line_content": "TraceEnable On",
+      "warning_level": "high",
+      "issue_description": "The TraceEnable directive is set to 'On' which enables the TRACE method. This can be used in cross-site tracing (XST) attacks.",
+      "potential_risk_or_impact": "Enabling the TRACE method allows attackers to steal cookies and other sensitive information from users by exploiting XST vulnerabilities.",
+      "solution_suggestion": "Set TraceEnable to 'Off' to disable the TRACE method. This prevents potential cross-site tracing attacks that could compromise user data.",
+      "corrected_line": "TraceEnable Off"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Directory configuration allows excessive privileges",
+      "issue_line_content": "<Directory \"/var/www/html\">\n    Require all granted\n    FileETag None\n\n    Options Indexes Includes ExecCGI\n\n    AllowOverride All\n</Directory>",
+      "warning_level": "moderate",
+      "issue_description": "The directory configuration allows unrestricted access to the web root, enables indexing and CGI execution, and allows override of all directives. This can expose sensitive files and allow execution of arbitrary code.",
+      "potential_risk_or_impact": "Unrestricted access and execution capabilities in the web root can lead to unauthorized file access, information disclosure, and remote code execution attacks.",
+      "solution_suggestion": "Restrict access to only necessary users or groups. Disable indexing and CGI execution unless absolutely necessary. Limit AllowOverride to specific directives rather than all. Ensure proper permissions on files and directories within the web root.",
+      "corrected_line": ""
+    }
+  ]
+}

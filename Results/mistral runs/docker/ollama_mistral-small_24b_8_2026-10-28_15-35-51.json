@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting ICC settings",
+      "issue_line_content": "\"icc\": false, \"icc\": true",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting values for the 'icc' setting. This can lead to unpredictable behavior and potential security risks due to inconsistent configurations.",
+      "potential_risk_or_impact": "Conflicting settings may cause the system to behave unpredictably, leading to security vulnerabilities or operational failures.",
+      "solution_suggestion": "Ensure that the configuration file has consistent values for all directives. Remove or correct the conflicting 'icc' setting based on the intended behavior.",
+      "corrected_line": "\"icc\": true"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Unset userns-remap value",
+      "issue_line_content": "\"userns-remap\": \"default\", \"userns-remap\": \"\"",
+      "warning_level": "moderate",
+      "issue_description": "The 'userns-remap' setting is set to an empty string, which can disable user namespace remapping. This may expose the host's user namespaces to containers.",
+      "potential_risk_or_impact": "Disabling user namespace remapping can allow containers to access the host's user namespaces, potentially leading to privilege escalation or unauthorized access.",
+      "solution_suggestion": "Set 'userns-remap' to a valid value that ensures proper isolation of user namespaces. For example, use a specific user mapping that suits your security requirements.",
+      "corrected_line": "\"userns-remap\": \"default\""
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Disabled no-new-privileges setting",
+      "issue_line_content": "\"no-new-privileges\": true, \"no-new-privileges\": false",
+      "warning_level": "high",
+      "issue_description": "The 'no-new-privileges' setting is disabled, which allows containers to gain new privileges. This can lead to security vulnerabilities if a container process gains elevated permissions.",
+      "potential_risk_or_impact": "Containers with the ability to gain new privileges can escalate their permissions, potentially leading to unauthorized access or system compromise.",
+      "solution_suggestion": "Enable 'no-new-privileges' to prevent containers from gaining new privileges. This setting should be enabled by default for enhanced security.",
+      "corrected_line": "\"no-new-privileges\": true"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Insecure registries configuration",
+      "issue_line_content": "\"insecure-registries\": [\"registry.example.com:5000\"]",
+      "warning_level": "high",
+      "issue_description": "The 'insecure-registries' setting allows communication with insecure Docker registries. This can expose sensitive data to interception or tampering.",
+      "potential_risk_or_impact": "Communicating with insecure registries can lead to man-in-the-middle attacks, exposing sensitive information such as container images and credentials.",
+      "solution_suggestion": "Avoid using 'insecure-registries' whenever possible. If necessary, ensure that the registry is secured with proper encryption and authentication mechanisms.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Unconfined seccomp profile",
+      "issue_line_content": "\"seccomp-profile\": \"unconfined\"",
+      "warning_level": "high",
+      "issue_description": "The 'seccomp' profile is set to 'unconfined', which disables all seccomp filtering. This can expose the system to a wide range of security vulnerabilities.",
+      "potential_risk_or_impact": "Disabling seccomp filtering allows containers to perform actions that are normally restricted, potentially leading to unauthorized access or system compromise.",
+      "solution_suggestion": "Use a secure seccomp profile that restricts container actions. The default Docker seccomp profile is a good starting point for enhanced security.",
+      "corrected_line": "\"seccomp-profile\": \"default\""
+    }
+  ]
+}

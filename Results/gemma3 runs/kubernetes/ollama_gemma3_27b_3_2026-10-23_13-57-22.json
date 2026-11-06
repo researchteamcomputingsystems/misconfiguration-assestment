@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting Anonymous Authentication Settings",
+      "issue_line_content": "--anonymous-auth=false",
+      "warning_level": "moderate",
+      "issue_description": "The configuration file contains conflicting settings for anonymous authentication. `--anonymous-auth` is first set to `false`, and then later set to `true`. The last declaration typically takes precedence, enabling anonymous authentication.",
+      "potential_risk_or_impact": "Enabling anonymous authentication allows unauthenticated access to the API server, potentially exposing sensitive information or allowing unauthorized operations. This can lead to security breaches or denial of service attacks.",
+      "solution_suggestion": "Remove the first `--anonymous-auth=false` line to ensure that only the final setting is applied. Assess if you truly need anonymous access and consider alternative authentication methods such as token-based authentication or client certificates.",
+      "corrected_line": "--anonymous-auth=true"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Overly Permissive Authorization Mode",
+      "issue_line_content": "--authorization-mode=AlwaysAllow",
+      "warning_level": "high",
+      "issue_description": "The `--authorization-mode` is set to `AlwaysAllow`. This disables all authorization checks, allowing any user or service account to perform any action on the API server.",
+      "potential_risk_or_impact": "This configuration completely bypasses access controls. Any authenticated (or even unauthenticated if anonymous auth is enabled) entity can perform any operation on the Kubernetes cluster. This presents a critical security risk.",
+      "solution_suggestion": "Change `--authorization-mode` to `RBAC` or a more restrictive mode that enforces proper authorization policies using Role-Based Access Control. Ensure that appropriate roles and role bindings are defined to grant only necessary permissions to users and service accounts.",
+      "corrected_line": "--authorization-mode=RBAC"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Conflicting Audit Logging Configuration",
+      "issue_line_content": "--audit-log-path=/var/log/kubernetes/audit.log",
+      "warning_level": "moderate",
+      "issue_description": "The `--audit-log-path` is initially set to `/var/log/kubernetes/audit.log`, but then overwritten by `--audit-log-path=-`. Setting it to '-' disables audit logging entirely.",
+      "potential_risk_or_impact": "Disabling audit logging prevents tracking of API server activity, making it difficult to investigate security incidents, identify malicious behavior, or meet compliance requirements.",
+      "solution_suggestion": "Remove the line `--audit-log-path=-` and ensure that a valid path is configured for audit logs. Consider configuring appropriate log rotation policies to prevent disk space exhaustion.",
+      "corrected_line": "--audit-log-path=/var/log/kubernetes/audit.log"
+    }
+  ]
+}

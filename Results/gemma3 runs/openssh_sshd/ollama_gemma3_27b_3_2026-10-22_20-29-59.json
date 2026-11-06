@@ -1,0 +1,52 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting PermitRootLogin settings",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The SSH configuration contains conflicting directives for `PermitRootLogin`. The first instance sets it to 'no', while a later instance overrides this to 'yes'. This means root login is ultimately permitted.",
+      "potential_risk_or_impact": "An attacker who obtains or successfully guesses root authentication credentials could immediately gain full administrative access to the system. It also increases the exposure of the most privileged account to remote authentication attacks.",
+      "solution_suggestion": "Ensure that `PermitRootLogin` is consistently set to 'no' throughout the configuration file to disable direct SSH root login and require administrators to authenticate using individual non-root accounts before elevating privileges. Remove or comment out any conflicting lines.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PermitEmptyPasswords enabled",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The `PermitEmptyPasswords` directive is set to 'yes', which allows accounts with empty passwords to authenticate via SSH. This presents a severe security risk.",
+      "potential_risk_or_impact": "Attackers can gain unauthorized access to systems by attempting to connect using accounts with no password, especially if those accounts have any level of privilege. Brute-force attacks are also significantly easier against such accounts.",
+      "solution_suggestion": "Set `PermitEmptyPasswords` to 'no' immediately.  Ensure all user accounts have strong, non-empty passwords. Regularly audit and enforce password policies.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "X11Forwarding enabled",
+      "issue_line_content": "X11Forwarding yes",
+      "warning_level": "moderate",
+      "issue_description": "The `X11Forwarding` directive is enabled, allowing SSH clients to forward X11 connections. While convenient for graphical applications, this introduces potential security risks.",
+      "potential_risk_or_impact": "An attacker who compromises an SSH client or intercepts the forwarded X11 connection could potentially gain access to the server's display and its associated data. It can also lead to keylogging or other malicious activity on the server's graphical session.",
+      "solution_suggestion": "Disable `X11Forwarding` unless it is absolutely necessary. If required, restrict access to specific trusted clients by using the `Match` directive to control who can utilize X11 forwarding.",
+      "corrected_line": "X11Forwarding no"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "PermitUserEnvironment enabled",
+      "issue_line_content": "PermitUserEnvironment no",
+      "warning_level": "low",
+      "issue_description": "The `PermitUserEnvironment` directive is set to 'no'. This prevents users from setting environment variables via their ~/.ssh/environment file, which can be a good security practice.",
+      "potential_risk_or_impact": "If enabled (set to 'yes'), attackers could inject malicious code into the user's environment variables and potentially compromise the system. However, since it is set to 'no', this risk is mitigated.",
+      "solution_suggestion": "Maintain the current setting (`PermitUserEnvironment no`) as this improves security by preventing potential manipulation of the user’s environment."
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "PermitTunnel enabled",
+      "issue_line_content": "PermitTunnel no",
+      "warning_level": "low",
+      "issue_description": "The `PermitTunnel` directive is set to 'no', which disables SSH port forwarding. This reduces the attack surface by preventing users from creating tunnels through the SSH connection.",
+      "potential_risk_or_impact": "If enabled (set to 'yes'), attackers could potentially use SSH tunneling for malicious purposes, such as bypassing firewalls or accessing internal services. Since it is set to 'no', this risk is mitigated.",
+      "solution_suggestion": "Maintain the current setting (`PermitTunnel no`) unless port forwarding is specifically required."
+    }
+  ]
+}

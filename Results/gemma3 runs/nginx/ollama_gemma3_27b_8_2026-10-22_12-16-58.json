@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting SSL Protocols",
+      "issue_line_content": "ssl_protocols TLSv1.2 TLSv1.3;",
+      "warning_level": "moderate",
+      "issue_description": "The configuration includes both `TLSv1.2` and `TLSv1.3` in the `ssl_protocols` directive, but also later redefines it with older, less secure protocols like `TLSv1` and `TLSv1.1`.  Later directives overwrite earlier ones; this means that while TLS 1.2 & 1.3 are initially enabled, older versions become active as well.",
+      "potential_risk_or_impact": "Enabling older TLS protocols introduces vulnerabilities such as BEAST, POODLE, and other known attacks. Clients may negotiate weaker protocols if allowed, reducing overall security.",
+      "solution_suggestion": "Remove the second `ssl_protocols` line (`ssl_protocols TLSv1 TLSv1.1 TLSv1.2;`). Only allow strong, modern TLS versions (TLS 1.2 & TLS 1.3).",
+      "corrected_line": "ssl_protocols TLSv1.2 TLSv1.3;"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "Weak SSL Ciphers",
+      "issue_line_content": "ssl_ciphers ALL;",
+      "warning_level": "high",
+      "issue_description": "The `ssl_ciphers ALL` directive enables all available ciphers, including many that are considered weak or insecure. This can allow attackers to negotiate a cipher suite vulnerable to known attacks.",
+      "potential_risk_or_impact": "An attacker could exploit vulnerabilities in the chosen cipher suite to decrypt sensitive traffic or compromise the server.",
+      "solution_suggestion": "Specify a strong and modern set of ciphers, excluding weak or outdated algorithms. A good starting point is `ssl_ciphers HIGH:!aNULL:!MD5:!3DES`. Regularly review and update the cipher list as new vulnerabilities are discovered.",
+      "corrected_line": "ssl_ciphers HIGH:!aNULL:!MD5:!3DES;"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "Directory Listing Enabled",
+      "issue_line_content": "autoindex on;",
+      "warning_level": "moderate",
+      "issue_description": "The `autoindex` directive is enabled, allowing users to browse the contents of directories if no index file (e.g., `index.html`) is present. This can expose sensitive files and information.",
+      "potential_risk_or_impact": "An attacker could enumerate files on the server, potentially discovering hidden configuration files, backups, or other valuable data.",
+      "solution_suggestion": "Disable directory listing by setting `autoindex off;`. If directory listing is necessary, restrict access to authorized users only.",
+      "corrected_line": "autoindex off;"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Proxy SSL Verification Disabled",
+      "issue_line_content": "proxy_ssl_verify off;",
+      "warning_level": "high",
+      "issue_description": "Disabling `proxy_ssl_verify` bypasses the verification of SSL certificates when Nginx acts as a proxy. This means that Nginx will not validate the certificate presented by the upstream server, potentially leading to man-in-the-middle attacks.",
+      "potential_risk_or_impact": "An attacker could intercept and modify traffic between Nginx and the backend server if they can present a forged or compromised SSL certificate.",
+      "solution_suggestion": "Enable `proxy_ssl_verify` and configure trusted certificates.  If you must disable it temporarily for testing, ensure that it is re-enabled immediately after testing and use strong network controls to mitigate the risk.",
+      "corrected_line": "proxy_ssl_verify on;"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Conflicting Server Tokens Directive",
+      "issue_line_content": "server_tokens on;",
+      "warning_level": "low",
+      "issue_description": "The `server_tokens` directive is set to 'on' after being initially set to 'off'.  Nginx processes configuration directives in order, and the last setting prevails. The presence of both introduces confusion and unnecessary code.",
+      "potential_risk_or_impact": "While not directly a security vulnerability, the conflicting line adds noise and may indicate misunderstanding of the configuration structure. It could lead to unexpected behavior if relied upon.",
+      "solution_suggestion": "Remove the redundant `server_tokens on;` line to ensure only the intended setting is active.",
+      "corrected_line": ""
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Inconsistent Connector Configurations",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" server=\"SecureGateway\" />",
+      "warning_level": "low",
+      "issue_description": "Multiple connectors are defined on the same port (8080) with varying configurations, potentially leading to unpredictable behavior or conflicts in request handling.",
+      "potential_risk_or_impact": "Unclear routing of requests, unexpected application errors, potential for denial-of-service if one connector is misconfigured.",
+      "solution_suggestion": "Review the purpose of each connector and consolidate them into a single configuration with all required attributes or define different ports for each to avoid conflicts.",
+      "corrected_line": ""
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "xpoweredBy is enabled in one Connector",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"true\" />",
+      "warning_level": "low",
+      "issue_description": "The `xpoweredBy` header reveals information about the server-side technology used, which can aid attackers in identifying potential vulnerabilities.",
+      "potential_risk_or_impact": "Information disclosure leading to targeted attacks based on known vulnerabilities in the specified technology.",
+      "solution_suggestion": "Disable the `xpoweredBy` header for production environments to reduce reconnaissance opportunities. Set `xpoweredBy=\"false\"` or remove it completely.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" xpoweredBy=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "allowTrace enabled in one Connector",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"true\" />",
+      "warning_level": "moderate",
+      "issue_description": "The `allowTrace` attribute enables the HTTP TRACE method, which can be exploited by attackers to gather information about the server's configuration and internal workings.",
+      "potential_risk_or_impact": "Information disclosure, potential for cross-site scripting (XSS) attacks or other vulnerabilities that rely on understanding server behavior.",
+      "solution_suggestion": "Disable the HTTP TRACE method by setting `allowTrace=\"false\"` in all connector configurations. The TRACE method is rarely needed and poses a security risk if enabled.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" allowTrace=\"false\" />"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_name": "Unrestricted maxPostSize in one Connector",
+      "issue_line_content": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"-1\" />",
+      "warning_level": "high",
+      "issue_description": "Setting `maxPostSize` to -1 allows unlimited request body size, potentially leading to denial-of-service (DoS) attacks by overwhelming the server with large requests.",
+      "potential_risk_or_impact": "Resource exhaustion, DoS attack, server instability.",
+      "solution_suggestion": "Set a reasonable limit for `maxPostSize` based on expected application needs and available resources. Avoid using -1. A typical value might be 2MB or larger depending on the application's requirements.",
+      "corrected_line": "<Connector port=\"8080\" protocol=\"HTTP/1.1\" maxPostSize=\"2097152\" />"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_name": "Privileged context with root access",
+      "issue_line_content": "<Context path=\"\" docBase=\"ROOT\" privileged=\"true\"> </Context>",
+      "warning_level": "moderate",
+      "issue_description": "The `privileged` attribute in the context configuration allows the web application deployed to ROOT to bypass certain security checks. This may permit a higher level of access than intended.",
+      "potential_risk_or_impact": "Web application vulnerabilities might be exploited more easily, potentially leading to system compromise or data breach.",
+      "solution_suggestion": "Carefully evaluate whether the `privileged` attribute is truly necessary for the web application. If not, remove it to enforce stricter security checks. Understand the implications of enabling this setting before use.",
+      "corrected_line": "<Context path=\"\" docBase=\"ROOT\"> </Context>"
+    }
+  ]
+}

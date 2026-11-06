@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_name": "Conflicting PermitRootLogin directives",
+      "issue_line_content": "PermitRootLogin yes",
+      "warning_level": "high",
+      "issue_description": "The configuration file contains two PermitRootLogin directives with conflicting values. The first instance sets it to 'no', while the second sets it to 'yes'. The latter directive overrides the former, effectively enabling direct root login via SSH.",
+      "potential_risk_or_impact": "An attacker who obtains or successfully guesses root authentication credentials could immediately gain full administrative access to the system. This configuration significantly increases the risk of unauthorized access and compromise.",
+      "solution_suggestion": "Remove the first 'PermitRootLogin no' directive, leaving only 'PermitRootLogin yes', if direct root login is intentionally permitted. If direct root login should be disabled, remove the second instance: 'PermitRootLogin yes'.  It’s best practice to disable PermitRootLogin entirely.",
+      "corrected_line": "PermitRootLogin no"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_name": "PermitEmptyPasswords enabled",
+      "issue_line_content": "PermitEmptyPasswords yes",
+      "warning_level": "high",
+      "issue_description": "The PermitEmptyPasswords directive is set to 'yes', which allows users with empty passwords to authenticate via SSH. This poses a significant security risk.",
+      "potential_risk_or_impact": "An attacker could gain unauthorized access to the system by attempting to connect with accounts that have no password set.  This is especially dangerous on systems with publicly accessible SSH services.",
+      "solution_suggestion": "Set PermitEmptyPasswords to 'no' to prevent authentication with empty passwords. This enforces a minimum level of security and prevents trivial exploitation.",
+      "corrected_line": "PermitEmptyPasswords no"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_name": "MaxAuthTries discrepancy",
+      "issue_line_content": "MaxAuthTries 10",
+      "warning_level": "moderate",
+      "issue_description": "The MaxAuthTries directive is set to '10' after being previously set to '4'. While not inherently insecure, inconsistent values can indicate a configuration error or oversight.",
+      "potential_risk_or_impact": "A higher number of authentication attempts could increase the window of opportunity for brute-force attacks. Though 10 attempts isn’t catastrophically high, any inconsistency should be investigated.",
+      "solution_suggestion": "Review the desired maximum number of allowed authentication attempts and ensure consistency throughout the configuration file. If '4' is the intended value, remove or comment out the line 'MaxAuthTries 10'.",
+      "corrected_line": "MaxAuthTries 4"
+    }
+  ]
+}
