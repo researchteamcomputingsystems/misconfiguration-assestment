@@ -25,7 +25,7 @@ The repository provides the configuration datasets, individual model responses, 
 The main objectives of this project are to:
 
 1. Evaluate LLM detection capabilities: Assess the ability of different LLMs to identify security misconfigurations, weaknesses, and vulnerabilities in configuration files.
-2. Compare model performance: Analyze differences in detection capabilities between Qwen3-Coder, DeepSeek-Coder, and Gemma 4.
+2. Compare model performance: Analyze differences in detection capabilities between Qwen3-Coder, Mistral, and Gemma 3.
 3. Measure consistency: Evaluate how consistently each model identifies security issues across 10 independent runs of the same configuration file.
 4. Analyze technology-specific performance: Investigate whether detection capabilities vary depending on the configuration technology.
 5. Provide reproducible evaluation data: Make the datasets, individual model outputs, and summarized results available for further research.
@@ -75,9 +75,9 @@ The repository is organized into two main components: the configuration datasets
 ├── Results/
 │   ├── Qwen3-Coder/
 │   │   └── ...
-│   ├── DeepSeek-Coder/
+│   ├── Mistral/
 │   │   └── ...
-│   ├── Gemma-4/
+│   ├── Gemma-3/
 │   │   └── ...
 │   ├── summarized_results.xlsx
 │   └── summarized_results.json
@@ -128,8 +128,8 @@ Three LLMs were selected to evaluate their ability to perform security analysis 
 
 Model	Evaluation Task	Runs per Configuration
 Qwen3-Coder	Security Misconfiguration Detection	10
-DeepSeek-Coder	Security Misconfiguration Detection	10
-Gemma 4	Security Misconfiguration Detection	10
+Mistral	Security Misconfiguration Detection	10
+Gemma 3	Security Misconfiguration Detection	10
 
 All models were executed using Ollama, which enables local inference of large language models.
 
